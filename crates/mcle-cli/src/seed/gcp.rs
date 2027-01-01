@@ -224,14 +224,16 @@ impl Gcp<'_> {
     async fn bind(&self, bindings: &[Binding]) -> Result<()> {
         let project = format!("/v1/projects/{}", self.project);
         let api = "cloudresourcemanager";
+        // An older version would drop the conditions of the bindings already there.
+        let read = json!({"options": {"requestedPolicyVersion": 3}});
         let mut policy = self
-            .call("POST", api, format!("{project}:getIamPolicy"), json!({}))
+            .call("POST", api, format!("{project}:getIamPolicy"), read)
             .await?;
         let mut all = policy["bindings"].as_array().cloned().unwrap_or_default();
         for b in bindings {
             let members: Vec<String> = (b.members.iter())
                 .map(|m| {
-                    if m.contains(':') || m.starts_with("all") {
+                    if m.contains(':') || m == "allUsers" || m == "allAuthenticatedUsers" {
                         m.clone()
                     } else {
                         format!(

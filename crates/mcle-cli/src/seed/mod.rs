@@ -154,8 +154,9 @@ impl Document {
             empty: sections.is_empty(),
             ..Self::default()
         };
-        for (key, value) in sections.into_iter().filter(|(_, v)| !v.is_null()) {
+        for (key, value) in sections {
             match key.as_str() {
+                "aws" | "azure" | "gcp" | "oci" | "ibm" | "ai" | "requests" if value.is_null() => {}
                 "aws" => doc.aws = section(&key, value)?,
                 "azure" => doc.azure = section(&key, value)?,
                 "gcp" => doc.gcp = section(&key, value)?,

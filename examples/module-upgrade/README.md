@@ -11,5 +11,4 @@ go test -v -run 'TestUpgrade/aws$'  # one
 ```
 
 It needs Go, `mcle` (on `PATH` or in `MCLE_BIN`) and Terraform (on `PATH` or in `TERRAFORM`).
-`terraform init` downloads the providers. The sandboxes run with `--strict=L2`. CI does not run
-this example.
+`terraform init` downloads the providers. The sandboxes run with `--strict=L2`.

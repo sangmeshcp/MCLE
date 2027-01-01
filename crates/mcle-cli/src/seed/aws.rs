@@ -21,7 +21,7 @@ pub struct Seed {
     topics: Vec<Name>,
     #[serde(deserialize_with = "or_empty")]
     policies: Vec<Policy>,
-    #[serde(deserialize_with = "or_empty")]
+    #[serde(deserialize_with = "named")]
     roles: Vec<Role>,
     #[serde(deserialize_with = "named")]
     users: Vec<User>,

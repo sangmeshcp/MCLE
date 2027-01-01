@@ -31,7 +31,7 @@ def seeded():
     # Under `enforce`, so the grants a seed makes must not stop the rest of it.
     for url in start({"MCLE_SEED_FILE": SEED, "MCLE_IAM": "enforce", "MCLE_LRO_DELAY_MS": "50"}):
         deadline = time.time() + 30
-        while requests.get(f"{url}/_mcle/ready").status_code != 200:
+        while requests.get(f"{url}/_mcle/ready", timeout=5).status_code != 200:
             assert time.time() < deadline, "seeding did not finish"
             time.sleep(0.05)
         yield url
@@ -232,6 +232,11 @@ ibm:
     sqs.meta.events.register("before-send.sqs.*", lambda request, **_: request.headers.update(
         {"x-mcle-sandbox": "again"}))
     assert "QueueUrls" not in sqs.list_queues()
+    r = requests.get(seeded, headers={"x-mcle-sandbox": "again", "Host": "s3.amazonaws.com"})
+    assert r.status_code == 200 and "<Name>b</Name>" not in r.text and "late-aws" not in r.text, r.text
+
+    status, text = seed("heroku:")
+    assert status == 400 and "unsupported seed key" in text
 
     status, text = seed("gcp: {topic: [a]}")
     assert status == 400 and "`gcp`" in text and "unknown field `topic`" in text
@@ -249,6 +254,7 @@ aws:
   region: eu-west-1
   buckets: [far-bucket]
   roles:
+    - plain
     - name: deployer
       trust:
         Version: "2012-10-17"
@@ -270,6 +276,8 @@ gcp:
   project: demo
   region: europe-west1
   topics: [events]
+  service_accounts: [all-runner]
+  iam: [{role: roles/viewer, members: [all-runner, allUsers]}]
   functions:
     - {name: on-event, runtime: python312, entry_point: on_event, code: gcp, topic: events, environment: {OUT: "%s"}}
 oci:
@@ -312,12 +320,13 @@ def test_other_keys(tmp_path):
     seed.write_text(OTHER_KEYS % out)
     for url in start({"MCLE_SEED_FILE": str(seed)}):
         deadline = time.time() + 30
-        while requests.get(f"{url}/_mcle/ready").status_code != 200 or not out.exists():
+        while requests.get(f"{url}/_mcle/ready", timeout=5).status_code != 200 or not out.exists():
             assert time.time() < deadline
             time.sleep(0.05)
         kw = dict(endpoint_url=url, region_name="eu-west-1", aws_access_key_id="test", aws_secret_access_key="test")
         assert boto3.client("s3", **kw).get_bucket_location(Bucket="far-bucket")["LocationConstraint"] == "eu-west-1"
         iam = boto3.client("iam", **kw)
+        assert iam.get_role(RoleName="plain")
         assert iam.list_role_policies(RoleName="deployer")["PolicyNames"] == ["seed"]
         fn = boto3.client("lambda", **kw)
         config = fn.get_function_configuration(FunctionName="zipped")
@@ -330,6 +339,11 @@ def test_other_keys(tmp_path):
         granted = requests.get(f"{group}/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01",
                                headers=arm).json()["value"]
         assert [g["properties"]["principalId"] for g in granted] == ["11111111-2222-3333-4444-555555555555"]
+
+        policy = requests.post(f"{url}/v1/projects/demo:getIamPolicy", json={},
+                               headers={"Host": "cloudresourcemanager.googleapis.com"}).json()
+        assert policy["bindings"] == [{"role": "roles/viewer", "members": [
+            "serviceAccount:all-runner@demo.iam.gserviceaccount.com", "allUsers"]}]
 
         while out.read_bytes() != b"hello":
             assert time.time() < deadline

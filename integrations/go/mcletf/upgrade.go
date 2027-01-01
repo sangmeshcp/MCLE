@@ -171,15 +171,23 @@ func (s *Sandbox) Load(ctx context.Context, dir, snapshot string) error {
 }
 
 func copyFile(from, to string) error {
+	return copyAs(from, to, 0o600)
+}
+
+func copyAs(from, to string, mode fs.FileMode) error {
 	data, err := os.ReadFile(from)
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(to, data, 0o600)
+	return os.WriteFile(to, data, mode)
 }
 
 // Copies a configuration without what an earlier Terraform run left in it.
 func copyTree(from, to string) error {
+	from, err := filepath.EvalSymlinks(from) // WalkDir does not follow a root that is a link
+	if err != nil {
+		return err
+	}
 	return filepath.WalkDir(from, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -197,7 +205,11 @@ func copyTree(from, to string) error {
 		case strings.HasPrefix(d.Name(), terraformState):
 			return nil
 		}
-		return copyFile(path, target)
+		info, err := os.Stat(path)
+		if err != nil {
+			return err
+		}
+		return copyAs(path, target, 0o600|info.Mode()&0o100)
 	})
 }
 

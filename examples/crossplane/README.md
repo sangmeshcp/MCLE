@@ -33,10 +33,15 @@ kubectl apply -f aws/providerconfig.yaml -f aws/resources.yaml
 kubectl wait queue.sqs.aws.m.upbound.io/orders -n mcle-system --for=condition=Ready --timeout=5m
 ```
 
-To see the queue in the emulator:
+To see the queue in the emulator, keep this running:
 
 ```sh
 kubectl port-forward -n mcle-system svc/mcle 4700
+```
+
+and in another terminal:
+
+```sh
 curl -s http://localhost:4700/_mcle/report
 ```
 

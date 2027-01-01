@@ -172,13 +172,14 @@ impl Ibm<'_> {
         self.send("GET", RESOURCES, path.into(), Value::Null).await
     }
 
-    /// The service's instance with the seed's name, created when there is none.
+    /// The service's instance with the seed's name in `target`, created when there is none.
     async fn instance(&self, service: &str, plan: &str, target: &str) -> Result<Value> {
         let path = format!("/v2/resource_instances?name={}", encode(&self.instance));
         let list = self.send("GET", RESOURCES, path, Value::Null).await?.json();
         let found = list["resources"].as_array().and_then(|l| {
             l.iter()
-                .find(|i| i["resource_id"] == service && i["state"] == "active")
+                .filter(|i| i["resource_id"] == service && i["state"] == "active")
+                .find(|i| target == COS_TARGET || i["region_id"] == target)
         });
         if let Some(i) = found {
             return Ok(i.clone());

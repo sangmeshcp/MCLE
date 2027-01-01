@@ -11,6 +11,7 @@ metadata:
   namespace: mcle-system
 spec:
   replicas: 1 # state is in memory, so never more than one
+  strategy: { type: Recreate }
   selector:
     matchLabels: { app: mcle }
   template:

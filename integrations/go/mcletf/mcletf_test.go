@@ -174,3 +174,29 @@ func TestRunReportsTerraformErrors(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 }
+
+func TestCopyTreeKeepsExecutableFiles(t *testing.T) {
+	real := filepath.Join(t.TempDir(), "module")
+	if err := os.Mkdir(real, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for name, mode := range map[string]os.FileMode{"run.sh": 0o700, "main.tf": 0o600} {
+		if err := os.WriteFile(filepath.Join(real, name), nil, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	link := filepath.Join(t.TempDir(), "link")
+	if err := os.Symlink(real, link); err != nil {
+		t.Skip(err)
+	}
+	to := filepath.Join(t.TempDir(), "copy")
+	if err := copyTree(link, to); err != nil {
+		t.Fatal(err)
+	}
+	for name, executable := range map[string]bool{"run.sh": true, "main.tf": false} {
+		info, err := os.Stat(filepath.Join(to, name))
+		if err != nil || (info.Mode()&0o100 != 0) != executable {
+			t.Fatal(name, info, err)
+		}
+	}
+}

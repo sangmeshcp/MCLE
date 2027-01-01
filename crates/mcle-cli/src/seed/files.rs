@@ -32,6 +32,9 @@ impl Files<'_> {
             if !mcle_runtime::zip::is_zip(&code) {
                 bail!("{} is neither a directory nor a zip file", path.display());
             }
+            if mcle_runtime::zip::too_large(&code, MAX_CODE as usize) {
+                bail!("the code is larger than {} MB", MAX_CODE >> 20);
+            }
             return Ok(code);
         }
         let mut entries = Vec::new();

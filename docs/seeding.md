@@ -43,7 +43,7 @@ CI reads what it creates back with each cloud's SDK and calls its functions.
 | `environment` | Variables of a function. |
 
 Paths start at the seed file's directory. A document sent to `/_mcle/seed` cannot name local
-files. Where an entry needs only a name, write the name alone: `buckets: [uploads]`.
+files. Where an entry of a named list needs only a name, write the name alone: `buckets: [uploads]`.
 
 ## AWS
 
