@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 62 | 5124 | 1951 | 38% | 1951 | 0 | 203 |
+| AWS | 64 | 5200 | 2569 | 49% | 2569 | 0 | 203 |
 | Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
@@ -37,64 +37,66 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
 | Certificate Manager | 55 | 15 | 27% | 15 | 1 |
-| API Gateway REST APIs | 124 | 83 | 66% | 83 | 12 |
+| API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
-| API Gateway HTTP and WebSocket APIs | 103 | 54 | 52% | 54 | 6 |
-| AppConfig | 56 | 41 | 73% | 41 | 1 |
+| API Gateway HTTP and WebSocket APIs | 103 | 62 | 60% | 62 | 6 |
+| AppConfig | 56 | 42 | 75% | 42 | 1 |
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
 | App Runner | 37 | 25 | 67% | 25 | 2 |
-| Athena | 76 | 0 | 0% | 0 | 1 |
-| Auto Scaling | 68 | 63 | 92% | 63 | 3 |
+| Athena | 76 | 29 | 38% | 29 | 1 |
+| Auto Scaling | 68 | 64 | 94% | 64 | 3 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
-| CloudFormation | 96 | 23 | 23% | 23 | 1 |
-| CloudFront | 167 | 74 | 44% | 74 | 9 |
+| CloudFormation | 96 | 36 | 37% | 36 | 1 |
+| CloudFront | 181 | 89 | 49% | 89 | 9 |
+| CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
 | CloudWatch | 59 | 19 | 32% | 19 | 1 |
 | Cognito identity pools | 23 | 23 | 100% | 23 | 2 |
-| Cognito user pools | 169 | 94 | 55% | 94 | 4 |
+| Cognito user pools | 169 | 96 | 56% | 96 | 4 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
-| DynamoDB | 62 | 34 | 54% | 34 | 2 |
+| DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
-| EC2 | 869 | 137 | 15% | 137 | 35 |
-| Elastic Container Registry | 62 | 24 | 38% | 24 | 2 |
-| Elastic Container Service | 89 | 33 | 37% | 33 | 5 |
+| EC2 | 869 | 247 | 28% | 247 | 35 |
+| Elastic Container Registry | 62 | 34 | 54% | 34 | 2 |
+| Elastic Container Service | 89 | 47 | 52% | 47 | 5 |
 | Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
-| Elastic Load Balancing v2 | 51 | 40 | 78% | 40 | 4 |
-| EventBridge | 58 | 34 | 58% | 34 | 6 |
+| Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
+| Elastic Load Balancing v2 | 51 | 43 | 84% | 43 | 4 |
+| EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
-| Data Firehose | 12 | 10 | 83% | 10 | 1 |
-| Glue | 318 | 0 | 0% | 0 | 2 |
+| Data Firehose | 12 | 12 | 100% | 12 | 1 |
+| Glue | 318 | 98 | 30% | 98 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 144 | 68% | 144 | 24 |
+| IAM | 211 | 152 | 72% | 152 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
-| Amazon MSK | 73 | 28 | 38% | 28 | 2 |
-| Kinesis Data Streams | 57 | 34 | 59% | 34 | 0 |
+| Amazon MSK | 73 | 32 | 43% | 32 | 2 |
+| Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
 | Key Management Service | 56 | 44 | 78% | 44 | 2 |
-| Lambda | 99 | 52 | 52% | 52 | 3 |
-| CloudWatch Logs | 118 | 45 | 38% | 45 | 4 |
+| Lambda | 99 | 70 | 70% | 70 | 3 |
+| CloudWatch Logs | 118 | 57 | 48% | 57 | 4 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
-| OpenSearch Service | 111 | 12 | 10% | 12 | 0 |
+| OpenSearch Service | 135 | 20 | 14% | 20 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
-| Organizations | 64 | 37 | 57% | 37 | 0 |
+| Organizations | 64 | 41 | 64% | 41 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
-| RDS | 193 | 51 | 26% | 51 | 4 |
-| Redshift | 146 | 0 | 0% | 0 | 1 |
-| Route 53 | 83 | 31 | 37% | 31 | 3 |
-| S3 | 115 | 83 | 72% | 83 | 17 |
-| S3 Control | 97 | 3 | 3% | 3 | 0 |
+| RDS | 193 | 96 | 49% | 96 | 4 |
+| Redshift | 146 | 34 | 23% | 34 | 1 |
+| Route 53 | 83 | 32 | 38% | 32 | 3 |
+| S3 | 118 | 96 | 81% | 96 | 17 |
+| S3 Control | 97 | 26 | 26% | 26 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
-| Secrets Manager | 26 | 17 | 65% | 17 | 3 |
-| Simple Email Service | 71 | 58 | 81% | 58 | 4 |
+| Secrets Manager | 26 | 23 | 88% | 23 | 3 |
+| Simple Email Service | 71 | 59 | 83% | 59 | 4 |
 | Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
 | Step Functions | 37 | 37 | 100% | 37 | 2 |
-| Simple Notification Service | 42 | 23 | 54% | 23 | 3 |
+| Simple Notification Service | 42 | 34 | 80% | 34 | 3 |
 | Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
-| Systems Manager (Parameter Store) | 154 | 13 | 8% | 13 | 1 |
+| Systems Manager (Parameter Store) | 154 | 48 | 31% | 48 | 1 |
 | IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
-| Security Token Service | 15 | 5 | 33% | 5 | 0 |
+| Security Token Service | 15 | 6 | 40% | 6 | 0 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |

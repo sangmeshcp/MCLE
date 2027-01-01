@@ -47,10 +47,11 @@ def test_sandboxes_are_isolated(sm, mcle):
     assert all(s["Name"] != "only-here" for s in other.list_secrets()["SecretList"])
 
 
-def test_unimplemented_op_is_loud(sm):
-    sm.create_secret(Name="s")
+def test_unimplemented_op_is_loud(mcle):
+    kms = boto3.client("kms", endpoint_url=mcle, region_name="us-east-1",
+                       aws_access_key_id="test", aws_secret_access_key="test")
     with pytest.raises(Exception) as e:
-        sm.rotate_secret(SecretId="s")
+        kms.replicate_key(KeyId="mrk-1", ReplicaRegion="eu-west-1")
     assert "NotImplemented" in str(e.value)
 
 
