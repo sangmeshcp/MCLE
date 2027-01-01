@@ -1,7 +1,6 @@
 # Reference apps
 
-The apps need the `main` branch: build `mcle` from source. 0.2.0 does not have everything they
-use ([Unreleased](../CHANGELOG.md#unreleased)).
+The apps need MCLE 0.3.0 or later.
 
 [`examples/reference-app`](../examples/reference-app) holds one small application for each
 cloud: an HTTP service and a worker, written with the cloud's own Python SDKs and provisioned

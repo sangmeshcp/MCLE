@@ -1,6 +1,6 @@
 # Model APIs
 
-Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+Needs MCLE 0.3.0 or later.
 
 MCLE answers model API calls so that code which uses them can be tested with no account, no cost
 and no network. **No model runs inside MCLE.** See [RFC 0014](../../rfcs/0014-ai-gateway.md) and

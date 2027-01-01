@@ -1,8 +1,8 @@
 # Containers
 
 `mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets these services run your
-containers. It is off by default. Running containers is not in 0.2.0; it is in
-[Unreleased](../../CHANGELOG.md#unreleased).
+containers. It is off by default. Running containers needs MCLE 0.3.0 or
+later.
 
 > **Rootful Docker or Podman on Linux.** The Docker CI job runs containers of every service below.
 > Podman has not been tried, and Docker Desktop and rootless engines are not expected to work.

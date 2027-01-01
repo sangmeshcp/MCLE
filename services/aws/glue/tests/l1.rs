@@ -37,6 +37,11 @@ async fn partition_indexes_are_refused_unless_empty() {
         ),
         (
             "CreateTable",
+            r#"{"DatabaseName": "db", "TableInput": {"Name": "b"}, "TransactionId": []}"#,
+            400,
+        ),
+        (
+            "CreateTable",
             r#"{"DatabaseName": "db", "TableInput": {"Name": "b"}, "PartitionIndexes": [{"IndexName": "i", "Keys": ["k"]}]}"#,
             400,
         ),

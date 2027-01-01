@@ -2,8 +2,8 @@
 
 Key-value and document databases are emulated in process. Relational databases and caches run as sidecar containers or point at a server you provide. So do OpenSearch domains, and Bigtable, Spanner and BigQuery queries, on emulators.
 
-0.2.0 does not have OpenSearch, MemoryDB, Azure MySQL, Bigtable, Spanner or BigQuery queries;
-they are in [Unreleased](../../CHANGELOG.md#unreleased).
+OpenSearch, MemoryDB, Azure MySQL, Bigtable, Spanner and BigQuery queries need MCLE 0.3.0 or
+later.
 
 ## DynamoDB
 
