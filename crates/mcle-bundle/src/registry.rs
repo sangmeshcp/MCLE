@@ -61,6 +61,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "iam", "aws-iam"),
     ("aws", "identitystore", "aws-identitystore"),
     ("aws", "imds", "aws-imds"),
+    ("aws", "iot", "aws-iot"),
+    ("aws", "iotdata", "aws-iotdata"),
     ("aws", "kafka", "aws-kafka"),
     ("aws", "kinesis", "aws-kinesis"),
     ("aws", "kms", "aws-kms"),
@@ -398,6 +400,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_identitystore::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]
         p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
+        #[cfg(feature = "aws-iot")]
+        p.services.push(mcle_svc_aws_iot::facade(host, &*adapter));
+        #[cfg(feature = "aws-iotdata")]
+        p.services
+            .push(mcle_svc_aws_iotdata::facade(host, &*adapter));
         #[cfg(feature = "aws-kafka")]
         p.services.push(mcle_svc_aws_kafka::facade(host, &*adapter));
         #[cfg(feature = "aws-kinesis")]

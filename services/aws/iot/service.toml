@@ -1,0 +1,517 @@
+[service]
+cloud = "aws"
+name = "iot"
+display = "IoT Core"
+tier = "T2"
+engines = ["kms"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.",
+    "Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.",
+    "Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.",
+    "Job rollout, abort, retry, timeout and scheduling settings, documentSource and job templates are refused.",
+    "Thing type mqtt5Configuration and dynamic thing groups are not supported.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/iot.json"
+version = "2015-05-28"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DescribeThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.UpdateThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DeleteThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.ListThingGroupsForThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.ListThingPrincipals]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.ListThingPrincipalsV2]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.AttachThingPrincipal]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DetachThingPrincipal]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.UpdateThingGroupsForThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.ListJobExecutionsForThing]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DescribeJobExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.CancelJobExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DeleteJobExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.CreateThingType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thingtype/{thingTypeName}"
+
+[ops.DescribeThingType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thingtype/{thingTypeName}"
+
+[ops.UpdateThingType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thingtype/{thingTypeName}"
+
+[ops.DeprecateThingType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thingtype/{thingTypeName}"
+
+[ops.DeleteThingType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thingtype/{thingTypeName}"
+
+[ops.CreateThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.DescribeThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.UpdateThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.DeleteThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.AddThingToThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.RemoveThingFromThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.ListThingsInThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.CreateBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.DescribeBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.UpdateBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.DeleteBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.AddThingToBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.RemoveThingFromBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.ListThingsInBillingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:billinggroup/{billingGroupName}"
+
+[ops.DescribeCertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:cert/{certificateId}"
+
+[ops.UpdateCertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:cert/{certificateId}"
+
+[ops.DeleteCertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:cert/{certificateId}"
+
+[ops.CreatePolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.GetPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.DeletePolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.CreatePolicyVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.GetPolicyVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.ListPolicyVersions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.DeletePolicyVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.SetDefaultPolicyVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.AttachPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.DetachPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.ListTargetsForPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.AttachPrincipalPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.DetachPrincipalPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:policy/{policyName}"
+
+[ops.CreateTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.GetTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.ReplaceTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.DeleteTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.EnableTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.DisableTopicRule]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rule/{ruleName}"
+
+[ops.CreateJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.DescribeJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.GetJobDocument]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.UpdateJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.CancelJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.DeleteJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.ListJobExecutionsForJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:job/{jobId}"
+
+[ops.ListThings]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListThingTypes]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListThingGroups]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListBillingGroups]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateKeysAndCertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateCertificateFromCsr]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RegisterCertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RegisterCertificateWithoutCA]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListCertificates]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListPolicies]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListAttachedPolicies]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListPrincipalPolicies]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListPolicyPrincipals]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListPrincipalThings]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListTopicRules]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListJobs]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeEndpoint]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"

@@ -49,6 +49,8 @@
 /services/aws/iam/ @mcle/aws
 /services/aws/identitystore/ @mcle/aws
 /services/aws/imds/ @mcle/aws
+/services/aws/iot/ @mcle/aws
+/services/aws/iotdata/ @mcle/aws
 /services/aws/kafka/ @mcle/aws
 /services/aws/kinesis/ @mcle/aws
 /services/aws/kms/ @mcle/aws

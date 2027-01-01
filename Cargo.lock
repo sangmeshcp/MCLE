@@ -1273,6 +1273,8 @@ dependencies = [
  "mcle-svc-aws-iam",
  "mcle-svc-aws-identitystore",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-iot",
+ "mcle-svc-aws-iotdata",
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
@@ -2780,6 +2782,39 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iot"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-kms",
+ "mcle-sdk",
+ "mcle-testkit",
+ "rcgen",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iotdata"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

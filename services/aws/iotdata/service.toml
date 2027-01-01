@@ -1,0 +1,64 @@
+[service]
+cloud = "aws"
+name = "iotdata"
+display = "IoT Data Plane"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "There is no MQTT broker: clients cannot subscribe. Published messages reach IoT Core topic rules and the shadow topics' own actions.",
+    "MQTT 5 message properties are refused; connection and subscription operations are not served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/iotdata.json"
+version = "2015-05-28"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.GetThingShadow]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.UpdateThingShadow]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.DeleteThingShadow]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.ListNamedShadowsForThing]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:thing/{thingName}"
+
+[ops.Publish]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:topic/{topic}"
+
+[ops.GetRetainedMessage]
+custom = true
+level = "L2"
+plane = "data"
+resource = "template:arn:aws:iot:{region}:{account}:topic/{topic}"
+
+[ops.ListRetainedMessages]
+custom = true
+level = "L2"
+plane = "data"
+resource = "scope"

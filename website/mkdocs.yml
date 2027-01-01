@@ -92,6 +92,7 @@ nav:
       - Object storage: services/storage.md
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
+      - IoT Core: services/iot.md
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
