@@ -72,7 +72,8 @@ location.
 
 `CreateKeyValueStore` (with an optional S3 import) and the data plane (`DescribeKeyValueStore`,
 `GetKey`, `ListKeys`, `PutKey`, `DeleteKey`, `UpdateKeys`) are served. Changes are visible at
-once. SigV4A signatures are accepted without being verified.
+once. SigV4A signatures are accepted without being verified. boto3 makes them only with
+`pip install "botocore[crt]"`; without it, use `Config(signature_version=botocore.UNSIGNED)`.
 
 ## Example
 

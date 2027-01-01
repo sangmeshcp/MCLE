@@ -26,6 +26,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Redshift: security groups, snapshot copy and grants, audit logging settings, default parameters and
   temporary credentials. `DescribeClusterSnapshots` refuses filters it does not support.
 - Athena: work group, data catalog, named query and prepared statement inputs are validated.
+- CloudFront: `TestFunction` runs CloudFront Functions (`cloudfront-js-1.0` and `2.0`) in Node.js, with
+  key value stores and the origin helpers, so edge code can be tested without AWS's request limits.
+- CloudFront distributions answer requests on their domain name and aliases, from S3 or local origins,
+  with caching, failover, error pages, response headers policies and invalidation. Lambda@Edge functions
+  run on all four events ([CloudFront](docs/services/cloudfront.md)).
+- New service: CloudFront KeyValueStore.
 - The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
   without a version is 7.10, not 1.5.
 
