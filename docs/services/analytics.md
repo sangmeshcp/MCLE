@@ -22,7 +22,7 @@ definitions that can be created, read, updated and deleted. Nothing runs: `Start
 ## Amazon Athena
 
 Workgroups (with the built-in `primary`), data catalogs, named queries, prepared statements and
-tags. `GetDatabase`, `ListDatabases` and the table metadata calls read the Glue Data Catalog.
+tags. Configurations and catalog parameters are checked and recorded. `GetDatabase`, `ListDatabases` and the table metadata calls read the Glue Data Catalog.
 `StartQueryExecution` answers `NotImplementedException`, so resources that run SQL, such as
 `aws_athena_database`, cannot be applied.
 
