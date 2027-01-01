@@ -1,0 +1,53 @@
+[service]
+cloud = "aws"
+name = "cloudfrontkeyvaluestore"
+display = "CloudFront KeyValueStore"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "SigV4A signatures are not verified: a signed request is attributed by its access key like any other.",
+    "SDKs put the account id in front of the endpoint host; that name has to resolve to the emulator, or the client has to drop it.",
+    "Changes are readable by functions at once; there is no propagation delay.",
+]
+
+[service.api]
+source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
+format = "smithy"
+spec = "specs/aws/api/cloudfrontkeyvaluestore.json"
+version = "2022-07-26"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.DescribeKeyValueStore]
+iam_action = "cloudfront-keyvaluestore:DescribeKeyValueStore"
+resource = "path:KvsARN"
+custom = true
+
+[ops.ListKeys]
+iam_action = "cloudfront-keyvaluestore:ListKeys"
+resource = "path:KvsARN"
+custom = true
+
+[ops.GetKey]
+iam_action = "cloudfront-keyvaluestore:GetKey"
+resource = "path:KvsARN"
+custom = true
+
+[ops.PutKey]
+iam_action = "cloudfront-keyvaluestore:PutKey"
+resource = "path:KvsARN"
+custom = true
+
+[ops.DeleteKey]
+iam_action = "cloudfront-keyvaluestore:DeleteKey"
+resource = "path:KvsARN"
+custom = true
+
+[ops.UpdateKeys]
+iam_action = "cloudfront-keyvaluestore:UpdateKeys"
+resource = "path:KvsARN"
+custom = true

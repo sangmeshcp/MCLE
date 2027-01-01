@@ -1242,6 +1242,7 @@ dependencies = [
  "mcle-svc-aws-bedrockruntime",
  "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
+ "mcle-svc-aws-cloudfrontkeyvaluestore",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
@@ -2249,6 +2250,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudfrontkeyvaluestore"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

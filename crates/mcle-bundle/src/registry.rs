@@ -26,6 +26,11 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "bedrockruntime", "aws-bedrockruntime"),
     ("aws", "cloudformation", "aws-cloudformation"),
     ("aws", "cloudfront", "aws-cloudfront"),
+    (
+        "aws",
+        "cloudfrontkeyvaluestore",
+        "aws-cloudfrontkeyvaluestore",
+    ),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
@@ -289,6 +294,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-cloudfront")]
         p.services
             .push(mcle_svc_aws_cloudfront::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudfrontkeyvaluestore")]
+        p.services
+            .push(mcle_svc_aws_cloudfrontkeyvaluestore::facade(
+                host, &*adapter,
+            ));
         #[cfg(feature = "aws-cloudwatch")]
         p.services
             .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
