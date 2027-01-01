@@ -38,8 +38,8 @@ described with each service under [Services](services/index.md).
 | `--dns-port` | `MCLE_DNS_PORT` | `5353` (`start`); a free port (`run`, `tf`, `--port 0`) | UDP and TCP port for the DNS server. `0` picks a free port. |
 | `--no-dns` | `MCLE_NO_DNS` | off | Do not serve DNS. |
 | `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](services/telemetry.md#logs-metrics-and-alarms)). |
-| `--sidecars` | `MCLE_SIDECARS` | off | Container CLI that runs database servers, and in [Unreleased](../CHANGELOG.md#unreleased) also functions and containers (see [Databases](services/databases.md#databases-and-caches)). |
-| `--kubernetes` | `MCLE_KUBERNETES` | off | Real clusters as privileged containers; needs `--sidecars`. Not in 0.2.0 (see [Kubernetes](services/kubernetes.md)). |
+| `--sidecars` | `MCLE_SIDECARS` | off | Container CLI that runs database servers, and from 0.3.0 also functions and containers (see [Databases](services/databases.md#databases-and-caches)). |
+| `--kubernetes` | `MCLE_KUBERNETES` | off | Real clusters as privileged containers; needs `--sidecars`. From 0.3.0 (see [Kubernetes](services/kubernetes.md)). |
 | `--seed-file` | `MCLE_SEED_FILE` | — | Create the resources of a seed file at startup (see [Seed files](seeding.md)). |
 | `--init-dir` | `MCLE_INIT_DIR` | — | Run the files of a directory, in sorted order, once listening (see [Init hooks](migrating-from-localstack.md#init-hooks)). |
 | — | `MCLE_AI_URL` | — | Local OpenAI-compatible server for model calls, with `MCLE_AI_MODEL_MAP`, `MCLE_AI_API_KEY`, `MCLE_AI_ALLOW_REMOTE` and `MCLE_AI_CAPTURE` (see [Model APIs](services/ai.md#a-local-server)). |

@@ -1,6 +1,6 @@
 # Event connectors
 
-Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+Needs MCLE 0.3.0 or later.
 
 Services that move events between other services. Each delivery is an ordinary call made as the
 role the resource names, so IAM modes, faults, `--strict` and the coverage report apply to it,

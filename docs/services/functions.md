@@ -29,7 +29,7 @@ the [DNS server](networking.md#dns)), or send the request to MCLE with the hostn
 
 `mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets functions run in
 containers, beside the [database servers](databases.md). It is off by default, and without it
-MCLE runs no container command. Function containers are not in 0.2.0.
+MCLE runs no container command. Function containers need MCLE 0.3.0 or later.
 
 > **Rootful Docker or Podman on Linux.** The Docker CI job runs functions with real images.
 > Podman has not been tried, and Docker Desktop and rootless engines are not expected to work.

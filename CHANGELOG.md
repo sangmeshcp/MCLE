@@ -7,7 +7,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
-On the `main` branch and in no release yet: 0.2.0 has none of what is listed here.
+## [0.3.0] - 2027-01-01
 
 ### New services on every cloud
 
@@ -1099,6 +1099,7 @@ These are stricter under `--iam enforce`:
 Release candidates `0.1.0-rc.1` to `0.1.0-rc.8` are described on
 [GitHub Releases](https://github.com/sangmeshcp/MCLE/releases).
 
-[Unreleased]: https://github.com/sangmeshcp/MCLE/compare/v0.2.0...main
+[Unreleased]: https://github.com/sangmeshcp/MCLE/compare/v0.3.0...main
+[0.3.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.3.0
 [0.2.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.2.0
 [0.1.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.1.0

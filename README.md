@@ -116,7 +116,7 @@ The [fidelity report](docs/fidelity.md) counts, per service, how many operations
 what proves it.
 
 The documentation describes the `main` branch. What is listed under **Unreleased** in the
-[changelog](CHANGELOG.md) is not in `0.2.0`; [build from source](docs/installation.md#from-source)
+[changelog](CHANGELOG.md) is in no release yet; [build from source](docs/installation.md#from-source)
 to use it.
 
 ## Documentation

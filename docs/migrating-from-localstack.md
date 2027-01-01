@@ -140,8 +140,8 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 - **Data:** Amazon MQ, EFS.
 - **Everything else:** Transcribe, Config, CodeBuild, Route 53 Resolver.
 
-0.2.0 also lacks EventBridge Scheduler and Pipes, Firehose, MSK, OpenSearch, Cognito, Bedrock
-and Resource Groups Tagging, which are in [Unreleased](../CHANGELOG.md#unreleased).
+EventBridge Scheduler and Pipes, Firehose, MSK, OpenSearch, Cognito, Bedrock and Resource Groups
+Tagging need MCLE 0.3.0 or later.
 
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
 usually with `404 NoSuchBucket`.
@@ -153,8 +153,8 @@ and fails on anything else, so check a CDK, SAM or Serverless Framework app agai
 
 | Area | MCLE |
 |---|---|
-| Lambda runtimes | Python, Node.js and `provided.*` run as local processes. Other runtimes and container images need `--sidecars`, which is not in 0.2.0 ([Functions](services/functions.md#containers)). |
-| ECS, EKS, EC2 | EC2 instances never run. ECS tasks run only with `--sidecars` and EKS clusters only with `--kubernetes`, neither in 0.2.0 ([Containers](services/containers.md), [Kubernetes](services/kubernetes.md)). |
+| Lambda runtimes | Python, Node.js and `provided.*` run as local processes. Other runtimes and container images need `--sidecars`, from 0.3.0 ([Functions](services/functions.md#containers)). |
+| ECS, EKS, EC2 | EC2 instances never run. ECS tasks run only with `--sidecars` and EKS clusters only with `--kubernetes`, both from 0.3.0 ([Containers](services/containers.md), [Kubernetes](services/kubernetes.md)). |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
 | API Gateway | HTTP, REST and WebSocket APIs, on their own hostnames. No VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
 | Athena, Glue, Redshift | Definitions only: no query, crawl or job runs, and no database listens at a Redshift endpoint ([Analytics](services/analytics.md)). |

@@ -1,6 +1,6 @@
 # Virtual machines and disks
 
-Not in 0.2.0: this is in [Unreleased](../../CHANGELOG.md#unreleased).
+Needs MCLE 0.3.0 or later.
 
 ## Azure virtual machines and managed disks
 
