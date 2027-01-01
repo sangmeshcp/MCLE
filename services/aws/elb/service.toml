@@ -1,0 +1,191 @@
+[service]
+cloud = "aws"
+name = "elb"
+display = "Elastic Load Balancing (Classic)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+# Classic ELB signs as `elasticloadbalancing`, like ELBv2; the AWS adapter tells them apart
+# by API version and asks for this name.
+signing_name = "elb"
+known_gaps = [
+    "Classic load balancers carry no traffic and run no health checks: a registered instance is InService while it is running.",
+    "SSL certificates are not checked against IAM or ACM, and policies change nothing. No access logs are written.",
+]
+
+[service.api]
+source = "aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6"
+format = "smithy"
+spec = "specs/aws/api/elb.json"
+version = "2012-06-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.classic_load_balancer]
+display = "ELB"
+xml_ops = "AddTags,ApplySecurityGroupsToLoadBalancer,AttachLoadBalancerToSubnets,ConfigureHealthCheck,CreateAppCookieStickinessPolicy,CreateLBCookieStickinessPolicy,CreateLoadBalancer,CreateLoadBalancerListeners,CreateLoadBalancerPolicy,DeleteLoadBalancer,DeleteLoadBalancerListeners,DeleteLoadBalancerPolicy,DeregisterInstancesFromLoadBalancer,DescribeAccountLimits,DescribeInstanceHealth,DescribeLoadBalancerAttributes,DescribeLoadBalancerPolicies,DescribeLoadBalancerPolicyTypes,DescribeLoadBalancers,DescribeTags,DetachLoadBalancerFromSubnets,DisableAvailabilityZonesForLoadBalancer,EnableAvailabilityZonesForLoadBalancer,ModifyLoadBalancerAttributes,RegisterInstancesWithLoadBalancer,RemoveTags,SetLoadBalancerListenerSSLCertificate,SetLoadBalancerPoliciesForBackendServer,SetLoadBalancerPoliciesOfListener"
+id_template = "{rand16}"
+id_field = "LoadBalancerName"
+arn_template = "arn:{partition}:elasticloadbalancing:{region}:{account}:loadbalancer/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "LoadBalancerDescriptions"
+not_found_code = "LoadBalancerNotFound"
+
+[ops.AddTags]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "elasticloadbalancing:AddTags", resource = "loadbalancer/{LoadBalancerNames[]}" },
+]
+
+[ops.ApplySecurityGroupsToLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.AttachLoadBalancerToSubnets]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.ConfigureHealthCheck]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.CreateAppCookieStickinessPolicy]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.CreateLBCookieStickinessPolicy]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.CreateLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.CreateLoadBalancerListeners]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.CreateLoadBalancerPolicy]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DeleteLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DeleteLoadBalancerListeners]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DeleteLoadBalancerPolicy]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DeregisterInstancesFromLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DescribeAccountLimits]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeInstanceHealth]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DescribeLoadBalancerAttributes]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DescribeLoadBalancerPolicies]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeLoadBalancerPolicyTypes]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeLoadBalancers]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeTags]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "elasticloadbalancing:DescribeTags", resource = "loadbalancer/{LoadBalancerNames[]}" },
+]
+
+[ops.DetachLoadBalancerFromSubnets]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.DisableAvailabilityZonesForLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.EnableAvailabilityZonesForLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.ModifyLoadBalancerAttributes]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.RegisterInstancesWithLoadBalancer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.RemoveTags]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "elasticloadbalancing:RemoveTags", resource = "loadbalancer/{LoadBalancerNames[]}" },
+]
+
+[ops.SetLoadBalancerListenerSSLCertificate]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.SetLoadBalancerPoliciesForBackendServer]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"
+
+[ops.SetLoadBalancerPoliciesOfListener]
+resource = "template:loadbalancer/{LoadBalancerName}"
+custom = true
+level = "L2"

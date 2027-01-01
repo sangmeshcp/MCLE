@@ -57,6 +57,10 @@ These work with or without `--sidecars`:
 - Task definitions: register, describe, list, list families, deregister, delete (inactive
   revisions, which stay in `DELETE_IN_PROGRESS`), tags.
 - Services: tags, besides the calls above.
+- Container instances and attributes: register, describe, list, drain, deregister. No agent
+  runs, and tasks consume none of an instance's resources. `StartTask` places a task on a
+  registered instance and needs `--sidecars`, as `RunTask` does.
+- Task sets of services with the `EXTERNAL` deployment controller. Daemons are not implemented.
 
 ## Credentials and permissions
 
@@ -78,8 +82,8 @@ These work with or without `--sidecars`:
   containers in a task.
 - Nothing scales to zero or on load: an app or service runs its minimum, at least one.
 - A stop removes the container at once, with no grace period.
-- ECS: no `StartTask`, deployments, health checks, volumes or service discovery; target group
-  health does not reflect the tasks. Cloud Run: no revisions, traffic splitting, Secret Manager
+- ECS: no deployments, health checks, volumes or service discovery; target group health does
+  not reflect the tasks. Cloud Run: no revisions, traffic splitting, Secret Manager
   variables or execution tasks API. Azure: no Container Apps jobs, revisions or log streaming.
   Code Engine: no secret or config map references and no job run logs. OCI: no hostnames.
 - Logs of container groups and container instances are kept in memory: 2,000 lines a container.

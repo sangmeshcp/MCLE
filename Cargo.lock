@@ -1253,6 +1253,7 @@ dependencies = [
  "mcle-svc-aws-ecs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
+ "mcle-svc-aws-elb",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
@@ -2429,6 +2430,21 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-elb"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
