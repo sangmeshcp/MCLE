@@ -7,6 +7,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Testing and tools
+
+- `mcle tf deps` reads the Terraform states of applied services and reports circular dependencies
+  between them, resources managed twice, missing dependencies, and dependencies that the configuration
+  no longer declares ([Terraform](docs/terraform.md#check-dependencies-between-states)).
+
 ## [0.3.0] - 2027-01-01
 
 ### New services on every cloud

@@ -222,24 +222,24 @@ pub fn resource_types_from_plan(plan_json: &Value) -> BTreeMap<String, usize> {
     counts
 }
 
-pub fn render_junit(report: &CheckReport) -> String {
-    let failures = report.steps.iter().filter(|s| !s.passed).count();
+pub fn render_junit(suite: &str, class: &str, steps: &[StepResult]) -> String {
+    let failures = steps.iter().filter(|s| !s.passed).count();
     let mut out = format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
-         <testsuite name=\"mcle-tf-check\" tests=\"{}\" failures=\"{failures}\">\n",
-        report.steps.len()
+         <testsuite name=\"{suite}\" tests=\"{}\" failures=\"{failures}\">\n",
+        steps.len()
     );
-    for s in &report.steps {
+    for s in steps {
         let secs = s.duration_ms as f64 / 1000.0;
         let name = xml_escape(&s.name);
         if s.passed {
             out.push_str(&format!(
-                "  <testcase classname=\"mcle.tf.check\" name=\"{name}\" time=\"{secs:.3}\"/>\n"
+                "  <testcase classname=\"{class}\" name=\"{name}\" time=\"{secs:.3}\"/>\n"
             ));
         } else {
             let msg = xml_escape(s.message.as_deref().unwrap_or("step failed"));
             out.push_str(&format!(
-                "  <testcase classname=\"mcle.tf.check\" name=\"{name}\" time=\"{secs:.3}\">\n\
+                "  <testcase classname=\"{class}\" name=\"{name}\" time=\"{secs:.3}\">\n\
                  \x20   <failure message=\"{msg}\"/>\n\
                  \x20 </testcase>\n"
             ));
@@ -717,7 +717,7 @@ mod tests {
             iam_findings: 0,
             leaked_keys: vec![],
         };
-        let xml = render_junit(&r);
+        let xml = render_junit("mcle-tf-check", "mcle.tf.check", &r.steps);
         assert!(xml.contains("tests=\"2\" failures=\"1\""));
         assert!(xml.contains("drift &lt;2&gt;"));
     }

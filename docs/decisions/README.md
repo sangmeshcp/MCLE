@@ -98,3 +98,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0091](0091-oci-ibm-catalogue.md) | OCI and IBM services named in DESIGN §12.3; IBM Data Engine is withdrawn and not built |
 | [0092](0092-platform-items.md) | Platform items: state backends, faults, logs and node labels, signature checks, CI and build tools, Pulumi |
 | [0093](0093-seeds-and-module-tests.md) | Seed files for five clouds and the owner key; Terratest values, module upgrade tests, Crossplane |
+| [0094](0094-terraform-state-dependencies.md) | `mcle tf deps`: how applied Terraform states are linked and compared |

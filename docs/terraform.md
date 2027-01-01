@@ -140,6 +140,71 @@ shows changes), 1 for leftover state, or 10 for a `--strict` violation in an oth
 Unlike the other `mcle tf` commands, `check` does not load the `--state` file: the emulator starts
 empty unless `--state-import` or a seed is given.
 
+## Check dependencies between states
+
+`mcle tf deps` reads the states of services you have already applied and checks their dependencies.
+It runs in CI without an emulator, and changes nothing.
+
+```sh
+terraform -chdir=network state pull > network.tfstate
+terraform -chdir=app state pull > app.tfstate
+
+mcle tf deps \
+  --tfstate network=network.tfstate --config network=./network \
+  --tfstate app=app.tfstate --config app=./app \
+  --artifacts-dir mcle-artifacts
+```
+
+```text
+FAIL stack-cycle: network, app need each other, so none can be applied first
+    app needs network: data.terraform_remote_state.network reads the outputs of network
+    network needs app: aws_lb.main uses app/aws_security_group.app in security_groups
+FAIL dropped: app/aws_sqs_queue.jobs was applied after aws_s3_bucket.logs; the configuration no longer says so
+```
+
+| Finding | Meaning |
+|---|---|
+| `stack-cycle` | Two or more states need each other. Terraform cannot see this, and you could not create them again from nothing. |
+| `cycle` | The configuration itself has a cycle. |
+| `managed-twice` | The same resource is in two states. |
+| `undeclared` | A resource uses another's ID or ARN without depending on it, for example as a hard-coded value. Terraform may create or destroy them in the wrong order. |
+| `dropped` | The resource was applied after another one, but the configuration no longer says so: a `depends_on` or reference was removed. Needs `--config`. |
+| `not-applied` | The configuration declares a dependency that the last apply did not have. Reported as a note; `--exact` makes it a failure. Needs `--config`. |
+
+The exit status is 0, 1 when there is a failure, or 2 for input it cannot read. When there is no cycle
+it also prints the order in which the states can be applied.
+
+To stop a cycle before it is applied, give the plan of the service under review in place of its state:
+
+```sh
+terraform -chdir=app plan -out=app.tfplan
+terraform -chdir=app show -json app.tfplan > app.json
+mcle tf deps --tfstate network=network.tfstate --tfstate app=app.json
+```
+
+- `--tfstate [NAME=]FILE` takes `terraform state pull` output, or `terraform show -json` of a state
+  or a plan.
+- `--config NAME=DIR` must be a directory where `terraform init` has run with its backend. It is read
+  with `terraform graph`.
+- `--allow KIND` or `--allow KIND:STATE/ADDRESS` accepts a finding, e.g.
+  `--allow dropped:app/aws_sqs_queue.jobs`.
+- `--artifacts-dir` receives `tf-deps.json` and `tf-deps.xml` (JUnit).
+
+States often hold secrets. The command reads only the files you name, sends nothing anywhere, and
+prints addresses and attribute names, never values.
+
+How it links resources, and what it can miss:
+
+- A resource is recognized by its `id`, `arn`, `self_link` or `crn`. Short or plain names are ignored,
+  because they can mean several things, so a service that refers to another only by name is not seen.
+- A state that reads another with `terraform_remote_state` is recognized by its output names and
+  values. Values that a plan shows as "known after apply" cannot be matched.
+- A rule or policy resource can write one service's ID into another's resource. Such links are not
+  dependencies; they are listed under `ignored_links` in the JSON report.
+
+It does not create the applied services in the emulator. To test that a service works, use
+[`mcle tf check`](#check-a-configuration).
+
 ## Terratest
 
 The Go package `integrations/go/mcletf` gives a test its own emulator and the values that go into
