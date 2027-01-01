@@ -15,7 +15,11 @@ version = "2020-05-31"
 
 known_gaps = [
   "Signed URLs and cookies are not verified, as distributions serve no traffic",
-  "Field-level encryption, realtime logs, VPC origins, continuous deployment, distribution tenants and `TestFunction` are not implemented",
+  "Field-level encryption, realtime logs, VPC origins, continuous deployment and distribution tenants are not implemented",
+  "CloudFront Functions run in Node.js, not in the CloudFront engine: only `const`, `let`, `async`, `await` and `import` are refused in cloudfront-js-1.0, so other syntax and built-ins that the real runtimes lack still run",
+  "`ComputeUtilization` is measured here and is not comparable with AWS; a function is stopped after 1 s instead of at the CloudFront compute limit, and the 2 MB memory limit is not enforced",
+  "The `cloudfront` module has `kvs`, `updateRequestOrigin`, `selectRequestOriginById` and `createRequestOriginGroup`; the other helpers and the `media-quality-score` selection are not available",
+  "`TestFunction` shows an origin change made by a helper as `origin` in `FunctionOutput`; how AWS reports it there has not been verified",
 ]
 
 [defaults]
@@ -204,6 +208,11 @@ resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.ListFunctions]
+custom = true
+level = "L2"
+
+[ops.TestFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 

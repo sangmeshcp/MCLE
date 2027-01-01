@@ -3,10 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod jsfn;
 mod managed;
+mod rules;
+mod testfn;
 
 use base64::Engine as _;
-use mcle_cloud_aws::{query::xml_output, xml};
+use mcle_cloud_aws::{query::xml_output, targets, xml};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
@@ -144,7 +147,7 @@ const KINDS: [Kind; 8] = [
     RESPONSE_HEADERS_POLICY,
 ];
 const FUNCTION: &str = "function";
-const KVS: &str = "key-value-store";
+const KVS: &str = jsfn::KVS;
 const INVALIDATION: &str = "invalidation";
 const TAGS: &str = "tags";
 
@@ -869,6 +872,7 @@ impl CloudFront {
         ctx: &RequestContext,
         op: &str,
         input: &OpInput,
+        imported: Option<Map<String, Value>>,
     ) -> Result<OpOutput, CloudError> {
         let missing = || {
             err(
@@ -905,6 +909,20 @@ impl CloudFront {
                     .engine
                     .create(&ctx.sandbox, KVS, &t, body)?
                     .ok_or_else(|| err(409, "EntityAlreadyExists", "exists"))?;
+                if let Some(items) = imported {
+                    let key = format!("{}/{id}", account(ctx));
+                    let t = CrudTarget {
+                        id: key.clone(),
+                        name: key,
+                        parent: account(ctx),
+                    };
+                    let data = json!({
+                        "ETag": self.host.ids.uuid().simple().to_string(),
+                        "Items": items,
+                        "LastModified": self.host.clock.now().unix_timestamp(),
+                    });
+                    self.engine.create(&ctx.sandbox, jsfn::KVS_DATA, &t, data)?;
+                }
                 Ok(
                     Self::with_etag(document(201, "KeyValueStore", &Self::kvs_view(&rec)), &etag)
                         .with_header(
@@ -953,12 +971,80 @@ impl CloudFront {
                     }
                     _ => {
                         Self::check_etag(&etag, input)?;
+                        if self.store_in_use(ctx, str_of(&rec.body, "ARN")) {
+                            return Err(err(
+                                409,
+                                "CannotDeleteEntityWhileInUse",
+                                "The key value store is associated with a function.",
+                            ));
+                        }
+                        let data = format!("{}/{}", account(ctx), str_of(&rec.body, "Id"));
+                        self.engine.delete(&ctx.sandbox, jsfn::KVS_DATA, &data);
                         self.engine.delete(&ctx.sandbox, KVS, &rec.id);
                         Ok(OpOutput::empty(204))
                     }
                 }
             }
         }
+    }
+
+    fn store_in_use(&self, ctx: &RequestContext, arn: &str) -> bool {
+        self.engine
+            .list(&ctx.sandbox, FUNCTION, &account(ctx))
+            .iter()
+            .any(|f| {
+                ["Development", "Live"].iter().any(|stage| {
+                    testfn::associated_store(&f.body[*stage]["Config"]).as_deref() == Some(arn)
+                })
+            })
+    }
+
+    /// The keys an `ImportSource` holds, read from S3 as the caller.
+    async fn imported(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<Option<Map<String, Value>>, CloudError> {
+        let req = &input.body["CreateKeyValueStoreRequest"];
+        let source = &req["ImportSource"];
+        if source.is_null() {
+            return Ok(None);
+        }
+        let bad = |why: &str| err(400, "InvalidArgument", format!("ImportSource: {why}"));
+        let arn = str_of(source, "SourceARN");
+        let (bucket, key) = arn
+            .strip_prefix("arn:aws:s3:::")
+            .and_then(|p| p.split_once('/'))
+            .filter(|_| str_of(source, "SourceType") == "S3")
+            .ok_or_else(|| bad("the source must be an S3 object ARN"))?;
+        let mut call = targets::Call::new("s3", "GetObject", Value::Null);
+        call.path.push(("Bucket".into(), bucket.into()));
+        call.path.push(("Key".into(), key.into()));
+        let who = targets::As {
+            sandbox: &ctx.sandbox,
+            principal: ctx.principal.clone(),
+            origin: targets::resource_id(arn),
+            depth: 1,
+        };
+        let out = targets::invoke(&self.host, who, arn, call)
+            .await
+            .map_err(|_| bad("the object could not be read"))?;
+        let doc: Value = serde_json::from_slice(&targets::response_bytes(&out))
+            .map_err(|_| bad("the object is not JSON"))?;
+        let list = doc["data"]
+            .as_array()
+            .ok_or_else(|| bad("the object needs a \"data\" list"))?;
+        let mut items = Map::new();
+        for entry in list {
+            let (k, v) = (str_of(entry, "key"), str_of(entry, "value"));
+            if k.is_empty() || k.len() > 512 || v.is_empty() || v.len() > 1024 {
+                return Err(bad("keys are 1 to 512 bytes and values 1 to 1024 bytes"));
+            }
+            if items.insert(k.to_string(), json!(v)).is_some() {
+                return Err(bad("a key appears twice"));
+            }
+        }
+        Ok(Some(items))
     }
 
     fn functions(
@@ -983,6 +1069,7 @@ impl CloudFront {
                         "A function with the same name already exists in this AWS account.",
                     ));
                 }
+                self.check_function(ctx, &req["FunctionConfig"], &req["FunctionCode"])?;
                 let etag = self.etag();
                 let now = self.now();
                 let body = json!({
@@ -1059,6 +1146,7 @@ impl CloudFront {
                     "UpdateFunction" => {
                         Self::check_etag(str_of(&rec.body["Development"], "ETag"), input)?;
                         let req = &input.body["UpdateFunctionRequest"];
+                        self.check_function(ctx, &req["FunctionConfig"], &req["FunctionCode"])?;
                         let etag = self.etag();
                         let mut body = rec.body.clone();
                         body["Development"] = json!({ "Config": req["FunctionConfig"], "Code": req["FunctionCode"], "ETag": etag, "LastModifiedTime": self.now() });
@@ -1285,13 +1373,21 @@ impl ServiceFacade for CloudFront {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
-        let _turn = TURN
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let name = meta.name;
+        // These wait on other work, so they take no turn.
+        if name == "TestFunction" {
+            return self.test_function(ctx, &input).await;
+        }
+        let imported = match name {
+            "CreateKeyValueStore" => self.imported(ctx, &input).await?,
+            _ => None,
+        };
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         match name {
             "ListTagsForResource" => return self.tagging(ctx, &input, true),
             "TagResource" | "UntagResource" => return self.tagging(ctx, &input, false),
@@ -1306,7 +1402,7 @@ impl ServiceFacade for CloudFront {
             | "DescribeKeyValueStore"
             | "UpdateKeyValueStore"
             | "DeleteKeyValueStore"
-            | "ListKeyValueStores" => return self.key_value_stores(ctx, name, &input),
+            | "ListKeyValueStores" => return self.key_value_stores(ctx, name, &input, imported),
             "CreateDistributionWithTags" => return self.create(ctx, DISTRIBUTION, &input),
             "CreateMonitoringSubscription"
             | "GetMonitoringSubscription"

@@ -1882,8 +1882,8 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "TestFunction",
         iam_action: IamAction("cloudfront:TestFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("function/{Name}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

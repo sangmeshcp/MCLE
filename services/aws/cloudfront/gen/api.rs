@@ -1002,8 +1002,8 @@ pub trait Api: Send + Sync {
     async fn test_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestFunctionRequest>,
+    ) -> Result<TestFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
@@ -2193,7 +2193,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TEST_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestFunctionRequest = decode(&input.body)?;
             encode(api.test_function(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
