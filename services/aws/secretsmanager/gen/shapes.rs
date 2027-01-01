@@ -39,6 +39,24 @@ pub struct BatchGetSecretValueResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CancelRotateSecretRequest {
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelRotateSecretResponse {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateSecretRequest {
     #[serde(rename = "AddReplicaRegions", skip_serializing_if = "Option::is_none")]
     pub add_replica_regions: Option<Vec<ReplicaRegionType>>,
@@ -437,11 +455,55 @@ pub struct PutSecretValueResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RemoveRegionsFromReplicationRequest {
+    #[serde(
+        rename = "RemoveReplicaRegions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub remove_replica_regions: Option<Vec<String>>,
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RemoveRegionsFromReplicationResponse {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "ReplicationStatus", skip_serializing_if = "Option::is_none")]
+    pub replication_status: Option<Vec<ReplicationStatusType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ReplicaRegionType {
     #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
     pub kms_key_id: Option<String>,
     #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplicateSecretToRegionsRequest {
+    #[serde(rename = "AddReplicaRegions", skip_serializing_if = "Option::is_none")]
+    pub add_replica_regions: Option<Vec<ReplicaRegionType>>,
+    #[serde(
+        rename = "ForceOverwriteReplicaSecret",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub force_overwrite_replica_secret: Option<bool>,
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplicateSecretToRegionsResponse {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "ReplicationStatus", skip_serializing_if = "Option::is_none")]
+    pub replication_status: Option<Vec<ReplicationStatusType>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -473,6 +535,42 @@ pub struct RestoreSecretResponse {
     pub arn: Option<String>,
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RotateSecretRequest {
+    #[serde(rename = "ClientRequestToken", skip_serializing_if = "Option::is_none")]
+    pub client_request_token: Option<String>,
+    #[serde(
+        rename = "ExternalSecretRotationMetadata",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_secret_rotation_metadata: Option<Vec<ExternalSecretRotationMetadataItem>>,
+    #[serde(
+        rename = "ExternalSecretRotationRoleArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_secret_rotation_role_arn: Option<String>,
+    #[serde(rename = "RotateImmediately", skip_serializing_if = "Option::is_none")]
+    pub rotate_immediately: Option<bool>,
+    #[serde(rename = "RotationLambdaARN", skip_serializing_if = "Option::is_none")]
+    pub rotation_lambda_arn: Option<String>,
+    #[serde(rename = "RotationRules", skip_serializing_if = "Option::is_none")]
+    pub rotation_rules: Option<Box<RotationRulesType>>,
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RotateSecretResponse {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -579,6 +677,20 @@ pub struct SecretVersionsListEntry {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StopReplicationToReplicaRequest {
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StopReplicationToReplicaResponse {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tag {
     #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -657,4 +769,34 @@ pub struct UpdateSecretVersionStageResponse {
     pub arn: Option<String>,
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ValidateResourcePolicyRequest {
+    #[serde(rename = "ResourcePolicy", skip_serializing_if = "Option::is_none")]
+    pub resource_policy: Option<String>,
+    #[serde(rename = "SecretId", skip_serializing_if = "Option::is_none")]
+    pub secret_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ValidateResourcePolicyResponse {
+    #[serde(
+        rename = "PolicyValidationPassed",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub policy_validation_passed: Option<bool>,
+    #[serde(rename = "ValidationErrors", skip_serializing_if = "Option::is_none")]
+    pub validation_errors: Option<Vec<ValidationErrorsEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ValidationErrorsEntry {
+    #[serde(rename = "CheckName", skip_serializing_if = "Option::is_none")]
+    pub check_name: Option<String>,
+    #[serde(rename = "ErrorMessage", skip_serializing_if = "Option::is_none")]
+    pub error_message: Option<String>,
 }

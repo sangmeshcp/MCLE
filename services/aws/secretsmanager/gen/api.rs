@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn cancel_rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelRotateSecretRequest>,
+    ) -> Result<CancelRotateSecretResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_secret(
@@ -127,15 +127,15 @@ pub trait Api: Send + Sync {
     async fn remove_regions_from_replication(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveRegionsFromReplicationRequest>,
+    ) -> Result<RemoveRegionsFromReplicationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replicate_secret_to_regions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReplicateSecretToRegionsRequest>,
+    ) -> Result<ReplicateSecretToRegionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_secret(
@@ -148,15 +148,15 @@ pub trait Api: Send + Sync {
     async fn rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RotateSecretRequest>,
+    ) -> Result<RotateSecretResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_replication_to_replica(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopReplicationToReplicaRequest>,
+    ) -> Result<StopReplicationToReplicaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn validate_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ValidateResourcePolicyRequest>,
+    ) -> Result<ValidateResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -233,7 +233,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CANCEL_ROTATE_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelRotateSecretRequest = decode(&input.body)?;
             encode(
                 api.cancel_rotate_secret(ctx, Request { body, raw: input })
                     .await?,
@@ -322,14 +322,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_REGIONS_FROM_REPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveRegionsFromReplicationRequest = decode(&input.body)?;
             encode(
                 api.remove_regions_from_replication(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REPLICATE_SECRET_TO_REGIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplicateSecretToRegionsRequest = decode(&input.body)?;
             encode(
                 api.replicate_secret_to_regions(ctx, Request { body, raw: input })
                     .await?,
@@ -343,11 +343,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ROTATE_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RotateSecretRequest = decode(&input.body)?;
             encode(api.rotate_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_REPLICATION_TO_REPLICA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopReplicationToReplicaRequest = decode(&input.body)?;
             encode(
                 api.stop_replication_to_replica(ctx, Request { body, raw: input })
                     .await?,
@@ -376,7 +376,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VALIDATE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ValidateResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.validate_resource_policy(ctx, Request { body, raw: input })
                     .await?,

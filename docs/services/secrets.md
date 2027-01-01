@@ -60,3 +60,9 @@ DNS names are read from its PEM. Nothing is issued: a Google-managed certificate
 authorizations is `PROVISIONING` until their CNAME records are in a
 [Cloud DNS](networking.md) zone of the sandbox, then `ACTIVE`. See
 [0090](../decisions/0090-azure-google-catalogue.md).
+
+## AWS rotation and replicas
+
+`RotateSecret` runs the rotation function's four steps in the background. A scheduled rotation
+(`rate()` or `AutomaticallyAfterDays`) runs when the secret is next read after it falls due;
+`cron()` schedules are refused. Replicas in other regions read the primary's values.
