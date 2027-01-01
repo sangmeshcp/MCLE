@@ -69,7 +69,7 @@ impl ApiGatewayV2 {
         format!("{account}/{region}/")
     }
 
-    fn domain(&self, ctx: &RequestContext, name: &str) -> Result<Value, CloudError> {
+    pub(crate) fn domain(&self, ctx: &RequestContext, name: &str) -> Result<Value, CloudError> {
         let key = format!("{}{}", Self::prefix(ctx), name.to_ascii_lowercase());
         self.host
             .state
@@ -77,7 +77,7 @@ impl ApiGatewayV2 {
             .ok_or_else(|| not_found("domain name", name))
     }
 
-    fn save_domain(&self, ctx: &RequestContext, d: &Value) {
+    pub(crate) fn save_domain(&self, ctx: &RequestContext, d: &Value) {
         let name = d["domainName"].as_str().unwrap_or_default();
         let key = format!("{}{}", Self::prefix(ctx), name.to_ascii_lowercase());
         self.host

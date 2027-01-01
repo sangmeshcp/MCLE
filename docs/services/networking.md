@@ -131,7 +131,8 @@ closes the sandbox's connections, and connections do not survive a restart. Gaps
 - Authorizer results are not cached.
 - Rejected with an error on HTTP APIs: VPC links, TLS settings, parameter mappings, mapping
   templates, AWS service integrations, API keys, route throttling and access logs.
-- Not implemented (501): import and export, models, custom domain names and VPC link calls.
+- HTTP APIs import and export OpenAPI 3.0 (`ImportApi`, `ReimportApi`, `ExportApi`). Custom domain
+  names, API mappings, routing rules and VPC links are records only; models are not implemented.
 - Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.
 
 ## Azure Load Balancer
