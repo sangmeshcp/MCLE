@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod archive;
 mod bus;
 mod buses;
 mod destinations;
@@ -24,6 +25,8 @@ pub struct Events {
     queues: QueueEngine,
     destinations: Destinations,
     host: Host,
+    /// For the task a replay runs on.
+    me: std::sync::OnceLock<std::sync::Weak<Events>>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -42,7 +45,10 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         queues: QueueEngine::new(host),
         destinations: Destinations::new(host),
         host: host.clone(),
+        me: Default::default(),
     });
+    // Set once, here.
+    let _ = f.me.set(Arc::downgrade(&f));
     // The bus belongs to the host the facade holds, so the facade is held weakly.
     let handler = Arc::downgrade(&f);
     mcle_engine_pubsub::relay::on(host, "events", "aws:events:PutEvents", move |ctx, input| {
@@ -88,6 +94,9 @@ impl ServiceFacade for Events {
         let _turn = TURN
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if archive::handles(meta.name) {
+            return self.archive_op(ctx, meta.name, &input).map(OpOutput::json);
+        }
         if buses::handles(meta.name, &input) {
             return self.bus_op(ctx, meta.name, &input).map(OpOutput::json);
         }

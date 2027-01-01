@@ -20,6 +20,9 @@ A queue engine and a pub/sub engine back every cloud's queues and topics. See
 - **Delivery.** Topics deliver to queues, functions and other topics inside MCLE, and push to
   `http://` endpoints, retrying failures three times.
 
+An EventBridge archive keeps the events its bus receives that match its pattern, and a replay
+sends those of a time window through the bus's rules again, marked with `replay-name`.
+
 ## Streams
 
 Kinesis Data Streams, Event Hubs, OCI Streaming and Kafka topics are logs with partitions,
