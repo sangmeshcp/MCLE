@@ -42,6 +42,11 @@ invokes the function with the ALB event; function URLs use payload format 2.0. O
 types answer 502, and `AWS_IAM` auth on function URLs is not enforced. See
 [0041](../decisions/0041-http-endpoints.md).
 
+## CloudFront (AWS)
+
+A `Host` that is a distribution's domain name, its `<id>.cloudfront.localhost` form or one of
+its aliases is served by the distribution. See [CloudFront and edge code](cloudfront.md).
+
 ## API Gateway (AWS)
 
 HTTP APIs and WebSocket APIs (`apigatewayv2`) and REST APIs (`apigateway`) are served on their invoke URL. Send the API's host name in `Host`,

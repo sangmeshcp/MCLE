@@ -15,7 +15,14 @@ extra_specs = ["specs/aws/api/cloudfront-viewer.json"]
 version = "2020-05-31"
 
 known_gaps = [
-  "Signed URLs and cookies are not verified, as distributions serve no traffic",
+  "Signed URLs and cookies are not verified: a behaviour with trusted key groups or signers answers 403",
+  "Distributions do not use web ACLs, compression, access logs, price classes, certificates or HTTP versions; one edge location, and no Origin Shield",
+  "Origins are MCLE S3 buckets and loopback or MCLE endpoints; S3 website endpoints and other hosts answer 502, SSE-KMS with origin access control is not checked, and only GET and HEAD reach an S3 origin",
+  "Viewer requests and origin responses are buffered, at most 10 MB from a custom origin; no streaming, WebSocket or gRPC",
+  "A request whose path looks like another cloud's API may be routed there instead when it is sent to an alias that is not a CloudFront domain name",
+  "An alias in a sandbox other than the default is found only when the request carries `x-mcle-sandbox`",
+  "Error pages, header casing in Lambda@Edge events and the status of a failed edge function follow the documentation and are not verified against AWS",
+  "Lambda@Edge logs stay with the function; they are not written to the region of an edge location",
   "Field-level encryption, realtime logs, VPC origins, continuous deployment and distribution tenants are not implemented",
   "CloudFront Functions run in Node.js, not in the CloudFront engine: only `const`, `let`, `async`, `await` and `import` are refused in cloudfront-js-1.0, so other syntax and built-ins that the real runtimes lack still run",
   "`ComputeUtilization` is measured here and is not comparable with AWS; a function is stopped after 1 s instead of at the CloudFront compute limit, and the 2 MB memory limit is not enforced",
