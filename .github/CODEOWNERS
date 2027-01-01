@@ -12,6 +12,8 @@
 /services/aws/appconfigdata/ @mcle/aws
 /services/aws/applicationautoscaling/ @mcle/aws
 /services/aws/apprunner/ @mcle/aws
+/services/aws/appsync/ @mcle/aws
+/services/aws/appsyncdata/ @mcle/aws
 /services/aws/athena/ @mcle/aws
 /services/aws/autoscaling/ @mcle/aws
 /services/aws/backup/ @mcle/aws

@@ -20,6 +20,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
         "aws-applicationautoscaling",
     ),
     ("aws", "apprunner", "aws-apprunner"),
+    ("aws", "appsync", "aws-appsync"),
+    ("aws", "appsyncdata", "aws-appsyncdata"),
     ("aws", "athena", "aws-athena"),
     ("aws", "autoscaling", "aws-autoscaling"),
     ("aws", "backup", "aws-backup"),
@@ -285,6 +287,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-apprunner")]
         p.services
             .push(mcle_svc_aws_apprunner::facade(host, &*adapter));
+        #[cfg(feature = "aws-appsync")]
+        p.services
+            .push(mcle_svc_aws_appsync::facade(host, &*adapter));
+        #[cfg(feature = "aws-appsyncdata")]
+        p.services
+            .push(mcle_svc_aws_appsyncdata::facade(host, &*adapter));
         #[cfg(feature = "aws-athena")]
         p.services
             .push(mcle_svc_aws_athena::facade(host, &*adapter));

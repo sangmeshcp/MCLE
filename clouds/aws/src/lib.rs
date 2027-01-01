@@ -4,6 +4,7 @@ pub mod amis;
 pub mod apigw;
 pub mod apigw_domains;
 pub mod appconfig;
+pub mod appsync;
 mod arn;
 pub mod authz;
 pub mod bedrock;
@@ -186,7 +187,11 @@ impl CloudAdapter for AwsAdapter {
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
         // A distribution's viewers send what they like; it is read as bytes.
-        if raw.is_empty() || head.path.starts_with(cloudfront::PREFIX) {
+        // A GraphQL request's body is checked by the endpoint, which answers in its own shape.
+        if raw.is_empty()
+            || head.path.starts_with(cloudfront::PREFIX)
+            || head.path.starts_with(appsync::PREFIX)
+        {
             return Ok(Value::Null);
         }
         if chunked::is_chunked(&head.headers) {
@@ -249,6 +254,9 @@ impl CloudAdapter for AwsAdapter {
         if cloudfront::rewrite(&self.host, &public_base, &mut head) {
             return head;
         }
+        if appsync::rewrite(&mut head) {
+            return head;
+        }
         let head = match apigw::api_host(&head.host) {
             Some(host) => {
                 let mut head = head;
@@ -274,7 +282,9 @@ impl CloudAdapter for AwsAdapter {
             query_keys: is_copy(head).then_some(COPY_SOURCE).into_iter().collect(),
             target: head.header("x-amz-target").map(short_target),
             action: body.get("Action").and_then(Value::as_str),
-            service_hint: if head.path.starts_with(cloudfront::PREFIX) {
+            service_hint: if head.path.starts_with(appsync::PREFIX) {
+                Some(appsync::DATA_SERVICE)
+            } else if head.path.starts_with(cloudfront::PREFIX) {
                 Some(cloudfront::DATA_SERVICE)
             } else if head.path.starts_with(HTTP_ENDPOINTS) {
                 Some("httpendpoints")

@@ -93,6 +93,7 @@ nav:
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
       - Workflows: services/workflows.md
+      - AppSync: services/appsync.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

@@ -1,0 +1,229 @@
+[service]
+cloud = "aws"
+name = "appsync"
+display = "AppSync"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "VTL mapping templates are refused: resolvers and functions run only APPSYNC_JS code, or invoke a Lambda data source directly.",
+    "Data sources are NONE, AMAZON_DYNAMODB and AWS_LAMBDA; HTTP, relational, OpenSearch, EventBridge and Bedrock are refused.",
+    "OpenID Connect authorization, subscriptions over the real-time endpoint, caching, batching, conflict detection, request logging, X-Ray, metrics, private and merged APIs are refused or not served.",
+    "Event APIs (CreateApi, channel namespaces), custom domain names, API caches, source API associations and data source introspection are not implemented.",
+    "Types are written and read as SDL; GetIntrospectionSchema cannot drop directives; a schema takes effect at once, without a PROCESSING period.",
+    "Without Node.js, resolver code is accepted unchecked and fails when it runs.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/appsync.json"
+version = "2017-07-25"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateGraphqlApi]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListGraphqlApis]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetGraphqlApi]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.UpdateGraphqlApi]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.DeleteGraphqlApi]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetGraphqlApiEnvironmentVariables]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.PutGraphqlApiEnvironmentVariables]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.StartSchemaCreation]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetSchemaCreationStatus]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetIntrospectionSchema]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.CreateType]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.ListTypes]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetType]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}"
+
+[ops.UpdateType]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}"
+
+[ops.DeleteType]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}"
+
+[ops.CreateApiKey]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.ListApiKeys]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.UpdateApiKey]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.DeleteApiKey]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.CreateDataSource]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+permissions = [
+    { action = "appsync:CreateDataSource", resource = "template:apis/{apiId}" },
+    { action = "iam:PassRole", resource = "{serviceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appsync.amazonaws.com" } },
+]
+
+[ops.ListDataSources]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetDataSource]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/datasources/{name}"
+
+[ops.UpdateDataSource]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/datasources/{name}"
+permissions = [
+    { action = "appsync:UpdateDataSource", resource = "template:apis/{apiId}/datasources/{name}" },
+    { action = "iam:PassRole", resource = "{serviceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "appsync.amazonaws.com" } },
+]
+
+[ops.DeleteDataSource]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/datasources/{name}"
+
+[ops.CreateFunction]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.ListFunctions]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}"
+
+[ops.GetFunction]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/functions/{functionId}"
+
+[ops.UpdateFunction]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/functions/{functionId}"
+
+[ops.DeleteFunction]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/functions/{functionId}"
+
+[ops.ListResolversByFunction]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/functions/{functionId}"
+
+[ops.CreateResolver]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}"
+
+[ops.ListResolvers]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}"
+
+[ops.GetResolver]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}/resolvers/{fieldName}"
+
+[ops.UpdateResolver]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}/resolvers/{fieldName}"
+
+[ops.DeleteResolver]
+custom = true
+level = "L2"
+resource = "template:apis/{apiId}/types/{typeName}/resolvers/{fieldName}"
+
+[ops.EvaluateCode]
+custom = true
+level = "L2"
+resource = "scope"

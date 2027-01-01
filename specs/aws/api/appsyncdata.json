@@ -1,0 +1,72 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AWS AppSync GraphQL endpoint",
+    "version": "latest"
+  },
+  "x-mcle-excerpt": "MCLE-authored: requests to an AppSync API's endpoint (<api-id>.appsync-api.<region>.amazonaws.com/graphql). The AWS adapter moves the host into a /_aws-graphql/{apiId} prefix so they cannot collide with service routes.",
+  "paths": {
+    "/_aws-graphql/{apiId}/graphql": {
+      "post": {
+        "operationId": "GraphqlRequest",
+        "x-mcle-iam-action": "appsync:GraphQL",
+        "parameters": [
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "GraphqlPreflight",
+        "x-mcle-iam-action": "appsync:GraphQL",
+        "parameters": [
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/_aws-graphql/{apiId}/types/{typeName}/fields/{fieldName}": {
+      "post": {
+        "operationId": "AuthorizeField",
+        "x-mcle-iam-action": "appsync:GraphQL",
+        "parameters": [
+          {
+            "name": "apiId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fieldName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
