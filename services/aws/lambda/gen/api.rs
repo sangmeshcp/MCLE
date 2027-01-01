@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn add_layer_version_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AddLayerVersionPermissionRequest>,
+    ) -> Result<AddLayerVersionPermissionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn add_permission(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCodeSigningConfigRequest>,
+    ) -> Result<CreateCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_event_source_mapping(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn delete_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCodeSigningConfigRequest>,
+    ) -> Result<DeleteCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_durable_execution(
@@ -134,7 +134,7 @@ pub trait Api: Send + Sync {
     async fn delete_function_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteFunctionCodeSigningConfigRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -176,14 +176,14 @@ pub trait Api: Send + Sync {
     async fn delete_provisioned_concurrency_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteProvisionedConcurrencyConfigRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteResourcePolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -211,8 +211,8 @@ pub trait Api: Send + Sync {
     async fn get_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCodeSigningConfigRequest>,
+    ) -> Result<GetCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_durable_execution(
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn get_layer_version_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLayerVersionPolicyRequest>,
+    ) -> Result<GetLayerVersionPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_policy(
@@ -344,15 +344,15 @@ pub trait Api: Send + Sync {
     async fn get_provisioned_concurrency_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetProvisionedConcurrencyConfigRequest>,
+    ) -> Result<GetProvisionedConcurrencyConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResourcePolicyRequest>,
+    ) -> Result<GetResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_runtime_management_config(
@@ -400,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn list_code_signing_configs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCodeSigningConfigsRequest>,
+    ) -> Result<ListCodeSigningConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_durable_execution_jobs(
@@ -456,8 +456,8 @@ pub trait Api: Send + Sync {
     async fn list_functions_by_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListFunctionsByCodeSigningConfigRequest>,
+    ) -> Result<ListFunctionsByCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_layer_versions(
@@ -477,8 +477,8 @@ pub trait Api: Send + Sync {
     async fn list_provisioned_concurrency_configs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListProvisionedConcurrencyConfigsRequest>,
+    ) -> Result<ListProvisionedConcurrencyConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tags(
@@ -519,8 +519,8 @@ pub trait Api: Send + Sync {
     async fn put_function_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutFunctionCodeSigningConfigRequest>,
+    ) -> Result<PutFunctionCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_function_concurrency(
@@ -554,15 +554,15 @@ pub trait Api: Send + Sync {
     async fn put_provisioned_concurrency_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutProvisionedConcurrencyConfigRequest>,
+    ) -> Result<PutProvisionedConcurrencyConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyRequest>,
+    ) -> Result<PutResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_runtime_management_config(
@@ -575,7 +575,7 @@ pub trait Api: Send + Sync {
     async fn remove_layer_version_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveLayerVersionPermissionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -659,8 +659,8 @@ pub trait Api: Send + Sync {
     async fn update_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateCodeSigningConfigRequest>,
+    ) -> Result<UpdateCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_event_source_mapping(
@@ -730,7 +730,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ADD_LAYER_VERSION_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddLayerVersionPermissionRequest = decode(&input.body)?;
             encode(
                 api.add_layer_version_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -769,7 +769,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.create_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -812,7 +812,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -840,7 +840,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FUNCTION_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFunctionCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_function_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -879,14 +879,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PROVISIONED_CONCURRENCY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteProvisionedConcurrencyConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_provisioned_concurrency_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -911,7 +911,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.get_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1024,7 +1024,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_LAYER_VERSION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLayerVersionPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_layer_version_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1035,14 +1035,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PROVISIONED_CONCURRENCY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetProvisionedConcurrencyConfigRequest = decode(&input.body)?;
             encode(
                 api.get_provisioned_concurrency_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1082,7 +1082,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CODE_SIGNING_CONFIGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCodeSigningConfigsRequest = decode(&input.body)?;
             encode(
                 api.list_code_signing_configs(ctx, Request { body, raw: input })
                     .await?,
@@ -1138,7 +1138,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListFunctionsByCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.list_functions_by_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1156,7 +1156,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_layers(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_PROVISIONED_CONCURRENCY_CONFIGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListProvisionedConcurrencyConfigsRequest = decode(&input.body)?;
             encode(
                 api.list_provisioned_concurrency_configs(ctx, Request { body, raw: input })
                     .await?,
@@ -1195,7 +1195,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_FUNCTION_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutFunctionCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.put_function_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1230,14 +1230,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_PROVISIONED_CONCURRENCY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutProvisionedConcurrencyConfigRequest = decode(&input.body)?;
             encode(
                 api.put_provisioned_concurrency_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1251,7 +1251,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_LAYER_VERSION_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveLayerVersionPermissionRequest = decode(&input.body)?;
             encode(
                 api.remove_layer_version_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -1329,7 +1329,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.update_code_signing_config(ctx, Request { body, raw: input })
                     .await?,

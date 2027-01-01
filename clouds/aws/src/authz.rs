@@ -583,6 +583,45 @@ impl AwsEvaluator {
         }
     }
 
+    /// A function (or one of its versions or aliases) with the statements of its resource
+    /// policy.
+    fn function_target(
+        &self,
+        sb: &SandboxId,
+        account: &str,
+        region: &str,
+        resource: &str,
+    ) -> Option<Target> {
+        let named = match resource.split_once(":function:") {
+            Some((_, rest)) => rest,
+            None if resource.starts_with("arn:") || resource.contains('/') => return None,
+            None => resource,
+        };
+        let (name, qualifier) = named
+            .split_once(':')
+            .map_or((named, None), |(n, q)| (n, Some(q)));
+        let function = format!("arn:aws:lambda:{region}:{account}:function:{name}");
+        let body = self.find(sb, "function", "FunctionArn", &function)?;
+        let arn = match qualifier {
+            Some(q) if q != "$LATEST" => format!("{function}:{q}"),
+            _ => function,
+        };
+        let statements: Vec<&Value> = body["_policy"]
+            .as_array()?
+            .iter()
+            .filter(|s| s["Resource"] == arn.as_str())
+            .collect();
+        if statements.is_empty() {
+            return None;
+        }
+        Some(Target {
+            policy: Some(serde_json::json!({"Version": "2012-10-17", "Statement": statements})),
+            account: account.to_string(),
+            arn,
+            tags: Vec::new(),
+        })
+    }
+
     /// For an S3 request made through an access point: the access point as the resource with
     /// its policy, the bucket's policy and resource, and the access point's ARN.
     fn access_point(
@@ -717,6 +756,8 @@ impl AwsEvaluator {
                     });
                 }
                 "sts" => return self.role_trust(sb, resource),
+                // Only a function with a resource policy is a target.
+                "lambda" => return self.function_target(sb, account, region, resource),
                 // `PutEvents` names each entry as `bus|source|detail-type`.
                 "events" => {
                     let bus = resource.split_once('|')?.0;
