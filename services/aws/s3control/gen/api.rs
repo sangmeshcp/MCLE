@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn create_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateAccessPointRequest>,
+    ) -> Result<CreateAccessPointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_access_point_for_object_lambda(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn create_multi_region_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateMultiRegionAccessPointRequest>,
+    ) -> Result<CreateMultiRegionAccessPointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_storage_lens_group(
@@ -113,7 +113,7 @@ pub trait Api: Send + Sync {
     async fn delete_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteAccessPointRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -127,7 +127,7 @@ pub trait Api: Send + Sync {
     async fn delete_access_point_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteAccessPointPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn delete_multi_region_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteMultiRegionAccessPointRequest>,
+    ) -> Result<DeleteMultiRegionAccessPointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_public_access_block(
@@ -204,15 +204,15 @@ pub trait Api: Send + Sync {
     async fn delete_storage_lens_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteStorageLensConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_storage_lens_configuration_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteStorageLensConfigurationTaggingRequest>,
+    ) -> Result<DeleteStorageLensConfigurationTaggingResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_storage_lens_group(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn describe_multi_region_access_point_operation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMultiRegionAccessPointOperationRequest>,
+    ) -> Result<DescribeMultiRegionAccessPointOperationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn dissociate_access_grants_identity_center(
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn get_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccessPointRequest>,
+    ) -> Result<GetAccessPointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_access_point_configuration_for_object_lambda(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn get_access_point_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccessPointPolicyRequest>,
+    ) -> Result<GetAccessPointPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_access_point_policy_for_object_lambda(
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn get_access_point_policy_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccessPointPolicyStatusRequest>,
+    ) -> Result<GetAccessPointPolicyStatusResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_access_point_policy_status_for_object_lambda(
@@ -393,22 +393,22 @@ pub trait Api: Send + Sync {
     async fn get_multi_region_access_point(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMultiRegionAccessPointRequest>,
+    ) -> Result<GetMultiRegionAccessPointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_multi_region_access_point_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMultiRegionAccessPointPolicyRequest>,
+    ) -> Result<GetMultiRegionAccessPointPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_multi_region_access_point_policy_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMultiRegionAccessPointPolicyStatusRequest>,
+    ) -> Result<GetMultiRegionAccessPointPolicyStatusResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_multi_region_access_point_routes(
@@ -428,15 +428,15 @@ pub trait Api: Send + Sync {
     async fn get_storage_lens_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetStorageLensConfigurationRequest>,
+    ) -> Result<GetStorageLensConfigurationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_storage_lens_configuration_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetStorageLensConfigurationTaggingRequest>,
+    ) -> Result<GetStorageLensConfigurationTaggingResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_storage_lens_group(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn list_access_points(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAccessPointsRequest>,
+    ) -> Result<ListAccessPointsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_access_points_for_directory_buckets(
@@ -505,8 +505,8 @@ pub trait Api: Send + Sync {
     async fn list_multi_region_access_points(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMultiRegionAccessPointsRequest>,
+    ) -> Result<ListMultiRegionAccessPointsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_regional_buckets(
@@ -519,8 +519,8 @@ pub trait Api: Send + Sync {
     async fn list_storage_lens_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListStorageLensConfigurationsRequest>,
+    ) -> Result<ListStorageLensConfigurationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_storage_lens_groups(
@@ -554,7 +554,7 @@ pub trait Api: Send + Sync {
     async fn put_access_point_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutAccessPointPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -617,8 +617,8 @@ pub trait Api: Send + Sync {
     async fn put_multi_region_access_point_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutMultiRegionAccessPointPolicyRequest>,
+    ) -> Result<PutMultiRegionAccessPointPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_public_access_block(
@@ -631,15 +631,15 @@ pub trait Api: Send + Sync {
     async fn put_storage_lens_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutStorageLensConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_storage_lens_configuration_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutStorageLensConfigurationTaggingRequest>,
+    ) -> Result<PutStorageLensConfigurationTaggingResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn submit_multi_region_access_point_routes(
@@ -744,7 +744,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAccessPointRequest = decode(&input.body)?;
             encode(
                 api.create_access_point(ctx, Request { body, raw: input })
                     .await?,
@@ -766,7 +766,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_job(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_MULTI_REGION_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateMultiRegionAccessPointRequest = decode(&input.body)?;
             encode(
                 api.create_multi_region_access_point(ctx, Request { body, raw: input })
                     .await?,
@@ -811,7 +811,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAccessPointRequest = decode(&input.body)?;
             encode(
                 api.delete_access_point(ctx, Request { body, raw: input })
                     .await?,
@@ -825,7 +825,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ACCESS_POINT_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAccessPointPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_access_point_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -885,7 +885,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_MULTI_REGION_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMultiRegionAccessPointRequest = decode(&input.body)?;
             encode(
                 api.delete_multi_region_access_point(ctx, Request { body, raw: input })
                     .await?,
@@ -899,14 +899,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_STORAGE_LENS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteStorageLensConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_storage_lens_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_STORAGE_LENS_CONFIGURATION_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteStorageLensConfigurationTaggingRequest = decode(&input.body)?;
             encode(
                 api.delete_storage_lens_configuration_tagging(ctx, Request { body, raw: input })
                     .await?,
@@ -924,7 +924,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.describe_job(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_MULTI_REGION_ACCESS_POINT_OPERATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMultiRegionAccessPointOperationRequest = decode(&input.body)?;
             encode(
                 api.describe_multi_region_access_point_operation(ctx, Request { body, raw: input })
                     .await?,
@@ -973,7 +973,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccessPointRequest = decode(&input.body)?;
             encode(
                 api.get_access_point(ctx, Request { body, raw: input })
                     .await?,
@@ -997,7 +997,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCESS_POINT_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccessPointPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_access_point_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1011,7 +1011,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCESS_POINT_POLICY_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccessPointPolicyStatusRequest = decode(&input.body)?;
             encode(
                 api.get_access_point_policy_status(ctx, Request { body, raw: input })
                     .await?,
@@ -1088,21 +1088,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MULTI_REGION_ACCESS_POINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMultiRegionAccessPointRequest = decode(&input.body)?;
             encode(
                 api.get_multi_region_access_point(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_MULTI_REGION_ACCESS_POINT_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMultiRegionAccessPointPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_multi_region_access_point_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_MULTI_REGION_ACCESS_POINT_POLICY_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMultiRegionAccessPointPolicyStatusRequest = decode(&input.body)?;
             encode(
                 api.get_multi_region_access_point_policy_status(ctx, Request { body, raw: input })
                     .await?,
@@ -1123,14 +1123,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_STORAGE_LENS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetStorageLensConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_storage_lens_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_STORAGE_LENS_CONFIGURATION_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetStorageLensConfigurationTaggingRequest = decode(&input.body)?;
             encode(
                 api.get_storage_lens_configuration_tagging(ctx, Request { body, raw: input })
                     .await?,
@@ -1165,7 +1165,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ACCESS_POINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAccessPointsRequest = decode(&input.body)?;
             encode(
                 api.list_access_points(ctx, Request { body, raw: input })
                     .await?,
@@ -1197,7 +1197,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_jobs(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_MULTI_REGION_ACCESS_POINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMultiRegionAccessPointsRequest = decode(&input.body)?;
             encode(
                 api.list_multi_region_access_points(ctx, Request { body, raw: input })
                     .await?,
@@ -1211,7 +1211,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_STORAGE_LENS_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListStorageLensConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_storage_lens_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -1249,7 +1249,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ACCESS_POINT_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutAccessPointPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_access_point_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1312,7 +1312,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_MULTI_REGION_ACCESS_POINT_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutMultiRegionAccessPointPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_multi_region_access_point_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1326,14 +1326,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_STORAGE_LENS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutStorageLensConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_storage_lens_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_STORAGE_LENS_CONFIGURATION_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutStorageLensConfigurationTaggingRequest = decode(&input.body)?;
             encode(
                 api.put_storage_lens_configuration_tagging(ctx, Request { body, raw: input })
                     .await?,

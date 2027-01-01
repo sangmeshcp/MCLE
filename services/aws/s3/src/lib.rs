@@ -7,6 +7,8 @@ mod acl;
 mod configs;
 mod metadata;
 mod notify;
+mod object_extras;
+mod through;
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
@@ -44,6 +46,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         objects: ObjectEngine::new(host),
         legacy: Store::new(host.state.clone(), "aws-s3-objects"),
         host: host.clone(),
+        points: mcle_s3::points::Points::new(host),
         notifier: Notifier {
             host: host.clone(),
             queues: QueueEngine::new(host),
@@ -95,6 +98,7 @@ struct S3Buckets {
     legacy: Store<Value>,
     host: Host,
     notifier: Notifier,
+    points: mcle_s3::points::Points,
 }
 
 impl S3Buckets {
@@ -219,6 +223,20 @@ impl Buckets for S3Buckets {
         })
     }
 
+    fn new_object(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        input: &OpInput,
+        meta: &mut Value,
+    ) -> Result<(), CloudError> {
+        self.apply_to_new(ctx, bucket, input, meta)
+    }
+
+    fn enforces_archive(&self) -> bool {
+        true
+    }
+
     fn changed(&self, ctx: &RequestContext, bucket: &str, changes: Vec<Change>) {
         let Some(config) = self.field(ctx, bucket, "NotificationConfiguration") else {
             return;
@@ -298,6 +316,7 @@ impl S3 {
                 }
                 if object_lock {
                     body["VersioningConfiguration"] = json!({"Status": "Enabled"});
+                    body["ObjectLockConfiguration"] = json!({"ObjectLockEnabled": "Enabled"});
                 }
                 engine.replace(&ctx.sandbox, rec, body)?;
             }
@@ -451,6 +470,45 @@ impl S3 {
         if meta.name == "ListBuckets" {
             return self.list_buckets(ctx, &input).map(Ok);
         }
+        if meta.name == "GetBucketPolicyStatus" {
+            let bucket = input.param("Bucket").unwrap_or_default();
+            let rec = self
+                .generic
+                .engine()
+                .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket))
+                .ok_or_else(no_such_bucket)?;
+            let policy = rec.body["Policy"].as_str().ok_or_else(|| {
+                err(
+                    ErrorKind::NotFound,
+                    "NoSuchBucketPolicy",
+                    "The bucket policy does not exist",
+                )
+                .with_status(404)
+            })?;
+            return Ok(Ok(mcle_s3::xml_output(
+                200,
+                format!(
+                    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<PolicyStatus xmlns=\"{}\"><IsPublic>{}</IsPublic></PolicyStatus>",
+                    mcle_s3::NS,
+                    mcle_s3::points::is_public(policy)
+                ),
+            )));
+        }
+        if meta.name == "PutBucketVersioning" {
+            let bucket = input.param("Bucket").unwrap_or_default();
+            let config = input
+                .body
+                .get("VersioningConfiguration")
+                .unwrap_or(&input.body);
+            if config["Status"] != "Enabled" && self.buckets.object_lock(ctx, bucket).is_some() {
+                return Err(err(
+                    ErrorKind::Conflict,
+                    "InvalidBucketState",
+                    "An Object Lock configuration is present on this bucket, so the versioning state cannot be changed.",
+                )
+                .with_status(409));
+            }
+        }
         if meta.name == "HeadBucket" {
             let region = scope(ctx).1;
             let out = self.generic.serve_now(ctx, meta, input)?;
@@ -468,6 +526,20 @@ impl S3 {
                     ErrorKind::Conflict,
                     "BucketNotEmpty",
                     "The bucket you tried to delete is not empty",
+                )
+                .with_status(409));
+            }
+            let (account, region) = scope(ctx);
+            let points = self
+                .buckets
+                .points
+                .access
+                .list(&ctx.sandbox, &format!("{account}/{region}/"));
+            if points.iter().any(|(_, p)| p["Bucket"] == bucket.as_str()) {
+                return Err(err(
+                    ErrorKind::Conflict,
+                    "InvalidRequest",
+                    "The bucket has access points attached; delete them first",
                 )
                 .with_status(409));
             }
@@ -616,6 +688,17 @@ impl ServiceFacade for S3 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let (ctx, mut input) = self.through_access_point(ctx, meta.name, input)?;
+        let ctx = &ctx;
+        // Reaching the facade is the answer: the gateway has judged the permission.
+        if meta.name.starts_with("Check") {
+            return Ok(OpOutput::empty(200));
+        }
+        self.check_lock_permissions(ctx, meta.name, &mut input)
+            .await?;
+        if object_extras::handles(meta.name) {
+            return object_extras::serve(ctx, &self.buckets, &self.objects, meta.name, &input);
+        }
         let input = match self.bucket_op(ctx, meta, input)? {
             Ok(out) => return Ok(out),
             Err(input) => input,

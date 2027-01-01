@@ -586,6 +586,8 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
             cred.split("%2F").nth(3)
         })
         .filter(|s| !s.is_empty() && !s.contains('%'))
+        // Directory buckets sign their S3 requests for the zonal service.
+        .map(|s| if s == "s3express" { "s3" } else { s })
 }
 
 /// An access key id of exactly 12 digits names the account it acts in.

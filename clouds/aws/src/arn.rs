@@ -96,6 +96,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             None => one(service, account, region, &format!("model/{model}")),
         };
     }
+    // A bucket name holds no colon, so this is an access point or bucket ARN given whole.
+    if service == "s3" && named.starts_with("arn:aws:s3:") {
+        return named.to_string();
+    }
     if service == "ecs" {
         if let Some(arn) = ecs(account, region, named) {
             return arn;

@@ -583,6 +583,40 @@ impl AwsEvaluator {
         }
     }
 
+    /// For an S3 request made through an access point: the access point as the resource with
+    /// its policy, the bucket's policy and resource, and the access point's ARN.
+    fn access_point(
+        &self,
+        sb: &SandboxId,
+        account: &str,
+        region: &str,
+        resource: &str,
+    ) -> Option<(Target, (Option<Value>, String), String)> {
+        let path = resource.strip_prefix("arn:aws:s3:::").unwrap_or(resource);
+        let split = match path.starts_with("arn:") {
+            true => path.split_once("/object/"),
+            false => path.split_once('/'),
+        };
+        let (name, key) = split.map_or((path, None), |(n, k)| (n, Some(k)));
+        let real = format!("arn:aws:s3:::{name}");
+        if self.find(sb, "bucket", "BucketArn", &real).is_some() {
+            return None;
+        }
+        let via = mcle_s3::points::Points::new(&self.host).resolve(sb, account, region, name)?;
+        let bucket_arn = format!("arn:aws:s3:::{}", via.bucket);
+        let policy = self
+            .find(sb, "bucket", "BucketArn", &bucket_arn)
+            .and_then(|b| b.get("Policy").and_then(parse_doc));
+        let on = key.map_or(bucket_arn.clone(), |k| format!("{bucket_arn}/{k}"));
+        let target = Target {
+            arn: key.map_or(via.arn.clone(), |k| format!("{}/object/{k}", via.arn)),
+            account: account.to_string(),
+            policy: via.record.get("Policy").and_then(parse_doc),
+            tags: Vec::new(),
+        };
+        Some((target, (policy, on), via.arn))
+    }
+
     /// Resolves the request's resource for services that keep resource policies.
     fn target(
         &self,
@@ -1069,6 +1103,14 @@ impl AwsEvaluator {
             .as_deref()
             .filter(|r| *r != req.scope.to_string())
             .and_then(|r| self.target(&sb, service, &account, &region, r));
+        let point = match (service, req.resource.as_deref()) {
+            ("s3", Some(r)) => self.access_point(&sb, &account, &region, r),
+            _ => None,
+        };
+        let (target, on_bucket, via) = match point {
+            Some((through, on_bucket, via)) => (Some(through), Some(on_bucket), Some(via)),
+            None => (target, None, None),
+        };
         let resource = target.as_ref().map(|t| t.arn.clone()).or_else(|| {
             req.resource
                 .as_deref()
@@ -1085,6 +1127,10 @@ impl AwsEvaluator {
         }
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);
+        if let Some(arn) = &via {
+            ctx.insert("s3:DataAccessPointArn".into(), arn.clone());
+            ctx.insert("s3:DataAccessPointAccount".into(), account.clone());
+        }
         if service == "events" {
             let mut parts = req.resource.as_deref().unwrap_or_default().splitn(3, '|');
             for key in ["events:source", "events:detail-type"] {
@@ -1262,6 +1308,20 @@ impl AwsEvaluator {
             arn: &caller_arn,
             account: &account,
         };
+        // The bucket's own policy still forbids what it forbids through an access point.
+        if let Some((policy, on)) = &on_bucket {
+            if let Some(doc) = policy {
+                let label = format!("{on}#policy");
+                let (deny, _) =
+                    evaluate_resource_policy(&label, doc, &caller, action, Some(on), &ctx);
+                if let Some(at) = deny {
+                    return Decision::Deny {
+                        reason: "explicit deny in a resource-based policy".into(),
+                        matched: vec![at],
+                    };
+                }
+            }
+        }
         let (deny, mut allows) = match &target.policy {
             Some(doc) => evaluate_resource_policy(
                 &format!("{}#policy", target.arn),

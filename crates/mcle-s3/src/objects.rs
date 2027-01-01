@@ -1,7 +1,7 @@
 //! S3 object operations on the shared object engine.
 
 use crate::{
-    err, escape, lifecycle, md5, tag_set, tags_from_body, xml_output, Change, Encryption,
+    err, escape, lifecycle, md5, protect, tag_set, tags_from_body, xml_output, Change, Encryption,
     S3Objects, NS,
 };
 use mcle_engine_object::{
@@ -345,6 +345,35 @@ impl S3Objects {
         meta
     }
 
+    fn checked_meta(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let mut meta = self.new_meta(ctx, bucket, input);
+        self.buckets.new_object(ctx, bucket, input, &mut meta)?;
+        Ok(meta)
+    }
+
+    /// Refuses the removal of a version that object lock protects.
+    fn unlocked(
+        &self,
+        ctx: &RequestContext,
+        b: &str,
+        key: &str,
+        version: Option<&str>,
+        input: &OpInput,
+    ) -> Result<(), CloudError> {
+        let Some(id) = version else { return Ok(()) };
+        let entry = self.objects.entry(&ctx.sandbox, b, key).unwrap_or_default();
+        let held = entry.versions.iter().find(|v| v.id == id);
+        if held.is_some_and(|v| protect::locked(v, self.clock.now(), protect::bypasses(input))) {
+            return Err(protect::locked_error());
+        }
+        Ok(())
+    }
+
     /// Serves object operation `op` (S3's operation name) on `bucket` and `key`.
     pub fn serve(
         &self,
@@ -415,7 +444,7 @@ impl S3Objects {
                 let obj = NewObject {
                     etag: md5_etag(&data),
                     data,
-                    meta: self.new_meta(ctx, &bucket, input),
+                    meta: self.checked_meta(ctx, &bucket, input)?,
                     parts: Vec::new(),
                     id: None,
                 };
@@ -443,6 +472,7 @@ impl S3Objects {
                 op == "HeadObject",
             ),
             "DeleteObject" => {
+                self.unlocked(ctx, &b, &key, version_id, input)?;
                 let d = self
                     .objects
                     .delete(sb, &b, &key, version_id, versioning)
@@ -511,7 +541,7 @@ impl S3Objects {
             "ListObjects" | "ListObjectsV2" => self.list_objects(ctx, &bucket, &b, op, input),
             "ListObjectVersions" => self.list_versions(&bucket, &b, ctx, input),
             "CreateMultipartUpload" => {
-                let meta = self.new_meta(ctx, &bucket, input);
+                let meta = self.checked_meta(ctx, &bucket, input)?;
                 let encryption = encryption_headers(&meta);
                 let up = self
                     .objects
@@ -768,6 +798,22 @@ impl S3Objects {
             Err(e) => return Err(object_error(e)),
         };
         let mut headers = Self::object_headers(&v, versioning);
+        if self.buckets.enforces_archive() {
+            if !head && protect::cold(&v, self.clock.now()) {
+                return Err(protect::cold_error());
+            }
+            let now = self.clock.now();
+            let restored = v.meta["Restore"].as_str().and_then(protect::time);
+            if let Some(expiry) = restored.filter(|e| *e > now) {
+                headers.push((
+                    "x-amz-restore".into(),
+                    format!(
+                        "ongoing-request=\"false\", expiry-date=\"{}\"",
+                        http_date(expiry)
+                    ),
+                ));
+            }
+        }
         match conditions(input, "").check(Some(&v), true) {
             Ok(()) => {}
             Err(Precondition::NotModified) => {
@@ -909,6 +955,9 @@ impl S3Objects {
         conditions(input, "x-amz-copy-source-")
             .check(Some(&v), false)
             .map_err(|_| precondition_failed())?;
+        if self.buckets.enforces_archive() && protect::cold(&v, self.clock.now()) {
+            return Err(protect::cold_error());
+        }
         let reported = (self.buckets.versioning(ctx, sb_name) != Versioning::Unversioned)
             .then(|| v.id.clone());
         Ok((v, reported))
@@ -955,6 +1004,13 @@ impl S3Objects {
             src.meta["Tags"].clone()
         };
         meta["Encryption"] = fresh["Encryption"].clone();
+        // Lock, ACL and restore state belong to the source version, not to its copy.
+        if let Some(m) = meta.as_object_mut() {
+            for field in ["Retention", "LegalHold", "Acl", "Restore"] {
+                m.remove(field);
+            }
+        }
+        self.buckets.new_object(ctx, bucket, input, &mut meta)?;
         meta["StorageClass"] = input
             .header("x-amz-storage-class")
             .map(|c| json!(c))
@@ -1013,6 +1069,15 @@ impl S3Objects {
         for o in objects {
             let key = text(&o["Key"]);
             let vid = o.get("VersionId").map(text).filter(|v| !v.is_empty());
+            if let Err(e) = self.unlocked(ctx, b, &key, vid.as_deref(), input) {
+                out.push_str(&format!(
+                    "<Error><Key>{}</Key><Code>{}</Code><Message>{}</Message></Error>",
+                    escape(&key),
+                    e.code,
+                    escape(&e.message)
+                ));
+                continue;
+            }
             match self
                 .objects
                 .delete(&ctx.sandbox, b, &key, vid.as_deref(), versioning)
