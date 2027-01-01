@@ -22,6 +22,7 @@
 /services/aws/cloudwatch/ @mcle/aws
 /services/aws/cognitoidentity/ @mcle/aws
 /services/aws/cognitoidp/ @mcle/aws
+/services/aws/config/ @mcle/aws
 /services/aws/dax/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
 /services/aws/dynamodbstreams/ @mcle/aws

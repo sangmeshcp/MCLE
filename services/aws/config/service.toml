@@ -1,0 +1,189 @@
+[service]
+cloud = "aws"
+name = "config"
+display = "Config"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "The recorder records nothing of MCLE's own resources and the delivery channel delivers nothing; only custom resources put with PutResourceConfig have configuration items.",
+    "Only custom Lambda rules with a ScheduledNotification trigger are evaluated, and only when StartConfigRulesEvaluation is called; managed rules, Guard policies, change triggers and schedules are stored and never run.",
+    "Conformance packs, organization rules and aggregators, remediation, advanced queries and reading aggregated data are not implemented.",
+    "Custom resource types are not checked against a type registry.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/config.json"
+version = "2014-11-12"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.PutConfigurationRecorder]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfigurationRecorders]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfigurationRecorderStatus]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutDeliveryChannel]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeDeliveryChannels]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteDeliveryChannel]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutRetentionConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeRetentionConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteRetentionConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutEvaluations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutResourceConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteResourceConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResourceConfigHistory]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListDiscoveredResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.BatchGetResourceConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfigRules]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfigurationAggregators]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeAggregationAuthorizations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeComplianceByConfigRule]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.StartConfigurationRecorder]
+custom = true
+level = "L2"
+resource = "template:configuration-recorder/{ConfigurationRecorderName}"
+
+[ops.StopConfigurationRecorder]
+custom = true
+level = "L2"
+resource = "template:configuration-recorder/{ConfigurationRecorderName}"
+
+[ops.DeleteConfigurationRecorder]
+custom = true
+level = "L2"
+resource = "template:configuration-recorder/{ConfigurationRecorderName}"
+
+[ops.PutConfigRule]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.StartConfigRulesEvaluation]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteConfigRule]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetComplianceDetailsByConfigRule]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutConfigurationAggregator]
+custom = true
+level = "L2"
+resource = "template:config-aggregator/{ConfigurationAggregatorName}"
+
+[ops.DeleteConfigurationAggregator]
+custom = true
+level = "L2"
+resource = "template:config-aggregator/{ConfigurationAggregatorName}"
+
+[ops.PutAggregationAuthorization]
+custom = true
+level = "L2"
+resource = "template:aggregation-authorization/{AuthorizedAccountId}/{AuthorizedAwsRegion}"
+
+[ops.DeleteAggregationAuthorization]
+custom = true
+level = "L2"
+resource = "template:aggregation-authorization/{AuthorizedAccountId}/{AuthorizedAwsRegion}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"

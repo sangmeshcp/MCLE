@@ -15,3 +15,16 @@ to and reports them back. It records and delivers no events.
 - Event data stores: create, update, delete with termination protection, restore within 7 days,
   start and stop ingestion. They hold no events, and queries are not implemented.
 - `LookupEvents` is not implemented. Use `GET /_mcle/requests` to see the calls MCLE has handled.
+
+## Config
+
+- One configuration recorder and one delivery channel per account and region, retention
+  configuration, aggregators, aggregation authorizations and tags.
+- The recorder records nothing of MCLE's own resources and nothing is delivered; its status stays
+  `Pending`.
+- `PutResourceConfig` keeps configuration items of custom resource types, read back with
+  `GetResourceConfigHistory`, `ListDiscoveredResources` and `BatchGetResourceConfig`.
+- Rules are stored. A custom Lambda rule with a `ScheduledNotification` trigger is evaluated when
+  `StartConfigRulesEvaluation` is called: its function is invoked with a result token and reports
+  with `PutEvaluations`. No other rule is evaluated, and its compliance is `INSUFFICIENT_DATA`.
+- Conformance packs, organization rules, remediation and advanced queries are not implemented.
