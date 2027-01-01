@@ -15,6 +15,7 @@ pub mod http_event;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
+pub mod openapi;
 pub mod orgs;
 pub mod outbound;
 pub mod partiql;

@@ -1518,6 +1518,7 @@ dependencies = [
  "mcle-sdk",
  "quick-xml",
  "ring",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -2069,8 +2070,10 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-sdk",
+ "rcgen",
  "serde",
  "serde_json",
+ "time",
 ]
 
 [[package]]

@@ -1350,17 +1350,14 @@ impl AwsEvaluator {
             account: &account,
         };
         // The bucket's own policy still forbids what it forbids through an access point.
-        if let Some((policy, on)) = &on_bucket {
-            if let Some(doc) = policy {
-                let label = format!("{on}#policy");
-                let (deny, _) =
-                    evaluate_resource_policy(&label, doc, &caller, action, Some(on), &ctx);
-                if let Some(at) = deny {
-                    return Decision::Deny {
-                        reason: "explicit deny in a resource-based policy".into(),
-                        matched: vec![at],
-                    };
-                }
+        if let Some((Some(doc), on)) = &on_bucket {
+            let label = format!("{on}#policy");
+            let (deny, _) = evaluate_resource_policy(&label, doc, &caller, action, Some(on), &ctx);
+            if let Some(at) = deny {
+                return Decision::Deny {
+                    reason: "explicit deny in a resource-based policy".into(),
+                    matched: vec![at],
+                };
             }
         }
         let (deny, mut allows) = match &target.policy {

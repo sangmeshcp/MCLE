@@ -3,7 +3,7 @@
 use crate::{auth, backend_response, function_payload, message, refusal};
 use crate::{ExecuteApi, Request, HOPS, HOP_BY_HOP, MAX_HOPS};
 use base64::Engine as _;
-use mcle_cloud_aws::apigw::{self, Matched, KEYS_NS, PLANS_NS};
+use mcle_cloud_aws::apigw::{self, Matched, KEYS_NS, PLANS_NS, USAGE_NS};
 use mcle_cloud_aws::http_event::{plain, proxy_response, query_string};
 use mcle_cloud_aws::{egress, outbound};
 use mcle_sdk::{Body, OpOutput};
@@ -67,11 +67,12 @@ impl ExecuteApi {
             .list(KEYS_NS, sb, &prefix)
             .into_iter()
             .find(|(_, k)| k["value"] == value && k["enabled"] == true)?;
-        self.host
+        let (_, plan) = self
+            .host
             .state
             .list(PLANS_NS, sb, &prefix)
             .into_iter()
-            .any(|(_, p)| {
+            .find(|(_, p)| {
                 p["keys"]
                     .as_array()
                     .is_some_and(|k| k.iter().any(|k| *k == key["id"]))
@@ -79,8 +80,33 @@ impl ExecuteApi {
                         s.iter()
                             .any(|s| s["apiId"] == m.api_id && s["stage"] == m.stage_name)
                     })
-            })
-            .then(|| value.to_string())
+            })?;
+        self.count(req, &prefix, &plan, &key);
+        Some(value.to_string())
+    }
+
+    /// One request more for the key under its usage plan today.
+    fn count(&self, req: &Request<'_>, prefix: &str, plan: &Value, key: &Value) {
+        static COUNTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = COUNTING
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let day = self.host.clock.now().date();
+        let at = format!(
+            "{prefix}{}/{}/{day}",
+            plan["id"].as_str().unwrap_or_default(),
+            key["id"].as_str().unwrap_or_default()
+        );
+        let sb = &req.ctx.sandbox;
+        let so_far = self
+            .host
+            .state
+            .get(USAGE_NS, sb, &at)
+            .and_then(|v| v.as_u64())
+            .unwrap_or(0);
+        self.host
+            .state
+            .put(USAGE_NS, sb, &at, Value::from(so_far + 1));
     }
 
     pub(crate) async fn serve_rest(
@@ -95,25 +121,53 @@ impl ExecuteApi {
             return message(403, "Forbidden");
         }
         let method = &req.input.method;
+        let stage = req
+            .path
+            .trim_start_matches('/')
+            .split('/')
+            .next()
+            .unwrap_or_default();
+        let deployment = doc["stages"][stage]["deploymentId"]
+            .as_str()
+            .unwrap_or_default();
+        let custom = &doc["deployments"][deployment]["config"]["gatewayResponses"];
+        let refuse = |kind: &str, out: OpOutput| gateway_response(custom, kind, out);
         let m = match apigw::resolve_rest(account, region, api_id, doc, method, &req.path) {
             Ok(m) => m,
-            Err(true) => return message(403, "Missing Authentication Token"),
+            Err(true) => {
+                return refuse(
+                    "MISSING_AUTHENTICATION_TOKEN",
+                    message(403, "Missing Authentication Token"),
+                )
+            }
             Err(false) => return message(403, "Forbidden"),
         };
         let api_key = if m.route["apiKeyRequired"] == true {
             match self.api_key(req, &m) {
                 Some(k) => Some(k),
-                None => return message(403, "Forbidden"),
+                None => return refuse("INVALID_API_KEY", message(403, "Forbidden")),
             }
         } else {
             None
         };
         let authorizer = match auth::rest_api(&m, req).await {
             Ok(a) => a,
-            Err(r) => return refusal(r),
+            Err(r) => {
+                let out = refusal(r);
+                let kind = match out.status {
+                    401 => "UNAUTHORIZED",
+                    403 => "ACCESS_DENIED",
+                    _ => "AUTHORIZER_FAILURE",
+                };
+                return refuse(kind, out);
+            }
         };
         if let Some(refused) = validate(req, &m) {
-            return message(400, &refused);
+            let kind = match refused.starts_with("Missing required") {
+                true => "BAD_REQUEST_PARAMETERS",
+                false => "BAD_REQUEST_BODY",
+            };
+            return refuse(kind, message(400, &refused));
         }
         let integration = &m.route["methodIntegration"];
         let timeout =
@@ -122,12 +176,15 @@ impl ExecuteApi {
             Some("AWS_PROXY") => {
                 let event = req.rest_event(&m, &authorizer, api_key.as_deref());
                 let Some(arn) = m.lambda(&integration["uri"]) else {
-                    return internal(502);
+                    return refuse("API_CONFIGURATION_ERROR", internal(502));
                 };
                 match tokio::time::timeout(timeout, function_payload(req, &m, &arn, &event)).await {
-                    Err(_) => message(504, "Endpoint request timed out"),
+                    Err(_) => refuse(
+                        "INTEGRATION_TIMEOUT",
+                        message(504, "Endpoint request timed out"),
+                    ),
                     Ok(Some(o)) if o.error.is_none() => lambda_result(&m, &o.payload),
-                    Ok(_) => internal(502),
+                    Ok(_) => refuse("INTEGRATION_FAILURE", internal(502)),
                 }
             }
             Some("HTTP_PROXY") => rest_proxy(req, &m, integration, timeout).await,
@@ -135,6 +192,61 @@ impl ExecuteApi {
             _ => internal(500),
         }
     }
+}
+
+/// A refusal as the API's gateway responses shape it: the one for its type, else the one for
+/// its class.
+fn gateway_response(custom: &Value, kind: &str, out: OpOutput) -> OpOutput {
+    let class = if out.status >= 500 {
+        "DEFAULT_5XX"
+    } else {
+        "DEFAULT_4XX"
+    };
+    let Some(set) = custom.get(kind).or_else(|| custom.get(class)) else {
+        return out;
+    };
+    let text = match &out.body {
+        Body::Json(v) => v.to_string(),
+        Body::Text { data, .. } => data.clone(),
+        Body::Bytes { data, .. } => String::from_utf8_lossy(data).into_owned(),
+        Body::Empty => String::new(),
+    };
+    let why = serde_json::from_str::<Value>(&text)
+        .ok()
+        .and_then(|v| v["message"].as_str().map(str::to_string))
+        .unwrap_or_default();
+    let status = custom
+        .get(kind)
+        .and_then(|r| r["statusCode"].as_str())
+        .or_else(|| set["statusCode"].as_str())
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(out.status);
+    let body = set["responseTemplates"]["application/json"]
+        .as_str()
+        .map(|t| {
+            t.replace(
+                "$context.error.messageString",
+                &Value::from(why.clone()).to_string(),
+            )
+            .replace("$context.error.message", &why)
+            .replace("$context.error.responseType", kind)
+        })
+        .unwrap_or(text);
+    let mut shaped = plain(status, "application/json", &body);
+    shaped.headers.extend(out.headers);
+    for (name, value) in set["responseParameters"].as_object().into_iter().flatten() {
+        if let (Some(header), Some(v)) =
+            (name.strip_prefix("gatewayresponse.header."), value.as_str())
+        {
+            shaped
+                .headers
+                .retain(|(k, _)| !k.eq_ignore_ascii_case(header));
+            shaped
+                .headers
+                .push((header.to_string(), v.trim_matches('\'').to_string()));
+        }
+    }
+    shaped
 }
 
 /// What the method's request validator refuses, as its deployment recorded it.

@@ -43,15 +43,15 @@ pub trait Api: Send + Sync {
     async fn create_documentation_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDocumentationPartRequest>,
+    ) -> Result<DocumentationPart, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_documentation_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDocumentationVersionRequest>,
+    ) -> Result<DocumentationVersion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_domain_name(
@@ -148,7 +148,7 @@ pub trait Api: Send + Sync {
     async fn delete_client_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteClientCertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -162,14 +162,14 @@ pub trait Api: Send + Sync {
     async fn delete_documentation_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDocumentationPartRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_documentation_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDocumentationVersionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -190,7 +190,7 @@ pub trait Api: Send + Sync {
     async fn delete_gateway_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteGatewayResponseRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -295,15 +295,15 @@ pub trait Api: Send + Sync {
     async fn generate_client_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateClientCertificateRequest>,
+    ) -> Result<ClientCertificate, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccountRequest>,
+    ) -> Result<Account, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_api_key(
@@ -351,15 +351,15 @@ pub trait Api: Send + Sync {
     async fn get_client_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetClientCertificateRequest>,
+    ) -> Result<ClientCertificate, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_client_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetClientCertificatesRequest>,
+    ) -> Result<ClientCertificates, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_deployment(
@@ -379,29 +379,29 @@ pub trait Api: Send + Sync {
     async fn get_documentation_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDocumentationPartRequest>,
+    ) -> Result<DocumentationPart, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_documentation_parts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDocumentationPartsRequest>,
+    ) -> Result<DocumentationParts, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_documentation_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDocumentationVersionRequest>,
+    ) -> Result<DocumentationVersion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_documentation_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDocumentationVersionsRequest>,
+    ) -> Result<DocumentationVersions, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_domain_name(
@@ -428,22 +428,22 @@ pub trait Api: Send + Sync {
     async fn get_export(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetExportRequest>,
+    ) -> Result<ExportResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_gateway_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetGatewayResponseRequest>,
+    ) -> Result<GatewayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_gateway_responses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetGatewayResponsesRequest>,
+    ) -> Result<GatewayResponses, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_integration(
@@ -582,8 +582,8 @@ pub trait Api: Send + Sync {
     async fn get_usage(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetUsageRequest>,
+    ) -> Result<Usage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_usage_plan(
@@ -631,29 +631,29 @@ pub trait Api: Send + Sync {
     async fn import_api_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportApiKeysRequest>,
+    ) -> Result<ApiKeyIds, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_documentation_parts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportDocumentationPartsRequest>,
+    ) -> Result<DocumentationPartIds, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_rest_api(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportRestApiRequest>,
+    ) -> Result<RestApi, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_gateway_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutGatewayResponseRequest>,
+    ) -> Result<GatewayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_integration(
@@ -687,8 +687,8 @@ pub trait Api: Send + Sync {
     async fn put_rest_api(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutRestApiRequest>,
+    ) -> Result<RestApi, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reject_domain_name_access_association(
@@ -715,8 +715,8 @@ pub trait Api: Send + Sync {
     async fn test_invoke_method(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestInvokeMethodRequest>,
+    ) -> Result<TestInvokeMethodResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
@@ -729,8 +729,8 @@ pub trait Api: Send + Sync {
     async fn update_account(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateAccountRequest>,
+    ) -> Result<Account, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_api_key(
@@ -757,8 +757,8 @@ pub trait Api: Send + Sync {
     async fn update_client_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClientCertificateRequest>,
+    ) -> Result<ClientCertificate, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_deployment(
@@ -771,15 +771,15 @@ pub trait Api: Send + Sync {
     async fn update_documentation_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDocumentationPartRequest>,
+    ) -> Result<DocumentationPart, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_documentation_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDocumentationVersionRequest>,
+    ) -> Result<DocumentationVersion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_domain_name(
@@ -792,8 +792,8 @@ pub trait Api: Send + Sync {
     async fn update_gateway_response(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateGatewayResponseRequest>,
+    ) -> Result<GatewayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_integration(
@@ -933,14 +933,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DOCUMENTATION_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDocumentationPartRequest = decode(&input.body)?;
             encode(
                 api.create_documentation_part(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_DOCUMENTATION_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDocumentationVersionRequest = decode(&input.body)?;
             encode(
                 api.create_documentation_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1032,7 +1032,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CLIENT_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteClientCertificateRequest = decode(&input.body)?;
             encode(
                 api.delete_client_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -1046,14 +1046,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DOCUMENTATION_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDocumentationPartRequest = decode(&input.body)?;
             encode(
                 api.delete_documentation_part(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_DOCUMENTATION_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDocumentationVersionRequest = decode(&input.body)?;
             encode(
                 api.delete_documentation_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1074,7 +1074,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_GATEWAY_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteGatewayResponseRequest = decode(&input.body)?;
             encode(
                 api.delete_gateway_response(ctx, Request { body, raw: input })
                     .await?,
@@ -1170,14 +1170,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GENERATE_CLIENT_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateClientCertificateRequest = decode(&input.body)?;
             encode(
                 api.generate_client_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ACCOUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccountRequest = decode(&input.body)?;
             encode(api.get_account(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_API_KEY => {
@@ -1217,14 +1217,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CLIENT_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetClientCertificateRequest = decode(&input.body)?;
             encode(
                 api.get_client_certificate(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CLIENT_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetClientCertificatesRequest = decode(&input.body)?;
             encode(
                 api.get_client_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -1245,28 +1245,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DOCUMENTATION_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDocumentationPartRequest = decode(&input.body)?;
             encode(
                 api.get_documentation_part(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DOCUMENTATION_PARTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDocumentationPartsRequest = decode(&input.body)?;
             encode(
                 api.get_documentation_parts(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DOCUMENTATION_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDocumentationVersionRequest = decode(&input.body)?;
             encode(
                 api.get_documentation_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DOCUMENTATION_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDocumentationVersionsRequest = decode(&input.body)?;
             encode(
                 api.get_documentation_versions(ctx, Request { body, raw: input })
                     .await?,
@@ -1294,18 +1294,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_EXPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetExportRequest = decode(&input.body)?;
             encode(api.get_export(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_GATEWAY_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetGatewayResponseRequest = decode(&input.body)?;
             encode(
                 api.get_gateway_response(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_GATEWAY_RESPONSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetGatewayResponsesRequest = decode(&input.body)?;
             encode(
                 api.get_gateway_responses(ctx, Request { body, raw: input })
                     .await?,
@@ -1406,7 +1406,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_USAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetUsageRequest = decode(&input.body)?;
             encode(api.get_usage(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_USAGE_PLAN => {
@@ -1446,28 +1446,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_vpc_links(ctx, Request { body, raw: input }).await?)
         }
         super::op::IMPORT_API_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportApiKeysRequest = decode(&input.body)?;
             encode(
                 api.import_api_keys(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::IMPORT_DOCUMENTATION_PARTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportDocumentationPartsRequest = decode(&input.body)?;
             encode(
                 api.import_documentation_parts(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::IMPORT_REST_API => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportRestApiRequest = decode(&input.body)?;
             encode(
                 api.import_rest_api(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_GATEWAY_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutGatewayResponseRequest = decode(&input.body)?;
             encode(
                 api.put_gateway_response(ctx, Request { body, raw: input })
                     .await?,
@@ -1499,7 +1499,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_REST_API => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRestApiRequest = decode(&input.body)?;
             encode(api.put_rest_api(ctx, Request { body, raw: input }).await?)
         }
         super::op::REJECT_DOMAIN_NAME_ACCESS_ASSOCIATION => {
@@ -1521,7 +1521,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TEST_INVOKE_METHOD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestInvokeMethodRequest = decode(&input.body)?;
             encode(
                 api.test_invoke_method(ctx, Request { body, raw: input })
                     .await?,
@@ -1535,7 +1535,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ACCOUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAccountRequest = decode(&input.body)?;
             encode(
                 api.update_account(ctx, Request { body, raw: input })
                     .await?,
@@ -1563,7 +1563,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CLIENT_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClientCertificateRequest = decode(&input.body)?;
             encode(
                 api.update_client_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -1577,14 +1577,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DOCUMENTATION_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDocumentationPartRequest = decode(&input.body)?;
             encode(
                 api.update_documentation_part(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_DOCUMENTATION_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDocumentationVersionRequest = decode(&input.body)?;
             encode(
                 api.update_documentation_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1598,7 +1598,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_GATEWAY_RESPONSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateGatewayResponseRequest = decode(&input.body)?;
             encode(
                 api.update_gateway_response(ctx, Request { body, raw: input })
                     .await?,
