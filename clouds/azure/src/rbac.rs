@@ -317,6 +317,14 @@ impl AuthzEvaluator for AzureEvaluator {
                 matched: vec!["role definitions are readable in the tenant".into()],
             };
         }
+        // Resource Graph answers anyone signed in; its rows are judged one by one.
+        if action.eq_ignore_ascii_case("Microsoft.ResourceGraph/resources/read")
+            && req.principal.kind != "anonymous"
+        {
+            return Decision::Allow {
+                matched: vec!["queries return only what the caller can read".into()],
+            };
+        }
         let mut matched = Vec::new();
         for (_, a) in &all {
             let p = &a["properties"];

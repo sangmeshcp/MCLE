@@ -111,6 +111,7 @@ nav:
       - Logs, metrics and traces: services/telemetry.md
       - Audit and resource management: services/governance.md
       - DNS and load balancers: services/networking.md
+      - Azure Resource Graph: services/resource-graph.md
       - CloudFront and edge code: services/cloudfront.md
       - Virtual machines and disks: services/virtual-machines.md
       - CloudFormation: services/cloudformation.md

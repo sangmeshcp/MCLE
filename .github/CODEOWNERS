@@ -125,6 +125,7 @@
 /services/azure/privatedns/ @mcle/azure
 /services/azure/queue/ @mcle/azure
 /services/azure/redis/ @mcle/azure
+/services/azure/resourcegraph/ @mcle/azure
 /services/azure/search/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/azure/smsdata/ @mcle/azure

@@ -1,0 +1,67 @@
+[service]
+cloud = "azure"
+name = "resourcegraph"
+display = "Resource Graph (queries over ARM resources)"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "The query language is a subset (docs/services/azure-resourcegraph.md): anything outside it is refused, never approximated",
+  "Only the Resources and ResourceContainers tables; join, union, mv-expand, let and every other table are refused",
+  "Management group scope and facets are refused",
+  "Properties a service computes only when a resource is read are absent, except the power state of virtual machines",
+  "Saved queries (Microsoft.ResourceGraph/queries) and resource history are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ResourceGraph 2024-04-01)"
+format = "openapi"
+spec = "specs/azure/api/resourcegraph.json"
+version = "2024-04-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+# Anyone signed in may ask (see the RBAC evaluator); each row is checked on its own.
+[ops.Resources]
+iam_action = "Microsoft.ResourceGraph/resources/read"
+custom = true
+level = "L2"
+
+[ops.Operations_List]
+level = "L0"
+
+# Internal: asks the pipeline whether the caller may read one row.
+[extra_ops.McleCheckReadResource]
+method = "POST"
+path = "/_mcle-resourcegraph/check-read-resource"
+iam_action = "{resourceType}/read"
+
+[ops.McleCheckReadResource]
+resource = "template:{resourceId}"
+custom = true
+level = "L1"
+
+[extra_ops.McleCheckReadGroup]
+method = "POST"
+path = "/_mcle-resourcegraph/check-read-group"
+iam_action = "Microsoft.Resources/subscriptions/resourceGroups/read"
+
+[ops.McleCheckReadGroup]
+resource = "template:{resourceId}"
+custom = true
+level = "L1"
+
+[extra_ops.McleCheckReadSubscription]
+method = "POST"
+path = "/_mcle-resourcegraph/check-read-subscription"
+iam_action = "Microsoft.Resources/subscriptions/read"
+
+[ops.McleCheckReadSubscription]
+resource = "template:{resourceId}"
+custom = true
+level = "L1"
