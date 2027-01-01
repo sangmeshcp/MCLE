@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn create_global_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateGlobalTableInput>,
+    ) -> Result<CreateGlobalTableOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_table(
@@ -113,15 +113,15 @@ pub trait Api: Send + Sync {
     async fn describe_contributor_insights(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeContributorInsightsInput>,
+    ) -> Result<DescribeContributorInsightsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEndpointsRequest>,
+    ) -> Result<DescribeEndpointsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_export(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn describe_global_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeGlobalTableInput>,
+    ) -> Result<DescribeGlobalTableOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_global_table_settings(
@@ -155,15 +155,15 @@ pub trait Api: Send + Sync {
     async fn describe_kinesis_streaming_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeKinesisStreamingDestinationInput>,
+    ) -> Result<DescribeKinesisStreamingDestinationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_limits(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLimitsInput>,
+    ) -> Result<DescribeLimitsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_table(
@@ -190,15 +190,15 @@ pub trait Api: Send + Sync {
     async fn disable_kinesis_streaming_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KinesisStreamingDestinationInput>,
+    ) -> Result<KinesisStreamingDestinationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_kinesis_streaming_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<KinesisStreamingDestinationInput>,
+    ) -> Result<KinesisStreamingDestinationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn execute_statement(
@@ -260,8 +260,8 @@ pub trait Api: Send + Sync {
     async fn list_contributor_insights(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListContributorInsightsInput>,
+    ) -> Result<ListContributorInsightsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_exports(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn list_global_tables(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListGlobalTablesInput>,
+    ) -> Result<ListGlobalTablesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_imports(
@@ -393,15 +393,15 @@ pub trait Api: Send + Sync {
     async fn update_contributor_insights(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateContributorInsightsInput>,
+    ) -> Result<UpdateContributorInsightsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_global_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateGlobalTableInput>,
+    ) -> Result<UpdateGlobalTableOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_global_table_settings(
@@ -421,8 +421,8 @@ pub trait Api: Send + Sync {
     async fn update_kinesis_streaming_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateKinesisStreamingDestinationInput>,
+    ) -> Result<UpdateKinesisStreamingDestinationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_table(
@@ -503,7 +503,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_backup(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_GLOBAL_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateGlobalTableInput = decode(&input.body)?;
             encode(
                 api.create_global_table(ctx, Request { body, raw: input })
                     .await?,
@@ -554,14 +554,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CONTRIBUTOR_INSIGHTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeContributorInsightsInput = decode(&input.body)?;
             encode(
                 api.describe_contributor_insights(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEndpointsRequest = decode(&input.body)?;
             encode(
                 api.describe_endpoints(ctx, Request { body, raw: input })
                     .await?,
@@ -575,7 +575,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_GLOBAL_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeGlobalTableInput = decode(&input.body)?;
             encode(
                 api.describe_global_table(ctx, Request { body, raw: input })
                     .await?,
@@ -596,14 +596,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_KINESIS_STREAMING_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeKinesisStreamingDestinationInput = decode(&input.body)?;
             encode(
                 api.describe_kinesis_streaming_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_LIMITS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLimitsInput = decode(&input.body)?;
             encode(
                 api.describe_limits(ctx, Request { body, raw: input })
                     .await?,
@@ -631,14 +631,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_KINESIS_STREAMING_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KinesisStreamingDestinationInput = decode(&input.body)?;
             encode(
                 api.disable_kinesis_streaming_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENABLE_KINESIS_STREAMING_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: KinesisStreamingDestinationInput = decode(&input.body)?;
             encode(
                 api.enable_kinesis_streaming_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -692,7 +692,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CONTRIBUTOR_INSIGHTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListContributorInsightsInput = decode(&input.body)?;
             encode(
                 api.list_contributor_insights(ctx, Request { body, raw: input })
                     .await?,
@@ -703,7 +703,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_exports(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_GLOBAL_TABLES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListGlobalTablesInput = decode(&input.body)?;
             encode(
                 api.list_global_tables(ctx, Request { body, raw: input })
                     .await?,
@@ -804,14 +804,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONTRIBUTOR_INSIGHTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateContributorInsightsInput = decode(&input.body)?;
             encode(
                 api.update_contributor_insights(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_GLOBAL_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateGlobalTableInput = decode(&input.body)?;
             encode(
                 api.update_global_table(ctx, Request { body, raw: input })
                     .await?,
@@ -829,7 +829,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_KINESIS_STREAMING_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateKinesisStreamingDestinationInput = decode(&input.body)?;
             encode(
                 api.update_kinesis_streaming_destination(ctx, Request { body, raw: input })
                     .await?,

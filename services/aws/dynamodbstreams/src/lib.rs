@@ -268,7 +268,11 @@ impl Streams {
                 let after: u64 = after.parse().map_err(|_| bad())?;
                 let s = self.stream(ctx, arn)?;
                 let limit = b["Limit"].as_u64().unwrap_or(1000).clamp(1, 1000) as usize;
-                let changes = self.items.changes(sb, &s.table.id, after, limit);
+                // Changes captured only for a Kinesis destination are not the stream's.
+                let after = after.max(s.table.body["_StreamStart"].as_u64().unwrap_or(0));
+                let end = s.table.body["_StreamEnd"].as_u64().unwrap_or(u64::MAX);
+                let mut changes = self.items.changes(sb, &s.table.id, after, limit);
+                changes.retain(|c| c.seq <= end);
                 let next = changes.last().map_or(after, |c| c.seq);
                 let records: Vec<Value> = changes.iter().map(|c| self.record(ctx, &s, c)).collect();
                 let mut out = json!({"Records": records});

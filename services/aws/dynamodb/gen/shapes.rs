@@ -325,6 +325,25 @@ pub struct ContinuousBackupsDescription {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ContributorInsightsSummary {
+    #[serde(
+        rename = "ContributorInsightsMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_mode: Option<String>,
+    #[serde(
+        rename = "ContributorInsightsStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_status: Option<String>,
+    #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
+    pub index_name: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateBackupInput {
     #[serde(rename = "BackupName", skip_serializing_if = "Option::is_none")]
     pub backup_name: Option<String>,
@@ -361,7 +380,33 @@ pub struct CreateGlobalSecondaryIndexAction {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateGlobalTableInput {
+    #[serde(rename = "GlobalTableName", skip_serializing_if = "Option::is_none")]
+    pub global_table_name: Option<String>,
+    #[serde(rename = "ReplicationGroup", skip_serializing_if = "Option::is_none")]
+    pub replication_group: Option<Vec<Replica>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateGlobalTableOutput {
+    #[serde(
+        rename = "GlobalTableDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub global_table_description: Option<Box<GlobalTableDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateGlobalTableWitnessGroupMemberAction {
+    #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
+    pub region_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateReplicaAction {
     #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
 }
@@ -602,6 +647,13 @@ pub struct DeleteItemOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteReplicaAction {
+    #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
+    pub region_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteReplicationGroupMemberAction {
     #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
@@ -684,6 +736,119 @@ pub struct DescribeContinuousBackupsOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeContributorInsightsInput {
+    #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
+    pub index_name: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeContributorInsightsOutput {
+    #[serde(
+        rename = "ContributorInsightsMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_mode: Option<String>,
+    #[serde(
+        rename = "ContributorInsightsRuleList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_rule_list: Option<Vec<String>>,
+    #[serde(
+        rename = "ContributorInsightsStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_status: Option<String>,
+    #[serde(rename = "FailureException", skip_serializing_if = "Option::is_none")]
+    pub failure_exception: Option<Box<FailureException>>,
+    #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
+    pub index_name: Option<String>,
+    #[serde(rename = "LastUpdateDateTime", skip_serializing_if = "Option::is_none")]
+    pub last_update_date_time: Option<serde_json::Value>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeEndpointsRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeEndpointsResponse {
+    #[serde(rename = "Endpoints", skip_serializing_if = "Option::is_none")]
+    pub endpoints: Option<Vec<Endpoint>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeGlobalTableInput {
+    #[serde(rename = "GlobalTableName", skip_serializing_if = "Option::is_none")]
+    pub global_table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeGlobalTableOutput {
+    #[serde(
+        rename = "GlobalTableDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub global_table_description: Option<Box<GlobalTableDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeKinesisStreamingDestinationInput {
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeKinesisStreamingDestinationOutput {
+    #[serde(
+        rename = "KinesisDataStreamDestinations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kinesis_data_stream_destinations: Option<Vec<KinesisDataStreamDestination>>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeLimitsInput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeLimitsOutput {
+    #[serde(
+        rename = "AccountMaxReadCapacityUnits",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_max_read_capacity_units: Option<i64>,
+    #[serde(
+        rename = "AccountMaxWriteCapacityUnits",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_max_write_capacity_units: Option<i64>,
+    #[serde(
+        rename = "TableMaxReadCapacityUnits",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub table_max_read_capacity_units: Option<i64>,
+    #[serde(
+        rename = "TableMaxWriteCapacityUnits",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub table_max_write_capacity_units: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeTableInput {
     #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
     pub table_name: Option<String>,
@@ -720,6 +885,28 @@ pub struct DisassociateReplicationGroupMemberAction {
     pub disassociation_mode: Option<String>,
     #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnableKinesisStreamingConfiguration {
+    #[serde(
+        rename = "ApproximateCreationDateTimePrecision",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_creation_date_time_precision: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Endpoint {
+    #[serde(rename = "Address", skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    #[serde(
+        rename = "CachePeriodInMinutes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cache_period_in_minutes: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -794,6 +981,18 @@ pub struct ExpectedAttributeValue {
     pub exists: Option<bool>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FailureException {
+    #[serde(
+        rename = "ExceptionDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exception_description: Option<String>,
+    #[serde(rename = "ExceptionName", skip_serializing_if = "Option::is_none")]
+    pub exception_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -963,6 +1162,30 @@ pub struct GlobalSecondaryIndexWarmThroughputDescription {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GlobalTable {
+    #[serde(rename = "GlobalTableName", skip_serializing_if = "Option::is_none")]
+    pub global_table_name: Option<String>,
+    #[serde(rename = "ReplicationGroup", skip_serializing_if = "Option::is_none")]
+    pub replication_group: Option<Vec<Replica>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GlobalTableDescription {
+    #[serde(rename = "CreationDateTime", skip_serializing_if = "Option::is_none")]
+    pub creation_date_time: Option<serde_json::Value>,
+    #[serde(rename = "GlobalTableArn", skip_serializing_if = "Option::is_none")]
+    pub global_table_arn: Option<String>,
+    #[serde(rename = "GlobalTableName", skip_serializing_if = "Option::is_none")]
+    pub global_table_name: Option<String>,
+    #[serde(rename = "GlobalTableStatus", skip_serializing_if = "Option::is_none")]
+    pub global_table_status: Option<String>,
+    #[serde(rename = "ReplicationGroup", skip_serializing_if = "Option::is_none")]
+    pub replication_group: Option<Vec<ReplicaDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GlobalTableWitnessDescription {
     #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
     pub region_name: Option<String>,
@@ -1030,6 +1253,55 @@ pub struct KeysAndAttributes {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KinesisDataStreamDestination {
+    #[serde(
+        rename = "ApproximateCreationDateTimePrecision",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_creation_date_time_precision: Option<String>,
+    #[serde(rename = "DestinationStatus", skip_serializing_if = "Option::is_none")]
+    pub destination_status: Option<String>,
+    #[serde(
+        rename = "DestinationStatusDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_status_description: Option<String>,
+    #[serde(rename = "StreamArn", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KinesisStreamingDestinationInput {
+    #[serde(
+        rename = "EnableKinesisStreamingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_kinesis_streaming_configuration: Option<Box<EnableKinesisStreamingConfiguration>>,
+    #[serde(rename = "StreamArn", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KinesisStreamingDestinationOutput {
+    #[serde(rename = "DestinationStatus", skip_serializing_if = "Option::is_none")]
+    pub destination_status: Option<String>,
+    #[serde(
+        rename = "EnableKinesisStreamingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_kinesis_streaming_configuration: Option<Box<EnableKinesisStreamingConfiguration>>,
+    #[serde(rename = "StreamArn", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListBackupsInput {
     #[serde(rename = "BackupType", skip_serializing_if = "Option::is_none")]
     pub backup_type: Option<String>,
@@ -1064,6 +1336,55 @@ pub struct ListBackupsOutput {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_evaluated_backup_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContributorInsightsInput {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListContributorInsightsOutput {
+    #[serde(
+        rename = "ContributorInsightsSummaries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_summaries: Option<Vec<ContributorInsightsSummary>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListGlobalTablesInput {
+    #[serde(
+        rename = "ExclusiveStartGlobalTableName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub exclusive_start_global_table_name: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
+    pub region_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListGlobalTablesOutput {
+    #[serde(rename = "GlobalTables", skip_serializing_if = "Option::is_none")]
+    pub global_tables: Option<Vec<GlobalTable>>,
+    #[serde(
+        rename = "LastEvaluatedGlobalTableName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_evaluated_global_table_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1470,6 +1791,13 @@ pub struct QueryOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Replica {
+    #[serde(rename = "RegionName", skip_serializing_if = "Option::is_none")]
+    pub region_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ReplicaDescription {
     #[serde(
         rename = "GlobalSecondaryIndexes",
@@ -1557,6 +1885,15 @@ pub struct ReplicaGlobalSecondaryIndexDescription {
     pub provisioned_throughput_override: Option<Box<ProvisionedThroughputOverride>>,
     #[serde(rename = "WarmThroughput", skip_serializing_if = "Option::is_none")]
     pub warm_throughput: Option<Box<GlobalSecondaryIndexWarmThroughputDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplicaUpdate {
+    #[serde(rename = "Create", skip_serializing_if = "Option::is_none")]
+    pub create: Option<Box<CreateReplicaAction>>,
+    #[serde(rename = "Delete", skip_serializing_if = "Option::is_none")]
+    pub delete: Option<Box<DeleteReplicaAction>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2159,6 +2496,44 @@ pub struct UpdateContinuousBackupsOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateContributorInsightsInput {
+    #[serde(
+        rename = "ContributorInsightsAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_action: Option<String>,
+    #[serde(
+        rename = "ContributorInsightsMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_mode: Option<String>,
+    #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
+    pub index_name: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContributorInsightsOutput {
+    #[serde(
+        rename = "ContributorInsightsMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_mode: Option<String>,
+    #[serde(
+        rename = "ContributorInsightsStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributor_insights_status: Option<String>,
+    #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
+    pub index_name: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateGlobalSecondaryIndexAction {
     #[serde(rename = "IndexName", skip_serializing_if = "Option::is_none")]
     pub index_name: Option<String>,
@@ -2171,6 +2546,25 @@ pub struct UpdateGlobalSecondaryIndexAction {
     pub provisioned_throughput: Option<Box<ProvisionedThroughput>>,
     #[serde(rename = "WarmThroughput", skip_serializing_if = "Option::is_none")]
     pub warm_throughput: Option<Box<WarmThroughput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateGlobalTableInput {
+    #[serde(rename = "GlobalTableName", skip_serializing_if = "Option::is_none")]
+    pub global_table_name: Option<String>,
+    #[serde(rename = "ReplicaUpdates", skip_serializing_if = "Option::is_none")]
+    pub replica_updates: Option<Vec<ReplicaUpdate>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateGlobalTableOutput {
+    #[serde(
+        rename = "GlobalTableDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub global_table_description: Option<Box<GlobalTableDescription>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2237,6 +2631,46 @@ pub struct UpdateItemOutput {
         skip_serializing_if = "Option::is_none"
     )]
     pub item_collection_metrics: Option<Box<ItemCollectionMetrics>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateKinesisStreamingConfiguration {
+    #[serde(
+        rename = "ApproximateCreationDateTimePrecision",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_creation_date_time_precision: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateKinesisStreamingDestinationInput {
+    #[serde(rename = "StreamArn", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+    #[serde(
+        rename = "UpdateKinesisStreamingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub update_kinesis_streaming_configuration: Option<Box<UpdateKinesisStreamingConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateKinesisStreamingDestinationOutput {
+    #[serde(rename = "DestinationStatus", skip_serializing_if = "Option::is_none")]
+    pub destination_status: Option<String>,
+    #[serde(rename = "StreamArn", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+    #[serde(
+        rename = "UpdateKinesisStreamingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub update_kinesis_streaming_configuration: Option<Box<UpdateKinesisStreamingConfiguration>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

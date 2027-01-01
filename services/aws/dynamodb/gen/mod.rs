@@ -99,19 +99,39 @@ const PERMISSIONS_2: &[Permission] = &[Permission {
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_3: &[Permission] = &[Permission {
+const PERMISSIONS_3: &[Permission] = &[
+    Permission {
+        action: IamAction("dynamodb:EnableKinesisStreamingDestination"),
+        resource: "table/{TableName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("kinesis:PutRecord"),
+        resource: "{StreamArn}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("kinesis:DescribeStream"),
+        resource: "{StreamArn}",
+        check: Check::Always,
+        context: &[],
+    },
+];
+const PERMISSIONS_4: &[Permission] = &[Permission {
     action: IamAction("dynamodb:PartiQLSelect"),
     resource: "{Statement}",
     check: Check::Always,
     context: &[],
 }];
-const PERMISSIONS_4: &[Permission] = &[Permission {
+const PERMISSIONS_5: &[Permission] = &[Permission {
     action: IamAction("dynamodb:PartiQLSelect"),
     resource: "{TransactStatements[].Statement}",
     check: Check::Always,
     context: &[],
 }];
-const PERMISSIONS_5: &[Permission] = &[
+const PERMISSIONS_6: &[Permission] = &[
     Permission {
         action: IamAction("dynamodb:RestoreTableToPointInTime"),
         resource: "{SourceTableName}",
@@ -125,13 +145,13 @@ const PERMISSIONS_5: &[Permission] = &[
         context: &[],
     },
 ];
-const PERMISSIONS_6: &[Permission] = &[Permission {
+const PERMISSIONS_7: &[Permission] = &[Permission {
     action: IamAction("dynamodb:GetItem"),
     resource: "{TransactItems[].Get.TableName}",
     check: Check::IfSent,
     context: &[],
 }];
-const PERMISSIONS_7: &[Permission] = &[
+const PERMISSIONS_8: &[Permission] = &[
     Permission {
         action: IamAction("dynamodb:PutItem"),
         resource: "{TransactItems[]{}.TableName}",
@@ -221,8 +241,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "CreateGlobalTable",
         iam_action: IamAction("dynamodb:CreateGlobalTable"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-table/{GlobalTableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -338,8 +358,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeContributorInsights",
         iam_action: IamAction("dynamodb:DescribeContributorInsights"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -351,7 +371,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "DescribeEndpoints",
         iam_action: IamAction("dynamodb:DescribeEndpoints"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -374,8 +394,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeGlobalTable",
         iam_action: IamAction("dynamodb:DescribeGlobalTable"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-table/{GlobalTableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -410,8 +430,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeKinesisStreamingDestination",
         iam_action: IamAction("dynamodb:DescribeKinesisStreamingDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -423,7 +443,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "DescribeLimits",
         iam_action: IamAction("dynamodb:DescribeLimits"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -473,8 +493,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DisableKinesisStreamingDestination",
         iam_action: IamAction("dynamodb:DisableKinesisStreamingDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -485,14 +505,14 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "EnableKinesisStreamingDestination",
         iam_action: IamAction("dynamodb:EnableKinesisStreamingDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "ExecuteStatement",
@@ -504,7 +524,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
-        permissions: PERMISSIONS_3,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "ExecuteTransaction",
@@ -516,7 +536,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Data,
         crud: None,
-        permissions: PERMISSIONS_4,
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "ExportTableToPointInTime",
@@ -594,7 +614,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "ListContributorInsights",
         iam_action: IamAction("dynamodb:ListContributorInsights"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -618,7 +638,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "ListGlobalTables",
         iam_action: IamAction("dynamodb:ListGlobalTables"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -726,7 +746,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_5,
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "Scan",
@@ -789,7 +809,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_6,
+        permissions: PERMISSIONS_7,
     },
     OpMeta {
         name: "TransactWriteItems",
@@ -801,7 +821,7 @@ pub static OPS: [OpMeta; 62] = [
         idempotency: Idempotency::Token("ClientRequestToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_7,
+        permissions: PERMISSIONS_8,
     },
     OpMeta {
         name: "UntagResource",
@@ -833,8 +853,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateContributorInsights",
         iam_action: IamAction("dynamodb:UpdateContributorInsights"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -845,8 +865,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateGlobalTable",
         iam_action: IamAction("dynamodb:UpdateGlobalTable"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-table/{GlobalTableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -881,8 +901,8 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateKinesisStreamingDestination",
         iam_action: IamAction("dynamodb:UpdateKinesisStreamingDestination"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("table/{TableName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1183,5 +1203,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("id_field.UntagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("list_remove.UntagResource", "Tags:Key:TagKeys"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
+    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("id_field.UntagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("list_remove.UntagResource", "Tags:Key:TagKeys"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy,_StreamStart,_StreamEnd"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("returns.UntagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
 ];

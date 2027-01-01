@@ -134,6 +134,10 @@ fn one(service: &str, account: &str, region: &str, named: &str) -> String {
             Some(id) => format!("arn:aws:bedrock:{region}::foundation-model/{id}"),
             None => regional(name.to_string()),
         },
+        // A 2017 global table belongs to no region.
+        "dynamodb" if name.starts_with("global-table/") => {
+            format!("arn:aws:dynamodb::{account}:{name}")
+        }
         "dynamodb" => regional(format!("table/{name}")),
         "kinesis" => regional(format!("stream/{name}")),
         "ecr" => regional(format!("repository/{name}")),
