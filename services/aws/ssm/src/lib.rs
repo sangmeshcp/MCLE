@@ -3,7 +3,11 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod documents;
+mod maintenance;
 mod params;
+mod patch;
+mod store;
 
 use mcle_engine_config::ConfigEngine;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -70,7 +74,18 @@ impl ServiceFacade for Ssm {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        if let Some(out) = self.parameter_op(ctx, meta.name, &input)? {
+        let name = meta.name;
+        let out = match self.parameter_op(ctx, name, &input)? {
+            Some(out) => Some(out),
+            None => match self.document_op(ctx, name, &input)? {
+                Some(out) => Some(out),
+                None => match self.maintenance_op(ctx, name, &input)? {
+                    Some(out) => Some(out),
+                    None => self.patch_op(ctx, name, &input)?,
+                },
+            },
+        };
+        if let Some(out) = out {
             return Ok(OpOutput::json(out));
         }
         self.generic.serve_now(ctx, meta, input)
