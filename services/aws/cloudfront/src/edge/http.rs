@@ -89,6 +89,8 @@ impl Resp {
 pub(crate) struct Failure {
     pub status: u16,
     pub message: String,
+    /// A Lambda@Edge function failed, which origin failover does not answer.
+    pub edge: bool,
 }
 
 impl Failure {
@@ -96,6 +98,14 @@ impl Failure {
         Failure {
             status,
             message: message.into(),
+            edge: false,
+        }
+    }
+
+    pub fn edge(status: u16, message: impl Into<String>) -> Self {
+        Failure {
+            edge: true,
+            ..Failure::new(status, message)
         }
     }
 

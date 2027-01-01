@@ -269,19 +269,15 @@ impl Exchange<'_> {
                 .to_string();
             req.headers.set("host", host);
         }
-        if let Some(resp) = lambda::on_request(
-            self,
-            behaviour,
-            "origin-request",
-            &mut req,
-            Some(&mut origin),
-        )
-        .await?
+        if let Some(resp) = self
+            .on_request(behaviour, "origin-request", &mut req, Some(&mut origin))
+            .await?
         {
             return Ok((resp, true));
         }
         let mut resp = self.fetch(&origin, &req).await?;
-        lambda::on_response(self, behaviour, "origin-response", &req, &mut resp).await?;
+        self.on_response(behaviour, "origin-response", &req, &mut resp)
+            .await?;
         Ok((resp, false))
     }
 
@@ -345,7 +341,10 @@ impl Exchange<'_> {
                 Ok((r, false)) => r.status,
                 Err(f) => f.status,
             };
-            if !retried || !route.failover.contains(&u64::from(status)) && outcome.is_ok() {
+            // A function that failed is not the origin failing.
+            let edge = matches!(&outcome, Err(f) if f.edge);
+            let listed = outcome.is_err() || route.failover.contains(&u64::from(status));
+            if !retried || edge || !listed {
                 break;
             }
             outcome = self.attempt(behaviour, origin, &origin_req).await;
@@ -615,8 +614,9 @@ impl Exchange<'_> {
                 }
             }
         }
-        if let Some(resp) =
-            lambda::on_request(self, &behaviour, "viewer-request", &mut req, None).await?
+        if let Some(resp) = self
+            .on_request(&behaviour, "viewer-request", &mut req, None)
+            .await?
         {
             return Ok(Answer::new(resp, How::LambdaGenerated));
         }
@@ -650,7 +650,7 @@ impl Exchange<'_> {
             {
                 events::apply_response(&mut answer.resp, &event["response"], &r);
             }
-            lambda::on_response(self, &behaviour, "viewer-response", &req, &mut answer.resp)
+            self.on_response(&behaviour, "viewer-response", &req, &mut answer.resp)
                 .await?;
         }
         let etag = answer.resp.headers.get("etag");

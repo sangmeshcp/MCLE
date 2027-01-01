@@ -1,6 +1,6 @@
 //! What CloudFront checks before it accepts a distribution.
 
-use crate::edge::config::{list, number, origin_ids, text};
+use crate::edge::config::{list, number, origin_ids, text, truthy};
 use crate::{err, CloudFront};
 use mcle_cloud_aws::cloudfront as adapter;
 use mcle_sdk::{CloudError, RequestContext};
@@ -80,6 +80,7 @@ impl CloudFront {
                 }
             }
             self.check_associations(ctx, &behaviour)?;
+            self.check_edge_functions(ctx, &behaviour)?;
         }
         self.check_aliases(ctx, config, current)
     }
@@ -146,6 +147,152 @@ impl CloudFront {
         if !functions.is_empty() && lambdas.iter().any(|l| viewer(text(l, "EventType"))) {
             return Err(bad_function(
                 "A behaviour can't use CloudFront Functions and Lambda@Edge for viewer events at the same time.",
+            ));
+        }
+        Ok(())
+    }
+}
+
+const EVENTS: [&str; 4] = [
+    "viewer-request",
+    "viewer-response",
+    "origin-request",
+    "origin-response",
+];
+
+fn bad_edge(message: impl Into<String>) -> CloudError {
+    err(400, "InvalidLambdaFunctionAssociation", message)
+}
+
+impl CloudFront {
+    fn check_edge_functions(
+        &self,
+        ctx: &RequestContext,
+        behaviour: &Value,
+    ) -> Result<(), CloudError> {
+        let mut seen = Vec::new();
+        for a in list(
+            behaviour,
+            "LambdaFunctionAssociations",
+            "LambdaFunctionAssociation",
+        ) {
+            let event = text(&a, "EventType");
+            if !EVENTS.contains(&event) || seen.iter().any(|s| s == event) {
+                return Err(bad_edge(format!("Invalid or repeated event type {event}.")));
+            }
+            seen.push(event.to_string());
+            if truthy(&a["IncludeBody"]) && !event.ends_with("-request") {
+                return Err(bad_edge("IncludeBody is only for request events."));
+            }
+            self.check_edge_function(ctx, text(&a, "LambdaFunctionARN"), event)?;
+        }
+        Ok(())
+    }
+
+    fn check_edge_function(
+        &self,
+        ctx: &RequestContext,
+        arn: &str,
+        event: &str,
+    ) -> Result<(), CloudError> {
+        let parts: Vec<&str> = arn.split(':').collect();
+        let ["arn", _, "lambda", region, account, "function", name, version] = parts.as_slice()
+        else {
+            return Err(bad_edge(format!(
+                "The function ARN must reference a specific function version: {arn}"
+            )));
+        };
+        if version.is_empty() || !version.bytes().all(|b| b.is_ascii_digit()) {
+            return Err(bad_edge(format!(
+                "The function ARN must reference a numbered version, not {version}."
+            )));
+        }
+        if *region != "us-east-1" {
+            return Err(bad_edge("The function must be in us-east-1."));
+        }
+        if *account != crate::account(ctx) {
+            return Err(bad_edge(
+                "The function must be in the distribution's account.",
+            ));
+        }
+        let snapshot = self
+            .engine
+            .get(
+                &ctx.sandbox,
+                "function",
+                &format!("{account}/{region}/{name}"),
+            )
+            .and_then(|r| {
+                r.body["_versions"]
+                    .as_array()?
+                    .iter()
+                    .find(|v| v["Version"] == *version)
+                    .cloned()
+            })
+            .ok_or_else(|| bad_edge(format!("The function version {arn} does not exist.")))?;
+        let viewer = event.starts_with("viewer-");
+        let limit = |what: &str| {
+            Err(bad_edge(format!(
+                "A function for {event} cannot have {what}."
+            )))
+        };
+        let set = |v: &Value| v.as_object().is_some_and(|o| !o.is_empty());
+        if set(&snapshot["Environment"]["Variables"]) {
+            return limit("environment variables");
+        }
+        if number(&snapshot["Timeout"]).unwrap_or(3) > if viewer { 5 } else { 30 } {
+            return limit("a timeout over the limit (5 seconds viewer, 30 origin)");
+        }
+        if viewer && number(&snapshot["MemorySize"]).unwrap_or(128) > 128 {
+            return limit("more than 128 MB of memory");
+        }
+        if number(&snapshot["CodeSize"]).unwrap_or(0) > if viewer { 1 << 20 } else { 50 << 20 } {
+            return limit("a package over the size limit (1 MB viewer, 50 MB origin)");
+        }
+        let runtime = text(&snapshot, "Runtime");
+        if snapshot["PackageType"] == "Image"
+            || !(runtime.starts_with("nodejs") || runtime.starts_with("python"))
+        {
+            return limit("a runtime other than Node.js or Python");
+        }
+        if snapshot["Architectures"]
+            .as_array()
+            .is_some_and(|a| a.iter().any(|x| x == "arm64"))
+        {
+            return limit("the arm64 architecture");
+        }
+        if snapshot["Layers"].as_array().is_some_and(|l| !l.is_empty()) {
+            return limit("layers");
+        }
+        if !text(&snapshot["VpcConfig"], "VpcId").is_empty() {
+            return limit("a VPC configuration");
+        }
+        if number(&snapshot["EphemeralStorage"]["Size"]).unwrap_or(512) > 512 {
+            return limit("more than 512 MB of ephemeral storage");
+        }
+        self.check_edge_role(ctx, account, text(&snapshot, "Role"))
+    }
+
+    /// A role that IAM knows must trust Lambda@Edge.
+    fn check_edge_role(
+        &self,
+        ctx: &RequestContext,
+        account: &str,
+        role: &str,
+    ) -> Result<(), CloudError> {
+        let name = role.rsplit('/').next().unwrap_or_default();
+        let Some(record) = self
+            .engine
+            .get(&ctx.sandbox, "role", &format!("{account}/{name}"))
+        else {
+            return Ok(());
+        };
+        let trust = record.body["AssumeRolePolicyDocument"]
+            .as_str()
+            .unwrap_or_default();
+        if !trust.contains("edgelambda.amazonaws.com") {
+            return Err(bad_edge(
+                "The function execution role must be assumable with edgelambda.amazonaws.com as well as lambda.amazonaws.com principals.",
             ));
         }
         Ok(())
