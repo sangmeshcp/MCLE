@@ -12,7 +12,7 @@ fn none(kind: &str) -> Value {
 fn whitelist(kind: &str, behavior: &str, names: &[&str]) -> Value {
     json!({
         format!("{kind}Behavior"): behavior,
-        format!("{kind}s"): { "Quantity": names.len(), "Items": { kind: names } },
+        format!("{kind}s"): { "Quantity": names.len(), "Items": { "Name": names } },
     })
 }
 
@@ -37,6 +37,50 @@ fn cache(id: &str, name: &str, comment: &str, ttl: (u64, u64, u64), compress: bo
         },
     })
 }
+
+/// Caching that follows the origin's `Cache-Control`.
+fn origin_controlled(id: &str, name: &str, comment: &str, query: Value) -> Value {
+    let mut p = cache(id, name, comment, (0, 0, 31536000), true);
+    let key = &mut p["Config"]["ParametersInCacheKeyAndForwardedToOrigin"];
+    key["HeadersConfig"] = whitelist(
+        "Header",
+        "whitelist",
+        &[
+            "host",
+            "origin",
+            "x-http-method-override",
+            "x-http-method",
+            "x-method-override",
+        ],
+    );
+    key["CookiesConfig"] = json!({ "CookieBehavior": "all" });
+    key["QueryStringsConfig"] = query;
+    p
+}
+
+const CLOUDFRONT_HEADERS: [&str; 21] = [
+    "CloudFront-Forwarded-Proto",
+    "CloudFront-Is-Android-Viewer",
+    "CloudFront-Is-Desktop-Viewer",
+    "CloudFront-Is-IOS-Viewer",
+    "CloudFront-Is-Mobile-Viewer",
+    "CloudFront-Is-SmartTV-Viewer",
+    "CloudFront-Is-Tablet-Viewer",
+    "CloudFront-Viewer-ASN",
+    "CloudFront-Viewer-Address",
+    "CloudFront-Viewer-City",
+    "CloudFront-Viewer-Country",
+    "CloudFront-Viewer-Country-Name",
+    "CloudFront-Viewer-Country-Region",
+    "CloudFront-Viewer-Country-Region-Name",
+    "CloudFront-Viewer-Http-Version",
+    "CloudFront-Viewer-Latitude",
+    "CloudFront-Viewer-Longitude",
+    "CloudFront-Viewer-Metro-Code",
+    "CloudFront-Viewer-Postal-Code",
+    "CloudFront-Viewer-TLS",
+    "CloudFront-Viewer-Time-Zone",
+];
 
 fn origin_request(id: &str, name: &str, comment: &str, headers: Value, all: bool) -> Value {
     let (cookies, query) = if all {
@@ -103,6 +147,11 @@ fn security_headers() -> Value {
     })
 }
 
+fn with_security(mut config: Value) -> Value {
+    config["SecurityHeadersConfig"] = security_headers()["SecurityHeadersConfig"].take();
+    config
+}
+
 pub fn all(ty: &str) -> Vec<Value> {
     match ty {
         "cache-policy" => vec![
@@ -126,6 +175,18 @@ pub fn all(ty: &str) -> Vec<Value> {
                 "Default policy when compression is disabled",
                 (1, 86400, 31536000),
                 false,
+            ),
+            origin_controlled(
+                "83da9c7e-98b4-4e11-a168-04f0df8e2c65",
+                "Managed-UseOriginCacheControlHeaders",
+                "Policy for origins that return Cache-Control headers. Query strings are not included in the cache key.",
+                none("QueryString"),
+            ),
+            origin_controlled(
+                "4cc15a8a-d715-48a4-82b8-cc0b614638fe",
+                "Managed-UseOriginCacheControlHeaders-QueryStrings",
+                "Policy for origins that return Cache-Control headers and serve different content based on query strings.",
+                json!({ "QueryStringBehavior": "all" }),
             ),
         ],
         "origin-request-policy" => {
@@ -155,6 +216,34 @@ pub fn all(ty: &str) -> Vec<Value> {
                 whitelist("Header", "allExcept", &["host"]),
                 true,
             ),
+            origin_request(
+                "33f36d7e-f396-46d9-90e0-52428a34d9dc",
+                "Managed-AllViewerAndCloudFrontHeaders-2022-06",
+                "Policy to forward all parameters in viewer requests and all CloudFront headers that were released through June 2022",
+                whitelist("Header", "allViewerAndWhitelistCloudFront", &CLOUDFRONT_HEADERS),
+                true,
+            ),
+            origin_request(
+                "59781a5b-3903-41f3-afcb-af62929ccde1",
+                "Managed-CORS-CustomOrigin",
+                "Policy that includes the header that enables cross-origin resource sharing (CORS) requests when the origin is a custom origin",
+                whitelist("Header", "whitelist", &["origin"]),
+                false,
+            ),
+            origin_request(
+                "bf0718e1-ba1e-49d1-88b1-f726733018ae",
+                "Managed-HostHeaderOnly",
+                "Policy to forward only the Host header to the origin",
+                whitelist("Header", "whitelist", &["host"]),
+                false,
+            ),
+            origin_request(
+                "acba4595-bd28-49b8-b9fe-13317c0390fa",
+                "Managed-UserAgentRefererHeaders",
+                "Policy to forward user-agent and referer headers to origin",
+                whitelist("Header", "whitelist", &["user-agent", "referer"]),
+                false,
+            ),
         ]
         }
         "response-headers-policy" => vec![
@@ -175,6 +264,18 @@ pub fn all(ty: &str) -> Vec<Value> {
                 "Managed-CORS-With-Preflight",
                 "Allows all origins for CORS requests, including preflight requests",
                 cors(true),
+            ),
+            response_headers(
+                "e61eb60c-9c35-4d20-a928-2b84e02af89c",
+                "Managed-CORS-and-SecurityHeadersPolicy",
+                "Allows all origins for simple CORS requests and adds security headers",
+                with_security(cors(false)),
+            ),
+            response_headers(
+                "eaab4381-ed33-4a86-88ca-d9558dc6cd63",
+                "Managed-CORS-with-preflight-and-SecurityHeadersPolicy",
+                "Allows all origins for CORS requests, including preflight requests, and adds security headers",
+                with_security(cors(true)),
             ),
         ],
         _ => vec![],

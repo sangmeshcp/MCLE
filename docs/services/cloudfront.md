@@ -72,8 +72,22 @@ location.
 
 `CreateKeyValueStore` (with an optional S3 import) and the data plane (`DescribeKeyValueStore`,
 `GetKey`, `ListKeys`, `PutKey`, `DeleteKey`, `UpdateKeys`) are served. Changes are visible at
-once. SigV4A signatures are accepted without being verified. boto3 makes them only with
-`pip install "botocore[crt]"`; without it, use `Config(signature_version=botocore.UNSIGNED)`.
+once. SigV4A signatures are accepted without being verified. boto3 needs two settings
+here: it signs with SigV4A only when `botocore[crt]` is installed, and it puts the account ID in front
+of the endpoint's host.
+
+```python
+from botocore import UNSIGNED
+from botocore.config import Config
+
+kv = boto3.client("cloudfront-keyvaluestore", endpoint_url="http://127.0.0.1:4700",
+                  region_name="us-east-1", config=Config(signature_version=UNSIGNED))
+
+def drop_account(request, **_):
+    request.url = request.url.replace("//000000000000.", "//", 1)
+
+kv.meta.events.register("before-send", drop_account)
+```
 
 ## Example
 

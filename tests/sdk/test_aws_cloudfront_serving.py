@@ -400,3 +400,41 @@ def test_function_associations_are_checked(cf, origins):
     with pytest.raises(ClientError) as e:
         cf.delete_function(Name=name, IfMatch=cf.describe_function(Name=name)["ETag"])
     assert e.value.response["Error"]["Code"] == "FunctionInUse", dist
+
+
+# verifies(L2): aws/cloudfront: CreateDistribution, ListCachePolicies, ListOriginRequestPolicies, ListResponseHeadersPolicies
+def test_managed_policies(cf, sandbox, origins):
+    forward = {
+        "33f36d7e-f396-46d9-90e0-52428a34d9dc": {"cloudfront-viewer-country", "x-custom", "user-agent", "host"},
+        "59781a5b-3903-41f3-afcb-af62929ccde1": {"origin"},
+        "acba4595-bd28-49b8-b9fe-13317c0390fa": {"user-agent", "referer"},
+        "bf0718e1-ba1e-49d1-88b1-f726733018ae": {"host"},
+    }
+    sent = {"CloudFront-Viewer-Country": "DE", "X-Custom": "1", "User-Agent": "ua", "Referer": "http://r",
+            "Origin": "http://o"}
+    for policy, expected in forward.items():
+        d = distribution(cf, [custom("o", origins["ok"])], behaviour(
+            "o", CachePolicyId=CACHING_DISABLED, OriginRequestPolicyId=policy,
+            ResponseHeadersPolicyId="eaab4381-ed33-4a86-88ca-d9558dc6cd63"))
+        r = get(sandbox, d, "/a", headers=sent)
+        seen = r.json()["headers"]
+        kept = {k.lower() for k, v in sent.items() if seen.get(k.lower()) == v}
+        if seen["host"] == d["DomainName"]:
+            kept.add("host")
+        assert kept & expected == expected, policy
+        if len(expected) < 3:
+            assert kept == expected, policy
+        assert r.headers["x-content-type-options"] == "nosniff" and r.headers["access-control-allow-origin"] == "*"
+
+    listed = cf.get_origin_request_policy(Id="88a5eaf4-2fd4-4709-b370-b4c650ea3fcf")["OriginRequestPolicy"]
+    assert "origin" in listed["OriginRequestPolicyConfig"]["HeadersConfig"]["Headers"]["Items"]
+
+    for policy, key_has_query in [("83da9c7e-98b4-4e11-a168-04f0df8e2c65", False),
+                                  ("4cc15a8a-d715-48a4-82b8-cc0b614638fe", True)]:
+        d = distribution(cf, [custom("o", origins["ok"])], behaviour("o", CachePolicyId=policy))
+        get(sandbox, d, "/cached?a=1")
+        assert get(sandbox, d, "/cached?a=1").headers["x-cache"] == "Hit from cloudfront"
+        other = get(sandbox, d, "/cached?a=2").headers["x-cache"]
+        assert other == ("Miss" if key_has_query else "Hit") + " from cloudfront"
+        get(sandbox, d, "/plain")
+        assert get(sandbox, d, "/plain").headers["x-cache"] == "Miss from cloudfront"

@@ -32,6 +32,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   with caching, failover, error pages, response headers policies and invalidation. Lambda@Edge functions
   run on all four events ([CloudFront](docs/services/cloudfront.md)).
 - New service: CloudFront KeyValueStore.
+- CloudFront has eight more AWS managed policies, and those that name headers now return the names.
 - The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
   without a version is 7.10, not 1.5.
 
