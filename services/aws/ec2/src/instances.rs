@@ -6,7 +6,7 @@ use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Value};
 
 /// The types the offerings list; `RunInstances` accepts any.
-const TYPES: [&str; 40] = [
+pub(crate) const TYPES: [&str; 40] = [
     "t2.nano",
     "t2.micro",
     "t2.small",

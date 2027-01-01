@@ -122,7 +122,12 @@ impl Ec2 {
     }
 
     /// Keeps an instance's list of interfaces in step with one interface.
-    fn mirror(&self, ctx: &RequestContext, instance: &str, eni: &str) -> Result<(), CloudError> {
+    pub(crate) fn mirror(
+        &self,
+        ctx: &RequestContext,
+        instance: &str,
+        eni: &str,
+    ) -> Result<(), CloudError> {
         let Some(rec) = self.get(ctx, "instance", instance) else {
             return Ok(());
         };

@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn accept_transit_gateway_peering_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AcceptTransitGatewayPeeringAttachmentRequest>,
+    ) -> Result<AcceptTransitGatewayPeeringAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn accept_transit_gateway_sse_connect_attachment(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn allocate_hosts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AllocateHostsRequest>,
+    ) -> Result<AllocateHostsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn allocate_ipam_pool_cidr(
@@ -120,15 +120,15 @@ pub trait Api: Send + Sync {
     async fn assign_ipv6_addresses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssignIpv6AddressesRequest>,
+    ) -> Result<AssignIpv6AddressesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn assign_private_ip_addresses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssignPrivateIpAddressesRequest>,
+    ) -> Result<AssignPrivateIpAddressesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn assign_private_nat_gateway_address(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn associate_iam_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateIamInstanceProfileRequest>,
+    ) -> Result<AssociateIamInstanceProfileResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_instance_event_window(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn associate_subnet_cidr_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateSubnetCidrBlockRequest>,
+    ) -> Result<AssociateSubnetCidrBlockResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_transit_gateway_multicast_domain(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn associate_transit_gateway_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateTransitGatewayRouteTableRequest>,
+    ) -> Result<AssociateTransitGatewayRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_trunk_interface(
@@ -288,8 +288,8 @@ pub trait Api: Send + Sync {
     async fn associate_vpc_cidr_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateVpcCidrBlockRequest>,
+    ) -> Result<AssociateVpcCidrBlockResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn attach_classic_link_vpc(
@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn attach_vpn_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachVpnGatewayRequest>,
+    ) -> Result<AttachVpnGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn authorize_client_vpn_ingress(
@@ -442,15 +442,15 @@ pub trait Api: Send + Sync {
     async fn cancel_spot_fleet_requests(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelSpotFleetRequestsRequest>,
+    ) -> Result<CancelSpotFleetRequestsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_spot_instance_requests(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelSpotInstanceRequestsRequest>,
+    ) -> Result<CancelSpotInstanceRequestsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn confirm_product_instance(
@@ -477,8 +477,8 @@ pub trait Api: Send + Sync {
     async fn copy_snapshot(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopySnapshotRequest>,
+    ) -> Result<CopySnapshotResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_volumes(
@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn create_carrier_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCarrierGatewayRequest>,
+    ) -> Result<CreateCarrierGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_client_vpn_endpoint(
@@ -575,22 +575,22 @@ pub trait Api: Send + Sync {
     async fn create_customer_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCustomerGatewayRequest>,
+    ) -> Result<CreateCustomerGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_default_subnet(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDefaultSubnetRequest>,
+    ) -> Result<CreateDefaultSubnetResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_default_vpc(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDefaultVpcRequest>,
+    ) -> Result<CreateDefaultVpcResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_delegate_mac_volume_ownership_task(
@@ -617,8 +617,8 @@ pub trait Api: Send + Sync {
     async fn create_fleet(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateFleetRequest>,
+    ) -> Result<CreateFleetResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_flow_logs(
@@ -1016,15 +1016,15 @@ pub trait Api: Send + Sync {
     async fn create_snapshots(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSnapshotsRequest>,
+    ) -> Result<CreateSnapshotsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_spot_datafeed_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSpotDatafeedSubscriptionRequest>,
+    ) -> Result<CreateSpotDatafeedSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_store_image_task(
@@ -1044,8 +1044,8 @@ pub trait Api: Send + Sync {
     async fn create_subnet_cidr_reservation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSubnetCidrReservationRequest>,
+    ) -> Result<CreateSubnetCidrReservationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_tags(
@@ -1135,8 +1135,8 @@ pub trait Api: Send + Sync {
     async fn create_transit_gateway_peering_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTransitGatewayPeeringAttachmentRequest>,
+    ) -> Result<CreateTransitGatewayPeeringAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_transit_gateway_policy_table(
@@ -1163,15 +1163,15 @@ pub trait Api: Send + Sync {
     async fn create_transit_gateway_route(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTransitGatewayRouteRequest>,
+    ) -> Result<CreateTransitGatewayRouteResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_transit_gateway_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTransitGatewayRouteTableRequest>,
+    ) -> Result<CreateTransitGatewayRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_transit_gateway_route_table_announcement(
@@ -1303,8 +1303,8 @@ pub trait Api: Send + Sync {
     async fn create_vpc_endpoint_service_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpcEndpointServiceConfigurationRequest>,
+    ) -> Result<CreateVpcEndpointServiceConfigurationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpc_peering_connection(
@@ -1324,8 +1324,8 @@ pub trait Api: Send + Sync {
     async fn create_vpn_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpnConnectionRequest>,
+    ) -> Result<CreateVpnConnectionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpn_connection_route(
@@ -1338,8 +1338,8 @@ pub trait Api: Send + Sync {
     async fn create_vpn_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpnGatewayRequest>,
+    ) -> Result<CreateVpnGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_application_status_check(
@@ -1359,8 +1359,8 @@ pub trait Api: Send + Sync {
     async fn delete_carrier_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCarrierGatewayRequest>,
+    ) -> Result<DeleteCarrierGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_client_vpn_endpoint(
@@ -1401,7 +1401,7 @@ pub trait Api: Send + Sync {
     async fn delete_customer_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteCustomerGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1422,8 +1422,8 @@ pub trait Api: Send + Sync {
     async fn delete_fleets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteFleetsRequest>,
+    ) -> Result<DeleteFleetsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_flow_logs(
@@ -1793,7 +1793,7 @@ pub trait Api: Send + Sync {
     async fn delete_spot_datafeed_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSpotDatafeedSubscriptionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1807,8 +1807,8 @@ pub trait Api: Send + Sync {
     async fn delete_subnet_cidr_reservation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteSubnetCidrReservationRequest>,
+    ) -> Result<DeleteSubnetCidrReservationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_tags(
@@ -1905,8 +1905,8 @@ pub trait Api: Send + Sync {
     async fn delete_transit_gateway_peering_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTransitGatewayPeeringAttachmentRequest>,
+    ) -> Result<DeleteTransitGatewayPeeringAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_transit_gateway_policy_table(
@@ -1933,15 +1933,15 @@ pub trait Api: Send + Sync {
     async fn delete_transit_gateway_route(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTransitGatewayRouteRequest>,
+    ) -> Result<DeleteTransitGatewayRouteResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_transit_gateway_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTransitGatewayRouteTableRequest>,
+    ) -> Result<DeleteTransitGatewayRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_transit_gateway_route_table_announcement(
@@ -2066,8 +2066,8 @@ pub trait Api: Send + Sync {
     async fn delete_vpc_endpoint_service_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteVpcEndpointServiceConfigurationsRequest>,
+    ) -> Result<DeleteVpcEndpointServiceConfigurationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_vpc_endpoints(
@@ -2094,7 +2094,7 @@ pub trait Api: Send + Sync {
     async fn delete_vpn_connection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteVpnConnectionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2108,7 +2108,7 @@ pub trait Api: Send + Sync {
     async fn delete_vpn_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteVpnGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2346,8 +2346,8 @@ pub trait Api: Send + Sync {
     async fn describe_carrier_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCarrierGatewaysRequest>,
+    ) -> Result<DescribeCarrierGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_classic_link_instances(
@@ -2409,8 +2409,8 @@ pub trait Api: Send + Sync {
     async fn describe_customer_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCustomerGatewaysRequest>,
+    ) -> Result<DescribeCustomerGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_declarative_policies_reports(
@@ -2479,15 +2479,15 @@ pub trait Api: Send + Sync {
     async fn describe_fleet_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeFleetInstancesRequest>,
+    ) -> Result<DescribeFleetInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_fleets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeFleetsRequest>,
+    ) -> Result<DescribeFleetsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_flow_logs(
@@ -2528,15 +2528,15 @@ pub trait Api: Send + Sync {
     async fn describe_hosts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeHostsRequest>,
+    ) -> Result<DescribeHostsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_iam_instance_profile_associations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeIamInstanceProfileAssociationsRequest>,
+    ) -> Result<DescribeIamInstanceProfileAssociationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_id_format(
@@ -3025,8 +3025,8 @@ pub trait Api: Send + Sync {
     async fn describe_reserved_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReservedInstancesRequest>,
+    ) -> Result<DescribeReservedInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_reserved_instances_listings(
@@ -3046,8 +3046,8 @@ pub trait Api: Send + Sync {
     async fn describe_reserved_instances_offerings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReservedInstancesOfferingsRequest>,
+    ) -> Result<DescribeReservedInstancesOfferingsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_route_server_endpoints(
@@ -3172,8 +3172,8 @@ pub trait Api: Send + Sync {
     async fn describe_snapshot_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSnapshotAttributeRequest>,
+    ) -> Result<DescribeSnapshotAttributeResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_snapshot_tier_status(
@@ -3193,15 +3193,15 @@ pub trait Api: Send + Sync {
     async fn describe_spot_datafeed_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSpotDatafeedSubscriptionRequest>,
+    ) -> Result<DescribeSpotDatafeedSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_fleet_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSpotFleetInstancesRequest>,
+    ) -> Result<DescribeSpotFleetInstancesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_fleet_request_history(
@@ -3214,22 +3214,22 @@ pub trait Api: Send + Sync {
     async fn describe_spot_fleet_requests(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSpotFleetRequestsRequest>,
+    ) -> Result<DescribeSpotFleetRequestsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_instance_requests(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSpotInstanceRequestsRequest>,
+    ) -> Result<DescribeSpotInstanceRequestsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_spot_price_history(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSpotPriceHistoryRequest>,
+    ) -> Result<DescribeSpotPriceHistoryResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_stale_security_groups(
@@ -3291,8 +3291,8 @@ pub trait Api: Send + Sync {
     async fn describe_transit_gateway_attachments(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTransitGatewayAttachmentsRequest>,
+    ) -> Result<DescribeTransitGatewayAttachmentsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_transit_gateway_connect_peers(
@@ -3333,8 +3333,8 @@ pub trait Api: Send + Sync {
     async fn describe_transit_gateway_peering_attachments(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTransitGatewayPeeringAttachmentsRequest>,
+    ) -> Result<DescribeTransitGatewayPeeringAttachmentsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_transit_gateway_policy_tables(
@@ -3354,8 +3354,8 @@ pub trait Api: Send + Sync {
     async fn describe_transit_gateway_route_tables(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTransitGatewayRouteTablesRequest>,
+    ) -> Result<DescribeTransitGatewayRouteTablesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_transit_gateway_vpc_attachments(
@@ -3522,15 +3522,15 @@ pub trait Api: Send + Sync {
     async fn describe_vpc_classic_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcClassicLinkRequest>,
+    ) -> Result<DescribeVpcClassicLinkResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_classic_link_dns_support(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcClassicLinkDnsSupportRequest>,
+    ) -> Result<DescribeVpcClassicLinkDnsSupportResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_encryption_controls(
@@ -3564,22 +3564,22 @@ pub trait Api: Send + Sync {
     async fn describe_vpc_endpoint_service_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcEndpointServiceConfigurationsRequest>,
+    ) -> Result<DescribeVpcEndpointServiceConfigurationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_endpoint_service_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcEndpointServicePermissionsRequest>,
+    ) -> Result<DescribeVpcEndpointServicePermissionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_endpoint_services(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcEndpointServicesRequest>,
+    ) -> Result<DescribeVpcEndpointServicesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_endpoints(
@@ -3613,15 +3613,15 @@ pub trait Api: Send + Sync {
     async fn describe_vpn_connections(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpnConnectionsRequest>,
+    ) -> Result<DescribeVpnConnectionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpn_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpnGatewaysRequest>,
+    ) -> Result<DescribeVpnGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_classic_link_vpc(
@@ -3669,7 +3669,7 @@ pub trait Api: Send + Sync {
     async fn detach_vpn_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DetachVpnGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3725,8 +3725,8 @@ pub trait Api: Send + Sync {
     async fn disable_ebs_encryption_by_default(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableEbsEncryptionByDefaultRequest>,
+    ) -> Result<DisableEbsEncryptionByDefaultResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_fast_launch(
@@ -3816,8 +3816,8 @@ pub trait Api: Send + Sync {
     async fn disable_transit_gateway_route_table_propagation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableTransitGatewayRouteTablePropagationRequest>,
+    ) -> Result<DisableTransitGatewayRouteTablePropagationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_vgw_route_propagation(
@@ -3830,15 +3830,15 @@ pub trait Api: Send + Sync {
     async fn disable_vpc_classic_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableVpcClassicLinkRequest>,
+    ) -> Result<DisableVpcClassicLinkResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_vpc_classic_link_dns_support(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableVpcClassicLinkDnsSupportRequest>,
+    ) -> Result<DisableVpcClassicLinkDnsSupportResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_address(
@@ -3879,8 +3879,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_iam_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateIamInstanceProfileRequest>,
+    ) -> Result<DisassociateIamInstanceProfileResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_instance_event_window(
@@ -3949,8 +3949,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_subnet_cidr_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateSubnetCidrBlockRequest>,
+    ) -> Result<DisassociateSubnetCidrBlockResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_transit_gateway_multicast_domain(
@@ -3970,8 +3970,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_transit_gateway_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateTransitGatewayRouteTableRequest>,
+    ) -> Result<DisassociateTransitGatewayRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_trunk_interface(
@@ -3984,8 +3984,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_vpc_cidr_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateVpcCidrBlockRequest>,
+    ) -> Result<DisassociateVpcCidrBlockResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_address_transfer(
@@ -4040,8 +4040,8 @@ pub trait Api: Send + Sync {
     async fn enable_ebs_encryption_by_default(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableEbsEncryptionByDefaultRequest>,
+    ) -> Result<EnableEbsEncryptionByDefaultResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_fast_launch(
@@ -4145,8 +4145,8 @@ pub trait Api: Send + Sync {
     async fn enable_transit_gateway_route_table_propagation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableTransitGatewayRouteTablePropagationRequest>,
+    ) -> Result<EnableTransitGatewayRouteTablePropagationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_vgw_route_propagation(
@@ -4159,22 +4159,22 @@ pub trait Api: Send + Sync {
     async fn enable_volume_io(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableVolumeIORequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_vpc_classic_link(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableVpcClassicLinkRequest>,
+    ) -> Result<EnableVpcClassicLinkResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_vpc_classic_link_dns_support(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableVpcClassicLinkDnsSupportRequest>,
+    ) -> Result<EnableVpcClassicLinkDnsSupportResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn export_client_vpn_client_certificate_revocation_list(
@@ -4320,8 +4320,8 @@ pub trait Api: Send + Sync {
     async fn get_console_output(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetConsoleOutputRequest>,
+    ) -> Result<GetConsoleOutputResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_console_screenshot(
@@ -4355,8 +4355,8 @@ pub trait Api: Send + Sync {
     async fn get_ebs_encryption_by_default(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetEbsEncryptionByDefaultRequest>,
+    ) -> Result<GetEbsEncryptionByDefaultResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_enabled_ipam_policy(
@@ -4432,8 +4432,8 @@ pub trait Api: Send + Sync {
     async fn get_instance_uefi_data(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetInstanceUefiDataRequest>,
+    ) -> Result<GetInstanceUefiDataResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_ipam_address_history(
@@ -4572,8 +4572,8 @@ pub trait Api: Send + Sync {
     async fn get_launch_template_data(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLaunchTemplateDataRequest>,
+    ) -> Result<GetLaunchTemplateDataResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_managed_prefix_list_associations(
@@ -4593,8 +4593,8 @@ pub trait Api: Send + Sync {
     async fn get_managed_resource_visibility(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetManagedResourceVisibilityRequest>,
+    ) -> Result<GetManagedResourceVisibilityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_network_insights_access_scope_analysis_findings(
@@ -4621,8 +4621,8 @@ pub trait Api: Send + Sync {
     async fn get_password_data(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPasswordDataRequest>,
+    ) -> Result<GetPasswordDataResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_reserved_instances_exchange_quote(
@@ -4656,8 +4656,8 @@ pub trait Api: Send + Sync {
     async fn get_security_groups_for_vpc(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSecurityGroupsForVpcRequest>,
+    ) -> Result<GetSecurityGroupsForVpcResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_serial_console_access_status(
@@ -4684,8 +4684,8 @@ pub trait Api: Send + Sync {
     async fn get_subnet_cidr_reservations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSubnetCidrReservationsRequest>,
+    ) -> Result<GetSubnetCidrReservationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_transit_gateway_attachment_nat_configuration(
@@ -4936,8 +4936,8 @@ pub trait Api: Send + Sync {
     async fn modify_ebs_default_kms_key_id(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyEbsDefaultKmsKeyIdRequest>,
+    ) -> Result<ModifyEbsDefaultKmsKeyIdResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_fleet(
@@ -4957,8 +4957,8 @@ pub trait Api: Send + Sync {
     async fn modify_hosts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyHostsRequest>,
+    ) -> Result<ModifyHostsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_id_format(
@@ -5048,8 +5048,8 @@ pub trait Api: Send + Sync {
     async fn modify_instance_metadata_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyInstanceMetadataOptionsRequest>,
+    ) -> Result<ModifyInstanceMetadataOptionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_instance_network_performance_options(
@@ -5223,14 +5223,14 @@ pub trait Api: Send + Sync {
     async fn modify_security_group_rules(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifySecurityGroupRulesRequest>,
+    ) -> Result<ModifySecurityGroupRulesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_snapshot_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifySnapshotAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5244,8 +5244,8 @@ pub trait Api: Send + Sync {
     async fn modify_spot_fleet_request(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifySpotFleetRequestRequest>,
+    ) -> Result<ModifySpotFleetRequestResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_subnet_attribute(
@@ -5391,7 +5391,7 @@ pub trait Api: Send + Sync {
     async fn modify_volume_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyVolumeAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5447,8 +5447,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_endpoint_service_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcEndpointServiceConfigurationRequest>,
+    ) -> Result<ModifyVpcEndpointServiceConfigurationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpc_endpoint_service_payer_responsibility(
@@ -5461,8 +5461,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_endpoint_service_permissions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcEndpointServicePermissionsRequest>,
+    ) -> Result<ModifyVpcEndpointServicePermissionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpc_peering_connection_options(
@@ -5475,8 +5475,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_tenancy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcTenancyRequest>,
+    ) -> Result<ModifyVpcTenancyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpn_connection(
@@ -5510,8 +5510,8 @@ pub trait Api: Send + Sync {
     async fn monitor_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MonitorInstancesRequest>,
+    ) -> Result<MonitorInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn move_address_to_vpc(
@@ -5587,8 +5587,8 @@ pub trait Api: Send + Sync {
     async fn purchase_reserved_instances_offering(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PurchaseReservedInstancesOfferingRequest>,
+    ) -> Result<PurchaseReservedInstancesOfferingResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn purchase_scheduled_instances(
@@ -5657,8 +5657,8 @@ pub trait Api: Send + Sync {
     async fn reject_transit_gateway_peering_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RejectTransitGatewayPeeringAttachmentRequest>,
+    ) -> Result<RejectTransitGatewayPeeringAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reject_transit_gateway_sse_connect_attachment(
@@ -5699,8 +5699,8 @@ pub trait Api: Send + Sync {
     async fn release_hosts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReleaseHostsRequest>,
+    ) -> Result<ReleaseHostsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn release_ipam_pool_allocation(
@@ -5713,8 +5713,8 @@ pub trait Api: Send + Sync {
     async fn replace_iam_instance_profile_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReplaceIamInstanceProfileAssociationRequest>,
+    ) -> Result<ReplaceIamInstanceProfileAssociationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replace_image_criteria_in_allowed_images_settings(
@@ -5755,8 +5755,8 @@ pub trait Api: Send + Sync {
     async fn replace_route_table_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReplaceRouteTableAssociationRequest>,
+    ) -> Result<ReplaceRouteTableAssociationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replace_transit_gateway_route(
@@ -5783,15 +5783,15 @@ pub trait Api: Send + Sync {
     async fn request_spot_fleet(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RequestSpotFleetRequest>,
+    ) -> Result<RequestSpotFleetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn request_spot_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RequestSpotInstancesRequest>,
+    ) -> Result<RequestSpotInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_address_attribute(
@@ -5818,7 +5818,7 @@ pub trait Api: Send + Sync {
     async fn reset_image_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ResetImageAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5832,7 +5832,7 @@ pub trait Api: Send + Sync {
     async fn reset_network_interface_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ResetNetworkInterfaceAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5846,7 +5846,7 @@ pub trait Api: Send + Sync {
     async fn reset_snapshot_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ResetSnapshotAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5944,8 +5944,8 @@ pub trait Api: Send + Sync {
     async fn search_transit_gateway_routes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SearchTransitGatewayRoutesRequest>,
+    ) -> Result<SearchTransitGatewayRoutesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn send_diagnostic_interrupt(
@@ -6014,14 +6014,14 @@ pub trait Api: Send + Sync {
     async fn unassign_ipv6_addresses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UnassignIpv6AddressesRequest>,
+    ) -> Result<UnassignIpv6AddressesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn unassign_private_ip_addresses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UnassignPrivateIpAddressesRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -6042,8 +6042,8 @@ pub trait Api: Send + Sync {
     async fn unmonitor_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UnmonitorInstancesRequest>,
+    ) -> Result<UnmonitorInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_capacity_manager_monitored_tag_keys(
@@ -6070,15 +6070,15 @@ pub trait Api: Send + Sync {
     async fn update_security_group_rule_descriptions_egress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSecurityGroupRuleDescriptionsEgressRequest>,
+    ) -> Result<UpdateSecurityGroupRuleDescriptionsEgressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_security_group_rule_descriptions_ingress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSecurityGroupRuleDescriptionsIngressRequest>,
+    ) -> Result<UpdateSecurityGroupRuleDescriptionsIngressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn validate_security_group_quotas_for_interface(
@@ -6161,7 +6161,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ACCEPT_TRANSIT_GATEWAY_PEERING_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AcceptTransitGatewayPeeringAttachmentRequest = decode(&input.body)?;
             encode(
                 api.accept_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -6213,7 +6213,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ALLOCATE_HOSTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AllocateHostsRequest = decode(&input.body)?;
             encode(
                 api.allocate_hosts(ctx, Request { body, raw: input })
                     .await?,
@@ -6237,14 +6237,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSIGN_IPV6_ADDRESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssignIpv6AddressesRequest = decode(&input.body)?;
             encode(
                 api.assign_ipv6_addresses(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ASSIGN_PRIVATE_IP_ADDRESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssignPrivateIpAddressesRequest = decode(&input.body)?;
             encode(
                 api.assign_private_ip_addresses(ctx, Request { body, raw: input })
                     .await?,
@@ -6300,7 +6300,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_IAM_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateIamInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.associate_iam_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -6373,7 +6373,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_SUBNET_CIDR_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateSubnetCidrBlockRequest = decode(&input.body)?;
             encode(
                 api.associate_subnet_cidr_block(ctx, Request { body, raw: input })
                     .await?,
@@ -6394,7 +6394,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_TRANSIT_GATEWAY_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateTransitGatewayRouteTableRequest = decode(&input.body)?;
             encode(
                 api.associate_transit_gateway_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -6408,7 +6408,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_VPC_CIDR_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateVpcCidrBlockRequest = decode(&input.body)?;
             encode(
                 api.associate_vpc_cidr_block(ctx, Request { body, raw: input })
                     .await?,
@@ -6454,7 +6454,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.attach_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::ATTACH_VPN_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachVpnGatewayRequest = decode(&input.body)?;
             encode(
                 api.attach_vpn_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -6562,14 +6562,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CANCEL_SPOT_FLEET_REQUESTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelSpotFleetRequestsRequest = decode(&input.body)?;
             encode(
                 api.cancel_spot_fleet_requests(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CANCEL_SPOT_INSTANCE_REQUESTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelSpotInstanceRequestsRequest = decode(&input.body)?;
             encode(
                 api.cancel_spot_instance_requests(ctx, Request { body, raw: input })
                     .await?,
@@ -6594,7 +6594,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.copy_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::COPY_SNAPSHOT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopySnapshotRequest = decode(&input.body)?;
             encode(api.copy_snapshot(ctx, Request { body, raw: input }).await?)
         }
         super::op::COPY_VOLUMES => {
@@ -6657,7 +6657,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CARRIER_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCarrierGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_carrier_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -6692,21 +6692,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CUSTOMER_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCustomerGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_customer_gateway(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_DEFAULT_SUBNET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDefaultSubnetRequest = decode(&input.body)?;
             encode(
                 api.create_default_subnet(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_DEFAULT_VPC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDefaultVpcRequest = decode(&input.body)?;
             encode(
                 api.create_default_vpc(ctx, Request { body, raw: input })
                     .await?,
@@ -6734,7 +6734,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_FLEET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateFleetRequest = decode(&input.body)?;
             encode(api.create_fleet(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_FLOW_LOGS => {
@@ -7139,14 +7139,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SNAPSHOTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSnapshotsRequest = decode(&input.body)?;
             encode(
                 api.create_snapshots(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_SPOT_DATAFEED_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSpotDatafeedSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.create_spot_datafeed_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -7164,7 +7164,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_subnet(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_SUBNET_CIDR_RESERVATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSubnetCidrReservationRequest = decode(&input.body)?;
             encode(
                 api.create_subnet_cidr_reservation(ctx, Request { body, raw: input })
                     .await?,
@@ -7255,7 +7255,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTransitGatewayPeeringAttachmentRequest = decode(&input.body)?;
             encode(
                 api.create_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -7283,14 +7283,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRANSIT_GATEWAY_ROUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTransitGatewayRouteRequest = decode(&input.body)?;
             encode(
                 api.create_transit_gateway_route(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_TRANSIT_GATEWAY_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTransitGatewayRouteTableRequest = decode(&input.body)?;
             encode(
                 api.create_transit_gateway_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -7432,7 +7432,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpcEndpointServiceConfigurationRequest = decode(&input.body)?;
             encode(
                 api.create_vpc_endpoint_service_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -7453,7 +7453,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPN_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpnConnectionRequest = decode(&input.body)?;
             encode(
                 api.create_vpn_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -7467,7 +7467,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPN_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpnGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_vpn_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7488,7 +7488,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CARRIER_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCarrierGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_carrier_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7533,7 +7533,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CUSTOMER_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCustomerGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_customer_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7554,7 +7554,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FLEETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFleetsRequest = decode(&input.body)?;
             encode(api.delete_fleets(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_FLOW_LOGS => {
@@ -7931,7 +7931,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SPOT_DATAFEED_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSpotDatafeedSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.delete_spot_datafeed_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -7942,7 +7942,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_subnet(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_SUBNET_CIDR_RESERVATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSubnetCidrReservationRequest = decode(&input.body)?;
             encode(
                 api.delete_subnet_cidr_reservation(ctx, Request { body, raw: input })
                     .await?,
@@ -8040,7 +8040,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRANSIT_GATEWAY_PEERING_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTransitGatewayPeeringAttachmentRequest = decode(&input.body)?;
             encode(
                 api.delete_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -8068,14 +8068,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRANSIT_GATEWAY_ROUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTransitGatewayRouteRequest = decode(&input.body)?;
             encode(
                 api.delete_transit_gateway_route(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_TRANSIT_GATEWAY_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTransitGatewayRouteTableRequest = decode(&input.body)?;
             encode(
                 api.delete_transit_gateway_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -8210,7 +8210,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpcEndpointServiceConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.delete_vpc_endpoint_service_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -8238,7 +8238,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPN_CONNECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpnConnectionRequest = decode(&input.body)?;
             encode(
                 api.delete_vpn_connection(ctx, Request { body, raw: input })
                     .await?,
@@ -8252,7 +8252,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPN_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpnGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_vpn_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -8514,7 +8514,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CARRIER_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCarrierGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_carrier_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -8577,7 +8577,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CUSTOMER_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCustomerGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_customer_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -8647,14 +8647,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_FLEET_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeFleetInstancesRequest = decode(&input.body)?;
             encode(
                 api.describe_fleet_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_FLEETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeFleetsRequest = decode(&input.body)?;
             encode(
                 api.describe_fleets(ctx, Request { body, raw: input })
                     .await?,
@@ -8696,14 +8696,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_HOSTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeHostsRequest = decode(&input.body)?;
             encode(
                 api.describe_hosts(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_IAM_INSTANCE_PROFILE_ASSOCIATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeIamInstanceProfileAssociationsRequest = decode(&input.body)?;
             encode(
                 api.describe_iam_instance_profile_associations(ctx, Request { body, raw: input })
                     .await?,
@@ -9220,7 +9220,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_RESERVED_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReservedInstancesRequest = decode(&input.body)?;
             encode(
                 api.describe_reserved_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -9241,7 +9241,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_RESERVED_INSTANCES_OFFERINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReservedInstancesOfferingsRequest = decode(&input.body)?;
             encode(
                 api.describe_reserved_instances_offerings(ctx, Request { body, raw: input })
                     .await?,
@@ -9367,7 +9367,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SNAPSHOT_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSnapshotAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_snapshot_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -9388,14 +9388,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SPOT_DATAFEED_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSpotDatafeedSubscriptionRequest = decode(&input.body)?;
             encode(
                 api.describe_spot_datafeed_subscription(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SPOT_FLEET_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSpotFleetInstancesRequest = decode(&input.body)?;
             encode(
                 api.describe_spot_fleet_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -9409,21 +9409,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SPOT_FLEET_REQUESTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSpotFleetRequestsRequest = decode(&input.body)?;
             encode(
                 api.describe_spot_fleet_requests(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SPOT_INSTANCE_REQUESTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSpotInstanceRequestsRequest = decode(&input.body)?;
             encode(
                 api.describe_spot_instance_requests(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SPOT_PRICE_HISTORY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSpotPriceHistoryRequest = decode(&input.body)?;
             encode(
                 api.describe_spot_price_history(ctx, Request { body, raw: input })
                     .await?,
@@ -9483,7 +9483,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRANSIT_GATEWAY_ATTACHMENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTransitGatewayAttachmentsRequest = decode(&input.body)?;
             encode(
                 api.describe_transit_gateway_attachments(ctx, Request { body, raw: input })
                     .await?,
@@ -9528,7 +9528,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRANSIT_GATEWAY_PEERING_ATTACHMENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTransitGatewayPeeringAttachmentsRequest = decode(&input.body)?;
             encode(
                 api.describe_transit_gateway_peering_attachments(ctx, Request { body, raw: input })
                     .await?,
@@ -9552,7 +9552,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTransitGatewayRouteTablesRequest = decode(&input.body)?;
             encode(
                 api.describe_transit_gateway_route_tables(ctx, Request { body, raw: input })
                     .await?,
@@ -9741,14 +9741,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPC_CLASSIC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcClassicLinkRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_classic_link(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcClassicLinkDnsSupportRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_classic_link_dns_support(ctx, Request { body, raw: input })
                     .await?,
@@ -9786,21 +9786,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcEndpointServiceConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_endpoint_service_configurations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_VPC_ENDPOINT_SERVICE_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcEndpointServicePermissionsRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_endpoint_service_permissions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_VPC_ENDPOINT_SERVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcEndpointServicesRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_endpoint_services(ctx, Request { body, raw: input })
                     .await?,
@@ -9832,14 +9832,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPN_CONNECTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpnConnectionsRequest = decode(&input.body)?;
             encode(
                 api.describe_vpn_connections(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_VPN_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpnGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_vpn_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -9885,7 +9885,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.detach_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::DETACH_VPN_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachVpnGatewayRequest = decode(&input.body)?;
             encode(
                 api.detach_vpn_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -9944,7 +9944,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_EBS_ENCRYPTION_BY_DEFAULT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableEbsEncryptionByDefaultRequest = decode(&input.body)?;
             encode(
                 api.disable_ebs_encryption_by_default(ctx, Request { body, raw: input })
                     .await?,
@@ -10032,7 +10032,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableTransitGatewayRouteTablePropagationRequest = decode(&input.body)?;
             encode(
                 api.disable_transit_gateway_route_table_propagation(
                     ctx,
@@ -10049,14 +10049,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_VPC_CLASSIC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableVpcClassicLinkRequest = decode(&input.body)?;
             encode(
                 api.disable_vpc_classic_link(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DISABLE_VPC_CLASSIC_LINK_DNS_SUPPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableVpcClassicLinkDnsSupportRequest = decode(&input.body)?;
             encode(
                 api.disable_vpc_classic_link_dns_support(ctx, Request { body, raw: input })
                     .await?,
@@ -10101,7 +10101,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_IAM_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateIamInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.disassociate_iam_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -10174,7 +10174,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_SUBNET_CIDR_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateSubnetCidrBlockRequest = decode(&input.body)?;
             encode(
                 api.disassociate_subnet_cidr_block(ctx, Request { body, raw: input })
                     .await?,
@@ -10198,7 +10198,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_TRANSIT_GATEWAY_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateTransitGatewayRouteTableRequest = decode(&input.body)?;
             encode(
                 api.disassociate_transit_gateway_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -10212,7 +10212,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_VPC_CIDR_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateVpcCidrBlockRequest = decode(&input.body)?;
             encode(
                 api.disassociate_vpc_cidr_block(ctx, Request { body, raw: input })
                     .await?,
@@ -10271,7 +10271,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_EBS_ENCRYPTION_BY_DEFAULT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableEbsEncryptionByDefaultRequest = decode(&input.body)?;
             encode(
                 api.enable_ebs_encryption_by_default(ctx, Request { body, raw: input })
                     .await?,
@@ -10376,7 +10376,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableTransitGatewayRouteTablePropagationRequest = decode(&input.body)?;
             encode(
                 api.enable_transit_gateway_route_table_propagation(
                     ctx,
@@ -10393,21 +10393,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_VOLUME_IO => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableVolumeIORequest = decode(&input.body)?;
             encode(
                 api.enable_volume_io(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENABLE_VPC_CLASSIC_LINK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableVpcClassicLinkRequest = decode(&input.body)?;
             encode(
                 api.enable_vpc_classic_link(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENABLE_VPC_CLASSIC_LINK_DNS_SUPPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableVpcClassicLinkDnsSupportRequest = decode(&input.body)?;
             encode(
                 api.enable_vpc_classic_link_dns_support(ctx, Request { body, raw: input })
                     .await?,
@@ -10557,7 +10557,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CONSOLE_OUTPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetConsoleOutputRequest = decode(&input.body)?;
             encode(
                 api.get_console_output(ctx, Request { body, raw: input })
                     .await?,
@@ -10592,7 +10592,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_EBS_ENCRYPTION_BY_DEFAULT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetEbsEncryptionByDefaultRequest = decode(&input.body)?;
             encode(
                 api.get_ebs_encryption_by_default(ctx, Request { body, raw: input })
                     .await?,
@@ -10672,7 +10672,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_INSTANCE_UEFI_DATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetInstanceUefiDataRequest = decode(&input.body)?;
             encode(
                 api.get_instance_uefi_data(ctx, Request { body, raw: input })
                     .await?,
@@ -10815,7 +10815,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_LAUNCH_TEMPLATE_DATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLaunchTemplateDataRequest = decode(&input.body)?;
             encode(
                 api.get_launch_template_data(ctx, Request { body, raw: input })
                     .await?,
@@ -10836,7 +10836,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MANAGED_RESOURCE_VISIBILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetManagedResourceVisibilityRequest = decode(&input.body)?;
             encode(
                 api.get_managed_resource_visibility(ctx, Request { body, raw: input })
                     .await?,
@@ -10870,7 +10870,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_PASSWORD_DATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPasswordDataRequest = decode(&input.body)?;
             encode(
                 api.get_password_data(ctx, Request { body, raw: input })
                     .await?,
@@ -10905,7 +10905,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SECURITY_GROUPS_FOR_VPC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSecurityGroupsForVpcRequest = decode(&input.body)?;
             encode(
                 api.get_security_groups_for_vpc(ctx, Request { body, raw: input })
                     .await?,
@@ -10933,7 +10933,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SUBNET_CIDR_RESERVATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSubnetCidrReservationsRequest = decode(&input.body)?;
             encode(
                 api.get_subnet_cidr_reservations(ctx, Request { body, raw: input })
                     .await?,
@@ -11197,7 +11197,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_EBS_DEFAULT_KMS_KEY_ID => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyEbsDefaultKmsKeyIdRequest = decode(&input.body)?;
             encode(
                 api.modify_ebs_default_kms_key_id(ctx, Request { body, raw: input })
                     .await?,
@@ -11215,7 +11215,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_HOSTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyHostsRequest = decode(&input.body)?;
             encode(api.modify_hosts(ctx, Request { body, raw: input }).await?)
         }
         super::op::MODIFY_ID_FORMAT => {
@@ -11306,7 +11306,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_INSTANCE_METADATA_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyInstanceMetadataOptionsRequest = decode(&input.body)?;
             encode(
                 api.modify_instance_metadata_options(ctx, Request { body, raw: input })
                     .await?,
@@ -11481,14 +11481,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_SECURITY_GROUP_RULES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifySecurityGroupRulesRequest = decode(&input.body)?;
             encode(
                 api.modify_security_group_rules(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_SNAPSHOT_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifySnapshotAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_snapshot_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11502,7 +11502,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_SPOT_FLEET_REQUEST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifySpotFleetRequestRequest = decode(&input.body)?;
             encode(
                 api.modify_spot_fleet_request(ctx, Request { body, raw: input })
                     .await?,
@@ -11658,7 +11658,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.modify_volume(ctx, Request { body, raw: input }).await?)
         }
         super::op::MODIFY_VOLUME_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVolumeAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_volume_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11714,7 +11714,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_ENDPOINT_SERVICE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcEndpointServiceConfigurationRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_endpoint_service_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -11731,7 +11731,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_ENDPOINT_SERVICE_PERMISSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcEndpointServicePermissionsRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_endpoint_service_permissions(ctx, Request { body, raw: input })
                     .await?,
@@ -11745,7 +11745,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_TENANCY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcTenancyRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_tenancy(ctx, Request { body, raw: input })
                     .await?,
@@ -11780,7 +11780,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MONITOR_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MonitorInstancesRequest = decode(&input.body)?;
             encode(
                 api.monitor_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -11857,7 +11857,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PURCHASE_RESERVED_INSTANCES_OFFERING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PurchaseReservedInstancesOfferingRequest = decode(&input.body)?;
             encode(
                 api.purchase_reserved_instances_offering(ctx, Request { body, raw: input })
                     .await?,
@@ -11942,7 +11942,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RejectTransitGatewayPeeringAttachmentRequest = decode(&input.body)?;
             encode(
                 api.reject_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -11987,7 +11987,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RELEASE_HOSTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReleaseHostsRequest = decode(&input.body)?;
             encode(api.release_hosts(ctx, Request { body, raw: input }).await?)
         }
         super::op::RELEASE_IPAM_POOL_ALLOCATION => {
@@ -11998,7 +11998,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REPLACE_IAM_INSTANCE_PROFILE_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplaceIamInstanceProfileAssociationRequest = decode(&input.body)?;
             encode(
                 api.replace_iam_instance_profile_association(ctx, Request { body, raw: input })
                     .await?,
@@ -12040,7 +12040,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.replace_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLACE_ROUTE_TABLE_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplaceRouteTableAssociationRequest = decode(&input.body)?;
             encode(
                 api.replace_route_table_association(ctx, Request { body, raw: input })
                     .await?,
@@ -12068,14 +12068,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REQUEST_SPOT_FLEET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RequestSpotFleetRequest = decode(&input.body)?;
             encode(
                 api.request_spot_fleet(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REQUEST_SPOT_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RequestSpotInstancesRequest = decode(&input.body)?;
             encode(
                 api.request_spot_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -12103,7 +12103,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESET_IMAGE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResetImageAttributeRequest = decode(&input.body)?;
             encode(
                 api.reset_image_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -12117,7 +12117,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESET_NETWORK_INTERFACE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResetNetworkInterfaceAttributeRequest = decode(&input.body)?;
             encode(
                 api.reset_network_interface_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -12131,7 +12131,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESET_SNAPSHOT_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResetSnapshotAttributeRequest = decode(&input.body)?;
             encode(
                 api.reset_snapshot_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -12226,7 +12226,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SEARCH_TRANSIT_GATEWAY_ROUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SearchTransitGatewayRoutesRequest = decode(&input.body)?;
             encode(
                 api.search_transit_gateway_routes(ctx, Request { body, raw: input })
                     .await?,
@@ -12299,14 +12299,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNASSIGN_IPV6_ADDRESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnassignIpv6AddressesRequest = decode(&input.body)?;
             encode(
                 api.unassign_ipv6_addresses(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UNASSIGN_PRIVATE_IP_ADDRESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnassignPrivateIpAddressesRequest = decode(&input.body)?;
             encode(
                 api.unassign_private_ip_addresses(ctx, Request { body, raw: input })
                     .await?,
@@ -12327,7 +12327,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNMONITOR_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnmonitorInstancesRequest = decode(&input.body)?;
             encode(
                 api.unmonitor_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -12358,7 +12358,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_EGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSecurityGroupRuleDescriptionsEgressRequest = decode(&input.body)?;
             encode(
                 api.update_security_group_rule_descriptions_egress(
                     ctx,
@@ -12368,7 +12368,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_INGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSecurityGroupRuleDescriptionsIngressRequest = decode(&input.body)?;
             encode(
                 api.update_security_group_rule_descriptions_ingress(
                     ctx,

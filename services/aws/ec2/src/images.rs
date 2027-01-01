@@ -59,11 +59,6 @@ impl Ec2 {
         all.into_iter().map(|(_, v)| v).collect()
     }
 
-    fn region(ctx: &RequestContext) -> String {
-        let parent = Self::parent(ctx).1;
-        parent.rsplit('/').next().unwrap_or("us-east-1").to_string()
-    }
-
     /// The image `id` names, if MCLE knows it.
     pub(crate) fn image_of(&self, ctx: &RequestContext, id: &str) -> Option<Value> {
         amis::store(&self.host)

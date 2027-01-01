@@ -85,7 +85,11 @@ fn versions(rec: &CrudRecord) -> Vec<Value> {
 }
 
 impl Ec2 {
-    fn template(&self, ctx: &RequestContext, b: &Value) -> Result<CrudRecord, CloudError> {
+    pub(crate) fn template_of(
+        &self,
+        ctx: &RequestContext,
+        b: &Value,
+    ) -> Result<CrudRecord, CloudError> {
         if let Some(id) = b.get("LaunchTemplateId").and_then(Value::as_str) {
             return self.get(ctx, TY, id).ok_or_else(|| not_found_id(id));
         }
@@ -138,7 +142,7 @@ impl Ec2 {
         })
     }
 
-    fn select_versions(rec: &CrudRecord, b: &Value) -> Result<Vec<Value>, CloudError> {
+    pub(crate) fn select_versions(rec: &CrudRecord, b: &Value) -> Result<Vec<Value>, CloudError> {
         let all = versions(rec);
         let default = rec.body["DefaultVersionNumber"].as_u64().unwrap_or(1);
         let latest = rec.body["LatestVersionNumber"].as_u64().unwrap_or(1);
@@ -227,7 +231,7 @@ impl Ec2 {
                 render(json!({ "LaunchTemplate": summary(&rec) }))
             }
             "CreateLaunchTemplateVersion" => {
-                let rec = self.template(ctx, b)?;
+                let rec = self.template_of(ctx, b)?;
                 let latest = rec.body["LatestVersionNumber"].as_u64().unwrap_or(1);
                 let base = match b.get("SourceVersion").and_then(Value::as_str) {
                     Some(src) => {
@@ -248,7 +252,7 @@ impl Ec2 {
                 render(json!({ "LaunchTemplateVersion": v }))
             }
             "ModifyLaunchTemplate" => {
-                let rec = self.template(ctx, b)?;
+                let rec = self.template_of(ctx, b)?;
                 let mut body = rec.body.clone();
                 if let Some(d) = b.get("SetDefaultVersion").and_then(Value::as_str) {
                     let sel = json!({ "LaunchTemplateVersion": [d] });
@@ -302,7 +306,7 @@ impl Ec2 {
                 let recs = if b.get("LaunchTemplateId").is_some()
                     || b.get("LaunchTemplateName").is_some()
                 {
-                    vec![self.template(ctx, b)?]
+                    vec![self.template_of(ctx, b)?]
                 } else {
                     self.generic
                         .engine()
@@ -315,7 +319,7 @@ impl Ec2 {
                 render(json!({ "LaunchTemplateVersions": out }))
             }
             "DeleteLaunchTemplateVersions" => {
-                let rec = self.template(ctx, b)?;
+                let rec = self.template_of(ctx, b)?;
                 let default = rec.body["DefaultVersionNumber"].clone();
                 let mut body = rec.body.clone();
                 let (mut ok, mut failed) = (Vec::new(), Vec::new());
@@ -341,7 +345,7 @@ impl Ec2 {
                 }))
             }
             "DeleteLaunchTemplate" => {
-                let rec = self.template(ctx, b)?;
+                let rec = self.template_of(ctx, b)?;
                 self.generic.engine().delete(&ctx.sandbox, TY, &rec.id);
                 render(json!({ "LaunchTemplate": summary(&rec) }))
             }
