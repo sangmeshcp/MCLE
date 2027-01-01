@@ -1,5 +1,5 @@
 # verifies(L2): aws/organizations: RegisterDelegatedAdministrator, DeregisterDelegatedAdministrator, ListDelegatedAdministrators, ListDelegatedServicesForAccount
-# verifies(L2): aws/cognito-idp: DeleteUserAttributes, GetTokensFromRefreshToken
+# verifies(L2): aws/cognitoidp: DeleteUserAttributes, GetTokensFromRefreshToken
 import contextlib
 import uuid
 
