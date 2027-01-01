@@ -29,6 +29,7 @@
 /services/aws/ec2/ @mcle/aws
 /services/aws/ecr/ @mcle/aws
 /services/aws/ecs/ @mcle/aws
+/services/aws/efs/ @mcle/aws
 /services/aws/eks/ @mcle/aws
 /services/aws/elasticache/ @mcle/aws
 /services/aws/elb/ @mcle/aws

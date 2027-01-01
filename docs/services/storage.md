@@ -70,3 +70,11 @@ Lifecycle rules run against the emulator clock each time the bucket is used. To 
 start with `--clock fixed:<time>` and move time forward with `POST /_mcle/clock/advance`.
 With the real clock that call is refused with `409`; `{"ms": 0}` reads the current time on either.
 See [0027](../decisions/0027-object-events-lifecycle.md).
+
+## Elastic File System
+
+Control plane only: there is no NFS server, so a file system cannot be mounted and holds no
+data. File systems, mount targets (each with a network interface in EC2), access points, file
+system policies, lifecycle and backup settings, replication configuration and tags are kept and
+returned. Policies are not enforced, no backups are taken, and replication creates the
+destination file system without copying anything.

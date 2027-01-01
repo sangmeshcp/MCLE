@@ -1253,6 +1253,7 @@ dependencies = [
  "mcle-svc-aws-ec2",
  "mcle-svc-aws-ecr",
  "mcle-svc-aws-ecs",
+ "mcle-svc-aws-efs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
  "mcle-svc-aws-elb",
@@ -2439,6 +2440,18 @@ dependencies = [
  "serde_json",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-svc-aws-efs"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
