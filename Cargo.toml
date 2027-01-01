@@ -38,6 +38,7 @@ mcle-engine-workflow = { path = "engines/workflow" }
 mcle-engine-log = { path = "engines/log" }
 mcle-engine-mail = { path = "engines/mail" }
 mcle-engine-directory = { path = "engines/directory" }
+mcle-engine-graphql = { path = "engines/graphql" }
 mcle-engine-aigateway = { path = "engines/aigateway" }
 mcle-wire-amqp = { path = "wire/amqp" }
 mcle-wire-gzip = { path = "wire/gzip" }
