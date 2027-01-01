@@ -287,6 +287,11 @@ pub struct DescribeInstanceResponse {
     #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
     pub created_date: Option<serde_json::Value>,
     #[serde(
+        rename = "DelegatedAdministrators",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delegated_administrators: Option<Vec<String>>,
+    #[serde(
         rename = "EncryptionConfigurationDetails",
         skip_serializing_if = "Option::is_none"
     )]

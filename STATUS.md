@@ -696,7 +696,7 @@ App Runner — `mcle-svc-aws-apprunner` — spec `specs/aws/api/apprunner.json` 
 
 ### aws-athena
 
-Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2017-05-18), protocol `restJson1`
+Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2017-05-18), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3034,7 +3034,7 @@ Data Firehose — `mcle-svc-aws-firehose` — spec `specs/aws/api/firehose.json`
 
 ### aws-glue
 
-Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2017-03-31), protocol `awsJson1_1`
+Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2017-03-31), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -5564,7 +5564,7 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 
 ### aws-ssoadmin
 
-IAM Identity Center — `mcle-svc-aws-ssoadmin` — spec `specs/aws/api/ssoadmin.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2020-07-20), protocol `awsJson1_1`
+IAM Identity Center — `mcle-svc-aws-ssoadmin` — spec `specs/aws/api/ssoadmin.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2020-07-20), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
