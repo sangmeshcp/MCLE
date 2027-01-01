@@ -144,6 +144,7 @@ impl Rds {
             "EventCategories": [category], "Date": self.now(),
             "SourceArn": format!("arn:aws:rds:{region}:{account}:{segment}:{source}"),
         });
+        self.notify(ctx, &body);
         let target = CrudTarget {
             id: Self::key(ctx, &name),
             name,

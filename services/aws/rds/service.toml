@@ -7,7 +7,12 @@ engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed.",
+    "DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed, and DescribeEngineDefaultParameters and DescribeEngineDefaultClusterParameters are not implemented.",
+    "RDS Proxy, custom cluster endpoints and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.",
+    "Global clusters do not replicate data between their members.",
+    "Option groups accept only a short list of well-known options per engine, and an option changes nothing in a running database. Option settings are stored as given.",
+    "EnableHttpEndpoint records the setting; the RDS Data API is not implemented.",
+    "Event notifications are published for the events MCLE records (see DescribeEvents), to SNS only; the topic is not checked for existence or permission when the subscription is made.",
 ]
 
 [service.api]
@@ -22,7 +27,7 @@ plane = "control"
 
 [crud.resources.db]
 display = "RDS"
-xml_ops = "AddTagsToResource,CopyDBClusterParameterGroup,CopyDBClusterSnapshot,CopyDBParameterGroup,CopyDBSnapshot,CreateDBCluster,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBSnapshot,CreateDBSubnetGroup,DeleteDBCluster,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBSnapshots,DescribeDBSubnetGroups,DescribeEvents,DescribeOrderableDBInstanceOptions,FailoverDBCluster,ListTagsForResource,ModifyDBCluster,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBSubnetGroup,PromoteReadReplica,RebootDBCluster,RebootDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,RestoreDBClusterFromSnapshot,RestoreDBInstanceFromDBSnapshot,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance"
+xml_ops = "AddRoleToDBCluster,AddRoleToDBInstance,AddTagsToResource,CopyDBClusterParameterGroup,CopyDBClusterSnapshot,CopyDBParameterGroup,CopyDBSnapshot,CopyOptionGroup,CreateDBCluster,CreateDBClusterEndpoint,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBProxy,CreateDBProxyEndpoint,CreateDBShardGroup,CreateDBSnapshot,CreateDBSubnetGroup,CreateEventSubscription,CreateGlobalCluster,CreateOptionGroup,DeleteDBCluster,DeleteDBClusterEndpoint,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBProxy,DeleteDBProxyEndpoint,DeleteDBShardGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DeleteEventSubscription,DeleteGlobalCluster,DeleteOptionGroup,DeregisterDBProxyTargets,DescribeCertificates,DescribeDBClusterEndpoints,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBProxies,DescribeDBProxyEndpoints,DescribeDBProxyTargetGroups,DescribeDBProxyTargets,DescribeDBShardGroups,DescribeDBSnapshots,DescribeDBSubnetGroups,DescribeEventCategories,DescribeEventSubscriptions,DescribeEvents,DescribeGlobalClusters,DescribeOptionGroupOptions,DescribeOptionGroups,DescribeOrderableDBInstanceOptions,DisableHttpEndpoint,EnableHttpEndpoint,FailoverDBCluster,FailoverGlobalCluster,ListTagsForResource,ModifyCertificates,ModifyCurrentDBClusterCapacity,ModifyDBCluster,ModifyDBClusterEndpoint,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBProxyTargetGroup,ModifyDBShardGroup,ModifyDBSubnetGroup,ModifyGlobalCluster,ModifyOptionGroup,PromoteReadReplica,RebootDBCluster,RebootDBInstance,RebootDBShardGroup,RegisterDBProxyTargets,RemoveFromGlobalCluster,RemoveRoleFromDBCluster,RemoveRoleFromDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,RestoreDBClusterFromSnapshot,RestoreDBInstanceFromDBSnapshot,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance"
 id_field = "DBInstanceArn"
 arn_template = "arn:{partition}:rds:{region}:{account}:db:{name}"
 arn_output = "DBInstanceArn"
@@ -316,3 +321,236 @@ permissions = [
   { action = "rds:RestoreDBClusterFromSnapshot" },
   { action = "iam:PassRole", resource = "arn:aws:iam::{account}:role/{DomainIAMRoleName}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
 ]
+
+[ops.AddRoleToDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "rds:AddRoleToDBCluster" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
+
+[ops.RemoveRoleFromDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.AddRoleToDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "rds:AddRoleToDBInstance" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
+
+[ops.RemoveRoleFromDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
+custom = true
+level = "L2"
+
+[ops.CreateOptionGroup]
+resource = "template:og:{OptionGroupName}"
+custom = true
+level = "L2"
+
+[ops.CopyOptionGroup]
+resource = "template:og:{TargetOptionGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.ModifyOptionGroup]
+resource = "template:og:{OptionGroupName}"
+custom = true
+level = "L2"
+
+[ops.DeleteOptionGroup]
+resource = "template:og:{OptionGroupName}"
+custom = true
+level = "L2"
+
+[ops.DescribeOptionGroups]
+resource = "template:og:{OptionGroupName}"
+custom = true
+level = "L2"
+
+[ops.DescribeOptionGroupOptions]
+custom = true
+level = "L2"
+
+[ops.CreateDBClusterEndpoint]
+resource = "template:cluster-endpoint:{DBClusterEndpointIdentifier}"
+custom = true
+level = "L2"
+
+[ops.ModifyDBClusterEndpoint]
+resource = "template:cluster-endpoint:{DBClusterEndpointIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DeleteDBClusterEndpoint]
+resource = "template:cluster-endpoint:{DBClusterEndpointIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBClusterEndpoints]
+resource = "template:cluster:{DBClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.CreateDBProxy]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "rds:CreateDBProxy" },
+  { action = "iam:PassRole", resource = "{RoleArn}", check = "if-sent", context = { "iam:PassedToService" = "rds.amazonaws.com" } },
+]
+
+[ops.DeleteDBProxy]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBProxies]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.CreateDBProxyEndpoint]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.DeleteDBProxyEndpoint]
+resource = "template:db-proxy-endpoint:{DBProxyEndpointName}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBProxyEndpoints]
+resource = "template:db-proxy-endpoint:{DBProxyEndpointName}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBProxyTargetGroups]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBProxyTargets]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.ModifyDBProxyTargetGroup]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.RegisterDBProxyTargets]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.DeregisterDBProxyTargets]
+resource = "template:db-proxy:{DBProxyName}"
+custom = true
+level = "L2"
+
+[ops.CreateDBShardGroup]
+resource = "template:shard-group:{DBShardGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.ModifyDBShardGroup]
+resource = "template:shard-group:{DBShardGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DeleteDBShardGroup]
+resource = "template:shard-group:{DBShardGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.RebootDBShardGroup]
+resource = "template:shard-group:{DBShardGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DescribeDBShardGroups]
+resource = "template:shard-group:{DBShardGroupIdentifier}"
+custom = true
+level = "L2"
+
+[ops.CreateGlobalCluster]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.ModifyGlobalCluster]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DeleteGlobalCluster]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DescribeGlobalClusters]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.FailoverGlobalCluster]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.RemoveFromGlobalCluster]
+resource = "template:global-cluster:{GlobalClusterIdentifier}"
+custom = true
+level = "L2"
+
+[ops.CreateEventSubscription]
+resource = "template:es:{SubscriptionName}"
+custom = true
+level = "L2"
+
+[ops.DeleteEventSubscription]
+resource = "template:es:{SubscriptionName}"
+custom = true
+level = "L2"
+
+[ops.DescribeEventSubscriptions]
+resource = "template:es:{SubscriptionName}"
+custom = true
+level = "L2"
+
+[ops.DescribeEventCategories]
+custom = true
+level = "L2"
+
+[ops.DescribeCertificates]
+custom = true
+level = "L2"
+
+[ops.ModifyCertificates]
+custom = true
+level = "L2"
+
+[ops.EnableHttpEndpoint]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L2"
+
+[ops.DisableHttpEndpoint]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L2"
+
+[ops.ModifyCurrentDBClusterCapacity]
+resource = "template:cluster:{DBClusterIdentifier}"
+custom = true
+level = "L2"

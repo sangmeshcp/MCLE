@@ -173,6 +173,10 @@ parameter group.
   when the engine has a sidecar or external server.
 - A read replica can be promoted unless it shares its source's running server.
 - `DescribeDBParameters` shows the parameters you set, not the engine's defaults.
+- RDS Proxy, custom cluster endpoints, DB shard groups and global clusters are records: nothing
+  is pooled, forwarded or replicated, and their endpoint names accept no connections.
+- Option groups accept a short list of well-known options per engine.
+- Event subscriptions publish to their SNS topic for the events listed above.
 
 DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
 them, and the report lists their calls under `rds`.
