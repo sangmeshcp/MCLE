@@ -235,3 +235,9 @@ resource = "template:extensionassociation/{ExtensionAssociationId}"
 custom = true
 level = "L2"
 resource = "template:extensionassociation/{ExtensionAssociationId}"
+
+[ops.GetConfiguration]
+custom = true
+resource = "template:application/{Application}/environment/{Environment}/configuration/{Configuration}"
+level = "L2"
+plane = "data"

@@ -3,6 +3,7 @@
 pub mod amis;
 pub mod apigw;
 pub mod apigw_domains;
+pub mod appconfig;
 mod arn;
 pub mod authz;
 pub mod bedrock;

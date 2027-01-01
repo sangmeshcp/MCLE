@@ -75,6 +75,20 @@ pub struct AppliedExtension {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Configuration {
+    #[serde(
+        rename = "ConfigurationVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_version: Option<String>,
+    #[serde(rename = "Content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "ContentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ConfigurationProfile {
     #[serde(rename = "ApplicationId", skip_serializing_if = "Option::is_none")]
     pub application_id: Option<String>,
@@ -648,6 +662,24 @@ pub struct GetConfigurationProfileRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_profile_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetConfigurationRequest {
+    #[serde(rename = "Application", skip_serializing_if = "Option::is_none")]
+    pub application: Option<String>,
+    #[serde(
+        rename = "ClientConfigurationVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub client_configuration_version: Option<String>,
+    #[serde(rename = "ClientId", skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
+    #[serde(rename = "Configuration", skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<String>,
+    #[serde(rename = "Environment", skip_serializing_if = "Option::is_none")]
+    pub environment: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

@@ -5,6 +5,7 @@ pub mod gen;
 
 use base64::Engine as _;
 use bytes::Bytes;
+use mcle_cloud_aws::appconfig;
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
@@ -12,7 +13,7 @@ use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::sync::Arc;
 
 const APP: &str = "appconfig_application";
@@ -44,27 +45,6 @@ fn missing(msg: impl Into<String>) -> CloudError {
 
 fn b64() -> base64::engine::GeneralPurpose {
     base64::engine::general_purpose::URL_SAFE_NO_PAD
-}
-
-/// A feature-flag document as the data plane serves it: each flag's value, by flag key.
-fn flag_values(content: &[u8]) -> Vec<u8> {
-    let Ok(doc) = serde_json::from_slice::<Value>(content) else {
-        return content.to_vec();
-    };
-    let mut out = Map::new();
-    for key in doc["flags"]
-        .as_object()
-        .into_iter()
-        .flatten()
-        .map(|(k, _)| k)
-    {
-        let v = doc["values"]
-            .get(key)
-            .cloned()
-            .unwrap_or_else(|| json!({"enabled": false}));
-        out.insert(key.clone(), v);
-    }
-    serde_json::to_vec(&out).unwrap_or_default()
 }
 
 impl AppConfigData {
@@ -184,7 +164,7 @@ impl AppConfigData {
                 )
                 .is_some_and(|p| p.body["Type"] == "AWS.AppConfig.FeatureFlags");
             if flags {
-                data = flag_values(&data);
+                data = appconfig::flag_values(&data);
                 content_type = "application/json".into();
             }
         }
@@ -230,20 +210,5 @@ impl ServiceFacade for AppConfigData {
             "StartConfigurationSession" => self.start(ctx, &input.body),
             _ => self.latest(ctx, &input),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn flags_become_values() {
-        let doc = br#"{"flags":{"a":{"name":"a"},"b":{"name":"b"}},"values":{"a":{"enabled":true,"x":1}},"version":"1"}"#;
-        let v: Value = serde_json::from_slice(&flag_values(doc)).unwrap_or_default();
-        assert_eq!(
-            v,
-            json!({"a": {"enabled": true, "x": 1}, "b": {"enabled": false}})
-        );
     }
 }

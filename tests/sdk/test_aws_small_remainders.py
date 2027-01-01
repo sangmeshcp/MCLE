@@ -57,3 +57,19 @@ def test_ses_reputation_and_metric_types(mcle):
     metrics = client(mcle, "autoscaling").describe_metric_collection_types()
     assert {"Metric": "GroupInServiceInstances"} in metrics["Metrics"]
     assert metrics["Granularities"] == [{"Granularity": "1Minute"}]
+
+
+# verifies(L2): aws/appconfig: GetConfiguration
+def test_appconfig_get_configuration(mcle):
+    ac = client(mcle, "appconfig")
+    app = ac.create_application(Name=name())["Id"]
+    env = ac.create_environment(ApplicationId=app, Name="e")["Id"]
+    profile = ac.create_configuration_profile(ApplicationId=app, Name="p", LocationUri="hosted")["Id"]
+    ac.create_hosted_configuration_version(ApplicationId=app, ConfigurationProfileId=profile, Content=b'{"a":1}', ContentType="application/json")
+    strategy = ac.create_deployment_strategy(Name=name(), DeploymentDurationInMinutes=0, GrowthFactor=100, ReplicateTo="NONE")["Id"]
+    at = dict(Application=app, Environment="e", Configuration="p", ClientId="c")
+    assert code(lambda: ac.get_configuration(**at)) == "ResourceNotFoundException"
+    ac.start_deployment(ApplicationId=app, EnvironmentId=env, ConfigurationProfileId=profile, ConfigurationVersion="1", DeploymentStrategyId=strategy)
+    got = ac.get_configuration(**at)
+    assert json.loads(got["Content"].read()) == {"a": 1} and got["ConfigurationVersion"] == "1"
+    assert ac.get_configuration(**at, ClientConfigurationVersion="1")["Content"].read() == b""
