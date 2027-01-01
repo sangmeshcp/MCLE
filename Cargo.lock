@@ -1282,6 +1282,7 @@ dependencies = [
  "mcle-svc-aws-s3control",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-servicediscovery",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
  "mcle-svc-aws-sfn",
@@ -2908,6 +2909,18 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-servicediscovery"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

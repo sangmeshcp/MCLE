@@ -1,0 +1,160 @@
+[service]
+cloud = "aws"
+name = "servicediscovery"
+display = "Cloud Map"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "No health checks are run: instances of a service with a Route 53 health check configuration report UNKNOWN.",
+    "The VPC of a private DNS namespace is not checked to exist.",
+    "AWS_ALIAS_DNS_NAME and AWS_EC2_INSTANCE_ID are rejected.",
+    "Operations finish before their request returns, so one that fails returns an error instead of a failed operation.",
+    "DiscoverInstances is sent by SDKs to a data- host prefix; with a local endpoint the prefix must be turned off.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/servicediscovery.json"
+version = "2017-03-14"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateHttpNamespace]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreatePrivateDnsNamespace]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreatePublicDnsNamespace]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetOperation]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListOperations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListNamespaces]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListServices]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DiscoverInstances]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DiscoverInstancesRevision]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetNamespace]
+custom = true
+level = "L2"
+resource = "template:namespace/{Id}"
+
+[ops.DeleteNamespace]
+custom = true
+level = "L2"
+resource = "template:namespace/{Id}"
+
+[ops.UpdateHttpNamespace]
+custom = true
+level = "L2"
+resource = "template:namespace/{Id}"
+
+[ops.UpdatePrivateDnsNamespace]
+custom = true
+level = "L2"
+resource = "template:namespace/{Id}"
+
+[ops.UpdatePublicDnsNamespace]
+custom = true
+level = "L2"
+resource = "template:namespace/{Id}"
+
+[ops.CreateService]
+custom = true
+level = "L2"
+resource = "template:namespace/{NamespaceId}"
+
+[ops.GetService]
+custom = true
+level = "L2"
+resource = "template:service/{Id}"
+
+[ops.DeleteService]
+custom = true
+level = "L2"
+resource = "template:service/{Id}"
+
+[ops.UpdateService]
+custom = true
+level = "L2"
+resource = "template:service/{Id}"
+
+[ops.RegisterInstance]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.DeregisterInstance]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.GetInstance]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.ListInstances]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.GetInstancesHealthStatus]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.UpdateInstanceCustomHealthStatus]
+custom = true
+level = "L2"
+resource = "template:service/{ServiceId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceARN}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceARN}"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceARN}"
