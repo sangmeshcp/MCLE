@@ -112,7 +112,11 @@ impl Iam {
     }
 
     /// The user an operation names, or else the calling one.
-    fn user_of(&self, ctx: &RequestContext, input: &OpInput) -> Result<CrudRecord, CloudError> {
+    pub(crate) fn user_of(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<CrudRecord, CloudError> {
         let name = match input.body_str("UserName") {
             Some(n) => n,
             None => ctx
@@ -221,6 +225,8 @@ impl Iam {
             "delete SSH public keys first"
         } else if !array(&b["_signing"]).is_empty() {
             "delete signing certificates first"
+        } else if !array(&b["_service"]).is_empty() {
+            "delete service-specific credentials first"
         } else if self
             .devices(ctx)
             .iter()

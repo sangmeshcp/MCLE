@@ -121,6 +121,59 @@ impl Sts {
         .with_code("AccessDenied"))
     }
 
+    fn federation_token(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
+        if self.caller_session(ctx).is_some() {
+            return Err(CloudError::new(
+                ErrorKind::AccessDenied,
+                "Cannot call GetFederationToken with session credentials",
+            )
+            .with_code("AccessDenied"));
+        }
+        let name = input.body_str("Name").unwrap_or_default();
+        if !(2..=32).contains(&name.len()) || !valid_session_name(name) {
+            return Err(validation("Name must be 2 to 32 characters of [\\w+=,.@-]"));
+        }
+        let acct = account(ctx);
+        let root = ctx.principal.id.ends_with(":root") || !ctx.principal.id.contains(":user/");
+        let seconds = match input.body_str("DurationSeconds") {
+            None => 43_200,
+            Some(d) => d
+                .parse::<i64>()
+                .ok()
+                .filter(|d| (900..=129_600).contains(d))
+                .ok_or_else(|| validation("DurationSeconds must be between 900 and 129600"))?,
+        };
+        let seconds = if root { seconds.min(3600) } else { seconds };
+        let policy = input.body_str("Policy").map(str::to_string);
+        if policy
+            .as_deref()
+            .is_some_and(|p| serde_json::from_str::<Value>(p).is_err())
+        {
+            return Err(
+                CloudError::invalid("The policy is not in the valid JSON format.")
+                    .with_code("MalformedPolicyDocument"),
+            );
+        }
+        let arn = format!("arn:aws:sts::{acct}:federated-user/{name}");
+        let id = format!("{acct}:{name}");
+        let mut s = sessions::mint(&self.host, &acct, &arn, &id, seconds);
+        s.policy = policy;
+        s.policy_arns = list(&input.body["PolicyArns"])
+            .iter()
+            .filter_map(|p| p["arn"].as_str().or(p.as_str()).map(str::to_string))
+            .collect();
+        s.tags = list(&input.body["Tags"])
+            .iter()
+            .filter_map(|t| Some((t["Key"].as_str()?.into(), t["Value"].as_str()?.into())))
+            .collect();
+        s.parent = Some(ctx.principal.id.clone());
+        sessions::save(&self.host, &s);
+        Ok(json!({
+            "Credentials": credentials(&s),
+            "FederatedUser": {"FederatedUserId": id, "Arn": arn},
+        }))
+    }
+
     fn assume(
         &self,
         ctx: &RequestContext,
@@ -162,6 +215,13 @@ impl Sts {
                 name
             }
         };
+        if self.caller_session(ctx).is_some_and(|s| s.parent.is_some()) {
+            return Err(CloudError::new(
+                ErrorKind::AccessDenied,
+                "Federation tokens cannot call AssumeRole",
+            )
+            .with_code("AccessDenied"));
+        }
         let (acct, role) = role_parts(role_arn)?;
         let role_id = format!(
             "AROA{}",
@@ -259,6 +319,7 @@ impl ServiceFacade for Sts {
                     .unwrap_or_else(|| self.host.config().aws_account.to_string());
                 json!({ "Account": found })
             }
+            GET_FEDERATION_TOKEN => self.federation_token(ctx, &input)?,
             ASSUME_ROLE => self.assume(ctx, &input, false)?,
             ASSUME_ROLE_WITH_WEB_IDENTITY => self.assume(ctx, &input, true)?,
             GET_SESSION_TOKEN => {

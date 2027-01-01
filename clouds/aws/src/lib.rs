@@ -303,6 +303,7 @@ impl CloudAdapter for AwsAdapter {
                         policy_arns: vec![],
                         tags: vec![],
                         sandbox: None,
+                        parent: None,
                         role_arn: None,
                         mfa_at: None,
                     })

@@ -1241,7 +1241,8 @@ impl AwsEvaluator {
                     docs.push((a.clone(), d));
                 }
             }
-            if s.policy.is_some() || !s.policy_arns.is_empty() {
+            // A federation token has only what its session policies also allow.
+            if s.policy.is_some() || !s.policy_arns.is_empty() || s.parent.is_some() {
                 limits.push(Limit {
                     kind: "session policy",
                     docs,
@@ -1265,6 +1266,16 @@ impl AwsEvaluator {
             }
         }
 
+        let parent = session.as_ref().and_then(|s| s.parent.as_deref());
+        if parent.is_some()
+            && (service == "iam" || (service == "sts" && req.action != "sts:GetCallerIdentity"))
+        {
+            return Decision::Deny {
+                reason: "federation tokens cannot call IAM or STS operations".into(),
+                matched: vec![],
+            };
+        }
+        let arn = parent.unwrap_or(arn);
         let root = format!("arn:aws:iam::{account}:root");
         let (kind, name) = if arn.ends_with(":root") {
             ("root", "")

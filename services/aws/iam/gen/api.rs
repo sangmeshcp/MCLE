@@ -78,7 +78,7 @@ pub trait Api: Send + Sync {
     async fn change_password(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ChangePasswordRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -169,8 +169,8 @@ pub trait Api: Send + Sync {
     async fn create_service_specific_credential(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateServiceSpecificCredentialRequest>,
+    ) -> Result<CreateServiceSpecificCredentialResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_user(
@@ -337,7 +337,7 @@ pub trait Api: Send + Sync {
     async fn delete_service_specific_credential(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteServiceSpecificCredentialRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -513,7 +513,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GenerateCredentialReportResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_organizations_access_report(
@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn get_account_authorization_details(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccountAuthorizationDetailsRequest>,
+    ) -> Result<GetAccountAuthorizationDetailsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account_password_policy(
@@ -583,7 +583,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<GetCredentialReportResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_delegation_request(
@@ -1163,8 +1163,8 @@ pub trait Api: Send + Sync {
     async fn reset_service_specific_credential(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ResetServiceSpecificCredentialRequest>,
+    ) -> Result<ResetServiceSpecificCredentialResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resync_mfa_device(
@@ -1443,7 +1443,7 @@ pub trait Api: Send + Sync {
     async fn update_service_specific_credential(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateServiceSpecificCredentialRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1574,7 +1574,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CHANGE_PASSWORD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ChangePasswordRequest = decode(&input.body)?;
             encode(
                 api.change_password(ctx, Request { body, raw: input })
                     .await?,
@@ -1656,7 +1656,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SERVICE_SPECIFIC_CREDENTIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateServiceSpecificCredentialRequest = decode(&input.body)?;
             encode(
                 api.create_service_specific_credential(ctx, Request { body, raw: input })
                     .await?,
@@ -1815,7 +1815,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SERVICE_SPECIFIC_CREDENTIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteServiceSpecificCredentialRequest = decode(&input.body)?;
             encode(
                 api.delete_service_specific_credential(ctx, Request { body, raw: input })
                     .await?,
@@ -2036,7 +2036,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCOUNT_AUTHORIZATION_DETAILS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccountAuthorizationDetailsRequest = decode(&input.body)?;
             encode(
                 api.get_account_authorization_details(ctx, Request { body, raw: input })
                     .await?,
@@ -2656,7 +2656,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESET_SERVICE_SPECIFIC_CREDENTIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResetServiceSpecificCredentialRequest = decode(&input.body)?;
             encode(
                 api.reset_service_specific_credential(ctx, Request { body, raw: input })
                     .await?,
@@ -2912,7 +2912,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SERVICE_SPECIFIC_CREDENTIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateServiceSpecificCredentialRequest = decode(&input.body)?;
             encode(
                 api.update_service_specific_credential(ctx, Request { body, raw: input })
                     .await?,
