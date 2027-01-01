@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn describe_capacity_reservation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCapacityReservationInput>,
+    ) -> Result<DescribeCapacityReservationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_listener_attributes(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn modify_capacity_reservation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCapacityReservationInput>,
+    ) -> Result<ModifyCapacityReservationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_ip_pools(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn modify_listener_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyListenerAttributesInput>,
+    ) -> Result<ModifyListenerAttributesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_load_balancer_attributes(
@@ -497,7 +497,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CAPACITY_RESERVATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCapacityReservationInput = decode(&input.body)?;
             encode(
                 api.describe_capacity_reservation(ctx, Request { body, raw: input })
                     .await?,
@@ -620,7 +620,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_CAPACITY_RESERVATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCapacityReservationInput = decode(&input.body)?;
             encode(
                 api.modify_capacity_reservation(ctx, Request { body, raw: input })
                     .await?,
@@ -641,7 +641,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_LISTENER_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyListenerAttributesInput = decode(&input.body)?;
             encode(
                 api.modify_listener_attributes(ctx, Request { body, raw: input })
                     .await?,

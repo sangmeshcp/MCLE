@@ -15,6 +15,7 @@ version = "2015-12-01"
 
 known_gaps = [
   "Load balancers do not carry traffic; targets always report healthy",
+  "Capacity reservations and listener attributes are recorded and change nothing",
   "Trust stores keep the certificate count of their bundle only; revocation lists and bundle downloads are not implemented, and no mutual TLS is terminated",
   "SSL policies are listed with their protocols, without cipher suites",
 ]
@@ -303,5 +304,20 @@ level = "L2"
 
 [ops.DescribeSSLPolicies]
 resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.ModifyListenerAttributes]
+resource = "template:{ListenerArn}"
+custom = true
+level = "L2"
+
+[ops.DescribeCapacityReservation]
+resource = "template:{LoadBalancerArn}"
+custom = true
+level = "L2"
+
+[ops.ModifyCapacityReservation]
+resource = "template:{LoadBalancerArn}"
 custom = true
 level = "L2"

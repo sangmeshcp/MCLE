@@ -290,8 +290,8 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeCapacityReservation",
         iam_action: IamAction("elasticloadbalancing:DescribeCapacityReservation"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -527,8 +527,8 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "ModifyCapacityReservation",
         iam_action: IamAction("elasticloadbalancing:ModifyCapacityReservation"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -563,8 +563,8 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "ModifyListenerAttributes",
         iam_action: IamAction("elasticloadbalancing:ModifyListenerAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ListenerArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
