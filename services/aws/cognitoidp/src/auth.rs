@@ -399,6 +399,39 @@ impl Cognito {
         Some((user, grant))
     }
 
+    /// `GetTokensFromRefreshToken`: the refresh flow without an auth flow name.
+    pub(crate) async fn tokens_from_refresh_token(
+        &self,
+        ctx: &RequestContext,
+        body: &Value,
+    ) -> Result<Value> {
+        let (pool, client) = self.client(ctx, required(body, "ClientId")?)?;
+        if client.secret.as_deref() != body["ClientSecret"].as_str() {
+            return Err(not_authorized("Client authentication failed."));
+        }
+        let invalid_token = || not_authorized("Invalid Refresh Token");
+        let (user, grant) = self
+            .refresh_grant(ctx, &client, required(body, "RefreshToken")?)
+            .ok_or_else(invalid_token)?;
+        let text = |k: &str| grant.data[k].as_str().unwrap_or_default().to_string();
+        let result = self
+            .session_tokens(
+                ctx,
+                &pool,
+                &client,
+                &user,
+                "TokenGeneration_RefreshTokens",
+                (
+                    &text("origin"),
+                    grant.data["auth_time"].as_i64().unwrap_or_default(),
+                ),
+                &text("scope"),
+                None,
+            )
+            .await?;
+        Ok(json!({ "AuthenticationResult": result }))
+    }
+
     async fn refresh(
         &self,
         ctx: &RequestContext,

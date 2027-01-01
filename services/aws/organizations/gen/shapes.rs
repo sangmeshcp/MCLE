@@ -155,6 +155,44 @@ pub struct CreatePolicyResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DelegatedAdministrator {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "DelegationEnabledDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delegation_enabled_date: Option<serde_json::Value>,
+    #[serde(rename = "Email", skip_serializing_if = "Option::is_none")]
+    pub email: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "JoinedMethod", skip_serializing_if = "Option::is_none")]
+    pub joined_method: Option<String>,
+    #[serde(rename = "JoinedTimestamp", skip_serializing_if = "Option::is_none")]
+    pub joined_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DelegatedService {
+    #[serde(
+        rename = "DelegationEnabledDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delegation_enabled_date: Option<serde_json::Value>,
+    #[serde(rename = "ServicePrincipal", skip_serializing_if = "Option::is_none")]
+    pub service_principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteOrganizationalUnitRequest {
     #[serde(
         rename = "OrganizationalUnitId",
@@ -168,6 +206,15 @@ pub struct DeleteOrganizationalUnitRequest {
 pub struct DeletePolicyRequest {
     #[serde(rename = "PolicyId", skip_serializing_if = "Option::is_none")]
     pub policy_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterDelegatedAdministratorRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ServicePrincipal", skip_serializing_if = "Option::is_none")]
+    pub service_principal: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -406,6 +453,49 @@ pub struct ListCreateAccountStatusResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub create_account_statuses: Option<Vec<CreateAccountStatus>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDelegatedAdministratorsRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "ServicePrincipal", skip_serializing_if = "Option::is_none")]
+    pub service_principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDelegatedAdministratorsResponse {
+    #[serde(
+        rename = "DelegatedAdministrators",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delegated_administrators: Option<Vec<DelegatedAdministrator>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDelegatedServicesForAccountRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDelegatedServicesForAccountResponse {
+    #[serde(rename = "DelegatedServices", skip_serializing_if = "Option::is_none")]
+    pub delegated_services: Option<Vec<DelegatedService>>,
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
 }
@@ -655,6 +745,15 @@ pub struct PolicyTypeSummary {
     pub status: Option<String>,
     #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterDelegatedAdministratorRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ServicePrincipal", skip_serializing_if = "Option::is_none")]
+    pub service_principal: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

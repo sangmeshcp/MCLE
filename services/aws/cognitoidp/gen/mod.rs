@@ -941,9 +941,9 @@ pub static OPS: [OpMeta; 169] = [
     },
     OpMeta {
         name: "DeleteUserAttributes",
-        iam_action: IamAction("cognito-idp:DeleteUserAttributes"),
+        iam_action: IamAction("none:access-token"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1337,9 +1337,9 @@ pub static OPS: [OpMeta; 169] = [
     },
     OpMeta {
         name: "GetTokensFromRefreshToken",
-        iam_action: IamAction("cognito-idp:GetTokensFromRefreshToken"),
+        iam_action: IamAction("none:unauthenticated"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

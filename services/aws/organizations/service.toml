@@ -164,3 +164,19 @@ level = "L2"
 [ops.UntagResource]
 custom = true
 level = "L2"
+
+[ops.RegisterDelegatedAdministrator]
+custom = true
+level = "L2"
+
+[ops.DeregisterDelegatedAdministrator]
+custom = true
+level = "L2"
+
+[ops.ListDelegatedAdministrators]
+custom = true
+level = "L2"
+
+[ops.ListDelegatedServicesForAccount]
+custom = true
+level = "L2"

@@ -113,7 +113,7 @@ pub trait Api: Send + Sync {
     async fn deregister_delegated_administrator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeregisterDelegatedAdministratorRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -288,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn list_delegated_administrators(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDelegatedAdministratorsRequest>,
+    ) -> Result<ListDelegatedAdministratorsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_delegated_services_for_account(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDelegatedServicesForAccountRequest>,
+    ) -> Result<ListDelegatedServicesForAccountResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_effective_policy_validation_errors(
@@ -400,7 +400,7 @@ pub trait Api: Send + Sync {
     async fn register_delegated_administrator(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RegisterDelegatedAdministratorRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -571,7 +571,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_DELEGATED_ADMINISTRATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterDelegatedAdministratorRequest = decode(&input.body)?;
             encode(
                 api.deregister_delegated_administrator(ctx, Request { body, raw: input })
                     .await?,
@@ -740,14 +740,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DELEGATED_ADMINISTRATORS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDelegatedAdministratorsRequest = decode(&input.body)?;
             encode(
                 api.list_delegated_administrators(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_DELEGATED_SERVICES_FOR_ACCOUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDelegatedServicesForAccountRequest = decode(&input.body)?;
             encode(
                 api.list_delegated_services_for_account(ctx, Request { body, raw: input })
                     .await?,
@@ -840,7 +840,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_DELEGATED_ADMINISTRATOR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterDelegatedAdministratorRequest = decode(&input.body)?;
             encode(
                 api.register_delegated_administrator(ctx, Request { body, raw: input })
                     .await?,
