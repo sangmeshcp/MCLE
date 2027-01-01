@@ -70,6 +70,18 @@ With `--otlp-endpoint http://collector:4318`, everything ingested is also posted
 `service.name` and the account and region are `cloud.scope`. Export is best effort: a full
 queue drops data and the first failure is logged.
 
+## CloudWatch Logs Insights
+
+`StartQuery` runs a Logs Insights QL query over the stored events at once, so `GetQueryResults`
+already says `Complete`.
+
+- Commands: `fields`, `display`, `filter`, `stats` (`count`, `count_distinct`, `sum`, `avg`,
+  `min`, `max`, `pct`, `median`, `stddev`, `earliest`, `latest`, with `by` and `bin()`), `sort`,
+  `limit`, `parse` (glob patterns or named groups) and `dedup`.
+- JSON messages have their members as fields, nested ones with dotted names.
+- Any other command, `SOURCE`, SQL and PPL are refused with `MalformedQueryException` or
+  `InvalidParameterException`. Regular expressions have no lookaround or backreferences.
+
 ## AWS X-Ray
 
 `PutTraceSegments` stores segment and subsegment documents as spans in the telemetry engine, so

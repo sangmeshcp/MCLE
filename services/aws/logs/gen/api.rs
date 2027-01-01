@@ -15,7 +15,7 @@ pub trait Api: Send + Sync {
     async fn associate_kms_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AssociateKmsKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -106,7 +106,7 @@ pub trait Api: Send + Sync {
     async fn delete_data_protection_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDataProtectionPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -141,7 +141,7 @@ pub trait Api: Send + Sync {
     async fn delete_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDestinationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn describe_destinations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDestinationsRequest>,
+    ) -> Result<DescribeDestinationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_export_tasks(
@@ -351,8 +351,8 @@ pub trait Api: Send + Sync {
     async fn describe_queries(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeQueriesRequest>,
+    ) -> Result<DescribeQueriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_query_definitions(
@@ -379,7 +379,7 @@ pub trait Api: Send + Sync {
     async fn disassociate_kms_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisassociateKmsKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -400,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn get_data_protection_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDataProtectionPolicyRequest>,
+    ) -> Result<GetDataProtectionPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_delivery(
@@ -491,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn get_query_results(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetQueryResultsRequest>,
+    ) -> Result<GetQueryResultsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_scheduled_query(
@@ -554,8 +554,8 @@ pub trait Api: Send + Sync {
     async fn list_log_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListLogGroupsRequest>,
+    ) -> Result<ListLogGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_log_groups_for_query(
@@ -617,8 +617,8 @@ pub trait Api: Send + Sync {
     async fn put_data_protection_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDataProtectionPolicyRequest>,
+    ) -> Result<PutDataProtectionPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_delivery_destination(
@@ -645,14 +645,14 @@ pub trait Api: Send + Sync {
     async fn put_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDestinationRequest>,
+    ) -> Result<PutDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_destination_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutDestinationPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -750,15 +750,15 @@ pub trait Api: Send + Sync {
     async fn start_query(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartQueryRequest>,
+    ) -> Result<StartQueryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_query(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopQueryRequest>,
+    ) -> Result<StopQueryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_log_group(
@@ -792,7 +792,7 @@ pub trait Api: Send + Sync {
     async fn untag_log_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagLogGroupRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -863,7 +863,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ASSOCIATE_KMS_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateKmsKeyRequest = decode(&input.body)?;
             encode(
                 api.associate_kms_key(ctx, Request { body, raw: input })
                     .await?,
@@ -954,7 +954,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DATA_PROTECTION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDataProtectionPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_data_protection_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -989,7 +989,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDestinationRequest = decode(&input.body)?;
             encode(
                 api.delete_destination(ctx, Request { body, raw: input })
                     .await?,
@@ -1129,7 +1129,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DESTINATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDestinationsRequest = decode(&input.body)?;
             encode(
                 api.describe_destinations(ctx, Request { body, raw: input })
                     .await?,
@@ -1199,7 +1199,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_QUERIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeQueriesRequest = decode(&input.body)?;
             encode(
                 api.describe_queries(ctx, Request { body, raw: input })
                     .await?,
@@ -1227,7 +1227,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_KMS_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateKmsKeyRequest = decode(&input.body)?;
             encode(
                 api.disassociate_kms_key(ctx, Request { body, raw: input })
                     .await?,
@@ -1251,7 +1251,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DATA_PROTECTION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDataProtectionPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_data_protection_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1339,7 +1339,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_QUERY_RESULTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetQueryResultsRequest = decode(&input.body)?;
             encode(
                 api.get_query_results(ctx, Request { body, raw: input })
                     .await?,
@@ -1402,7 +1402,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_LOG_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListLogGroupsRequest = decode(&input.body)?;
             encode(
                 api.list_log_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -1465,7 +1465,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_DATA_PROTECTION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDataProtectionPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_data_protection_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1493,14 +1493,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDestinationRequest = decode(&input.body)?;
             encode(
                 api.put_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_DESTINATION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDestinationPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_destination_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1598,11 +1598,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_QUERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartQueryRequest = decode(&input.body)?;
             encode(api.start_query(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_QUERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopQueryRequest = decode(&input.body)?;
             encode(api.stop_query(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_LOG_GROUP => {
@@ -1628,7 +1628,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNTAG_LOG_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagLogGroupRequest = decode(&input.body)?;
             encode(
                 api.untag_log_group(ctx, Request { body, raw: input })
                     .await?,
