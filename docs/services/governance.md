@@ -28,3 +28,10 @@ to and reports them back. It records and delivers no events.
   `StartConfigRulesEvaluation` is called: its function is invoked with a result token and reports
   with `PutEvaluations`. No other rule is evaluated, and its compliance is `INSUFFICIENT_DATA`.
 - Conformance packs, organization rules, remediation and advanced queries are not implemented.
+
+## Resource Groups
+
+Groups with a tag query list their members through the Resource Groups Tagging API, so they
+see the tagged resources of the services that API covers; other resource types are reported as
+`RESOURCE_TYPE_NOT_SUPPORTED`. Service configurations are stored without effect.
+CloudFormation stack queries, `GroupResources` and tag sync tasks are not implemented.

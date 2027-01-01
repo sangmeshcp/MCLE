@@ -1,0 +1,94 @@
+[service]
+cloud = "aws"
+name = "resourcegroups"
+display = "Resource Groups"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Members are the resources the Resource Groups Tagging API lists: tagged S3 buckets, SQS queues, SNS topics, Lambda functions, DynamoDB tables and the other services it covers. Other types are reported as RESOURCE_TYPE_NOT_SUPPORTED.",
+    "CloudFormation stack queries, GroupResources, UngroupResources and account settings are not implemented.",
+    "Service configurations are stored and have no effect.",
+    "Tag sync tasks are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/resourcegroups.json"
+version = "2017-11-27"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SearchResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetGroupQuery]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateGroupQuery]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListGroupResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutGroupConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetGroupConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTags]
+custom = true
+level = "L2"
+resource = "template:{Arn}"
+
+[ops.Tag]
+custom = true
+level = "L2"
+resource = "template:{Arn}"
+
+[ops.Untag]
+custom = true
+level = "L2"
+resource = "template:{Arn}"
