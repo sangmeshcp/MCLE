@@ -115,24 +115,30 @@ const PERMISSIONS_0: &[Permission] = &[Permission {
     context: &[],
 }];
 const PERMISSIONS_1: &[Permission] = &[Permission {
+    action: IamAction("ecs:CreateTaskSet"),
+    resource: "service/{cluster}/{service}",
+    check: Check::Always,
+    context: &[],
+}];
+const PERMISSIONS_2: &[Permission] = &[Permission {
     action: IamAction("ecs:DescribeServices"),
     resource: "service/{cluster}/{services[]}",
     check: Check::Always,
     context: &[],
 }];
-const PERMISSIONS_2: &[Permission] = &[Permission {
+const PERMISSIONS_3: &[Permission] = &[Permission {
     action: IamAction("ecs:DescribeTasks"),
     resource: "task/{cluster}/{tasks[]}",
     check: Check::Always,
     context: &[],
 }];
-const PERMISSIONS_3: &[Permission] = &[Permission {
+const PERMISSIONS_4: &[Permission] = &[Permission {
     action: IamAction("iam:PassRole"),
     resource: "{RoleArn}",
     check: Check::Always,
     context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
 }];
-const PERMISSIONS_4: &[Permission] = &[
+const PERMISSIONS_5: &[Permission] = &[
     Permission {
         action: IamAction("ecs:RegisterTaskDefinition"),
         resource: "task-definition/{family}:*",
@@ -152,7 +158,7 @@ const PERMISSIONS_4: &[Permission] = &[
         context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
     },
 ];
-const PERMISSIONS_5: &[Permission] = &[
+const PERMISSIONS_6: &[Permission] = &[
     Permission {
         action: IamAction("ecs:RunTask"),
         resource: "task-definition/{taskDefinition}",
@@ -172,7 +178,7 @@ const PERMISSIONS_5: &[Permission] = &[
         context: &[("iam:PassedToService", "ecs-tasks.amazonaws.com")],
     },
 ];
-const PERMISSIONS_6: &[Permission] = &[
+const PERMISSIONS_7: &[Permission] = &[
     Permission {
         action: IamAction("ecs:StartTask"),
         resource: "task-definition/{taskDefinition}",
@@ -295,14 +301,14 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "CreateTaskSet",
         iam_action: IamAction("ecs:CreateTaskSet"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/{service}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "DeleteAccountSetting",
@@ -319,8 +325,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "DeleteAttributes",
         iam_action: IamAction("ecs:DeleteAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -430,8 +436,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "DeleteTaskSet",
         iam_action: IamAction("ecs:DeleteTaskSet"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("task-set/{cluster}/{service}/{taskSet}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -442,8 +448,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "DeregisterContainerInstance",
         iam_action: IamAction("ecs:DeregisterContainerInstance"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("container-instance/{cluster}/{containerInstance}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -496,8 +502,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "DescribeContainerInstances",
         iam_action: IamAction("ecs:DescribeContainerInstances"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("container-instance/{cluster}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -635,7 +641,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "DescribeTaskDefinition",
@@ -655,8 +661,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "DescribeTaskSets",
         iam_action: IamAction("ecs:DescribeTaskSets"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("task-set/{cluster}/{service}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -674,7 +680,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "DisassociateGatewayFromCluster",
@@ -739,8 +745,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "ListAttributes",
         iam_action: IamAction("ecs:ListAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -763,8 +769,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "ListContainerInstances",
         iam_action: IamAction("ecs:ListContainerInstances"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -944,7 +950,7 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_3,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "PutAccountSetting",
@@ -973,8 +979,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "PutAttributes",
         iam_action: IamAction("ecs:PutAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1000,8 +1006,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "RegisterContainerInstance",
         iam_action: IamAction("ecs:RegisterContainerInstance"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1034,7 +1040,7 @@ pub static OPS: [OpMeta; 89] = [
             resource: "task_definition",
             verb: CrudVerb::Create,
         }),
-        permissions: PERMISSIONS_4,
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "RunTask",
@@ -1046,19 +1052,19 @@ pub static OPS: [OpMeta; 89] = [
         idempotency: Idempotency::Token("clientToken"),
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_5,
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "StartTask",
         iam_action: IamAction("ecs:StartTask"),
         resource: ResourceExtractor::Template("task-definition/{taskDefinition}"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_6,
+        permissions: PERMISSIONS_7,
     },
     OpMeta {
         name: "StopServiceDeployment",
@@ -1204,8 +1210,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "UpdateContainerInstancesState",
         iam_action: IamAction("ecs:UpdateContainerInstancesState"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("container-instance/{cluster}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1264,8 +1270,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "UpdateServicePrimaryTaskSet",
         iam_action: IamAction("ecs:UpdateServicePrimaryTaskSet"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("service/{cluster}/{service}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1288,8 +1294,8 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "UpdateTaskSet",
         iam_action: IamAction("ecs:UpdateTaskSet"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("task-set/{cluster}/{service}/{taskSet}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

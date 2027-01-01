@@ -15,6 +15,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### AWS
 
+- EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,
+  instance profile associations, VPC endpoint services, Spot requests and fleets, dedicated hosts,
+  snapshots and subnet CIDR reservations.
+- New service: Classic Elastic Load Balancing (control plane only; no traffic is carried).
+- Systems Manager: documents, Run Command, maintenance windows and patch baselines. Commands do not
+  run, as no instance has an agent.
+- ECS: container instances, attributes, `StartTask` and task sets. ECR: registry policy and scanning
+  settings, lifecycle policy previews and `UntagResource`. ELBv2: listener attributes and capacity
+  reservations.
 - S3: object lock retention and legal holds (also enforced by lifecycle), object ACLs,
   `GetObjectAttributes`, `RestoreObject`, `RenameObject` on directory buckets and bucket policy status.
   Archived objects answer `InvalidObjectState` until they are restored.

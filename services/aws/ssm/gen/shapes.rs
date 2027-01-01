@@ -4,6 +4,18 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AccountSharingInfo {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(
+        rename = "SharedDocumentVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shared_document_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AddTagsToResourceRequest {
     #[serde(rename = "ResourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
@@ -16,6 +28,401 @@ pub struct AddTagsToResourceRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AddTagsToResourceResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Alarm {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AlarmConfiguration {
+    #[serde(rename = "Alarms", skip_serializing_if = "Option::is_none")]
+    pub alarms: Option<Vec<Alarm>>,
+    #[serde(
+        rename = "IgnorePollAlarmFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ignore_poll_alarm_failure: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AlarmStateInformation {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AttachmentContent {
+    #[serde(rename = "Hash", skip_serializing_if = "Option::is_none")]
+    pub hash: Option<String>,
+    #[serde(rename = "HashType", skip_serializing_if = "Option::is_none")]
+    pub hash_type: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "Url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AttachmentInformation {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AttachmentsSource {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelCommandRequest {
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelCommandResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudWatchOutputConfig {
+    #[serde(
+        rename = "CloudWatchLogGroupName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_log_group_name: Option<String>,
+    #[serde(
+        rename = "CloudWatchOutputEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Command {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(
+        rename = "CloudWatchOutputConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_config: Option<Box<CloudWatchOutputConfig>>,
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "CompletedCount", skip_serializing_if = "Option::is_none")]
+    pub completed_count: Option<i64>,
+    #[serde(
+        rename = "DeliveryTimedOutCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_timed_out_count: Option<i64>,
+    #[serde(rename = "DocumentName", skip_serializing_if = "Option::is_none")]
+    pub document_name: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "ErrorCount", skip_serializing_if = "Option::is_none")]
+    pub error_count: Option<i64>,
+    #[serde(rename = "ExpiresAfter", skip_serializing_if = "Option::is_none")]
+    pub expires_after: Option<serde_json::Value>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "NotificationConfig", skip_serializing_if = "Option::is_none")]
+    pub notification_config: Option<Box<NotificationConfig>>,
+    #[serde(rename = "OutputS3BucketName", skip_serializing_if = "Option::is_none")]
+    pub output_s3_bucket_name: Option<String>,
+    #[serde(rename = "OutputS3KeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub output_s3_key_prefix: Option<String>,
+    #[serde(rename = "OutputS3Region", skip_serializing_if = "Option::is_none")]
+    pub output_s3_region: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<std::collections::BTreeMap<String, Vec<String>>>,
+    #[serde(rename = "RequestedDateTime", skip_serializing_if = "Option::is_none")]
+    pub requested_date_time: Option<serde_json::Value>,
+    #[serde(rename = "ServiceRole", skip_serializing_if = "Option::is_none")]
+    pub service_role: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<String>,
+    #[serde(rename = "TargetCount", skip_serializing_if = "Option::is_none")]
+    pub target_count: Option<i64>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TimeoutSeconds", skip_serializing_if = "Option::is_none")]
+    pub timeout_seconds: Option<i64>,
+    #[serde(rename = "TriggeredAlarms", skip_serializing_if = "Option::is_none")]
+    pub triggered_alarms: Option<Vec<AlarmStateInformation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CommandFilter {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CommandInvocation {
+    #[serde(
+        rename = "CloudWatchOutputConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_config: Option<Box<CloudWatchOutputConfig>>,
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "CommandPlugins", skip_serializing_if = "Option::is_none")]
+    pub command_plugins: Option<Vec<CommandPlugin>>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "DocumentName", skip_serializing_if = "Option::is_none")]
+    pub document_name: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "InstanceName", skip_serializing_if = "Option::is_none")]
+    pub instance_name: Option<String>,
+    #[serde(rename = "NotificationConfig", skip_serializing_if = "Option::is_none")]
+    pub notification_config: Option<Box<NotificationConfig>>,
+    #[serde(rename = "RequestedDateTime", skip_serializing_if = "Option::is_none")]
+    pub requested_date_time: Option<serde_json::Value>,
+    #[serde(rename = "ServiceRole", skip_serializing_if = "Option::is_none")]
+    pub service_role: Option<String>,
+    #[serde(rename = "StandardErrorUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_error_url: Option<String>,
+    #[serde(rename = "StandardOutputUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_output_url: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<String>,
+    #[serde(rename = "TraceOutput", skip_serializing_if = "Option::is_none")]
+    pub trace_output: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CommandPlugin {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Output", skip_serializing_if = "Option::is_none")]
+    pub output: Option<String>,
+    #[serde(rename = "OutputS3BucketName", skip_serializing_if = "Option::is_none")]
+    pub output_s3_bucket_name: Option<String>,
+    #[serde(rename = "OutputS3KeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub output_s3_key_prefix: Option<String>,
+    #[serde(rename = "OutputS3Region", skip_serializing_if = "Option::is_none")]
+    pub output_s3_region: Option<String>,
+    #[serde(rename = "ResponseCode", skip_serializing_if = "Option::is_none")]
+    pub response_code: Option<i64>,
+    #[serde(
+        rename = "ResponseFinishDateTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_finish_date_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "ResponseStartDateTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_start_date_time: Option<serde_json::Value>,
+    #[serde(rename = "StandardErrorUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_error_url: Option<String>,
+    #[serde(rename = "StandardOutputUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_output_url: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDocumentRequest {
+    #[serde(rename = "Attachments", skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<AttachmentsSource>>,
+    #[serde(rename = "CloudProviders", skip_serializing_if = "Option::is_none")]
+    pub cloud_providers: Option<Vec<String>>,
+    #[serde(rename = "Content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentType", skip_serializing_if = "Option::is_none")]
+    pub document_type: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Requires", skip_serializing_if = "Option::is_none")]
+    pub requires: Option<Vec<DocumentRequires>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TargetType", skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDocumentResult {
+    #[serde(
+        rename = "DocumentDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_description: Option<Box<DocumentDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMaintenanceWindowRequest {
+    #[serde(
+        rename = "AllowUnassociatedTargets",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unassociated_targets: Option<bool>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Cutoff", skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<i64>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "EndDate", skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "ScheduleOffset", skip_serializing_if = "Option::is_none")]
+    pub schedule_offset: Option<i64>,
+    #[serde(rename = "ScheduleTimezone", skip_serializing_if = "Option::is_none")]
+    pub schedule_timezone: Option<String>,
+    #[serde(rename = "StartDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMaintenanceWindowResult {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePatchBaselineRequest {
+    #[serde(rename = "ApprovalRules", skip_serializing_if = "Option::is_none")]
+    pub approval_rules: Option<Box<PatchRuleGroup>>,
+    #[serde(rename = "ApprovedPatches", skip_serializing_if = "Option::is_none")]
+    pub approved_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "ApprovedPatchesComplianceLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_compliance_level: Option<String>,
+    #[serde(
+        rename = "ApprovedPatchesEnableNonSecurity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_enable_non_security: Option<bool>,
+    #[serde(
+        rename = "AvailableSecurityUpdatesComplianceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_security_updates_compliance_status: Option<String>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "GlobalFilters", skip_serializing_if = "Option::is_none")]
+    pub global_filters: Option<Box<PatchFilterGroup>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+    #[serde(rename = "RejectedPatches", skip_serializing_if = "Option::is_none")]
+    pub rejected_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "RejectedPatchesAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rejected_patches_action: Option<String>,
+    #[serde(rename = "Sources", skip_serializing_if = "Option::is_none")]
+    pub sources: Option<Vec<PatchSource>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePatchBaselineResult {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDocumentRequest {
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Force", skip_serializing_if = "Option::is_none")]
+    pub force: Option<bool>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDocumentResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMaintenanceWindowRequest {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMaintenanceWindowResult {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -46,6 +453,213 @@ pub struct DeleteParametersResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeletePatchBaselineRequest {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeletePatchBaselineResult {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterPatchBaselineForPatchGroupRequest {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterPatchBaselineForPatchGroupResult {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTargetFromMaintenanceWindowRequest {
+    #[serde(rename = "Safe", skip_serializing_if = "Option::is_none")]
+    pub safe: Option<bool>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTargetFromMaintenanceWindowResult {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTaskFromMaintenanceWindowRequest {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTaskFromMaintenanceWindowResult {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDocumentPermissionRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "PermissionType", skip_serializing_if = "Option::is_none")]
+    pub permission_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDocumentPermissionResponse {
+    #[serde(rename = "AccountIds", skip_serializing_if = "Option::is_none")]
+    pub account_ids: Option<Vec<String>>,
+    #[serde(
+        rename = "AccountSharingInfoList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_sharing_info_list: Option<Vec<AccountSharingInfo>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDocumentRequest {
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDocumentResult {
+    #[serde(rename = "Document", skip_serializing_if = "Option::is_none")]
+    pub document: Option<Box<DocumentDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceInformationRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<InstanceInformationStringFilter>>,
+    #[serde(
+        rename = "InstanceInformationFilterList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_information_filter_list: Option<Vec<InstanceInformationFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceInformationResult {
+    #[serde(
+        rename = "InstanceInformationList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_information_list: Option<Vec<InstanceInformation>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowTargetsRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<MaintenanceWindowFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowTargetsResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<MaintenanceWindowTarget>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowTasksRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<MaintenanceWindowFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowTasksResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Tasks", skip_serializing_if = "Option::is_none")]
+    pub tasks: Option<Vec<MaintenanceWindowTask>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowsRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<MaintenanceWindowFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMaintenanceWindowsResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "WindowIdentities", skip_serializing_if = "Option::is_none")]
+    pub window_identities: Option<Vec<MaintenanceWindowIdentity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeParametersRequest {
     #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
     pub filters: Option<Vec<ParametersFilter>>,
@@ -66,6 +680,348 @@ pub struct DescribeParametersResult {
     pub next_token: Option<String>,
     #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
     pub parameters: Option<Vec<ParameterMetadata>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribePatchBaselinesRequest {
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<PatchOrchestratorFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribePatchBaselinesResult {
+    #[serde(rename = "BaselineIdentities", skip_serializing_if = "Option::is_none")]
+    pub baseline_identities: Option<Vec<PatchBaselineIdentity>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentDefaultVersionDescription {
+    #[serde(rename = "DefaultVersion", skip_serializing_if = "Option::is_none")]
+    pub default_version: Option<String>,
+    #[serde(rename = "DefaultVersionName", skip_serializing_if = "Option::is_none")]
+    pub default_version_name: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentDescription {
+    #[serde(rename = "ApprovedVersion", skip_serializing_if = "Option::is_none")]
+    pub approved_version: Option<String>,
+    #[serde(
+        rename = "AttachmentsInformation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attachments_information: Option<Vec<AttachmentInformation>>,
+    #[serde(rename = "Author", skip_serializing_if = "Option::is_none")]
+    pub author: Option<String>,
+    #[serde(rename = "Category", skip_serializing_if = "Option::is_none")]
+    pub category: Option<Vec<String>>,
+    #[serde(rename = "CategoryEnum", skip_serializing_if = "Option::is_none")]
+    pub category_enum: Option<Vec<String>>,
+    #[serde(rename = "CloudProviders", skip_serializing_if = "Option::is_none")]
+    pub cloud_providers: Option<Vec<String>>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "DefaultVersion", skip_serializing_if = "Option::is_none")]
+    pub default_version: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentType", skip_serializing_if = "Option::is_none")]
+    pub document_type: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Hash", skip_serializing_if = "Option::is_none")]
+    pub hash: Option<String>,
+    #[serde(rename = "HashType", skip_serializing_if = "Option::is_none")]
+    pub hash_type: Option<String>,
+    #[serde(rename = "LatestVersion", skip_serializing_if = "Option::is_none")]
+    pub latest_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<DocumentParameter>>,
+    #[serde(
+        rename = "PendingReviewVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_review_version: Option<String>,
+    #[serde(rename = "PlatformTypes", skip_serializing_if = "Option::is_none")]
+    pub platform_types: Option<Vec<String>>,
+    #[serde(rename = "Requires", skip_serializing_if = "Option::is_none")]
+    pub requires: Option<Vec<DocumentRequires>>,
+    #[serde(rename = "ReviewInformation", skip_serializing_if = "Option::is_none")]
+    pub review_information: Option<Vec<ReviewInformation>>,
+    #[serde(rename = "ReviewStatus", skip_serializing_if = "Option::is_none")]
+    pub review_status: Option<String>,
+    #[serde(rename = "SchemaVersion", skip_serializing_if = "Option::is_none")]
+    pub schema_version: Option<String>,
+    #[serde(rename = "Sha1", skip_serializing_if = "Option::is_none")]
+    pub sha1: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusInformation", skip_serializing_if = "Option::is_none")]
+    pub status_information: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TargetType", skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentFilter {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentIdentifier {
+    #[serde(rename = "Author", skip_serializing_if = "Option::is_none")]
+    pub author: Option<String>,
+    #[serde(rename = "CloudProviders", skip_serializing_if = "Option::is_none")]
+    pub cloud_providers: Option<Vec<String>>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentType", skip_serializing_if = "Option::is_none")]
+    pub document_type: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    #[serde(rename = "PlatformTypes", skip_serializing_if = "Option::is_none")]
+    pub platform_types: Option<Vec<String>>,
+    #[serde(rename = "Requires", skip_serializing_if = "Option::is_none")]
+    pub requires: Option<Vec<DocumentRequires>>,
+    #[serde(rename = "ReviewStatus", skip_serializing_if = "Option::is_none")]
+    pub review_status: Option<String>,
+    #[serde(rename = "SchemaVersion", skip_serializing_if = "Option::is_none")]
+    pub schema_version: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TargetType", skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentKeyValuesFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentParameter {
+    #[serde(rename = "DefaultValue", skip_serializing_if = "Option::is_none")]
+    pub default_value: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentRequires {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "RequireType", skip_serializing_if = "Option::is_none")]
+    pub require_type: Option<String>,
+    #[serde(rename = "Version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetCommandInvocationRequest {
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "PluginName", skip_serializing_if = "Option::is_none")]
+    pub plugin_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetCommandInvocationResult {
+    #[serde(
+        rename = "CloudWatchOutputConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_config: Option<Box<CloudWatchOutputConfig>>,
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "DocumentName", skip_serializing_if = "Option::is_none")]
+    pub document_name: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(
+        rename = "ExecutionElapsedTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_elapsed_time: Option<String>,
+    #[serde(
+        rename = "ExecutionEndDateTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_end_date_time: Option<String>,
+    #[serde(
+        rename = "ExecutionStartDateTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_start_date_time: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "PluginName", skip_serializing_if = "Option::is_none")]
+    pub plugin_name: Option<String>,
+    #[serde(rename = "ResponseCode", skip_serializing_if = "Option::is_none")]
+    pub response_code: Option<i64>,
+    #[serde(
+        rename = "StandardErrorContent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub standard_error_content: Option<String>,
+    #[serde(rename = "StandardErrorUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_error_url: Option<String>,
+    #[serde(
+        rename = "StandardOutputContent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub standard_output_content: Option<String>,
+    #[serde(rename = "StandardOutputUrl", skip_serializing_if = "Option::is_none")]
+    pub standard_output_url: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDocumentRequest {
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDocumentResult {
+    #[serde(rename = "AttachmentsContent", skip_serializing_if = "Option::is_none")]
+    pub attachments_content: Option<Vec<AttachmentContent>>,
+    #[serde(rename = "Content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentType", skip_serializing_if = "Option::is_none")]
+    pub document_type: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Requires", skip_serializing_if = "Option::is_none")]
+    pub requires: Option<Vec<DocumentRequires>>,
+    #[serde(rename = "ReviewStatus", skip_serializing_if = "Option::is_none")]
+    pub review_status: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusInformation", skip_serializing_if = "Option::is_none")]
+    pub status_information: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMaintenanceWindowRequest {
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMaintenanceWindowResult {
+    #[serde(
+        rename = "AllowUnassociatedTargets",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unassociated_targets: Option<bool>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "Cutoff", skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<i64>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "EndDate", skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(rename = "ModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub modified_date: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NextExecutionTime", skip_serializing_if = "Option::is_none")]
+    pub next_execution_time: Option<String>,
+    #[serde(rename = "Schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "ScheduleOffset", skip_serializing_if = "Option::is_none")]
+    pub schedule_offset: Option<i64>,
+    #[serde(rename = "ScheduleTimezone", skip_serializing_if = "Option::is_none")]
+    pub schedule_timezone: Option<String>,
+    #[serde(rename = "StartDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -152,6 +1108,171 @@ pub struct GetParametersResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetPatchBaselineForPatchGroupRequest {
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPatchBaselineForPatchGroupResult {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPatchBaselineRequest {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPatchBaselineResult {
+    #[serde(rename = "ApprovalRules", skip_serializing_if = "Option::is_none")]
+    pub approval_rules: Option<Box<PatchRuleGroup>>,
+    #[serde(rename = "ApprovedPatches", skip_serializing_if = "Option::is_none")]
+    pub approved_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "ApprovedPatchesComplianceLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_compliance_level: Option<String>,
+    #[serde(
+        rename = "ApprovedPatchesEnableNonSecurity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_enable_non_security: Option<bool>,
+    #[serde(
+        rename = "AvailableSecurityUpdatesComplianceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_security_updates_compliance_status: Option<String>,
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "GlobalFilters", skip_serializing_if = "Option::is_none")]
+    pub global_filters: Option<Box<PatchFilterGroup>>,
+    #[serde(rename = "ModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub modified_date: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+    #[serde(rename = "PatchGroups", skip_serializing_if = "Option::is_none")]
+    pub patch_groups: Option<Vec<String>>,
+    #[serde(rename = "RejectedPatches", skip_serializing_if = "Option::is_none")]
+    pub rejected_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "RejectedPatchesAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rejected_patches_action: Option<String>,
+    #[serde(rename = "Sources", skip_serializing_if = "Option::is_none")]
+    pub sources: Option<Vec<PatchSource>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceAggregatedAssociationOverview {
+    #[serde(rename = "DetailedStatus", skip_serializing_if = "Option::is_none")]
+    pub detailed_status: Option<String>,
+    #[serde(
+        rename = "InstanceAssociationStatusAggregatedCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_association_status_aggregated_count:
+        Option<std::collections::BTreeMap<String, i64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceInformation {
+    #[serde(rename = "ActivationId", skip_serializing_if = "Option::is_none")]
+    pub activation_id: Option<String>,
+    #[serde(rename = "AgentVersion", skip_serializing_if = "Option::is_none")]
+    pub agent_version: Option<String>,
+    #[serde(
+        rename = "AssociationOverview",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub association_overview: Option<Box<InstanceAggregatedAssociationOverview>>,
+    #[serde(rename = "AssociationStatus", skip_serializing_if = "Option::is_none")]
+    pub association_status: Option<String>,
+    #[serde(rename = "ComputerName", skip_serializing_if = "Option::is_none")]
+    pub computer_name: Option<String>,
+    #[serde(rename = "IPAddress", skip_serializing_if = "Option::is_none")]
+    pub ip_address: Option<String>,
+    #[serde(rename = "IamRole", skip_serializing_if = "Option::is_none")]
+    pub iam_role: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "IsLatestVersion", skip_serializing_if = "Option::is_none")]
+    pub is_latest_version: Option<bool>,
+    #[serde(
+        rename = "LastAssociationExecutionDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_association_execution_date: Option<serde_json::Value>,
+    #[serde(rename = "LastPingDateTime", skip_serializing_if = "Option::is_none")]
+    pub last_ping_date_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "LastSuccessfulAssociationExecutionDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_successful_association_execution_date: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "PingStatus", skip_serializing_if = "Option::is_none")]
+    pub ping_status: Option<String>,
+    #[serde(rename = "PlatformName", skip_serializing_if = "Option::is_none")]
+    pub platform_name: Option<String>,
+    #[serde(rename = "PlatformType", skip_serializing_if = "Option::is_none")]
+    pub platform_type: Option<String>,
+    #[serde(rename = "PlatformVersion", skip_serializing_if = "Option::is_none")]
+    pub platform_version: Option<String>,
+    #[serde(rename = "RegistrationDate", skip_serializing_if = "Option::is_none")]
+    pub registration_date: Option<serde_json::Value>,
+    #[serde(rename = "ResourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "SourceId", skip_serializing_if = "Option::is_none")]
+    pub source_id: Option<String>,
+    #[serde(rename = "SourceLocation", skip_serializing_if = "Option::is_none")]
+    pub source_location: Option<String>,
+    #[serde(rename = "SourceType", skip_serializing_if = "Option::is_none")]
+    pub source_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceInformationFilter {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "valueSet", skip_serializing_if = "Option::is_none")]
+    pub value_set: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceInformationStringFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LabelParameterVersionRequest {
     #[serde(rename = "Labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<Vec<String>>,
@@ -172,6 +1293,81 @@ pub struct LabelParameterVersionResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListCommandInvocationsRequest {
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "Details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<CommandFilter>>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCommandInvocationsResult {
+    #[serde(rename = "CommandInvocations", skip_serializing_if = "Option::is_none")]
+    pub command_invocations: Option<Vec<CommandInvocation>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCommandsRequest {
+    #[serde(rename = "CommandId", skip_serializing_if = "Option::is_none")]
+    pub command_id: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<CommandFilter>>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCommandsResult {
+    #[serde(rename = "Commands", skip_serializing_if = "Option::is_none")]
+    pub commands: Option<Vec<Command>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDocumentsRequest {
+    #[serde(rename = "DocumentFilterList", skip_serializing_if = "Option::is_none")]
+    pub document_filter_list: Option<Vec<DocumentFilter>>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<DocumentKeyValuesFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDocumentsResult {
+    #[serde(
+        rename = "DocumentIdentifiers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_identifiers: Option<Vec<DocumentIdentifier>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTagsForResourceRequest {
     #[serde(rename = "ResourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
@@ -184,6 +1380,222 @@ pub struct ListTagsForResourceRequest {
 pub struct ListTagsForResourceResult {
     #[serde(rename = "TagList", skip_serializing_if = "Option::is_none")]
     pub tag_list: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LoggingInfo {
+    #[serde(rename = "S3BucketName", skip_serializing_if = "Option::is_none")]
+    pub s3_bucket_name: Option<String>,
+    #[serde(rename = "S3KeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub s3_key_prefix: Option<String>,
+    #[serde(rename = "S3Region", skip_serializing_if = "Option::is_none")]
+    pub s3_region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowAutomationParameters {
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<std::collections::BTreeMap<String, Vec<String>>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowIdentity {
+    #[serde(rename = "Cutoff", skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<i64>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "EndDate", skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NextExecutionTime", skip_serializing_if = "Option::is_none")]
+    pub next_execution_time: Option<String>,
+    #[serde(rename = "Schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "ScheduleOffset", skip_serializing_if = "Option::is_none")]
+    pub schedule_offset: Option<i64>,
+    #[serde(rename = "ScheduleTimezone", skip_serializing_if = "Option::is_none")]
+    pub schedule_timezone: Option<String>,
+    #[serde(rename = "StartDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowLambdaParameters {
+    #[serde(rename = "ClientContext", skip_serializing_if = "Option::is_none")]
+    pub client_context: Option<String>,
+    #[serde(rename = "Payload", skip_serializing_if = "Option::is_none")]
+    pub payload: Option<String>,
+    #[serde(rename = "Qualifier", skip_serializing_if = "Option::is_none")]
+    pub qualifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowRunCommandParameters {
+    #[serde(
+        rename = "CloudWatchOutputConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_config: Option<Box<CloudWatchOutputConfig>>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "DocumentHash", skip_serializing_if = "Option::is_none")]
+    pub document_hash: Option<String>,
+    #[serde(rename = "DocumentHashType", skip_serializing_if = "Option::is_none")]
+    pub document_hash_type: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "NotificationConfig", skip_serializing_if = "Option::is_none")]
+    pub notification_config: Option<Box<NotificationConfig>>,
+    #[serde(rename = "OutputS3BucketName", skip_serializing_if = "Option::is_none")]
+    pub output_s3_bucket_name: Option<String>,
+    #[serde(rename = "OutputS3KeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub output_s3_key_prefix: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<std::collections::BTreeMap<String, Vec<String>>>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "TimeoutSeconds", skip_serializing_if = "Option::is_none")]
+    pub timeout_seconds: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowStepFunctionsParameters {
+    #[serde(rename = "Input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowTarget {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OwnerInformation", skip_serializing_if = "Option::is_none")]
+    pub owner_information: Option<String>,
+    #[serde(rename = "ResourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowTask {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(rename = "CutoffBehavior", skip_serializing_if = "Option::is_none")]
+    pub cutoff_behavior: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "LoggingInfo", skip_serializing_if = "Option::is_none")]
+    pub logging_info: Option<Box<LoggingInfo>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TaskArn", skip_serializing_if = "Option::is_none")]
+    pub task_arn: Option<String>,
+    #[serde(rename = "TaskParameters", skip_serializing_if = "Option::is_none")]
+    pub task_parameters:
+        Option<std::collections::BTreeMap<String, MaintenanceWindowTaskParameterValueExpression>>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowTaskInvocationParameters {
+    #[serde(rename = "Automation", skip_serializing_if = "Option::is_none")]
+    pub automation: Option<Box<MaintenanceWindowAutomationParameters>>,
+    #[serde(rename = "Lambda", skip_serializing_if = "Option::is_none")]
+    pub lambda: Option<Box<MaintenanceWindowLambdaParameters>>,
+    #[serde(rename = "RunCommand", skip_serializing_if = "Option::is_none")]
+    pub run_command: Option<Box<MaintenanceWindowRunCommandParameters>>,
+    #[serde(rename = "StepFunctions", skip_serializing_if = "Option::is_none")]
+    pub step_functions: Option<Box<MaintenanceWindowStepFunctionsParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MaintenanceWindowTaskParameterValueExpression {
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyDocumentPermissionRequest {
+    #[serde(rename = "AccountIdsToAdd", skip_serializing_if = "Option::is_none")]
+    pub account_ids_to_add: Option<Vec<String>>,
+    #[serde(rename = "AccountIdsToRemove", skip_serializing_if = "Option::is_none")]
+    pub account_ids_to_remove: Option<Vec<String>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "PermissionType", skip_serializing_if = "Option::is_none")]
+    pub permission_type: Option<String>,
+    #[serde(
+        rename = "SharedDocumentVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shared_document_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyDocumentPermissionResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NotificationConfig {
+    #[serde(rename = "NotificationArn", skip_serializing_if = "Option::is_none")]
+    pub notification_arn: Option<String>,
+    #[serde(rename = "NotificationEvents", skip_serializing_if = "Option::is_none")]
+    pub notification_events: Option<Vec<String>>,
+    #[serde(rename = "NotificationType", skip_serializing_if = "Option::is_none")]
+    pub notification_type: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -302,6 +1714,82 @@ pub struct ParametersFilter {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PatchBaselineIdentity {
+    #[serde(
+        rename = "BaselineDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_description: Option<String>,
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "BaselineName", skip_serializing_if = "Option::is_none")]
+    pub baseline_name: Option<String>,
+    #[serde(rename = "DefaultBaseline", skip_serializing_if = "Option::is_none")]
+    pub default_baseline: Option<bool>,
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchFilterGroup {
+    #[serde(rename = "PatchFilters", skip_serializing_if = "Option::is_none")]
+    pub patch_filters: Option<Vec<PatchFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchOrchestratorFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchRule {
+    #[serde(rename = "ApproveAfterDays", skip_serializing_if = "Option::is_none")]
+    pub approve_after_days: Option<i64>,
+    #[serde(rename = "ApproveUntilDate", skip_serializing_if = "Option::is_none")]
+    pub approve_until_date: Option<String>,
+    #[serde(rename = "ComplianceLevel", skip_serializing_if = "Option::is_none")]
+    pub compliance_level: Option<String>,
+    #[serde(rename = "EnableNonSecurity", skip_serializing_if = "Option::is_none")]
+    pub enable_non_security: Option<bool>,
+    #[serde(rename = "PatchFilterGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_filter_group: Option<Box<PatchFilterGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchRuleGroup {
+    #[serde(rename = "PatchRules", skip_serializing_if = "Option::is_none")]
+    pub patch_rules: Option<Vec<PatchRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchSource {
+    #[serde(rename = "Configuration", skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Products", skip_serializing_if = "Option::is_none")]
+    pub products: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutParameterRequest {
     #[serde(rename = "AllowedPattern", skip_serializing_if = "Option::is_none")]
     pub allowed_pattern: Option<String>,
@@ -338,6 +1826,98 @@ pub struct PutParameterResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RegisterPatchBaselineForPatchGroupRequest {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterPatchBaselineForPatchGroupResult {
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "PatchGroup", skip_serializing_if = "Option::is_none")]
+    pub patch_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTargetWithMaintenanceWindowRequest {
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OwnerInformation", skip_serializing_if = "Option::is_none")]
+    pub owner_information: Option<String>,
+    #[serde(rename = "ResourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTargetWithMaintenanceWindowResult {
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTaskWithMaintenanceWindowRequest {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "CutoffBehavior", skip_serializing_if = "Option::is_none")]
+    pub cutoff_behavior: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "LoggingInfo", skip_serializing_if = "Option::is_none")]
+    pub logging_info: Option<Box<LoggingInfo>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TaskArn", skip_serializing_if = "Option::is_none")]
+    pub task_arn: Option<String>,
+    #[serde(
+        rename = "TaskInvocationParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub task_invocation_parameters: Option<Box<MaintenanceWindowTaskInvocationParameters>>,
+    #[serde(rename = "TaskParameters", skip_serializing_if = "Option::is_none")]
+    pub task_parameters:
+        Option<std::collections::BTreeMap<String, MaintenanceWindowTaskParameterValueExpression>>,
+    #[serde(rename = "TaskType", skip_serializing_if = "Option::is_none")]
+    pub task_type: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTaskWithMaintenanceWindowResult {
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RemoveTagsFromResourceRequest {
     #[serde(rename = "ResourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
@@ -353,11 +1933,82 @@ pub struct RemoveTagsFromResourceResult {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ReviewInformation {
+    #[serde(rename = "ReviewedTime", skip_serializing_if = "Option::is_none")]
+    pub reviewed_time: Option<serde_json::Value>,
+    #[serde(rename = "Reviewer", skip_serializing_if = "Option::is_none")]
+    pub reviewer: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendCommandRequest {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(
+        rename = "CloudWatchOutputConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cloud_watch_output_config: Option<Box<CloudWatchOutputConfig>>,
+    #[serde(rename = "Comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(rename = "DocumentHash", skip_serializing_if = "Option::is_none")]
+    pub document_hash: Option<String>,
+    #[serde(rename = "DocumentHashType", skip_serializing_if = "Option::is_none")]
+    pub document_hash_type: Option<String>,
+    #[serde(rename = "DocumentName", skip_serializing_if = "Option::is_none")]
+    pub document_name: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "NotificationConfig", skip_serializing_if = "Option::is_none")]
+    pub notification_config: Option<Box<NotificationConfig>>,
+    #[serde(rename = "OutputS3BucketName", skip_serializing_if = "Option::is_none")]
+    pub output_s3_bucket_name: Option<String>,
+    #[serde(rename = "OutputS3KeyPrefix", skip_serializing_if = "Option::is_none")]
+    pub output_s3_key_prefix: Option<String>,
+    #[serde(rename = "OutputS3Region", skip_serializing_if = "Option::is_none")]
+    pub output_s3_region: Option<String>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<std::collections::BTreeMap<String, Vec<String>>>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TimeoutSeconds", skip_serializing_if = "Option::is_none")]
+    pub timeout_seconds: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendCommandResult {
+    #[serde(rename = "Command", skip_serializing_if = "Option::is_none")]
+    pub command: Option<Box<Command>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tag {
     #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
     #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Target {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -378,4 +2029,325 @@ pub struct UnlabelParameterVersionResult {
     pub invalid_labels: Option<Vec<String>>,
     #[serde(rename = "RemovedLabels", skip_serializing_if = "Option::is_none")]
     pub removed_labels: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDocumentDefaultVersionRequest {
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDocumentDefaultVersionResult {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<Box<DocumentDefaultVersionDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDocumentRequest {
+    #[serde(rename = "Attachments", skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<AttachmentsSource>>,
+    #[serde(rename = "CloudProviders", skip_serializing_if = "Option::is_none")]
+    pub cloud_providers: Option<Vec<String>>,
+    #[serde(rename = "Content", skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "DisplayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "DocumentFormat", skip_serializing_if = "Option::is_none")]
+    pub document_format: Option<String>,
+    #[serde(rename = "DocumentVersion", skip_serializing_if = "Option::is_none")]
+    pub document_version: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "TargetType", skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
+    #[serde(rename = "VersionName", skip_serializing_if = "Option::is_none")]
+    pub version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDocumentResult {
+    #[serde(
+        rename = "DocumentDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub document_description: Option<Box<DocumentDescription>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowRequest {
+    #[serde(
+        rename = "AllowUnassociatedTargets",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unassociated_targets: Option<bool>,
+    #[serde(rename = "Cutoff", skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<i64>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "EndDate", skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Replace", skip_serializing_if = "Option::is_none")]
+    pub replace: Option<bool>,
+    #[serde(rename = "Schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "ScheduleOffset", skip_serializing_if = "Option::is_none")]
+    pub schedule_offset: Option<i64>,
+    #[serde(rename = "ScheduleTimezone", skip_serializing_if = "Option::is_none")]
+    pub schedule_timezone: Option<String>,
+    #[serde(rename = "StartDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowResult {
+    #[serde(
+        rename = "AllowUnassociatedTargets",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unassociated_targets: Option<bool>,
+    #[serde(rename = "Cutoff", skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<i64>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Duration", skip_serializing_if = "Option::is_none")]
+    pub duration: Option<i64>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "EndDate", skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
+    #[serde(rename = "ScheduleOffset", skip_serializing_if = "Option::is_none")]
+    pub schedule_offset: Option<i64>,
+    #[serde(rename = "ScheduleTimezone", skip_serializing_if = "Option::is_none")]
+    pub schedule_timezone: Option<String>,
+    #[serde(rename = "StartDate", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowTargetRequest {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OwnerInformation", skip_serializing_if = "Option::is_none")]
+    pub owner_information: Option<String>,
+    #[serde(rename = "Replace", skip_serializing_if = "Option::is_none")]
+    pub replace: Option<bool>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowTargetResult {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OwnerInformation", skip_serializing_if = "Option::is_none")]
+    pub owner_information: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTargetId", skip_serializing_if = "Option::is_none")]
+    pub window_target_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowTaskRequest {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(rename = "CutoffBehavior", skip_serializing_if = "Option::is_none")]
+    pub cutoff_behavior: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "LoggingInfo", skip_serializing_if = "Option::is_none")]
+    pub logging_info: Option<Box<LoggingInfo>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "Replace", skip_serializing_if = "Option::is_none")]
+    pub replace: Option<bool>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TaskArn", skip_serializing_if = "Option::is_none")]
+    pub task_arn: Option<String>,
+    #[serde(
+        rename = "TaskInvocationParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub task_invocation_parameters: Option<Box<MaintenanceWindowTaskInvocationParameters>>,
+    #[serde(rename = "TaskParameters", skip_serializing_if = "Option::is_none")]
+    pub task_parameters:
+        Option<std::collections::BTreeMap<String, MaintenanceWindowTaskParameterValueExpression>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaintenanceWindowTaskResult {
+    #[serde(rename = "AlarmConfiguration", skip_serializing_if = "Option::is_none")]
+    pub alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(rename = "CutoffBehavior", skip_serializing_if = "Option::is_none")]
+    pub cutoff_behavior: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "LoggingInfo", skip_serializing_if = "Option::is_none")]
+    pub logging_info: Option<Box<LoggingInfo>>,
+    #[serde(rename = "MaxConcurrency", skip_serializing_if = "Option::is_none")]
+    pub max_concurrency: Option<String>,
+    #[serde(rename = "MaxErrors", skip_serializing_if = "Option::is_none")]
+    pub max_errors: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "ServiceRoleArn", skip_serializing_if = "Option::is_none")]
+    pub service_role_arn: Option<String>,
+    #[serde(rename = "Targets", skip_serializing_if = "Option::is_none")]
+    pub targets: Option<Vec<Target>>,
+    #[serde(rename = "TaskArn", skip_serializing_if = "Option::is_none")]
+    pub task_arn: Option<String>,
+    #[serde(
+        rename = "TaskInvocationParameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub task_invocation_parameters: Option<Box<MaintenanceWindowTaskInvocationParameters>>,
+    #[serde(rename = "TaskParameters", skip_serializing_if = "Option::is_none")]
+    pub task_parameters:
+        Option<std::collections::BTreeMap<String, MaintenanceWindowTaskParameterValueExpression>>,
+    #[serde(rename = "WindowId", skip_serializing_if = "Option::is_none")]
+    pub window_id: Option<String>,
+    #[serde(rename = "WindowTaskId", skip_serializing_if = "Option::is_none")]
+    pub window_task_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdatePatchBaselineRequest {
+    #[serde(rename = "ApprovalRules", skip_serializing_if = "Option::is_none")]
+    pub approval_rules: Option<Box<PatchRuleGroup>>,
+    #[serde(rename = "ApprovedPatches", skip_serializing_if = "Option::is_none")]
+    pub approved_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "ApprovedPatchesComplianceLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_compliance_level: Option<String>,
+    #[serde(
+        rename = "ApprovedPatchesEnableNonSecurity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_enable_non_security: Option<bool>,
+    #[serde(
+        rename = "AvailableSecurityUpdatesComplianceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_security_updates_compliance_status: Option<String>,
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "GlobalFilters", skip_serializing_if = "Option::is_none")]
+    pub global_filters: Option<Box<PatchFilterGroup>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "RejectedPatches", skip_serializing_if = "Option::is_none")]
+    pub rejected_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "RejectedPatchesAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rejected_patches_action: Option<String>,
+    #[serde(rename = "Replace", skip_serializing_if = "Option::is_none")]
+    pub replace: Option<bool>,
+    #[serde(rename = "Sources", skip_serializing_if = "Option::is_none")]
+    pub sources: Option<Vec<PatchSource>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdatePatchBaselineResult {
+    #[serde(rename = "ApprovalRules", skip_serializing_if = "Option::is_none")]
+    pub approval_rules: Option<Box<PatchRuleGroup>>,
+    #[serde(rename = "ApprovedPatches", skip_serializing_if = "Option::is_none")]
+    pub approved_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "ApprovedPatchesComplianceLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_compliance_level: Option<String>,
+    #[serde(
+        rename = "ApprovedPatchesEnableNonSecurity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approved_patches_enable_non_security: Option<bool>,
+    #[serde(
+        rename = "AvailableSecurityUpdatesComplianceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub available_security_updates_compliance_status: Option<String>,
+    #[serde(rename = "BaselineId", skip_serializing_if = "Option::is_none")]
+    pub baseline_id: Option<String>,
+    #[serde(rename = "CreatedDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "GlobalFilters", skip_serializing_if = "Option::is_none")]
+    pub global_filters: Option<Box<PatchFilterGroup>>,
+    #[serde(rename = "ModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub modified_date: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "OperatingSystem", skip_serializing_if = "Option::is_none")]
+    pub operating_system: Option<String>,
+    #[serde(rename = "RejectedPatches", skip_serializing_if = "Option::is_none")]
+    pub rejected_patches: Option<Vec<String>>,
+    #[serde(
+        rename = "RejectedPatchesAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rejected_patches_action: Option<String>,
+    #[serde(rename = "Sources", skip_serializing_if = "Option::is_none")]
+    pub sources: Option<Vec<PatchSource>>,
 }

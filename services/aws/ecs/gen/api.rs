@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn create_task_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTaskSetRequest>,
+    ) -> Result<CreateTaskSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_account_setting(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn delete_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteAttributesRequest>,
+    ) -> Result<DeleteAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_capacity_provider(
@@ -148,15 +148,15 @@ pub trait Api: Send + Sync {
     async fn delete_task_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTaskSetRequest>,
+    ) -> Result<DeleteTaskSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_container_instance(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterContainerInstanceRequest>,
+    ) -> Result<DeregisterContainerInstanceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_task_definition(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn describe_container_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeContainerInstancesRequest>,
+    ) -> Result<DescribeContainerInstancesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_daemon(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn describe_task_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTaskSetsRequest>,
+    ) -> Result<DescribeTaskSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_tasks(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn list_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAttributesRequest>,
+    ) -> Result<ListAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_clusters(
@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn list_container_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListContainerInstancesRequest>,
+    ) -> Result<ListContainerInstancesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_daemon_deployments(
@@ -456,8 +456,8 @@ pub trait Api: Send + Sync {
     async fn put_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutAttributesRequest>,
+    ) -> Result<PutAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_cluster_capacity_providers(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn register_container_instance(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterContainerInstanceRequest>,
+    ) -> Result<RegisterContainerInstanceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_daemon_task_definition(
@@ -498,8 +498,8 @@ pub trait Api: Send + Sync {
     async fn start_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartTaskRequest>,
+    ) -> Result<StartTaskResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_service_deployment(
@@ -582,8 +582,8 @@ pub trait Api: Send + Sync {
     async fn update_container_instances_state(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateContainerInstancesStateRequest>,
+    ) -> Result<UpdateContainerInstancesStateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_daemon(
@@ -617,8 +617,8 @@ pub trait Api: Send + Sync {
     async fn update_service_primary_task_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateServicePrimaryTaskSetRequest>,
+    ) -> Result<UpdateServicePrimaryTaskSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_task_protection(
@@ -631,8 +631,8 @@ pub trait Api: Send + Sync {
     async fn update_task_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateTaskSetRequest>,
+    ) -> Result<UpdateTaskSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -713,7 +713,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TASK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTaskSetRequest = decode(&input.body)?;
             encode(
                 api.create_task_set(ctx, Request { body, raw: input })
                     .await?,
@@ -727,7 +727,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAttributesRequest = decode(&input.body)?;
             encode(
                 api.delete_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -787,14 +787,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TASK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTaskSetRequest = decode(&input.body)?;
             encode(
                 api.delete_task_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEREGISTER_CONTAINER_INSTANCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterContainerInstanceRequest = decode(&input.body)?;
             encode(
                 api.deregister_container_instance(ctx, Request { body, raw: input })
                     .await?,
@@ -822,7 +822,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CONTAINER_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeContainerInstancesRequest = decode(&input.body)?;
             encode(
                 api.describe_container_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -913,7 +913,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TASK_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTaskSetsRequest = decode(&input.body)?;
             encode(
                 api.describe_task_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -962,7 +962,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAttributesRequest = decode(&input.body)?;
             encode(
                 api.list_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -973,7 +973,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_clusters(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONTAINER_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListContainerInstancesRequest = decode(&input.body)?;
             encode(
                 api.list_container_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -1080,7 +1080,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutAttributesRequest = decode(&input.body)?;
             encode(
                 api.put_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -1094,7 +1094,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_CONTAINER_INSTANCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterContainerInstanceRequest = decode(&input.body)?;
             encode(
                 api.register_container_instance(ctx, Request { body, raw: input })
                     .await?,
@@ -1119,7 +1119,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.run_task(ctx, Request { body, raw: input }).await?)
         }
         super::op::START_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartTaskRequest = decode(&input.body)?;
             encode(api.start_task(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_SERVICE_DEPLOYMENT => {
@@ -1194,7 +1194,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONTAINER_INSTANCES_STATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateContainerInstancesStateRequest = decode(&input.body)?;
             encode(
                 api.update_container_instances_state(ctx, Request { body, raw: input })
                     .await?,
@@ -1226,7 +1226,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_SERVICE_PRIMARY_TASK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateServicePrimaryTaskSetRequest = decode(&input.body)?;
             encode(
                 api.update_service_primary_task_set(ctx, Request { body, raw: input })
                     .await?,
@@ -1240,7 +1240,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_TASK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateTaskSetRequest = decode(&input.body)?;
             encode(
                 api.update_task_set(ctx, Request { body, raw: input })
                     .await?,

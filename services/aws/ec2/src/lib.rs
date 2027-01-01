@@ -1,16 +1,22 @@
 #![forbid(unsafe_code)]
 #![recursion_limit = "256"]
 
+mod addressing;
+mod common;
+mod endpoint_service;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod images;
 mod instances;
 mod interfaces;
 mod launch_template;
+mod misc;
 mod network;
+mod spot;
 mod transit_gateway;
 mod volumes;
 mod vpc_endpoint;
+mod vpn;
 
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -356,6 +362,13 @@ impl Ec2 {
         let Some(vpc) = self.get(ctx, "vpc", vpc_id) else {
             return Ok(());
         };
+        if self.has_vpn_gateway(ctx, vpc_id) {
+            return Err(CloudError::new(
+                ErrorKind::Conflict,
+                format!("The vpc '{vpc_id}' has dependencies and cannot be deleted."),
+            )
+            .with_code("DependencyViolation"));
+        }
         let defaults = vpc.body["_defaults"].clone();
         let parent = Self::parent(ctx).1;
         for r in gen::CRUD_RESOURCES.iter().filter(|r| r.type_name != "vpc") {
@@ -658,12 +671,137 @@ impl Ec2 {
         ))
     }
 
+    /// The operations of the VPN, addressing, spot, endpoint service and miscellaneous modules.
+    fn extended(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<Option<OpOutput>, CloudError> {
+        let out = match op {
+            "CreateVpnGateway"
+            | "DescribeVpnGateways"
+            | "DeleteVpnGateway"
+            | "AttachVpnGateway"
+            | "DetachVpnGateway"
+            | "CreateCustomerGateway"
+            | "DescribeCustomerGateways"
+            | "DeleteCustomerGateway"
+            | "CreateVpnConnection"
+            | "DescribeVpnConnections"
+            | "DeleteVpnConnection" => {
+                common::dry_run(input)?;
+                self.vpn(ctx, op, input)?
+            }
+            "AssociateVpcCidrBlock"
+            | "DisassociateVpcCidrBlock"
+            | "AssociateSubnetCidrBlock"
+            | "DisassociateSubnetCidrBlock"
+            | "CreateSubnetCidrReservation"
+            | "GetSubnetCidrReservations"
+            | "DeleteSubnetCidrReservation"
+            | "AssignPrivateIpAddresses"
+            | "UnassignPrivateIpAddresses"
+            | "AssignIpv6Addresses"
+            | "UnassignIpv6Addresses"
+            | "ModifyVpcTenancy"
+            | "CreateDefaultVpc"
+            | "CreateDefaultSubnet" => {
+                common::dry_run(input)?;
+                self.addressing(ctx, op, input)?
+            }
+            "RequestSpotInstances"
+            | "DescribeSpotInstanceRequests"
+            | "CancelSpotInstanceRequests"
+            | "DescribeSpotPriceHistory"
+            | "CreateSpotDatafeedSubscription"
+            | "DescribeSpotDatafeedSubscription"
+            | "DeleteSpotDatafeedSubscription"
+            | "RequestSpotFleet"
+            | "DescribeSpotFleetRequests"
+            | "DescribeSpotFleetInstances"
+            | "ModifySpotFleetRequest"
+            | "CancelSpotFleetRequests"
+            | "CreateFleet"
+            | "DescribeFleets"
+            | "DescribeFleetInstances"
+            | "DeleteFleets" => {
+                common::dry_run(input)?;
+                self.spot(ctx, op, input)?
+            }
+            "CreateVpcEndpointServiceConfiguration"
+            | "DescribeVpcEndpointServiceConfigurations"
+            | "ModifyVpcEndpointServiceConfiguration"
+            | "DeleteVpcEndpointServiceConfigurations"
+            | "DescribeVpcEndpointServicePermissions"
+            | "ModifyVpcEndpointServicePermissions"
+            | "DescribeVpcEndpointServices" => {
+                common::dry_run(input)?;
+                self.endpoint_service(ctx, op, input)?
+            }
+            "GetEbsEncryptionByDefault"
+            | "EnableEbsEncryptionByDefault"
+            | "DisableEbsEncryptionByDefault"
+            | "ModifyEbsDefaultKmsKeyId"
+            | "DescribeSnapshotAttribute"
+            | "ModifySnapshotAttribute"
+            | "ResetSnapshotAttribute"
+            | "CopySnapshot"
+            | "CreateSnapshots"
+            | "AssociateIamInstanceProfile"
+            | "DisassociateIamInstanceProfile"
+            | "ReplaceIamInstanceProfileAssociation"
+            | "DescribeIamInstanceProfileAssociations"
+            | "AllocateHosts"
+            | "DescribeHosts"
+            | "ModifyHosts"
+            | "ReleaseHosts"
+            | "CreateCarrierGateway"
+            | "DeleteCarrierGateway"
+            | "DescribeCarrierGateways"
+            | "DescribeReservedInstances"
+            | "DescribeReservedInstancesOfferings"
+            | "PurchaseReservedInstancesOffering"
+            | "GetConsoleOutput"
+            | "GetPasswordData"
+            | "GetInstanceUefiData"
+            | "GetLaunchTemplateData"
+            | "ModifyInstanceMetadataOptions"
+            | "MonitorInstances"
+            | "UnmonitorInstances"
+            | "ModifySecurityGroupRules"
+            | "UpdateSecurityGroupRuleDescriptionsIngress"
+            | "UpdateSecurityGroupRuleDescriptionsEgress"
+            | "ReplaceRouteTableAssociation"
+            | "ModifyVolumeAttribute"
+            | "EnableVolumeIO"
+            | "ResetImageAttribute"
+            | "ResetNetworkInterfaceAttribute"
+            | "GetSecurityGroupsForVpc"
+            | "GetManagedResourceVisibility"
+            | "DescribeVpcClassicLink"
+            | "DescribeVpcClassicLinkDnsSupport"
+            | "EnableVpcClassicLink"
+            | "DisableVpcClassicLink"
+            | "EnableVpcClassicLinkDnsSupport"
+            | "DisableVpcClassicLinkDnsSupport" => {
+                common::dry_run(input)?;
+                self.misc(ctx, op, input)?
+            }
+            _ => return Ok(None),
+        };
+        Ok(Some(out))
+    }
+
     fn custom(
         &self,
         ctx: &RequestContext,
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.extended(ctx, op, input)? {
+            return Ok(out);
+        }
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
@@ -816,148 +954,8 @@ impl Ec2 {
                 self.render(ctx, "internet_gateway", &json!({}))
             }
             "RunInstances" => {
-                let (account, parent) = Self::parent(ctx);
-                let region = parent.rsplit('/').next().unwrap_or("us-east-1").to_string();
-                let count = b
-                    .get("MinCount")
-                    .and_then(scalar)
-                    .and_then(|c| c.parse::<usize>().ok())
-                    .unwrap_or(1)
-                    .max(1);
-                if count > 1000 {
-                    return Err(invalid(
-                        "InstanceLimitExceeded",
-                        "You have requested more instances than your current instance limit allows.",
-                    ));
-                }
-                if let Some(name) = b.get("KeyName").and_then(Value::as_str) {
-                    let known = self
-                        .generic
-                        .engine()
-                        .list(&ctx.sandbox, "key_pair", &parent)
-                        .into_iter()
-                        .any(|k| k.body["KeyName"] == name);
-                    if !known {
-                        return Err(invalid(
-                            "InvalidKeyPair.NotFound",
-                            &format!("The key pair '{name}' does not exist"),
-                        ));
-                    }
-                }
-                let image = self.image_of(ctx, b["ImageId"].as_str().unwrap_or_default());
-                let of_image = |k: &str, other: &str| {
-                    image
-                        .as_ref()
-                        .and_then(|i| i[k].as_str())
-                        .unwrap_or(other)
-                        .to_string()
-                };
-                let root_device = of_image("RootDeviceName", "/dev/xvda");
-                let devices = self.block_devices(ctx, b, image.as_ref())?;
-                let subnet = match b.get("SubnetId").and_then(Value::as_str) {
-                    Some(id) => Some(self.need(ctx, "subnet", id)?),
-                    None => None,
-                };
-                let vpc_id = subnet
-                    .as_ref()
-                    .map(|s| s.body["VpcId"].clone())
-                    .unwrap_or(Value::Null);
-                let az = subnet
-                    .as_ref()
-                    .map(|s| s.body["AvailabilityZone"].clone())
-                    .unwrap_or(json!(format!("{region}a")));
-                let mut group_ids = strings(b.get("SecurityGroupId"));
-                if group_ids.is_empty() {
-                    if let Some(sg) = self
-                        .generic
-                        .engine()
-                        .list(&ctx.sandbox, "security_group", &parent)
-                        .into_iter()
-                        .find(|g| g.body["VpcId"] == vpc_id && g.body["GroupName"] == "default")
-                    {
-                        group_ids.push(sg.name);
-                    }
-                }
-                let groups: Vec<Value> = group_ids
-                    .iter()
-                    .map(|g| {
-                        let name = self
-                            .get(ctx, "security_group", g)
-                            .map(|r| r.body["GroupName"].clone())
-                            .unwrap_or(json!("default"));
-                        json!({"GroupId": g, "GroupName": name})
-                    })
-                    .collect();
-                let reservation = format!("r-{}", self.host.ids.alnum(17).to_ascii_lowercase());
-                let now = self
-                    .host
-                    .clock
-                    .now()
-                    .format(&time::format_description::well_known::Rfc3339)
-                    .unwrap_or_default();
-                let tags = Self::tags_of(input);
-                let mut instances = Vec::new();
-                for n in 0..count {
-                    let (id, eni) = (self.id("i"), self.id("eni"));
-                    let volumes: Vec<(String, &volumes::Device)> =
-                        devices.iter().map(|d| (self.id("vol"), d)).collect();
-                    let mapped: Vec<Value> = volumes
-                        .iter()
-                        .map(|(vol, d)| {
-                            json!({"DeviceName": d.name, "Ebs": {"VolumeId": vol, "Status": "attached",
-                                "DeleteOnTermination": d.delete_on_termination, "AttachTime": now}})
-                        })
-                        .collect();
-                    let attach_id = self.id("eni-attach");
-                    let d = self.host.ids.pick_alphabet(2, b"0123456789");
-                    let ip = format!("10.0.{}.{}", n, 10 + d.parse::<u32>().unwrap_or(0));
-                    let dns = format!("ip-{}.ec2.internal", ip.replace('.', "-"));
-                    let inst = json!({
-                        "InstanceId": id, "ImageId": b["ImageId"], "InstanceType": b.get("InstanceType").cloned().unwrap_or(json!("m1.small")),
-                        "State": {"Code": 16, "Name": "running"}, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
-                        "PrivateIpAddress": ip, "PrivateDnsName": dns, "PublicDnsName": "", "AmiLaunchIndex": n, "LaunchTime": now,
-                        "Placement": {"AvailabilityZone": az, "Tenancy": "default", "GroupName": ""}, "Monitoring": {"State": "disabled"},
-                        "Architecture": of_image("Architecture", "x86_64"), "RootDeviceType": "ebs", "RootDeviceName": root_device, "VirtualizationType": "hvm",
-                        "Hypervisor": "xen", "EbsOptimized": false, "EnaSupport": true, "SourceDestCheck": true, "KeyName": b.get("KeyName").cloned().unwrap_or(Value::Null),
-                        "IamInstanceProfile": b.get("IamInstanceProfile").cloned().unwrap_or(Value::Null),
-                        "BlockDeviceMappings": mapped,
-                        "SecurityGroups": groups,
-                        "NetworkInterfaces": [{"NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id, "PrivateIpAddress": ip, "PrivateDnsName": dns, "Status": "in-use", "SourceDestCheck": true, "InterfaceType": "interface", "OwnerId": account,
-                            "Attachment": {"AttachmentId": attach_id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now, "NetworkCardIndex": 0},
-                            "Groups": groups, "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}]}],
-                        "MetadataOptions": {"State": "applied", "HttpTokens": "required", "HttpPutResponseHopLimit": 2, "HttpEndpoint": "enabled", "HttpProtocolIpv6": "disabled", "InstanceMetadataTags": "disabled"},
-                        "CpuOptions": {"CoreCount": 1, "ThreadsPerCore": 2}, "CapacityReservationSpecification": {"CapacityReservationPreference": "open"},
-                        "HibernationOptions": {"Configured": false}, "EnclaveOptions": {"Enabled": false}, "MaintenanceOptions": {"AutoRecovery": "default"},
-                        "PrivateDnsNameOptions": {"HostnameType": "ip-name", "EnableResourceNameDnsARecord": false, "EnableResourceNameDnsAAAARecord": false},
-                        "BootMode": "uefi-preferred", "CurrentInstanceBootMode": "legacy-bios", "PlatformDetails": of_image("PlatformDetails", "Linux/UNIX"), "UsageOperation": of_image("UsageOperation", "RunInstances"),
-                        "Tags": tags, "_reservation": reservation,
-                        "_userData": b.get("UserData").cloned().unwrap_or(Value::Null),
-                        "_disableApiTermination": b["DisableApiTermination"] == true || b["DisableApiTermination"] == "true",
-                        "_disableApiStop": b["DisableApiStop"] == true || b["DisableApiStop"] == "true",
-                        "_instanceInitiatedShutdownBehavior": b.get("InstanceInitiatedShutdownBehavior").cloned().unwrap_or(json!("stop")),
-                    });
-                    self.create(ctx, "instance", &id, inst.clone())?;
-                    for (vol, d) in &volumes {
-                        let mut v = d.volume.clone();
-                        v["VolumeId"] = json!(vol);
-                        v["State"] = json!("in-use");
-                        v["AvailabilityZone"] = az.clone();
-                        v["CreateTime"] = json!(now);
-                        v["Attachments"] = json!([{"InstanceId": id, "Device": d.name, "State": "attached",
-                            "DeleteOnTermination": d.delete_on_termination, "VolumeId": vol, "AttachTime": now}]);
-                        self.create(ctx, "volume", vol, v)?;
-                    }
-                    self.create(ctx, "network_interface", &eni, json!({
-                        "NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
-                        "AvailabilityZone": az, "PrivateIpAddress": ip, "PrivateDnsName": dns,
-                        "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}],
-                        "Description": "", "InterfaceType": "interface", "RequesterManaged": false, "Status": "in-use",
-                        "OwnerId": account, "Groups": groups, "SourceDestCheck": true, "Ipv6Addresses": [], "Tags": [],
-                        "Attachment": {"AttachmentId": attach_id, "InstanceId": id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now},
-                    }))?;
-                    instances.push(inst);
-                }
-                self.render(ctx, "instance", &json!({"ReservationId": reservation, "OwnerId": account, "Groups": [], "Instances": instances}))
+                let (reservation, instances) = self.launch(ctx, input)?;
+                self.render(ctx, "instance", &json!({"ReservationId": reservation, "OwnerId": Self::parent(ctx).0, "Groups": [], "Instances": instances}))
             }
             "DescribeInstances" => {
                 let (account, parent) = Self::parent(ctx);
@@ -992,63 +990,7 @@ impl Ec2 {
                 self.render(ctx, "instance", &json!({ "Reservations": reservations }))
             }
             "TerminateInstances" => {
-                let mut out = Vec::new();
-                for id in strings(b.get("InstanceId")) {
-                    let rec = self.need(ctx, "instance", &id)?;
-                    instances::protected(&rec.body, "disableApiTermination", &id)?;
-                    let previous = rec.body["State"].clone();
-                    let mut body = rec.body.clone();
-                    body["State"] = json!({"Code": 48, "Name": "terminated"});
-                    for m in body["BlockDeviceMappings"]
-                        .as_array()
-                        .cloned()
-                        .unwrap_or_default()
-                    {
-                        if let Some(v) = m.pointer("/Ebs/VolumeId").and_then(Value::as_str) {
-                            let Some(vol) = self.get(ctx, "volume", v) else {
-                                continue;
-                            };
-                            if m["Ebs"]["DeleteOnTermination"] == false {
-                                let mut kept = vol.body.clone();
-                                kept["State"] = json!("available");
-                                kept["Attachments"] = json!([]);
-                                self.save(ctx, vol, kept)?;
-                            } else {
-                                self.generic
-                                    .engine()
-                                    .delete(&ctx.sandbox, "volume", &vol.id);
-                            }
-                        }
-                    }
-                    for n in body["NetworkInterfaces"]
-                        .as_array()
-                        .cloned()
-                        .unwrap_or_default()
-                    {
-                        if let Some(e) = n["NetworkInterfaceId"]
-                            .as_str()
-                            .and_then(|e| self.get(ctx, "network_interface", e))
-                        {
-                            if e.body["Attachment"]["DeleteOnTermination"] == false {
-                                let mut kept = e.body.clone();
-                                kept["Status"] = json!("available");
-                                if let Some(o) = kept.as_object_mut() {
-                                    o.remove("Attachment");
-                                }
-                                self.save(ctx, e, kept)?;
-                            } else {
-                                self.generic.engine().delete(
-                                    &ctx.sandbox,
-                                    "network_interface",
-                                    &e.id,
-                                );
-                            }
-                        }
-                    }
-                    body["BlockDeviceMappings"] = json!([]);
-                    self.save(ctx, rec, body)?;
-                    out.push(json!({"InstanceId": id, "CurrentState": {"Code": 48, "Name": "terminated"}, "PreviousState": previous}));
-                }
+                let out = self.terminate_instances(ctx, input)?;
                 self.render(ctx, "instance", &json!({ "TerminatingInstances": out }))
             }
             "DescribeInstanceAttribute" => {
@@ -1444,6 +1386,258 @@ impl Ec2 {
     }
 }
 
+impl Ec2 {
+    /// `RunInstances`: the reservation id and the instances it created.
+    fn launch(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<(String, Vec<Value>), CloudError> {
+        let b = &input.body;
+        let (account, parent) = Self::parent(ctx);
+        let region = parent.rsplit('/').next().unwrap_or("us-east-1").to_string();
+        let count = b
+            .get("MinCount")
+            .and_then(scalar)
+            .and_then(|c| c.parse::<usize>().ok())
+            .unwrap_or(1)
+            .max(1);
+        if count > 1000 {
+            return Err(invalid(
+                "InstanceLimitExceeded",
+                "You have requested more instances than your current instance limit allows.",
+            ));
+        }
+        if let Some(name) = b.get("KeyName").and_then(Value::as_str) {
+            let known = self
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "key_pair", &parent)
+                .into_iter()
+                .any(|k| k.body["KeyName"] == name);
+            if !known {
+                return Err(invalid(
+                    "InvalidKeyPair.NotFound",
+                    &format!("The key pair '{name}' does not exist"),
+                ));
+            }
+        }
+        let image = self.image_of(ctx, b["ImageId"].as_str().unwrap_or_default());
+        let of_image = |k: &str, other: &str| {
+            image
+                .as_ref()
+                .and_then(|i| i[k].as_str())
+                .unwrap_or(other)
+                .to_string()
+        };
+        let root_device = of_image("RootDeviceName", "/dev/xvda");
+        let devices = self.block_devices(ctx, b, image.as_ref())?;
+        let subnet = match b.get("SubnetId").and_then(Value::as_str) {
+            Some(id) => Some(self.need(ctx, "subnet", id)?),
+            None => None,
+        };
+        let vpc_id = subnet
+            .as_ref()
+            .map(|s| s.body["VpcId"].clone())
+            .unwrap_or(Value::Null);
+        let placement = &b["Placement"];
+        let mut az = subnet
+            .as_ref()
+            .map(|s| s.body["AvailabilityZone"].clone())
+            .or_else(|| placement["AvailabilityZone"].as_str().map(|z| json!(z)))
+            .unwrap_or(json!(format!("{region}a")));
+        let host = match placement["HostId"].as_str() {
+            Some(id) => {
+                let host = self.current(ctx, "dedicated_host", id)?.body;
+                if host["State"] != "available"
+                    || subnet.is_some() && host["AvailabilityZone"] != az
+                {
+                    return Err(invalid(
+                        "InvalidHostState",
+                        &format!("The host {id} cannot take the instance"),
+                    ));
+                }
+                az = host["AvailabilityZone"].clone();
+                Some(id)
+            }
+            None => None,
+        };
+        let tenancy = placement["Tenancy"].as_str().unwrap_or(if host.is_some() {
+            "host"
+        } else {
+            "default"
+        });
+        if tenancy == "host" && host.is_none() {
+            return Err(common::unsupported(
+                "MCLE places an instance on a dedicated host only when HostId names it",
+            ));
+        }
+        let profile = match &b["IamInstanceProfile"] {
+            Value::Null => Value::Null,
+            given => self.profile(ctx, given)?,
+        };
+        let mut group_ids = strings(b.get("SecurityGroupId"));
+        if group_ids.is_empty() {
+            if let Some(sg) = self
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "security_group", &parent)
+                .into_iter()
+                .find(|g| g.body["VpcId"] == vpc_id && g.body["GroupName"] == "default")
+            {
+                group_ids.push(sg.name);
+            }
+        }
+        let groups: Vec<Value> = group_ids
+            .iter()
+            .map(|g| {
+                let name = self
+                    .get(ctx, "security_group", g)
+                    .map(|r| r.body["GroupName"].clone())
+                    .unwrap_or(json!("default"));
+                json!({"GroupId": g, "GroupName": name})
+            })
+            .collect();
+        let reservation = format!("r-{}", self.host.ids.alnum(17).to_ascii_lowercase());
+        let now = self
+            .host
+            .clock
+            .now()
+            .format(&time::format_description::well_known::Rfc3339)
+            .unwrap_or_default();
+        let tags = Self::tags_of(input);
+        let mut instances = Vec::new();
+        for n in 0..count {
+            let (id, eni) = (self.id("i"), self.id("eni"));
+            let volumes: Vec<(String, &volumes::Device)> =
+                devices.iter().map(|d| (self.id("vol"), d)).collect();
+            let mapped: Vec<Value> = volumes
+                .iter()
+                .map(|(vol, d)| {
+                    json!({"DeviceName": d.name, "Ebs": {"VolumeId": vol, "Status": "attached",
+                                "DeleteOnTermination": d.delete_on_termination, "AttachTime": now}})
+                })
+                .collect();
+            let attach_id = self.id("eni-attach");
+            let d = self.host.ids.pick_alphabet(2, b"0123456789");
+            let ip = match &subnet {
+                Some(s) => self.free_addresses(ctx, s, false, 1)?.remove(0),
+                None => format!("10.0.{}.{}", n, 10 + d.parse::<u32>().unwrap_or(0)),
+            };
+            let dns = addressing::private_dns(&ip);
+            let inst = json!({
+                "InstanceId": id, "ImageId": b["ImageId"], "InstanceType": b.get("InstanceType").cloned().unwrap_or(json!("m1.small")),
+                "State": {"Code": 16, "Name": "running"}, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
+                "PrivateIpAddress": ip, "PrivateDnsName": dns, "PublicDnsName": "", "AmiLaunchIndex": n, "LaunchTime": now,
+                "Placement": {"AvailabilityZone": az, "Tenancy": tenancy, "GroupName": "", "HostId": host}, "Monitoring": {"State": "disabled"},
+                "Architecture": of_image("Architecture", "x86_64"), "RootDeviceType": "ebs", "RootDeviceName": root_device, "VirtualizationType": "hvm",
+                "Hypervisor": "xen", "EbsOptimized": false, "EnaSupport": true, "SourceDestCheck": true, "KeyName": b.get("KeyName").cloned().unwrap_or(Value::Null),
+                "IamInstanceProfile": profile,
+                "BlockDeviceMappings": mapped,
+                "SecurityGroups": groups,
+                "NetworkInterfaces": [{"NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id, "PrivateIpAddress": ip, "PrivateDnsName": dns, "Status": "in-use", "SourceDestCheck": true, "InterfaceType": "interface", "OwnerId": account,
+                    "Attachment": {"AttachmentId": attach_id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now, "NetworkCardIndex": 0},
+                    "Groups": groups, "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}]}],
+                "MetadataOptions": {"State": "applied", "HttpTokens": "required", "HttpPutResponseHopLimit": 2, "HttpEndpoint": "enabled", "HttpProtocolIpv6": "disabled", "InstanceMetadataTags": "disabled"},
+                "CpuOptions": {"CoreCount": 1, "ThreadsPerCore": 2}, "CapacityReservationSpecification": {"CapacityReservationPreference": "open"},
+                "HibernationOptions": {"Configured": false}, "EnclaveOptions": {"Enabled": false}, "MaintenanceOptions": {"AutoRecovery": "default"},
+                "PrivateDnsNameOptions": {"HostnameType": "ip-name", "EnableResourceNameDnsARecord": false, "EnableResourceNameDnsAAAARecord": false},
+                "BootMode": "uefi-preferred", "CurrentInstanceBootMode": "legacy-bios", "PlatformDetails": of_image("PlatformDetails", "Linux/UNIX"), "UsageOperation": of_image("UsageOperation", "RunInstances"),
+                "Tags": tags, "_reservation": reservation,
+                "_userData": b.get("UserData").cloned().unwrap_or(Value::Null),
+                "_disableApiTermination": b["DisableApiTermination"] == true || b["DisableApiTermination"] == "true",
+                "_disableApiStop": b["DisableApiStop"] == true || b["DisableApiStop"] == "true",
+                "_instanceInitiatedShutdownBehavior": b.get("InstanceInitiatedShutdownBehavior").cloned().unwrap_or(json!("stop")),
+            });
+            self.create(ctx, "instance", &id, inst.clone())?;
+            for (vol, d) in &volumes {
+                let mut v = d.volume.clone();
+                v["VolumeId"] = json!(vol);
+                v["State"] = json!("in-use");
+                v["AvailabilityZone"] = az.clone();
+                v["CreateTime"] = json!(now);
+                v["Attachments"] = json!([{"InstanceId": id, "Device": d.name, "State": "attached",
+                            "DeleteOnTermination": d.delete_on_termination, "VolumeId": vol, "AttachTime": now}]);
+                self.create(ctx, "volume", vol, v)?;
+            }
+            self.create(ctx, "network_interface", &eni, json!({
+                        "NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
+                        "AvailabilityZone": az, "PrivateIpAddress": ip, "PrivateDnsName": dns,
+                        "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}],
+                        "Description": "", "InterfaceType": "interface", "RequesterManaged": false, "Status": "in-use",
+                        "OwnerId": account, "Groups": groups, "SourceDestCheck": true, "Ipv6Addresses": [], "Tags": [],
+                        "Attachment": {"AttachmentId": attach_id, "InstanceId": id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now},
+                    }))?;
+            instances.push(inst);
+        }
+        Ok((reservation, instances))
+    }
+
+    fn terminate_instances(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<Vec<Value>, CloudError> {
+        let b = &input.body;
+        let mut out = Vec::new();
+        for id in strings(b.get("InstanceId")) {
+            let rec = self.need(ctx, "instance", &id)?;
+            instances::protected(&rec.body, "disableApiTermination", &id)?;
+            let previous = rec.body["State"].clone();
+            let mut body = rec.body.clone();
+            body["State"] = json!({"Code": 48, "Name": "terminated"});
+            for m in body["BlockDeviceMappings"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+            {
+                if let Some(v) = m.pointer("/Ebs/VolumeId").and_then(Value::as_str) {
+                    let Some(vol) = self.get(ctx, "volume", v) else {
+                        continue;
+                    };
+                    if m["Ebs"]["DeleteOnTermination"] == false {
+                        let mut kept = vol.body.clone();
+                        kept["State"] = json!("available");
+                        kept["Attachments"] = json!([]);
+                        self.save(ctx, vol, kept)?;
+                    } else {
+                        self.generic
+                            .engine()
+                            .delete(&ctx.sandbox, "volume", &vol.id);
+                    }
+                }
+            }
+            for n in body["NetworkInterfaces"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+            {
+                if let Some(e) = n["NetworkInterfaceId"]
+                    .as_str()
+                    .and_then(|e| self.get(ctx, "network_interface", e))
+                {
+                    if e.body["Attachment"]["DeleteOnTermination"] == false {
+                        let mut kept = e.body.clone();
+                        kept["Status"] = json!("available");
+                        if let Some(o) = kept.as_object_mut() {
+                            o.remove("Attachment");
+                        }
+                        self.save(ctx, e, kept)?;
+                    } else {
+                        self.generic
+                            .engine()
+                            .delete(&ctx.sandbox, "network_interface", &e.id);
+                    }
+                }
+            }
+            body["BlockDeviceMappings"] = json!([]);
+            self.save(ctx, rec, body)?;
+            out.push(json!({"InstanceId": id, "CurrentState": {"Code": 48, "Name": "terminated"}, "PreviousState": previous}));
+        }
+        Ok(out)
+    }
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for Ec2 {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -1540,6 +1734,29 @@ impl ServiceFacade for Ec2 {
                 .map(|v| v.body["CidrBlock"].clone());
             if let (Some(cidr), Some(o)) = (cidr, input.body.as_object_mut()) {
                 o.insert("Routes".into(), json!([{"DestinationCidrBlock": cidr, "GatewayId": "local", "State": "active", "Origin": "CreateRouteTable"}]));
+            }
+        }
+        if meta.name == "CreateVpc" {
+            let ipv6 = self.new_vpc_ipv6(ctx, &input.body)?;
+            if let Some(o) = input.body.as_object_mut() {
+                o.remove("AmazonProvidedIpv6CidrBlock");
+                if let Some(set) = ipv6 {
+                    o.insert("Ipv6CidrBlockAssociationSet".into(), set);
+                }
+            }
+        }
+        if meta.name == "CreateSubnet" {
+            common::refuse(
+                &input.body,
+                &["Ipv6IpamPoolId", "Ipv4IpamPoolId", "Ipv6Native"],
+            )?;
+            if let Some(block) = input.body["Ipv6CidrBlock"].as_str().map(str::to_string) {
+                let vpc = common::text(&input.body, "VpcId");
+                let entry = self.new_subnet_ipv6(ctx, &vpc, &block)?;
+                if let Some(o) = input.body.as_object_mut() {
+                    o.remove("Ipv6CidrBlock");
+                    o.insert("Ipv6CidrBlockAssociationSet".into(), json!([entry]));
+                }
             }
         }
         let out = self.generic.serve(ctx, meta, input).await?;

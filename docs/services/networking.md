@@ -47,6 +47,13 @@ types answer 502, and `AWS_IAM` auth on function URLs is not enforced. See
 A `Host` that is a distribution's domain name, its `<id>.cloudfront.localhost` form or one of
 its aliases is served by the distribution. See [CloudFront and edge code](cloudfront.md).
 
+## Classic Load Balancers (AWS)
+
+The classic `elb` API is served as a control plane: load balancers, listeners, subnets, zones,
+security groups, instances, health check settings, policies, attributes and tags. **No traffic
+is forwarded** and no health check is sent: a registered instance is `InService` while it is
+running.
+
 ## API Gateway (AWS)
 
 HTTP APIs and WebSocket APIs (`apigatewayv2`) and REST APIs (`apigateway`) are served on their invoke URL. Send the API's host name in `Host`,

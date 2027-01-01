@@ -7,6 +7,7 @@ engines = ["crud", "registry"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
+    "Registry policies are stored, not enforced. Replication rules are refused, and StartImageScan reports a FAILED scan. Lifecycle policies are previewed, never applied.",
     "Images are not scanned, whatever scanOnPush says. Immutable tags are enforced on PutImage, not on pushes through the registry protocol.",
 ]
 
@@ -177,5 +178,70 @@ level = "L2"
 [ops.GetDownloadUrlForLayer]
 resource = "template:{repositoryName}"
 plane = "data"
+custom = true
+level = "L2"
+
+[ops.PutRegistryPolicy]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetRegistryPolicy]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteRegistryPolicy]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeRegistry]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.PutReplicationConfiguration]
+resource = "template:*"
+custom = true
+level = "L1"
+
+[ops.PutRegistryScanningConfiguration]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetRegistryScanningConfiguration]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.BatchGetRepositoryScanningConfiguration]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.StartLifecyclePolicyPreview]
+resource = "template:{repositoryName}"
+custom = true
+level = "L2"
+
+[ops.GetLifecyclePolicyPreview]
+resource = "template:{repositoryName}"
+custom = true
+level = "L2"
+
+[ops.StartImageScan]
+resource = "template:{repositoryName}"
+custom = true
+level = "L1"
+
+[ops.DescribeImageScanFindings]
+resource = "template:{repositoryName}"
+custom = true
+level = "L1"
+
+[ops.UntagResource]
+resource = "template:{resourceArn}"
 custom = true
 level = "L2"

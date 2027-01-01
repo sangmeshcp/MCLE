@@ -33,4 +33,8 @@ The other clouds' registry APIs also read the same repositories:
 | OCI | `mcle/<repository display name>` | `ListContainerImages`, `GetContainerImage`, `DeleteContainerImage`, `RemoveContainerVersion` |
 | IBM | `<namespace>/<repo>` | `list_images`, `list_image_digests`, `tag_image`, `inspect_image`, `get_image_manifest`, `delete_image`, `delete_image_tag` |
 
+ECR's registry policy and scanning configuration are stored, and lifecycle policies can be
+previewed against the pushed images. Nothing is applied: no image expires or replicates, and
+there is no scanner, so `StartImageScan` reports a `FAILED` scan.
+
 See [0035](../decisions/0035-registry.md).

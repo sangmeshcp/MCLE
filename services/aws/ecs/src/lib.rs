@@ -3,8 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod container_instances;
 mod extras;
 mod spec;
+mod task_sets;
 mod tasks;
 
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
@@ -283,7 +285,11 @@ impl Ecs {
     ) -> Result<OpOutput, CloudError> {
         let _turn = turn();
         match meta.name {
-            "DescribeClusters" => self.describe_clusters(ctx, meta, input),
+            "DescribeClusters" => {
+                let mut out = self.describe_clusters(ctx, meta, input)?;
+                self.count_instances(ctx, &mut out);
+                Ok(out)
+            }
             "ListTagsForResource" | "TagResource" | "UntagResource" => self.tags(ctx, meta, input),
             "ListClusters" => self.list_clusters(ctx, &input),
             "UpdateCluster" | "UpdateClusterSettings" | "PutClusterCapacityProviders" => {
@@ -316,6 +322,14 @@ impl Ecs {
             "ListTasks" => self.list_tasks(ctx, &input),
             "DescribeServices" => self.describe_services(ctx, &input),
             "ListServices" => self.list_services(ctx, &input),
+            "RegisterContainerInstance"
+            | "DeregisterContainerInstance"
+            | "DescribeContainerInstances"
+            | "ListContainerInstances"
+            | "UpdateContainerInstancesState"
+            | "PutAttributes"
+            | "DeleteAttributes"
+            | "ListAttributes" => self.instance_op(ctx, meta.name, &input),
             // The gateway has judged `iam:PassRole` by now.
             "McleCheckPassRole" => Ok(OpOutput::json(json!({}))),
             _ => self.generic.serve_now(ctx, meta, input),
@@ -362,6 +376,12 @@ impl ServiceFacade for Facade {
             "CreateService" => ecs.create_service(ctx, &input).await,
             "UpdateService" => ecs.update_service(ctx, &input).await,
             "DeleteService" => ecs.delete_service(ctx, &input).await,
+            "StartTask" => ecs.start_task(ctx, &input).await,
+            "CreateTaskSet"
+            | "UpdateTaskSet"
+            | "UpdateServicePrimaryTaskSet"
+            | "DeleteTaskSet"
+            | "DescribeTaskSets" => ecs.task_set_op(ctx, meta.name, &input).await,
             _ => ecs.stored(ctx, meta, input),
         }
     }
