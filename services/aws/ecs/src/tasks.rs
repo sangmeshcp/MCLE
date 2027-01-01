@@ -31,13 +31,13 @@ const MAX_RUN_COUNT: u64 = 10;
 /// Where a request or a record acts.
 #[derive(Clone)]
 pub(crate) struct Place {
-    sb: SandboxId,
-    account: String,
-    region: String,
+    pub(crate) sb: SandboxId,
+    pub(crate) account: String,
+    pub(crate) region: String,
 }
 
 impl Place {
-    fn of(ctx: &RequestContext) -> Place {
+    pub(crate) fn of(ctx: &RequestContext) -> Place {
         let (account, region) = crate::scope(ctx);
         Place {
             sb: ctx.sandbox.clone(),
@@ -54,19 +54,19 @@ impl Place {
         }
     }
 
-    fn arn(&self, rest: &str) -> String {
+    pub(crate) fn arn(&self, rest: &str) -> String {
         format!("arn:aws:ecs:{}:{}:{rest}", self.region, self.account)
     }
 
-    fn key(&self, cluster: &str, name: &str) -> String {
+    pub(crate) fn key(&self, cluster: &str, name: &str) -> String {
         format!("{}/{}/{cluster}/{name}", self.account, self.region)
     }
 
-    fn task_workload(&self, cluster: &str, id: &str) -> String {
+    pub(crate) fn task_workload(&self, cluster: &str, id: &str) -> String {
         format!("ecs/{}/{}/{cluster}/task/{id}", self.account, self.region)
     }
 
-    fn service_workload(&self, cluster: &str, name: &str) -> String {
+    pub(crate) fn service_workload(&self, cluster: &str, name: &str) -> String {
         format!(
             "ecs/{}/{}/{cluster}/service/{name}",
             self.account, self.region
@@ -74,12 +74,12 @@ impl Place {
     }
 }
 
-fn text(v: &Value) -> String {
+pub(crate) fn text(v: &Value) -> String {
     v.as_str().unwrap_or_default().to_string()
 }
 
 /// The last part of a name or ARN.
-fn short(v: &str) -> &str {
+pub(crate) fn short(v: &str) -> &str {
     v.rsplit('/').next().unwrap_or(v)
 }
 
@@ -88,7 +88,7 @@ fn seconds(t: SystemTime) -> f64 {
         .map_or(0.0, |d| d.as_secs_f64())
 }
 
-fn error(code: &str, message: impl Into<String>) -> CloudError {
+pub(crate) fn error(code: &str, message: impl Into<String>) -> CloudError {
     CloudError::invalid(message.into()).with_code(code)
 }
 
@@ -280,7 +280,11 @@ impl Ecs {
 
     /// `iam:PassRole` for the roles the stored definition holds: a caller who may run a task
     /// gets to act as them.
-    async fn check_pass(&self, ctx: &RequestContext, def: &Value) -> Result<(), CloudError> {
+    pub(crate) async fn check_pass(
+        &self,
+        ctx: &RequestContext,
+        def: &Value,
+    ) -> Result<(), CloudError> {
         let invoker = self.host.invoker()?;
         let place = Place::of(ctx);
         for field in ["taskRoleArn", "executionRoleArn"] {
@@ -455,7 +459,7 @@ impl Ecs {
     }
 
     /// The name of an existing cluster a request names; `default` when it names none.
-    fn cluster(&self, place: &Place, named: &Value) -> Result<String, CloudError> {
+    pub(crate) fn cluster(&self, place: &Place, named: &Value) -> Result<String, CloudError> {
         let name = short(
             named
                 .as_str()
@@ -477,7 +481,7 @@ impl Ecs {
         }
     }
 
-    fn service_records(&self, place: &Place, cluster: &str) -> Vec<Value> {
+    pub(crate) fn service_records(&self, place: &Place, cluster: &str) -> Vec<Value> {
         self.host
             .state
             .list(SERVICES, &place.sb, &place.key(cluster, ""))
@@ -486,14 +490,14 @@ impl Ecs {
             .collect()
     }
 
-    fn task_records(&self, place: &Place, cluster: &str) -> Vec<(String, Value)> {
+    pub(crate) fn task_records(&self, place: &Place, cluster: &str) -> Vec<(String, Value)> {
         self.host
             .state
             .list(TASKS, &place.sb, &place.key(cluster, ""))
     }
 
     /// The task definition a record names, which may since have been deregistered.
-    fn definition(&self, place: &Place, arn: &str) -> Value {
+    pub(crate) fn definition(&self, place: &Place, arn: &str) -> Value {
         let (family, revision) = crate::parse_reference(arn);
         CrudEngine::new(&self.host)
             .list(
@@ -562,6 +566,9 @@ impl Ecs {
                 out[k] = def[k].clone();
             }
         }
+        if !record["containerInstance"].is_null() {
+            out["containerInstanceArn"] = record["containerInstance"].clone();
+        }
         if !record["startedBy"].is_null() {
             out["startedBy"] = record["startedBy"].clone();
         }
@@ -602,7 +609,11 @@ impl Ecs {
     }
 
     /// Every task of a cluster, as `(id, view, service)`.
-    fn tasks(&self, place: &Place, cluster: &str) -> Vec<(String, Value, Option<String>)> {
+    pub(crate) fn tasks(
+        &self,
+        place: &Place,
+        cluster: &str,
+    ) -> Vec<(String, Value, Option<String>)> {
         let mut out: Vec<(String, Value, Option<String>)> = self
             .task_records(place, cluster)
             .into_iter()
@@ -613,7 +624,11 @@ impl Ecs {
             })
             .collect();
         let compute = Compute::of(&self.host);
-        for service in self.service_records(place, cluster) {
+        for service in self
+            .service_records(place, cluster)
+            .into_iter()
+            .chain(self.task_set_workloads(place, cluster))
+        {
             let name = text(&service["name"]);
             let Some(status) = compute.status(&place.sb, &place.service_workload(cluster, &name))
             else {
@@ -628,7 +643,9 @@ impl Ecs {
             });
             for i in &status.instances {
                 let view = self.task_view(place, cluster, &i.id, &record, &outcome(i), &def);
-                out.push((i.id.clone(), view, Some(name.clone())));
+                // A task set's tasks are listed under its service.
+                let owner = name.split_once('~').map_or(name.as_str(), |(s, _)| s);
+                out.push((i.id.clone(), view, Some(owner.to_string())));
             }
         }
         out
@@ -665,35 +682,54 @@ impl Ecs {
             return Err(client_error("TaskDefinition is inactive"));
         }
         self.check_pass(ctx, &def).await?;
-        let overrides = b["overrides"].clone();
         let group = b["group"].as_str().map_or_else(
             || format!("family:{}", text(&def["family"])),
             str::to_string,
         );
         let mut tasks = Vec::new();
         for _ in 0..count {
-            let id = self.host.ids.uuid().simple().to_string();
-            let key = place.key(&cluster, &id);
-            let spec = self
-                .workload(&place, &cluster, &def, &overrides, Some(key.clone()))
-                .await?;
-            let record = json!({
-                "account": place.account, "region": place.region, "cluster": cluster,
-                "definition": def["taskDefinitionArn"], "overrides": overrides,
-                "group": group, "startedBy": b["startedBy"], "launchType": b["launchType"],
-                "desired": "RUNNING", "created": self.epoch(), "tags": b["tags"].as_array(),
-            });
-            self.host.state.put(TASKS, &place.sb, &key, record.clone());
-            if let Err(e) = compute
-                .run_job(&place.sb, &place.task_workload(&cluster, &id), spec)
-                .await
-            {
-                self.host.state.delete(TASKS, &place.sb, &key);
-                return Err(e);
-            }
-            tasks.push(self.standalone(&place, &cluster, &id, &record));
+            let started = self.start_one(&place, &cluster, &def, b, &group, &Value::Null);
+            tasks.push(started.await?);
         }
         Ok(OpOutput::json(json!({"tasks": tasks, "failures": []})))
+    }
+
+    /// Starts one task of `def`, on a container instance where one is named.
+    pub(crate) async fn start_one(
+        &self,
+        place: &Place,
+        cluster: &str,
+        def: &Value,
+        b: &Value,
+        group: &str,
+        instance: &Value,
+    ) -> Result<Value, CloudError> {
+        let compute = Compute::of(&self.host);
+        let overrides = b["overrides"].clone();
+        let id = self.host.ids.uuid().simple().to_string();
+        let key = place.key(cluster, &id);
+        let spec = self
+            .workload(place, cluster, def, &overrides, Some(key.clone()))
+            .await?;
+        let mut record = json!({
+            "account": place.account, "region": place.region, "cluster": cluster,
+            "definition": def["taskDefinitionArn"], "overrides": overrides,
+            "group": group, "startedBy": b["startedBy"], "launchType": b["launchType"],
+            "desired": "RUNNING", "created": self.epoch(), "tags": b["tags"].as_array(),
+        });
+        if !instance.is_null() {
+            record["containerInstance"] = instance.clone();
+            record["launchType"] = json!("EC2");
+        }
+        self.host.state.put(TASKS, &place.sb, &key, record.clone());
+        if let Err(e) = compute
+            .run_job(&place.sb, &place.task_workload(cluster, &id), spec)
+            .await
+        {
+            self.host.state.delete(TASKS, &place.sb, &key);
+            return Err(e);
+        }
+        Ok(self.standalone(place, cluster, &id, &record))
     }
 
     pub(crate) fn stop_task(
@@ -719,6 +755,7 @@ impl Ecs {
         let compute = Compute::of(&self.host);
         match service {
             Some(name) => {
+                let name = self.holding(&place, &cluster, &name, &id);
                 compute.stop_instance(&place.sb, &place.service_workload(&cluster, &name), &id);
             }
             None => {
@@ -782,6 +819,11 @@ impl Ecs {
             .into_iter()
             .filter(|(_, t, service)| {
                 t["desiredStatus"] == desired
+                    && b["containerInstance"].as_str().is_none_or(|c| {
+                        t["containerInstanceArn"]
+                            .as_str()
+                            .is_some_and(|a| short(a) == short(c))
+                    })
                     && b["serviceName"]
                         .as_str()
                         .is_none_or(|s| service.as_deref() == Some(short(s)))
@@ -840,6 +882,19 @@ impl Ecs {
                 "updatedAt": r["updated"],
             }],
         });
+        if r["controller"] == "EXTERNAL" {
+            let sets = self.task_sets(place, &cluster, &name);
+            let views: Vec<Value> = sets.iter().map(|t| self.task_set_view(place, t)).collect();
+            let count = |k: &str| views.iter().filter_map(|v| v[k].as_u64()).sum::<u64>();
+            out["runningCount"] = json!(count("runningCount"));
+            out["pendingCount"] = json!(count("pendingCount"));
+            out["taskSets"] = json!(views);
+            out["deploymentController"] = json!({"type": "EXTERNAL"});
+            out["deployments"] = json!([]);
+            if let Some(o) = out.as_object_mut() {
+                o.remove("taskDefinition");
+            }
+        }
         for k in ["networkConfiguration", "deploymentConfiguration", "tags"] {
             if !r[k].is_null() {
                 out[k] = r[k].clone();
@@ -849,7 +904,7 @@ impl Ecs {
     }
 
     /// Makes the running tasks of a service what its record asks for.
-    async fn apply_service(&self, place: &Place, r: &Value) -> Result<(), CloudError> {
+    pub(crate) async fn apply_service(&self, place: &Place, r: &Value) -> Result<(), CloudError> {
         let cluster = text(&r["cluster"]);
         let name = text(&r["name"]);
         let key = place.service_workload(&cluster, &name);
@@ -874,7 +929,7 @@ impl Ecs {
         Ok(())
     }
 
-    fn check_replicas(n: &Value) -> Result<u64, CloudError> {
+    pub(crate) fn check_replicas(n: &Value) -> Result<u64, CloudError> {
         n.as_u64()
             .filter(|n| *n <= u64::from(mcle_engine_compute::MAX_REPLICAS))
             .ok_or_else(|| {
@@ -934,11 +989,23 @@ impl Ecs {
         if desired > 0 && !Compute::of(&self.host).available() {
             return Err(Compute::unavailable());
         }
-        let def = self
-            .resolve(ctx, b["taskDefinition"].as_str().unwrap_or_default())?
-            .body;
-        self.check_pass(ctx, &def).await?;
-        let record = json!({
+        let external = b["deploymentController"]["type"] == "EXTERNAL";
+        let def = if external {
+            if !b["taskDefinition"].is_null() || !b["loadBalancers"].is_null() {
+                return Err(error(
+                    "InvalidParameterException",
+                    "A service with an EXTERNAL deployment controller takes its task definition and load balancers from its task sets.",
+                ));
+            }
+            Value::Null
+        } else {
+            let def = self
+                .resolve(ctx, b["taskDefinition"].as_str().unwrap_or_default())?
+                .body;
+            self.check_pass(ctx, &def).await?;
+            def
+        };
+        let mut record = json!({
             "account": place.account, "region": place.region, "cluster": cluster, "name": name,
             "definition": def["taskDefinitionArn"], "desired": desired, "status": "ACTIVE",
             "deployment": self.host.ids.uuid().simple().to_string(),
@@ -947,10 +1014,14 @@ impl Ecs {
             "deploymentConfiguration": b["deploymentConfiguration"], "tags": b["tags"],
             "created": self.epoch(), "updated": self.epoch(),
         });
-        // What cannot be run is refused before anything is stored.
-        spec::containers(&place.sb, &def, &Value::Null)?;
-        if Compute::of(&self.host).available() {
-            self.apply_service(&place, &record).await?;
+        if external {
+            record["controller"] = json!("EXTERNAL");
+        } else {
+            // What cannot be run is refused before anything is stored.
+            spec::containers(&place.sb, &def, &Value::Null)?;
+            if Compute::of(&self.host).available() {
+                self.apply_service(&place, &record).await?;
+            }
         }
         {
             let _turn = crate::turn();
@@ -1018,6 +1089,28 @@ impl Ecs {
         let cluster = self.cluster(&place, &b["cluster"])?;
         let (key, mut record) = self.service(&place, &cluster, &b["service"])?;
         let read = record.clone();
+        if record["controller"] == "EXTERNAL" {
+            if !b["taskDefinition"].is_null()
+                || !b["loadBalancers"].is_null()
+                || b["forceNewDeployment"] == true
+            {
+                return Err(error(
+                    "InvalidParameterException",
+                    "Update the task sets of a service with an EXTERNAL deployment controller.",
+                ));
+            }
+            if !b["desiredCount"].is_null() {
+                record["desired"] = json!(Self::check_replicas(&b["desiredCount"])?);
+                record["updated"] = self.epoch();
+                self.host
+                    .state
+                    .put(SERVICES, &place.sb, &key, record.clone());
+                self.scale_task_sets(&place, &record).await?;
+            }
+            return Ok(OpOutput::json(
+                json!({"service": self.service_view(&place, &record)}),
+            ));
+        }
         let mut redeploy = b["forceNewDeployment"] == true;
         if !b["desiredCount"].is_null() {
             record["desired"] = json!(Self::check_replicas(&b["desiredCount"])?);
@@ -1102,6 +1195,7 @@ impl Ecs {
             ));
         }
         let name = text(&record["name"]);
+        self.drop_task_sets(&place, &cluster, &name).await;
         Compute::of(&self.host)
             .delete(&place.sb, &place.service_workload(&cluster, &name))
             .await;
@@ -1173,6 +1267,12 @@ impl Ecs {
     ) -> Result<(), CloudError> {
         let place = Place::of(ctx);
         let cluster = short(cluster);
+        if !self.container_instances(&place, cluster).is_empty() {
+            return Err(error(
+                "ClusterContainsContainerInstancesException",
+                "The Cluster cannot be deleted while Container Instances are active or draining.",
+            ));
+        }
         if self
             .service_records(&place, cluster)
             .iter()
@@ -1200,7 +1300,7 @@ impl Ecs {
     pub(crate) async fn resume(self: Arc<Self>, sandboxes: Vec<SandboxId>) {
         for sb in sandboxes {
             for (key, r) in self.host.state.list(SERVICES, &sb, "") {
-                if r["status"] != "ACTIVE" {
+                if r["status"] != "ACTIVE" || r["controller"] == "EXTERNAL" {
                     continue;
                 }
                 let place = Place::from_record(&sb, &r);
@@ -1211,6 +1311,7 @@ impl Ecs {
                     tracing::warn!(service = %key, "ECS service not resumed: {e}");
                 }
             }
+            self.resume_task_sets(&sb).await;
             for (key, r) in self.host.state.list(TASKS, &sb, "") {
                 if r["desired"] != "RUNNING" || !r["final"].is_null() {
                     continue;

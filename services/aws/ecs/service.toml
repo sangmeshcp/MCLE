@@ -5,6 +5,9 @@ display = "Elastic Container Service"
 tier = "T0"
 engines = ["crud", "compute"]
 owners = ["@mcle/aws"]
+known_gaps = [
+    "No ECS agent runs: container instances are what RegisterContainerInstance is told, their resources are not consumed by tasks, and they cannot be tagged after registration. ListContainerInstances evaluates no filter expression. Task sets take no capacity provider strategy or service registries. Daemons are not implemented.",
+]
 facade = "custom"
 
 [service.api]
@@ -107,6 +110,8 @@ permissions = [
 
 [ops.StartTask]
 resource = "template:task-definition/{taskDefinition}"
+custom = true
+level = "L2"
 permissions = [
   { action = "ecs:StartTask" },
   { action = "iam:PassRole", resource = "{overrides.taskRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
@@ -240,5 +245,73 @@ custom = true
 level = "L2"
 
 [ops.ListAccountSettings]
+custom = true
+level = "L2"
+
+[ops.CreateTaskSet]
+resource = "template:service/{cluster}/{service}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ecs:CreateTaskSet" },
+]
+
+[ops.UpdateTaskSet]
+resource = "template:task-set/{cluster}/{service}/{taskSet}"
+custom = true
+level = "L2"
+
+[ops.DeleteTaskSet]
+resource = "template:task-set/{cluster}/{service}/{taskSet}"
+custom = true
+level = "L2"
+
+[ops.DescribeTaskSets]
+resource = "template:task-set/{cluster}/{service}/*"
+custom = true
+level = "L2"
+
+[ops.UpdateServicePrimaryTaskSet]
+resource = "template:service/{cluster}/{service}"
+custom = true
+level = "L2"
+
+[ops.RegisterContainerInstance]
+resource = "template:cluster/{cluster}"
+custom = true
+level = "L2"
+
+[ops.DeregisterContainerInstance]
+resource = "template:container-instance/{cluster}/{containerInstance}"
+custom = true
+level = "L2"
+
+[ops.DescribeContainerInstances]
+resource = "template:container-instance/{cluster}/*"
+custom = true
+level = "L2"
+
+[ops.ListContainerInstances]
+resource = "template:cluster/{cluster}"
+custom = true
+level = "L2"
+
+[ops.UpdateContainerInstancesState]
+resource = "template:container-instance/{cluster}/*"
+custom = true
+level = "L2"
+
+[ops.PutAttributes]
+resource = "template:cluster/{cluster}"
+custom = true
+level = "L2"
+
+[ops.DeleteAttributes]
+resource = "template:cluster/{cluster}"
+custom = true
+level = "L2"
+
+[ops.ListAttributes]
+resource = "template:cluster/{cluster}"
 custom = true
 level = "L2"
