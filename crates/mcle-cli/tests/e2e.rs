@@ -150,8 +150,12 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     let form = [("authorization", auth.as_str()), FORM];
     let classic = "Action=DescribeLoadBalancers&Version=2012-06-01";
     let r = s.request("POST", "/", &form, classic).await;
-    assert_eq!(r.status, 501);
-    assert!(r.text().contains("<Code>NotImplementedException</Code>"));
+    assert_eq!(r.status, 200);
+    assert!(
+        r.text().contains("LoadBalancerDescriptions"),
+        "{}",
+        r.text()
+    );
     let v2 = "Action=DescribeLoadBalancers&Version=2015-12-01";
     assert_eq!(s.request("POST", "/", &form, v2).await.status, 200);
     let r = s
@@ -165,7 +169,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     assert_eq!(r.json()["error"]["status"], "UNIMPLEMENTED");
     let calls = recorded(&s).await;
     assert_eq!(calls[0], "aws/appsync/<unknown> L0");
-    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L0");
+    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L2");
     assert!(calls[2].starts_with("aws/elbv2/"));
     assert_eq!(calls[3], "gcp/datastream/<unknown> L0");
 }

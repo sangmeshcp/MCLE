@@ -31,7 +31,7 @@ UNMODELLED = [
     ("translate", "list_terminologies", {}, "translate"),
     ("rekognition", "list_collections", {}, "rekognition"),
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),
-    ("elb", "describe_load_balancers", {}, "elb"),
+    ("elasticbeanstalk", "describe_applications", {}, "elasticbeanstalk"),
 ]
 
 
@@ -73,7 +73,7 @@ def test_document_databases_still_answer_as_rds(mcle):
 STRICT_SCRIPT = """
 import os, urllib.error, urllib.request
 import boto3
-for service, op in [("polly", "describe_voices"), ("elb", "describe_load_balancers")]:
+for service, op in [("polly", "describe_voices"), ("appsync", "list_graphql_apis")]:
     try:
         getattr(boto3.client(service), op)()
     except Exception as e:
@@ -93,7 +93,7 @@ def test_strict_run_fails_on_unmodelled_services(tmp_path):
                           sys.executable, "-c", STRICT_SCRIPT], env=env, capture_output=True, text=True, timeout=120)
     assert run.returncode == 10, run.stdout + run.stderr
     violations = json.loads((tmp_path / "report.json").read_text())["violations"]
-    assert [v.split("/")[1] for v in violations] == ["elb", "polly", "datastream"]
+    assert [v.split("/")[1] for v in violations] == ["appsync", "polly", "datastream"]
 
 
 def test_an_unserved_grpc_method_raises_unimplemented(mcle):
