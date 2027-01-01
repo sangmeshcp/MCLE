@@ -90,17 +90,10 @@ pub struct AdvancedSecurityOptions {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(
-        rename = "IAMFederationOptions",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub iam_federation_options: Option<Box<IAMFederationOptionsOutput>>,
-    #[serde(
         rename = "InternalUserDatabaseEnabled",
         skip_serializing_if = "Option::is_none"
     )]
     pub internal_user_database_enabled: Option<bool>,
-    #[serde(rename = "JWTOptions", skip_serializing_if = "Option::is_none")]
-    pub jwt_options: Option<Box<JWTOptionsOutput>>,
     #[serde(rename = "SAMLOptions", skip_serializing_if = "Option::is_none")]
     pub saml_options: Option<Box<SAMLOptionsOutput>>,
 }
@@ -116,17 +109,10 @@ pub struct AdvancedSecurityOptionsInput {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(
-        rename = "IAMFederationOptions",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub iam_federation_options: Option<Box<IAMFederationOptionsInput>>,
-    #[serde(
         rename = "InternalUserDatabaseEnabled",
         skip_serializing_if = "Option::is_none"
     )]
     pub internal_user_database_enabled: Option<bool>,
-    #[serde(rename = "JWTOptions", skip_serializing_if = "Option::is_none")]
-    pub jwt_options: Option<Box<JWTOptionsInput>>,
     #[serde(rename = "MasterUserOptions", skip_serializing_if = "Option::is_none")]
     pub master_user_options: Option<Box<MasterUserOptions>>,
     #[serde(rename = "SAMLOptions", skip_serializing_if = "Option::is_none")]
@@ -168,8 +154,6 @@ pub struct AutoTuneOptions {
     pub maintenance_schedules: Option<Vec<AutoTuneMaintenanceSchedule>>,
     #[serde(rename = "RollbackOnDisable", skip_serializing_if = "Option::is_none")]
     pub rollback_on_disable: Option<String>,
-    #[serde(rename = "UseOffPeakWindow", skip_serializing_if = "Option::is_none")]
-    pub use_off_peak_window: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -182,8 +166,6 @@ pub struct AutoTuneOptionsInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub maintenance_schedules: Option<Vec<AutoTuneMaintenanceSchedule>>,
-    #[serde(rename = "UseOffPeakWindow", skip_serializing_if = "Option::is_none")]
-    pub use_off_peak_window: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -193,8 +175,6 @@ pub struct AutoTuneOptionsOutput {
     pub error_message: Option<String>,
     #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
-    #[serde(rename = "UseOffPeakWindow", skip_serializing_if = "Option::is_none")]
-    pub use_off_peak_window: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -483,6 +463,87 @@ pub struct CreateDomainResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateElasticsearchDomainRequest {
+    #[serde(rename = "AccessPolicies", skip_serializing_if = "Option::is_none")]
+    pub access_policies: Option<String>,
+    #[serde(rename = "AdvancedOptions", skip_serializing_if = "Option::is_none")]
+    pub advanced_options: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "AdvancedSecurityOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_security_options: Option<Box<AdvancedSecurityOptionsInput>>,
+    #[serde(rename = "AutoTuneOptions", skip_serializing_if = "Option::is_none")]
+    pub auto_tune_options: Option<Box<AutoTuneOptionsInput>>,
+    #[serde(
+        rename = "AutomatedSnapshotPauseOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automated_snapshot_pause_options: Option<Box<AutomatedSnapshotPauseRequestOptions>>,
+    #[serde(rename = "CatalogOptions", skip_serializing_if = "Option::is_none")]
+    pub catalog_options: Option<Box<CatalogOptions>>,
+    #[serde(rename = "CognitoOptions", skip_serializing_if = "Option::is_none")]
+    pub cognito_options: Option<Box<CognitoOptions>>,
+    #[serde(
+        rename = "DeploymentStrategyOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deployment_strategy_options: Option<Box<DeploymentStrategyOptions>>,
+    #[serde(
+        rename = "DomainEndpointOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_endpoint_options: Option<Box<DomainEndpointOptions>>,
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "EBSOptions", skip_serializing_if = "Option::is_none")]
+    pub ebs_options: Option<Box<EBSOptions>>,
+    #[serde(
+        rename = "ElasticsearchClusterConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_cluster_config: Option<Box<ElasticsearchClusterConfig>>,
+    #[serde(
+        rename = "ElasticsearchVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_version: Option<String>,
+    #[serde(
+        rename = "EncryptionAtRestOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_at_rest_options: Option<Box<EncryptionAtRestOptions>>,
+    #[serde(rename = "EngineMode", skip_serializing_if = "Option::is_none")]
+    pub engine_mode: Option<String>,
+    #[serde(
+        rename = "LogPublishingOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub log_publishing_options: Option<std::collections::BTreeMap<String, LogPublishingOption>>,
+    #[serde(
+        rename = "NodeToNodeEncryptionOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_to_node_encryption_options: Option<Box<NodeToNodeEncryptionOptions>>,
+    #[serde(rename = "SnapshotOptions", skip_serializing_if = "Option::is_none")]
+    pub snapshot_options: Option<Box<SnapshotOptions>>,
+    #[serde(rename = "TagList", skip_serializing_if = "Option::is_none")]
+    pub tag_list: Option<Vec<Tag>>,
+    #[serde(rename = "UseCase", skip_serializing_if = "Option::is_none")]
+    pub use_case: Option<String>,
+    #[serde(rename = "VPCOptions", skip_serializing_if = "Option::is_none")]
+    pub vpc_options: Option<Box<VPCOptions>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateElasticsearchDomainResponse {
+    #[serde(rename = "DomainStatus", skip_serializing_if = "Option::is_none")]
+    pub domain_status: Option<Box<ElasticsearchDomainStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteDomainRequest {
     #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
     pub domain_name: Option<String>,
@@ -493,6 +554,20 @@ pub struct DeleteDomainRequest {
 pub struct DeleteDomainResponse {
     #[serde(rename = "DomainStatus", skip_serializing_if = "Option::is_none")]
     pub domain_status: Option<Box<DomainStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteElasticsearchDomainRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteElasticsearchDomainResponse {
+    #[serde(rename = "DomainStatus", skip_serializing_if = "Option::is_none")]
+    pub domain_status: Option<Box<ElasticsearchDomainStatus>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -551,6 +626,48 @@ pub struct DescribeDomainsRequest {
 pub struct DescribeDomainsResponse {
     #[serde(rename = "DomainStatusList", skip_serializing_if = "Option::is_none")]
     pub domain_status_list: Option<Vec<DomainStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainConfigRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainConfigResponse {
+    #[serde(rename = "DomainConfig", skip_serializing_if = "Option::is_none")]
+    pub domain_config: Option<Box<ElasticsearchDomainConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainResponse {
+    #[serde(rename = "DomainStatus", skip_serializing_if = "Option::is_none")]
+    pub domain_status: Option<Box<ElasticsearchDomainStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainsRequest {
+    #[serde(rename = "DomainNames", skip_serializing_if = "Option::is_none")]
+    pub domain_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeElasticsearchDomainsResponse {
+    #[serde(rename = "DomainStatusList", skip_serializing_if = "Option::is_none")]
+    pub domain_status_list: Option<Vec<ElasticsearchDomainStatus>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -874,11 +991,257 @@ pub struct EBSOptionsStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ElasticsearchClusterConfig {
+    #[serde(rename = "ColdStorageOptions", skip_serializing_if = "Option::is_none")]
+    pub cold_storage_options: Option<Box<ColdStorageOptions>>,
+    #[serde(
+        rename = "DedicatedMasterCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dedicated_master_count: Option<i64>,
+    #[serde(
+        rename = "DedicatedMasterEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dedicated_master_enabled: Option<bool>,
+    #[serde(
+        rename = "DedicatedMasterType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dedicated_master_type: Option<String>,
+    #[serde(rename = "InstanceCount", skip_serializing_if = "Option::is_none")]
+    pub instance_count: Option<i64>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(rename = "WarmCount", skip_serializing_if = "Option::is_none")]
+    pub warm_count: Option<i64>,
+    #[serde(rename = "WarmEnabled", skip_serializing_if = "Option::is_none")]
+    pub warm_enabled: Option<bool>,
+    #[serde(rename = "WarmType", skip_serializing_if = "Option::is_none")]
+    pub warm_type: Option<String>,
+    #[serde(
+        rename = "ZoneAwarenessConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub zone_awareness_config: Option<Box<ZoneAwarenessConfig>>,
+    #[serde(
+        rename = "ZoneAwarenessEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub zone_awareness_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticsearchClusterConfigStatus {
+    #[serde(rename = "Options", skip_serializing_if = "Option::is_none")]
+    pub options: Option<Box<ElasticsearchClusterConfig>>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<Box<OptionStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticsearchDomainConfig {
+    #[serde(rename = "AccessPolicies", skip_serializing_if = "Option::is_none")]
+    pub access_policies: Option<Box<AccessPoliciesStatus>>,
+    #[serde(rename = "AdvancedOptions", skip_serializing_if = "Option::is_none")]
+    pub advanced_options: Option<Box<AdvancedOptionsStatus>>,
+    #[serde(
+        rename = "AdvancedSecurityOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_security_options: Option<Box<AdvancedSecurityOptionsStatus>>,
+    #[serde(rename = "AutoTuneOptions", skip_serializing_if = "Option::is_none")]
+    pub auto_tune_options: Option<Box<AutoTuneOptionsStatus>>,
+    #[serde(
+        rename = "AutomatedSnapshotPauseOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automated_snapshot_pause_options: Option<Box<AutomatedSnapshotPauseOptionsStatus>>,
+    #[serde(rename = "CatalogOptions", skip_serializing_if = "Option::is_none")]
+    pub catalog_options: Option<Box<CatalogOptionsStatus>>,
+    #[serde(
+        rename = "ChangeProgressDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub change_progress_details: Option<Box<ChangeProgressDetails>>,
+    #[serde(rename = "CognitoOptions", skip_serializing_if = "Option::is_none")]
+    pub cognito_options: Option<Box<CognitoOptionsStatus>>,
+    #[serde(
+        rename = "DeploymentStrategyOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deployment_strategy_options: Option<Box<DeploymentStrategyOptionsStatus>>,
+    #[serde(
+        rename = "DomainEndpointOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_endpoint_options: Option<Box<DomainEndpointOptionsStatus>>,
+    #[serde(rename = "EBSOptions", skip_serializing_if = "Option::is_none")]
+    pub ebs_options: Option<Box<EBSOptionsStatus>>,
+    #[serde(
+        rename = "ElasticsearchClusterConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_cluster_config: Option<Box<ElasticsearchClusterConfigStatus>>,
+    #[serde(
+        rename = "ElasticsearchVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_version: Option<Box<ElasticsearchVersionStatus>>,
+    #[serde(
+        rename = "EncryptionAtRestOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_at_rest_options: Option<Box<EncryptionAtRestOptionsStatus>>,
+    #[serde(rename = "EngineMode", skip_serializing_if = "Option::is_none")]
+    pub engine_mode: Option<Box<EngineModeStatus>>,
+    #[serde(
+        rename = "LogPublishingOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub log_publishing_options: Option<Box<LogPublishingOptionsStatus>>,
+    #[serde(
+        rename = "ModifyingProperties",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub modifying_properties: Option<Vec<ModifyingProperties>>,
+    #[serde(
+        rename = "NodeToNodeEncryptionOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_to_node_encryption_options: Option<Box<NodeToNodeEncryptionOptionsStatus>>,
+    #[serde(rename = "SnapshotOptions", skip_serializing_if = "Option::is_none")]
+    pub snapshot_options: Option<Box<SnapshotOptionsStatus>>,
+    #[serde(rename = "UseCase", skip_serializing_if = "Option::is_none")]
+    pub use_case: Option<Box<UseCaseStatus>>,
+    #[serde(rename = "VPCOptions", skip_serializing_if = "Option::is_none")]
+    pub vpc_options: Option<Box<VPCDerivedInfoStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticsearchDomainStatus {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "AccessPolicies", skip_serializing_if = "Option::is_none")]
+    pub access_policies: Option<String>,
+    #[serde(rename = "AdvancedOptions", skip_serializing_if = "Option::is_none")]
+    pub advanced_options: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "AdvancedSecurityOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_security_options: Option<Box<AdvancedSecurityOptions>>,
+    #[serde(rename = "AutoTuneOptions", skip_serializing_if = "Option::is_none")]
+    pub auto_tune_options: Option<Box<AutoTuneOptionsOutput>>,
+    #[serde(
+        rename = "AutomatedSnapshotPauseOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automated_snapshot_pause_options: Option<Box<AutomatedSnapshotPauseOptions>>,
+    #[serde(rename = "CatalogOptions", skip_serializing_if = "Option::is_none")]
+    pub catalog_options: Option<Box<CatalogOptions>>,
+    #[serde(
+        rename = "ChangeProgressDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub change_progress_details: Option<Box<ChangeProgressDetails>>,
+    #[serde(rename = "CognitoOptions", skip_serializing_if = "Option::is_none")]
+    pub cognito_options: Option<Box<CognitoOptions>>,
+    #[serde(rename = "Created", skip_serializing_if = "Option::is_none")]
+    pub created: Option<bool>,
+    #[serde(rename = "Deleted", skip_serializing_if = "Option::is_none")]
+    pub deleted: Option<bool>,
+    #[serde(
+        rename = "DeploymentStrategyOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deployment_strategy_options: Option<Box<DeploymentStrategyOptions>>,
+    #[serde(
+        rename = "DomainEndpointOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_endpoint_options: Option<Box<DomainEndpointOptions>>,
+    #[serde(rename = "DomainId", skip_serializing_if = "Option::is_none")]
+    pub domain_id: Option<String>,
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(
+        rename = "DomainProcessingStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_processing_status: Option<String>,
+    #[serde(rename = "EBSOptions", skip_serializing_if = "Option::is_none")]
+    pub ebs_options: Option<Box<EBSOptions>>,
+    #[serde(
+        rename = "ElasticsearchClusterConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_cluster_config: Option<Box<ElasticsearchClusterConfig>>,
+    #[serde(
+        rename = "ElasticsearchVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_version: Option<String>,
+    #[serde(
+        rename = "EncryptionAtRestOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_at_rest_options: Option<Box<EncryptionAtRestOptions>>,
+    #[serde(rename = "Endpoint", skip_serializing_if = "Option::is_none")]
+    pub endpoint: Option<String>,
+    #[serde(rename = "Endpoints", skip_serializing_if = "Option::is_none")]
+    pub endpoints: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "EngineMode", skip_serializing_if = "Option::is_none")]
+    pub engine_mode: Option<String>,
+    #[serde(
+        rename = "LogPublishingOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub log_publishing_options: Option<std::collections::BTreeMap<String, LogPublishingOption>>,
+    #[serde(
+        rename = "ModifyingProperties",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub modifying_properties: Option<Vec<ModifyingProperties>>,
+    #[serde(
+        rename = "NodeToNodeEncryptionOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_to_node_encryption_options: Option<Box<NodeToNodeEncryptionOptions>>,
+    #[serde(rename = "Processing", skip_serializing_if = "Option::is_none")]
+    pub processing: Option<bool>,
+    #[serde(
+        rename = "ServiceSoftwareOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_software_options: Option<Box<ServiceSoftwareOptions>>,
+    #[serde(rename = "SnapshotOptions", skip_serializing_if = "Option::is_none")]
+    pub snapshot_options: Option<Box<SnapshotOptions>>,
+    #[serde(rename = "UpgradeProcessing", skip_serializing_if = "Option::is_none")]
+    pub upgrade_processing: Option<bool>,
+    #[serde(rename = "UseCase", skip_serializing_if = "Option::is_none")]
+    pub use_case: Option<String>,
+    #[serde(rename = "VPCOptions", skip_serializing_if = "Option::is_none")]
+    pub vpc_options: Option<Box<VPCDerivedInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticsearchVersionStatus {
+    #[serde(rename = "Options", skip_serializing_if = "Option::is_none")]
+    pub options: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<Box<OptionStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EncryptionAtRestOptions {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
-    #[serde(rename = "EncryptionMode", skip_serializing_if = "Option::is_none")]
-    pub encryption_mode: Option<String>,
     #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
     pub kms_key_id: Option<String>,
 }
@@ -903,6 +1266,23 @@ pub struct EngineModeStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetCompatibleElasticsearchVersionsRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetCompatibleElasticsearchVersionsResponse {
+    #[serde(
+        rename = "CompatibleElasticsearchVersions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub compatible_elasticsearch_versions: Option<Vec<CompatibleVersionsMap>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetCompatibleVersionsRequest {
     #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
     pub domain_name: Option<String>,
@@ -913,28 +1293,6 @@ pub struct GetCompatibleVersionsRequest {
 pub struct GetCompatibleVersionsResponse {
     #[serde(rename = "CompatibleVersions", skip_serializing_if = "Option::is_none")]
     pub compatible_versions: Option<Vec<CompatibleVersionsMap>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct IAMFederationOptionsInput {
-    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
-    pub enabled: Option<bool>,
-    #[serde(rename = "RolesKey", skip_serializing_if = "Option::is_none")]
-    pub roles_key: Option<String>,
-    #[serde(rename = "SubjectKey", skip_serializing_if = "Option::is_none")]
-    pub subject_key: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct IAMFederationOptionsOutput {
-    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
-    pub enabled: Option<bool>,
-    #[serde(rename = "RolesKey", skip_serializing_if = "Option::is_none")]
-    pub roles_key: Option<String>,
-    #[serde(rename = "SubjectKey", skip_serializing_if = "Option::is_none")]
-    pub subject_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1006,36 +1364,6 @@ pub struct IdentityCenterOptionsStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct JWTOptionsInput {
-    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
-    pub enabled: Option<bool>,
-    #[serde(rename = "JwksUrl", skip_serializing_if = "Option::is_none")]
-    pub jwks_url: Option<String>,
-    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
-    pub public_key: Option<String>,
-    #[serde(rename = "RolesKey", skip_serializing_if = "Option::is_none")]
-    pub roles_key: Option<String>,
-    #[serde(rename = "SubjectKey", skip_serializing_if = "Option::is_none")]
-    pub subject_key: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct JWTOptionsOutput {
-    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
-    pub enabled: Option<bool>,
-    #[serde(rename = "JwksUrl", skip_serializing_if = "Option::is_none")]
-    pub jwks_url: Option<String>,
-    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
-    pub public_key: Option<String>,
-    #[serde(rename = "RolesKey", skip_serializing_if = "Option::is_none")]
-    pub roles_key: Option<String>,
-    #[serde(rename = "SubjectKey", skip_serializing_if = "Option::is_none")]
-    pub subject_key: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct ListDomainNamesRequest {
     #[serde(rename = "EngineType", skip_serializing_if = "Option::is_none")]
     pub engine_type: Option<String>,
@@ -1046,6 +1374,27 @@ pub struct ListDomainNamesRequest {
 pub struct ListDomainNamesResponse {
     #[serde(rename = "DomainNames", skip_serializing_if = "Option::is_none")]
     pub domain_names: Option<Vec<DomainInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListElasticsearchVersionsRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListElasticsearchVersionsResponse {
+    #[serde(
+        rename = "ElasticsearchVersions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_versions: Option<Vec<String>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1470,6 +1819,84 @@ pub struct UpdateDomainConfigResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateElasticsearchDomainConfigRequest {
+    #[serde(rename = "AccessPolicies", skip_serializing_if = "Option::is_none")]
+    pub access_policies: Option<String>,
+    #[serde(rename = "AdvancedOptions", skip_serializing_if = "Option::is_none")]
+    pub advanced_options: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "AdvancedSecurityOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_security_options: Option<Box<AdvancedSecurityOptionsInput>>,
+    #[serde(rename = "AutoTuneOptions", skip_serializing_if = "Option::is_none")]
+    pub auto_tune_options: Option<Box<AutoTuneOptions>>,
+    #[serde(
+        rename = "AutomatedSnapshotPauseOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automated_snapshot_pause_options: Option<Box<AutomatedSnapshotPauseRequestOptions>>,
+    #[serde(rename = "CatalogOptions", skip_serializing_if = "Option::is_none")]
+    pub catalog_options: Option<Box<CatalogOptions>>,
+    #[serde(rename = "CognitoOptions", skip_serializing_if = "Option::is_none")]
+    pub cognito_options: Option<Box<CognitoOptions>>,
+    #[serde(
+        rename = "DeploymentStrategyOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deployment_strategy_options: Option<Box<DeploymentStrategyOptions>>,
+    #[serde(
+        rename = "DomainEndpointOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_endpoint_options: Option<Box<DomainEndpointOptions>>,
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EBSOptions", skip_serializing_if = "Option::is_none")]
+    pub ebs_options: Option<Box<EBSOptions>>,
+    #[serde(
+        rename = "ElasticsearchClusterConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elasticsearch_cluster_config: Option<Box<ElasticsearchClusterConfig>>,
+    #[serde(
+        rename = "EncryptionAtRestOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_at_rest_options: Option<Box<EncryptionAtRestOptions>>,
+    #[serde(rename = "EngineMode", skip_serializing_if = "Option::is_none")]
+    pub engine_mode: Option<String>,
+    #[serde(
+        rename = "LogPublishingOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub log_publishing_options: Option<std::collections::BTreeMap<String, LogPublishingOption>>,
+    #[serde(
+        rename = "NodeToNodeEncryptionOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_to_node_encryption_options: Option<Box<NodeToNodeEncryptionOptions>>,
+    #[serde(rename = "SnapshotOptions", skip_serializing_if = "Option::is_none")]
+    pub snapshot_options: Option<Box<SnapshotOptions>>,
+    #[serde(rename = "UseCase", skip_serializing_if = "Option::is_none")]
+    pub use_case: Option<String>,
+    #[serde(rename = "VPCOptions", skip_serializing_if = "Option::is_none")]
+    pub vpc_options: Option<Box<VPCOptions>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateElasticsearchDomainConfigResponse {
+    #[serde(rename = "DomainConfig", skip_serializing_if = "Option::is_none")]
+    pub domain_config: Option<Box<ElasticsearchDomainConfig>>,
+    #[serde(rename = "DryRunResults", skip_serializing_if = "Option::is_none")]
+    pub dry_run_results: Option<Box<DryRunResults>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UseCaseStatus {
     #[serde(rename = "Options", skip_serializing_if = "Option::is_none")]
     pub options: Option<String>,
@@ -1482,8 +1909,6 @@ pub struct UseCaseStatus {
 pub struct VPCDerivedInfo {
     #[serde(rename = "AvailabilityZones", skip_serializing_if = "Option::is_none")]
     pub availability_zones: Option<Vec<String>>,
-    #[serde(rename = "EgressEnabled", skip_serializing_if = "Option::is_none")]
-    pub egress_enabled: Option<bool>,
     #[serde(rename = "SecurityGroupIds", skip_serializing_if = "Option::is_none")]
     pub security_group_ids: Option<Vec<String>>,
     #[serde(rename = "SubnetIds", skip_serializing_if = "Option::is_none")]
@@ -1504,8 +1929,6 @@ pub struct VPCDerivedInfoStatus {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct VPCOptions {
-    #[serde(rename = "EgressEnabled", skip_serializing_if = "Option::is_none")]
-    pub egress_enabled: Option<bool>,
     #[serde(rename = "SecurityGroupIds", skip_serializing_if = "Option::is_none")]
     pub security_group_ids: Option<Vec<String>>,
     #[serde(rename = "SubnetIds", skip_serializing_if = "Option::is_none")]

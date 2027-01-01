@@ -5,6 +5,13 @@
 pub mod gen;
 
 mod extras;
+mod global;
+mod more;
+mod proxy;
+
+use global::SUBSCRIPTION;
+use more::{CLUSTER_ENDPOINT, OPTION_GROUP, SHARD_GROUP};
+use proxy::{PROXY, PROXY_ENDPOINT};
 
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::CrudEngine;
@@ -102,7 +109,7 @@ const CLUSTER_SNAPSHOT: Kind = Kind {
     not_found: "DBClusterSnapshotNotFoundFault",
     exists: "DBClusterSnapshotAlreadyExistsFault",
 };
-const KINDS: [Kind; 7] = [
+const KINDS: [Kind; 13] = [
     SUBNET_GROUP,
     PARAMETER_GROUP,
     CLUSTER_PARAMETER_GROUP,
@@ -110,6 +117,12 @@ const KINDS: [Kind; 7] = [
     CLUSTER,
     SNAPSHOT,
     CLUSTER_SNAPSHOT,
+    OPTION_GROUP,
+    CLUSTER_ENDPOINT,
+    SHARD_GROUP,
+    PROXY,
+    PROXY_ENDPOINT,
+    SUBSCRIPTION,
 ];
 
 fn fault(code: &str, status: u16, msg: impl Into<String>) -> CloudError {
@@ -708,13 +721,13 @@ impl Rds {
             "AutoMinorVersionUpgrade": bool_of(b, "AutoMinorVersionUpgrade").unwrap_or(true),
             "ReadReplicaDBInstanceIdentifiers": [],
             "LicenseModel": b.get("LicenseModel").cloned().unwrap_or(json!(info.license)),
-            "OptionGroupMemberships": [{"OptionGroupName": format!("default:{}", info.family.replace('.', "-")), "Status": "in-sync"}],
+            "OptionGroupMemberships": [{"OptionGroupName": more::default_option_group(engine, &info.version), "Status": "in-sync"}],
             "PubliclyAccessible": bool_of(b, "PubliclyAccessible").unwrap_or(false),
             "StorageType": b.get("StorageType").cloned().unwrap_or(json!(if aurora { "aurora" } else { "gp2" })),
             "DbInstancePort": 0,
             "StorageEncrypted": cluster.map(|c| c["StorageEncrypted"].clone()).unwrap_or_else(|| json!(bool_of(b, "StorageEncrypted").unwrap_or(false))),
             "DbiResourceId": format!("db-{}", self.host.ids.alnum(26).to_ascii_uppercase()),
-            "CACertificateIdentifier": b.get("CACertificateIdentifier").cloned().unwrap_or(json!("rds-ca-rsa2048-g1")),
+            "CACertificateIdentifier": b.get("CACertificateIdentifier").cloned().unwrap_or_else(|| json!(self.default_ca(ctx))),
             "DomainMemberships": [],
             "CopyTagsToSnapshot": bool_of(b, "CopyTagsToSnapshot").unwrap_or(false),
             "MonitoringInterval": int_of(b, "MonitoringInterval").unwrap_or(0),
@@ -764,6 +777,26 @@ impl Rds {
             v["_local"] = l.clone();
         }
         Ok(v)
+    }
+
+    /// Sets the option group the request names; without one the engine's default stays.
+    fn apply_option_group(
+        &self,
+        ctx: &RequestContext,
+        body: &mut Value,
+        b: &Value,
+    ) -> Result<(), CloudError> {
+        if let Some(name) = opt_str(b, "OptionGroupName") {
+            let group = self.option_group_for(
+                ctx,
+                name,
+                str_of(body, "Engine"),
+                str_of(body, "EngineVersion"),
+            )?;
+            body["OptionGroupMemberships"] =
+                json!([{"OptionGroupName": group, "Status": "in-sync"}]);
+        }
+        Ok(())
     }
 
     fn set_members(
@@ -975,7 +1008,8 @@ impl Rds {
                 let local = local
                     .cloned()
                     .or_else(|| cluster.as_ref().and_then(|c| c.get("_local").cloned()));
-                let body = self.instance_body(ctx, id, b, cluster.as_ref(), local.as_ref())?;
+                let mut body = self.instance_body(ctx, id, b, cluster.as_ref(), local.as_ref())?;
+                self.apply_option_group(ctx, &mut body, b)?;
                 let v = self.insert(ctx, INSTANCE, id, body, b)?;
                 if let Some(c) = opt_str(b, "DBClusterIdentifier") {
                     self.set_members(ctx, c, Some(&lower), None)?;
@@ -1015,6 +1049,7 @@ impl Rds {
                 base["Tags"] = b.get("Tags").cloned().unwrap_or(Value::Null);
                 let local = source.get("_local").cloned();
                 let mut body = self.instance_body(ctx, id, &base, None, local.as_ref())?;
+                self.apply_option_group(ctx, &mut body, b)?;
                 body["ReadReplicaSourceDBInstanceIdentifier"] =
                     source["DBInstanceIdentifier"].clone();
                 body["MasterUsername"] = source["MasterUsername"].clone();
@@ -1032,6 +1067,7 @@ impl Rds {
                 let rec = self.find(ctx, INSTANCE, id)?;
                 let mut body = rec.body.clone();
                 Self::modify_instance(&mut body, b);
+                self.apply_option_group(ctx, &mut body, b)?;
                 if let Some(g) = opt_str(b, "DBSubnetGroupName") {
                     body["DBSubnetGroup"] = self.subnet_group_summary(ctx, Some(g))?;
                 }
@@ -1212,13 +1248,20 @@ impl Rds {
                         "DatabaseName",
                         "KmsKeyId",
                         "ServerlessV2ScalingConfiguration",
-                        "GlobalClusterIdentifier",
                     ],
                 );
                 if let Some(l) = local {
                     body["_local"] = l.clone();
                 }
+                let global = opt_str(b, "GlobalClusterIdentifier").map(str::to_ascii_lowercase);
+                if let Some(g) = &global {
+                    self.may_join(ctx, g, engine)?;
+                    body["GlobalClusterIdentifier"] = json!(g);
+                }
                 let v = self.insert(ctx, CLUSTER, id, body, b)?;
+                if let Some(g) = &global {
+                    self.join(ctx, g, str_of(&v, "DBClusterArn"))?;
+                }
                 Ok(json!({ "DBCluster": v }))
             }
             "ModifyDBCluster" => {
@@ -1319,6 +1362,24 @@ impl Rds {
                 if rec.body["DeletionProtection"] == true {
                     return Err(combination("Cannot delete protected Cluster, please disable deletion protection and try again."));
                 }
+                if self.in_global_cluster(ctx, str_of(&rec.body, "DBClusterArn")) {
+                    return Err(fault(
+                        "InvalidDBClusterStateFault",
+                        400,
+                        "Remove the cluster from its global cluster before deleting it.",
+                    ));
+                }
+                let shard_groups = self.all(ctx, SHARD_GROUP);
+                if shard_groups
+                    .iter()
+                    .any(|g| g.body["DBClusterIdentifier"] == rec.body["DBClusterIdentifier"])
+                {
+                    return Err(fault(
+                        "InvalidDBClusterStateFault",
+                        400,
+                        "Delete the cluster's DB shard group before the cluster.",
+                    ));
+                }
                 if !items(rec.body.get("DBClusterMembers")).is_empty() {
                     return Err(fault(
                         "InvalidDBClusterStateFault",
@@ -1336,6 +1397,11 @@ impl Rds {
                     _ => {}
                 }
                 let mut body = self.remove(ctx, CLUSTER, id)?;
+                for e in self.all(ctx, CLUSTER_ENDPOINT) {
+                    if e.body["DBClusterIdentifier"] == body["DBClusterIdentifier"] {
+                        self.engine.delete(&ctx.sandbox, CLUSTER_ENDPOINT.ty, &e.id);
+                    }
+                }
                 body["Status"] = json!("deleting");
                 Ok(json!({ "DBCluster": public(body) }))
             }
@@ -1510,6 +1576,49 @@ impl Rds {
             "RestoreDBInstanceFromDBSnapshot" | "RestoreDBClusterFromSnapshot" => {
                 return self.restore(ctx, op, b)
             }
+            "CreateOptionGroup"
+            | "CopyOptionGroup"
+            | "ModifyOptionGroup"
+            | "DeleteOptionGroup"
+            | "DescribeOptionGroups" => return self.option_groups(ctx, op, b),
+            "DescribeOptionGroupOptions" => return self.option_group_options(b),
+            "DescribeDBProxyTargetGroups"
+            | "DescribeDBProxyTargets"
+            | "ModifyDBProxyTargetGroup"
+            | "RegisterDBProxyTargets"
+            | "DeregisterDBProxyTargets" => return self.proxy_targets(ctx, op, b),
+            "CreateDBProxyEndpoint" | "DeleteDBProxyEndpoint" | "DescribeDBProxyEndpoints" => {
+                return self.proxy_endpoints(ctx, op, b)
+            }
+            "CreateDBProxy" | "DeleteDBProxy" | "DescribeDBProxies" => {
+                return self.proxies(ctx, op, b)
+            }
+            "CreateDBClusterEndpoint"
+            | "ModifyDBClusterEndpoint"
+            | "DeleteDBClusterEndpoint"
+            | "DescribeDBClusterEndpoints" => return self.cluster_endpoints(ctx, op, b),
+            "CreateDBShardGroup"
+            | "ModifyDBShardGroup"
+            | "DeleteDBShardGroup"
+            | "RebootDBShardGroup"
+            | "DescribeDBShardGroups" => return self.shard_groups(ctx, op, b),
+            "AddRoleToDBCluster"
+            | "AddRoleToDBInstance"
+            | "RemoveRoleFromDBCluster"
+            | "RemoveRoleFromDBInstance" => return self.roles(ctx, op, b),
+            "DescribeCertificates" | "ModifyCertificates" => return self.certificates(ctx, op, b),
+            "EnableHttpEndpoint" | "DisableHttpEndpoint" => return self.http_endpoint(ctx, op, b),
+            "ModifyCurrentDBClusterCapacity" => return self.capacity(ctx, b),
+            "CreateGlobalCluster"
+            | "ModifyGlobalCluster"
+            | "DeleteGlobalCluster"
+            | "DescribeGlobalClusters"
+            | "FailoverGlobalCluster"
+            | "RemoveFromGlobalCluster" => return self.global_clusters(ctx, op, b),
+            "CreateEventSubscription"
+            | "DeleteEventSubscription"
+            | "DescribeEventSubscriptions" => return self.subscriptions(ctx, op, b),
+            "DescribeEventCategories" => return self.event_categories(b),
             _ => {}
         }
         if op.contains("DBSubnetGroup") {

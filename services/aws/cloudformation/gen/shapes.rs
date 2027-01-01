@@ -4,6 +4,29 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AccountGateResult {
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutoDeployment {
+    #[serde(rename = "DependsOn", skip_serializing_if = "Option::is_none")]
+    pub depends_on: Option<Vec<String>>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(
+        rename = "RetainStacksOnAccountRemoval",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub retain_stacks_on_account_removal: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CancelUpdateStackInput {
     #[serde(rename = "ClientRequestToken", skip_serializing_if = "Option::is_none")]
     pub client_request_token: Option<String>,
@@ -207,11 +230,102 @@ pub struct CreateStackInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateStackInstancesInput {
+    #[serde(rename = "Accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<String>>,
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "DeploymentTargets", skip_serializing_if = "Option::is_none")]
+    pub deployment_targets: Option<Box<DeploymentTargets>>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(rename = "ParameterOverrides", skip_serializing_if = "Option::is_none")]
+    pub parameter_overrides: Option<Vec<Parameter>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateStackInstancesOutput {
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateStackOutput {
     #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
     pub operation_id: Option<String>,
     #[serde(rename = "StackId", skip_serializing_if = "Option::is_none")]
     pub stack_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateStackSetInput {
+    #[serde(
+        rename = "AdministrationRoleARN",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub administration_role_arn: Option<String>,
+    #[serde(rename = "AutoDeployment", skip_serializing_if = "Option::is_none")]
+    pub auto_deployment: Option<Box<AutoDeployment>>,
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "Capabilities", skip_serializing_if = "Option::is_none")]
+    pub capabilities: Option<Vec<String>>,
+    #[serde(rename = "ClientRequestToken", skip_serializing_if = "Option::is_none")]
+    pub client_request_token: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "ExecutionRoleName", skip_serializing_if = "Option::is_none")]
+    pub execution_role_name: Option<String>,
+    #[serde(
+        rename = "ExecutionRoleTemplateBody",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_role_template_body: Option<String>,
+    #[serde(
+        rename = "ExecutionRoleTemplateUrl",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_role_template_url: Option<String>,
+    #[serde(rename = "ManagedExecution", skip_serializing_if = "Option::is_none")]
+    pub managed_execution: Option<Box<ManagedExecution>>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<Parameter>>,
+    #[serde(rename = "PermissionModel", skip_serializing_if = "Option::is_none")]
+    pub permission_model: Option<String>,
+    #[serde(rename = "StackId", skip_serializing_if = "Option::is_none")]
+    pub stack_id: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+    #[serde(
+        rename = "StackSetOutputBucket",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_set_output_bucket: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TemplateBody", skip_serializing_if = "Option::is_none")]
+    pub template_body: Option<String>,
+    #[serde(rename = "TemplateURL", skip_serializing_if = "Option::is_none")]
+    pub template_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateStackSetOutput {
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -246,12 +360,89 @@ pub struct DeleteStackInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteStackInstancesInput {
+    #[serde(rename = "Accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<String>>,
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "DeploymentTargets", skip_serializing_if = "Option::is_none")]
+    pub deployment_targets: Option<Box<DeploymentTargets>>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "RetainStacks", skip_serializing_if = "Option::is_none")]
+    pub retain_stacks: Option<bool>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStackInstancesOutput {
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStackSetInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStackSetOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeploymentConfig {
     #[serde(rename = "DisableRollback", skip_serializing_if = "Option::is_none")]
     pub disable_rollback: Option<bool>,
     #[serde(rename = "Mode", skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeploymentTargets {
+    #[serde(rename = "AccountFilterType", skip_serializing_if = "Option::is_none")]
+    pub account_filter_type: Option<String>,
+    #[serde(rename = "Accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<String>>,
+    #[serde(rename = "AccountsUrl", skip_serializing_if = "Option::is_none")]
+    pub accounts_url: Option<String>,
+    #[serde(
+        rename = "OrganizationalUnitIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTypeInput {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeregisterTypeOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -351,6 +542,32 @@ pub struct DescribeStackEventsOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeStackInstanceInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(
+        rename = "StackInstanceAccount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_account: Option<String>,
+    #[serde(
+        rename = "StackInstanceRegion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_region: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStackInstanceOutput {
+    #[serde(rename = "StackInstance", skip_serializing_if = "Option::is_none")]
+    pub stack_instance: Option<Box<StackInstance>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeStackResourceInput {
     #[serde(rename = "LogicalResourceId", skip_serializing_if = "Option::is_none")]
     pub logical_resource_id: Option<String>,
@@ -388,6 +605,40 @@ pub struct DescribeStackResourcesOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeStackSetInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStackSetOperationInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStackSetOperationOutput {
+    #[serde(rename = "StackSetOperation", skip_serializing_if = "Option::is_none")]
+    pub stack_set_operation: Option<Box<StackSetOperation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeStackSetOutput {
+    #[serde(rename = "StackSet", skip_serializing_if = "Option::is_none")]
+    pub stack_set: Option<Box<StackSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeStacksInput {
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
@@ -402,6 +653,120 @@ pub struct DescribeStacksOutput {
     pub next_token: Option<String>,
     #[serde(rename = "Stacks", skip_serializing_if = "Option::is_none")]
     pub stacks: Option<Vec<Stack>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTypeInput {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "PublicVersionNumber",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_version_number: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTypeOutput {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "AutoUpdate", skip_serializing_if = "Option::is_none")]
+    pub auto_update: Option<bool>,
+    #[serde(
+        rename = "ConfigurationSchema",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_schema: Option<String>,
+    #[serde(rename = "DefaultVersionId", skip_serializing_if = "Option::is_none")]
+    pub default_version_id: Option<String>,
+    #[serde(rename = "DeprecatedStatus", skip_serializing_if = "Option::is_none")]
+    pub deprecated_status: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DocumentationUrl", skip_serializing_if = "Option::is_none")]
+    pub documentation_url: Option<String>,
+    #[serde(rename = "ExecutionRoleArn", skip_serializing_if = "Option::is_none")]
+    pub execution_role_arn: Option<String>,
+    #[serde(rename = "IsActivated", skip_serializing_if = "Option::is_none")]
+    pub is_activated: Option<bool>,
+    #[serde(rename = "IsDefaultVersion", skip_serializing_if = "Option::is_none")]
+    pub is_default_version: Option<bool>,
+    #[serde(rename = "LastUpdated", skip_serializing_if = "Option::is_none")]
+    pub last_updated: Option<serde_json::Value>,
+    #[serde(
+        rename = "LatestPublicVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_public_version: Option<String>,
+    #[serde(rename = "LoggingConfig", skip_serializing_if = "Option::is_none")]
+    pub logging_config: Option<Box<LoggingConfig>>,
+    #[serde(rename = "OriginalTypeArn", skip_serializing_if = "Option::is_none")]
+    pub original_type_arn: Option<String>,
+    #[serde(rename = "OriginalTypeName", skip_serializing_if = "Option::is_none")]
+    pub original_type_name: Option<String>,
+    #[serde(rename = "ProvisioningType", skip_serializing_if = "Option::is_none")]
+    pub provisioning_type: Option<String>,
+    #[serde(
+        rename = "PublicVersionNumber",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_version_number: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(
+        rename = "RequiredActivatedTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub required_activated_types: Option<Vec<RequiredActivatedType>>,
+    #[serde(rename = "Schema", skip_serializing_if = "Option::is_none")]
+    pub schema: Option<String>,
+    #[serde(rename = "SourceUrl", skip_serializing_if = "Option::is_none")]
+    pub source_url: Option<String>,
+    #[serde(rename = "TimeCreated", skip_serializing_if = "Option::is_none")]
+    pub time_created: Option<serde_json::Value>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+    #[serde(rename = "TypeTestsStatus", skip_serializing_if = "Option::is_none")]
+    pub type_tests_status: Option<String>,
+    #[serde(
+        rename = "TypeTestsStatusDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub type_tests_status_description: Option<String>,
+    #[serde(rename = "Visibility", skip_serializing_if = "Option::is_none")]
+    pub visibility: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTypeRegistrationInput {
+    #[serde(rename = "RegistrationToken", skip_serializing_if = "Option::is_none")]
+    pub registration_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeTypeRegistrationOutput {
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "ProgressStatus", skip_serializing_if = "Option::is_none")]
+    pub progress_status: Option<String>,
+    #[serde(rename = "TypeArn", skip_serializing_if = "Option::is_none")]
+    pub type_arn: Option<String>,
+    #[serde(rename = "TypeVersionArn", skip_serializing_if = "Option::is_none")]
+    pub type_version_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -559,6 +924,40 @@ pub struct ListImportsOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListStackInstancesInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<StackInstanceFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "StackInstanceAccount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_account: Option<String>,
+    #[serde(
+        rename = "StackInstanceRegion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_region: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackInstancesOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Summaries", skip_serializing_if = "Option::is_none")]
+    pub summaries: Option<Vec<StackInstanceSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListStackResourcesInput {
     #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
@@ -576,6 +975,76 @@ pub struct ListStackResourcesOutput {
         skip_serializing_if = "Option::is_none"
     )]
     pub stack_resource_summaries: Option<Vec<StackResourceSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetOperationResultsInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<OperationResultFilter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetOperationResultsOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Summaries", skip_serializing_if = "Option::is_none")]
+    pub summaries: Option<Vec<StackSetOperationResultSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetOperationsInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetOperationsOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Summaries", skip_serializing_if = "Option::is_none")]
+    pub summaries: Option<Vec<StackSetOperationSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetsInput {
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStackSetsOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Summaries", skip_serializing_if = "Option::is_none")]
+    pub summaries: Option<Vec<StackSetSummary>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -598,6 +1067,97 @@ pub struct ListStacksOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListTypeRegistrationsInput {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "RegistrationStatusFilter",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub registration_status_filter: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeArn", skip_serializing_if = "Option::is_none")]
+    pub type_arn: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTypeRegistrationsOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "RegistrationTokenList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub registration_token_list: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTypeVersionsInput {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "DeprecatedStatus", skip_serializing_if = "Option::is_none")]
+    pub deprecated_status: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTypeVersionsOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "TypeVersionSummaries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub type_version_summaries: Option<Vec<TypeVersionSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTypesInput {
+    #[serde(rename = "DeprecatedStatus", skip_serializing_if = "Option::is_none")]
+    pub deprecated_status: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Box<TypeFilters>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "ProvisioningType", skip_serializing_if = "Option::is_none")]
+    pub provisioning_type: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "Visibility", skip_serializing_if = "Option::is_none")]
+    pub visibility: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTypesOutput {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "TypeSummaries", skip_serializing_if = "Option::is_none")]
+    pub type_summaries: Option<Vec<TypeSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LiveResourceDrift {
     #[serde(rename = "ActualValue", skip_serializing_if = "Option::is_none")]
     pub actual_value: Option<String>,
@@ -608,6 +1168,22 @@ pub struct LiveResourceDrift {
     pub drift_detection_timestamp: Option<serde_json::Value>,
     #[serde(rename = "PreviousValue", skip_serializing_if = "Option::is_none")]
     pub previous_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LoggingConfig {
+    #[serde(rename = "LogGroupName", skip_serializing_if = "Option::is_none")]
+    pub log_group_name: Option<String>,
+    #[serde(rename = "LogRoleArn", skip_serializing_if = "Option::is_none")]
+    pub log_role_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagedExecution {
+    #[serde(rename = "Active", skip_serializing_if = "Option::is_none")]
+    pub active: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -626,6 +1202,15 @@ pub struct OperationEntry {
     pub operation_id: Option<String>,
     #[serde(rename = "OperationType", skip_serializing_if = "Option::is_none")]
     pub operation_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OperationResultFilter {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -679,6 +1264,113 @@ pub struct ParameterDeclaration {
     pub parameter_key: Option<String>,
     #[serde(rename = "ParameterType", skip_serializing_if = "Option::is_none")]
     pub parameter_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionalStackInstancesDeployment {
+    #[serde(
+        rename = "CancelledStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cancelled_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "CompletedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completed_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "FailedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "PendingStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "PercentageCompleted",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percentage_completed: Option<f64>,
+    #[serde(
+        rename = "SkippedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skipped_stack_instances_count: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(
+        rename = "SucceededStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub succeeded_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "TotalStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_stack_instances_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionalStages {
+    #[serde(
+        rename = "RegionalStackInstancesDeployment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_stack_instances_deployment: Option<Box<RegionalStackInstancesDeployment>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionalStatusDetail {
+    #[serde(rename = "Stages", skip_serializing_if = "Option::is_none")]
+    pub stages: Option<Box<RegionalStages>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTypeInput {
+    #[serde(rename = "ClientRequestToken", skip_serializing_if = "Option::is_none")]
+    pub client_request_token: Option<String>,
+    #[serde(rename = "ExecutionRoleArn", skip_serializing_if = "Option::is_none")]
+    pub execution_role_arn: Option<String>,
+    #[serde(rename = "LoggingConfig", skip_serializing_if = "Option::is_none")]
+    pub logging_config: Option<Box<LoggingConfig>>,
+    #[serde(
+        rename = "SchemaHandlerPackage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub schema_handler_package: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterTypeOutput {
+    #[serde(rename = "RegistrationToken", skip_serializing_if = "Option::is_none")]
+    pub registration_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RequiredActivatedType {
+    #[serde(rename = "OriginalTypeName", skip_serializing_if = "Option::is_none")]
+    pub original_type_name: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(
+        rename = "SupportedMajorVersions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_major_versions: Option<Vec<i64>>,
+    #[serde(rename = "TypeNameAlias", skip_serializing_if = "Option::is_none")]
+    pub type_name_alias: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -802,6 +1494,38 @@ pub struct ResourceToImport {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RoleProvisioning {
+    #[serde(
+        rename = "CompletedAccountsCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completed_accounts_count: Option<i64>,
+    #[serde(
+        rename = "FailedAccountsCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_accounts_count: Option<i64>,
+    #[serde(
+        rename = "PendingAccountsCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_accounts_count: Option<i64>,
+    #[serde(
+        rename = "PercentageCompleted",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percentage_completed: Option<f64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(
+        rename = "SucceededAccountsCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub succeeded_accounts_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RollbackConfiguration {
     #[serde(
         rename = "MonitoringTimeInMinutes",
@@ -820,6 +1544,23 @@ pub struct RollbackTrigger {
     #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetTypeDefaultVersionInput {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetTypeDefaultVersionOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -960,6 +1701,138 @@ pub struct StackEvent {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StackInstance {
+    #[serde(rename = "Account", skip_serializing_if = "Option::is_none")]
+    pub account: Option<String>,
+    #[serde(rename = "DriftStatus", skip_serializing_if = "Option::is_none")]
+    pub drift_status: Option<String>,
+    #[serde(
+        rename = "LastDriftCheckTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_drift_check_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "LastOperationId", skip_serializing_if = "Option::is_none")]
+    pub last_operation_id: Option<String>,
+    #[serde(
+        rename = "OrganizationalUnitId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_id: Option<String>,
+    #[serde(rename = "ParameterOverrides", skip_serializing_if = "Option::is_none")]
+    pub parameter_overrides: Option<Vec<Parameter>>,
+    #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "StackId", skip_serializing_if = "Option::is_none")]
+    pub stack_id: Option<String>,
+    #[serde(
+        rename = "StackInstanceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_status: Option<Box<StackInstanceComprehensiveStatus>>,
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackInstanceComprehensiveStatus {
+    #[serde(rename = "DetailedStatus", skip_serializing_if = "Option::is_none")]
+    pub detailed_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackInstanceFilter {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackInstanceSummary {
+    #[serde(rename = "Account", skip_serializing_if = "Option::is_none")]
+    pub account: Option<String>,
+    #[serde(rename = "DriftStatus", skip_serializing_if = "Option::is_none")]
+    pub drift_status: Option<String>,
+    #[serde(
+        rename = "LastDriftCheckTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_drift_check_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "LastOperationId", skip_serializing_if = "Option::is_none")]
+    pub last_operation_id: Option<String>,
+    #[serde(
+        rename = "OrganizationalUnitId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_id: Option<String>,
+    #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "StackId", skip_serializing_if = "Option::is_none")]
+    pub stack_id: Option<String>,
+    #[serde(
+        rename = "StackInstanceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instance_status: Option<Box<StackInstanceComprehensiveStatus>>,
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackInstancesDeployment {
+    #[serde(
+        rename = "CancelledStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cancelled_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "CompletedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completed_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "FailedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "PendingStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "PercentageCompleted",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percentage_completed: Option<f64>,
+    #[serde(
+        rename = "SkippedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skipped_stack_instances_count: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(
+        rename = "SucceededStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub succeeded_stack_instances_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct StackResource {
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -1076,6 +1949,268 @@ pub struct StackResourceSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StackSet {
+    #[serde(
+        rename = "AdministrationRoleARN",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub administration_role_arn: Option<String>,
+    #[serde(rename = "AutoDeployment", skip_serializing_if = "Option::is_none")]
+    pub auto_deployment: Option<Box<AutoDeployment>>,
+    #[serde(rename = "Capabilities", skip_serializing_if = "Option::is_none")]
+    pub capabilities: Option<Vec<String>>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "ExecutionRoleName", skip_serializing_if = "Option::is_none")]
+    pub execution_role_name: Option<String>,
+    #[serde(rename = "ManagedExecution", skip_serializing_if = "Option::is_none")]
+    pub managed_execution: Option<Box<ManagedExecution>>,
+    #[serde(
+        rename = "OrganizationalUnitIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_ids: Option<Vec<String>>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<Parameter>>,
+    #[serde(rename = "PermissionModel", skip_serializing_if = "Option::is_none")]
+    pub permission_model: Option<String>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "StackSetARN", skip_serializing_if = "Option::is_none")]
+    pub stack_set_arn: Option<String>,
+    #[serde(
+        rename = "StackSetDriftDetectionDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_set_drift_detection_details: Option<Box<StackSetDriftDetectionDetails>>,
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+    #[serde(
+        rename = "StackSetOutputBucketPath",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_set_output_bucket_path: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TemplateBody", skip_serializing_if = "Option::is_none")]
+    pub template_body: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetDriftDetectionDetails {
+    #[serde(
+        rename = "DriftDetectionStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub drift_detection_status: Option<String>,
+    #[serde(rename = "DriftStatus", skip_serializing_if = "Option::is_none")]
+    pub drift_status: Option<String>,
+    #[serde(
+        rename = "DriftedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub drifted_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "FailedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "InProgressStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub in_progress_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "InSyncStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub in_sync_stack_instances_count: Option<i64>,
+    #[serde(
+        rename = "LastDriftCheckTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_drift_check_timestamp: Option<serde_json::Value>,
+    #[serde(
+        rename = "TotalStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_stack_instances_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetOperation {
+    #[serde(rename = "Action", skip_serializing_if = "Option::is_none")]
+    pub action: Option<String>,
+    #[serde(
+        rename = "AdministrationRoleARN",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub administration_role_arn: Option<String>,
+    #[serde(rename = "CreationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "DeploymentTargets", skip_serializing_if = "Option::is_none")]
+    pub deployment_targets: Option<Box<DeploymentTargets>>,
+    #[serde(rename = "EndTimestamp", skip_serializing_if = "Option::is_none")]
+    pub end_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "ExecutionRoleName", skip_serializing_if = "Option::is_none")]
+    pub execution_role_name: Option<String>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(
+        rename = "RegionalStatusDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regional_status_details: Option<std::collections::BTreeMap<String, RegionalStatusDetail>>,
+    #[serde(rename = "RetainStacks", skip_serializing_if = "Option::is_none")]
+    pub retain_stacks: Option<bool>,
+    #[serde(
+        rename = "StackSetDriftDetectionDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_set_drift_detection_details: Option<Box<StackSetDriftDetectionDetails>>,
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<Box<StackSetOperationStatusDetails>>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetOperationPreferences {
+    #[serde(rename = "ConcurrencyMode", skip_serializing_if = "Option::is_none")]
+    pub concurrency_mode: Option<String>,
+    #[serde(
+        rename = "FailureToleranceCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failure_tolerance_count: Option<i64>,
+    #[serde(
+        rename = "FailureTolerancePercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failure_tolerance_percentage: Option<i64>,
+    #[serde(rename = "MaxConcurrentCount", skip_serializing_if = "Option::is_none")]
+    pub max_concurrent_count: Option<i64>,
+    #[serde(
+        rename = "MaxConcurrentPercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_concurrent_percentage: Option<i64>,
+    #[serde(
+        rename = "RegionConcurrencyType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub region_concurrency_type: Option<String>,
+    #[serde(rename = "RegionOrder", skip_serializing_if = "Option::is_none")]
+    pub region_order: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetOperationResultSummary {
+    #[serde(rename = "Account", skip_serializing_if = "Option::is_none")]
+    pub account: Option<String>,
+    #[serde(rename = "AccountGateResult", skip_serializing_if = "Option::is_none")]
+    pub account_gate_result: Option<Box<AccountGateResult>>,
+    #[serde(
+        rename = "OrganizationalUnitId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub organizational_unit_id: Option<String>,
+    #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetOperationStatusDetails {
+    #[serde(
+        rename = "FailedStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_stack_instances_count: Option<i64>,
+    #[serde(rename = "Stages", skip_serializing_if = "Option::is_none")]
+    pub stages: Option<Box<Stages>>,
+    #[serde(rename = "TotalAccountsCount", skip_serializing_if = "Option::is_none")]
+    pub total_accounts_count: Option<i64>,
+    #[serde(
+        rename = "TotalStackInstancesCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_stack_instances_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetOperationSummary {
+    #[serde(rename = "Action", skip_serializing_if = "Option::is_none")]
+    pub action: Option<String>,
+    #[serde(rename = "CreationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "EndTimestamp", skip_serializing_if = "Option::is_none")]
+    pub end_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "StatusDetails", skip_serializing_if = "Option::is_none")]
+    pub status_details: Option<Box<StackSetOperationStatusDetails>>,
+    #[serde(rename = "StatusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StackSetSummary {
+    #[serde(rename = "AutoDeployment", skip_serializing_if = "Option::is_none")]
+    pub auto_deployment: Option<Box<AutoDeployment>>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DriftStatus", skip_serializing_if = "Option::is_none")]
+    pub drift_status: Option<String>,
+    #[serde(
+        rename = "LastDriftCheckTimestamp",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_drift_check_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "ManagedExecution", skip_serializing_if = "Option::is_none")]
+    pub managed_execution: Option<Box<ManagedExecution>>,
+    #[serde(rename = "PermissionModel", skip_serializing_if = "Option::is_none")]
+    pub permission_model: Option<String>,
+    #[serde(rename = "StackSetId", skip_serializing_if = "Option::is_none")]
+    pub stack_set_id: Option<String>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct StackSummary {
     #[serde(rename = "AliasName", skip_serializing_if = "Option::is_none")]
     pub alias_name: Option<String>,
@@ -1110,6 +2245,18 @@ pub struct StackSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Stages {
+    #[serde(rename = "RoleProvisioning", skip_serializing_if = "Option::is_none")]
+    pub role_provisioning: Option<Box<RoleProvisioning>>,
+    #[serde(
+        rename = "StackInstancesDeployment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_instances_deployment: Option<Box<StackInstancesDeployment>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tag {
     #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -1138,6 +2285,78 @@ pub struct TemplateSummaryConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub treat_unrecognized_resource_types_as_warnings: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TypeFilters {
+    #[serde(rename = "Category", skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(rename = "TypeNamePrefix", skip_serializing_if = "Option::is_none")]
+    pub type_name_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TypeSummary {
+    #[serde(rename = "DefaultVersionId", skip_serializing_if = "Option::is_none")]
+    pub default_version_id: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "IsActivated", skip_serializing_if = "Option::is_none")]
+    pub is_activated: Option<bool>,
+    #[serde(rename = "LastUpdated", skip_serializing_if = "Option::is_none")]
+    pub last_updated: Option<serde_json::Value>,
+    #[serde(
+        rename = "LatestPublicVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_public_version: Option<String>,
+    #[serde(rename = "OriginalTypeName", skip_serializing_if = "Option::is_none")]
+    pub original_type_name: Option<String>,
+    #[serde(
+        rename = "PublicVersionNumber",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_version_number: Option<String>,
+    #[serde(rename = "PublisherId", skip_serializing_if = "Option::is_none")]
+    pub publisher_id: Option<String>,
+    #[serde(rename = "PublisherIdentity", skip_serializing_if = "Option::is_none")]
+    pub publisher_identity: Option<String>,
+    #[serde(rename = "PublisherName", skip_serializing_if = "Option::is_none")]
+    pub publisher_name: Option<String>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeArn", skip_serializing_if = "Option::is_none")]
+    pub type_arn: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TypeVersionSummary {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "IsDefaultVersion", skip_serializing_if = "Option::is_none")]
+    pub is_default_version: Option<bool>,
+    #[serde(
+        rename = "PublicVersionNumber",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_version_number: Option<String>,
+    #[serde(rename = "TimeCreated", skip_serializing_if = "Option::is_none")]
+    pub time_created: Option<serde_json::Value>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "TypeName", skip_serializing_if = "Option::is_none")]
+    pub type_name: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1202,11 +2421,121 @@ pub struct UpdateStackInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateStackInstancesInput {
+    #[serde(rename = "Accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<String>>,
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "DeploymentTargets", skip_serializing_if = "Option::is_none")]
+    pub deployment_targets: Option<Box<DeploymentTargets>>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(rename = "ParameterOverrides", skip_serializing_if = "Option::is_none")]
+    pub parameter_overrides: Option<Vec<Parameter>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStackInstancesOutput {
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateStackOutput {
     #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
     pub operation_id: Option<String>,
     #[serde(rename = "StackId", skip_serializing_if = "Option::is_none")]
     pub stack_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStackSetInput {
+    #[serde(rename = "Accounts", skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<String>>,
+    #[serde(
+        rename = "AdministrationRoleARN",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub administration_role_arn: Option<String>,
+    #[serde(rename = "AutoDeployment", skip_serializing_if = "Option::is_none")]
+    pub auto_deployment: Option<Box<AutoDeployment>>,
+    #[serde(rename = "CallAs", skip_serializing_if = "Option::is_none")]
+    pub call_as: Option<String>,
+    #[serde(rename = "Capabilities", skip_serializing_if = "Option::is_none")]
+    pub capabilities: Option<Vec<String>>,
+    #[serde(rename = "DeploymentTargets", skip_serializing_if = "Option::is_none")]
+    pub deployment_targets: Option<Box<DeploymentTargets>>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "ExecutionRoleName", skip_serializing_if = "Option::is_none")]
+    pub execution_role_name: Option<String>,
+    #[serde(
+        rename = "ExecutionRoleTemplateBody",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_role_template_body: Option<String>,
+    #[serde(
+        rename = "ExecutionRoleTemplateUrl",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub execution_role_template_url: Option<String>,
+    #[serde(rename = "ManagedExecution", skip_serializing_if = "Option::is_none")]
+    pub managed_execution: Option<Box<ManagedExecution>>,
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    #[serde(
+        rename = "OperationPreferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub operation_preferences: Option<Box<StackSetOperationPreferences>>,
+    #[serde(rename = "Parameters", skip_serializing_if = "Option::is_none")]
+    pub parameters: Option<Vec<Parameter>>,
+    #[serde(rename = "PermissionModel", skip_serializing_if = "Option::is_none")]
+    pub permission_model: Option<String>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+    #[serde(rename = "StackSetName", skip_serializing_if = "Option::is_none")]
+    pub stack_set_name: Option<String>,
+    #[serde(
+        rename = "StackSetOutputBucket",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stack_set_output_bucket: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TemplateBody", skip_serializing_if = "Option::is_none")]
+    pub template_body: Option<String>,
+    #[serde(rename = "TemplateURL", skip_serializing_if = "Option::is_none")]
+    pub template_url: Option<String>,
+    #[serde(
+        rename = "UseAdminExecutionRole",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_admin_execution_role: Option<bool>,
+    #[serde(
+        rename = "UsePreviousTemplate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_previous_template: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStackSetOutput {
+    #[serde(rename = "OperationId", skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

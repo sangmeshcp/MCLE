@@ -22,14 +22,14 @@ pub trait Api: Send + Sync {
     async fn add_role_to_db_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddRoleToDBClusterMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn add_role_to_db_instance(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddRoleToDBInstanceMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn copy_option_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyOptionGroupMessage>,
+    ) -> Result<CopyOptionGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_blue_green_deployment(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn create_db_cluster_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDBClusterEndpointMessage>,
+    ) -> Result<DBClusterEndpoint, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_db_cluster_group(
@@ -211,15 +211,15 @@ pub trait Api: Send + Sync {
     async fn create_db_proxy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDBProxyRequest>,
+    ) -> Result<CreateDBProxyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_db_proxy_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDBProxyEndpointRequest>,
+    ) -> Result<CreateDBProxyEndpointResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_db_security_group(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn create_db_shard_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDBShardGroupMessage>,
+    ) -> Result<DBShardGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_db_snapshot(
@@ -260,15 +260,15 @@ pub trait Api: Send + Sync {
     async fn create_event_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateEventSubscriptionMessage>,
+    ) -> Result<CreateEventSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_global_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateGlobalClusterMessage>,
+    ) -> Result<CreateGlobalClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_integration(
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn create_option_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateOptionGroupMessage>,
+    ) -> Result<CreateOptionGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_tenant_database(
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn delete_db_cluster_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDBClusterEndpointMessage>,
+    ) -> Result<DBClusterEndpoint, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_db_cluster_group(
@@ -393,15 +393,15 @@ pub trait Api: Send + Sync {
     async fn delete_db_proxy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDBProxyRequest>,
+    ) -> Result<DeleteDBProxyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_db_proxy_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDBProxyEndpointRequest>,
+    ) -> Result<DeleteDBProxyEndpointResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_db_security_group(
@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn delete_db_shard_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDBShardGroupMessage>,
+    ) -> Result<DBShardGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_db_snapshot(
@@ -442,15 +442,15 @@ pub trait Api: Send + Sync {
     async fn delete_event_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteEventSubscriptionMessage>,
+    ) -> Result<DeleteEventSubscriptionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_global_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteGlobalClusterMessage>,
+    ) -> Result<DeleteGlobalClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_integration(
@@ -463,7 +463,7 @@ pub trait Api: Send + Sync {
     async fn delete_option_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteOptionGroupMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -477,8 +477,8 @@ pub trait Api: Send + Sync {
     async fn deregister_db_proxy_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterDBProxyTargetsRequest>,
+    ) -> Result<DeregisterDBProxyTargetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_attributes(
@@ -505,8 +505,8 @@ pub trait Api: Send + Sync {
     async fn describe_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCertificatesMessage>,
+    ) -> Result<CertificateMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_capacity_reservations(
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn describe_db_cluster_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBClusterEndpointsMessage>,
+    ) -> Result<DBClusterEndpointMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_cluster_group_automated_backup_members(
@@ -659,29 +659,29 @@ pub trait Api: Send + Sync {
     async fn describe_db_proxies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBProxiesRequest>,
+    ) -> Result<DescribeDBProxiesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_proxy_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBProxyEndpointsRequest>,
+    ) -> Result<DescribeDBProxyEndpointsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_proxy_target_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBProxyTargetGroupsRequest>,
+    ) -> Result<DescribeDBProxyTargetGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_proxy_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBProxyTargetsRequest>,
+    ) -> Result<DescribeDBProxyTargetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_recommendations(
@@ -701,8 +701,8 @@ pub trait Api: Send + Sync {
     async fn describe_db_shard_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDBShardGroupsMessage>,
+    ) -> Result<DescribeDBShardGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_db_snapshot_attributes(
@@ -764,15 +764,15 @@ pub trait Api: Send + Sync {
     async fn describe_event_categories(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEventCategoriesMessage>,
+    ) -> Result<EventCategoriesMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_event_subscriptions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeEventSubscriptionsMessage>,
+    ) -> Result<EventSubscriptionsMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_events(
@@ -792,8 +792,8 @@ pub trait Api: Send + Sync {
     async fn describe_global_clusters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeGlobalClustersMessage>,
+    ) -> Result<GlobalClustersMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_integrations(
@@ -806,15 +806,15 @@ pub trait Api: Send + Sync {
     async fn describe_option_group_options(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeOptionGroupOptionsMessage>,
+    ) -> Result<OptionGroupOptionsMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_option_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeOptionGroupsMessage>,
+    ) -> Result<OptionGroups, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_orderable_db_instance_options(
@@ -876,8 +876,8 @@ pub trait Api: Send + Sync {
     async fn disable_http_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableHttpEndpointRequest>,
+    ) -> Result<DisableHttpEndpointResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn download_db_log_file_portion(
@@ -890,8 +890,8 @@ pub trait Api: Send + Sync {
     async fn enable_http_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableHttpEndpointRequest>,
+    ) -> Result<EnableHttpEndpointResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn failover_db_cluster(
@@ -904,8 +904,8 @@ pub trait Api: Send + Sync {
     async fn failover_global_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<FailoverGlobalClusterMessage>,
+    ) -> Result<FailoverGlobalClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tags_for_resource(
@@ -925,15 +925,15 @@ pub trait Api: Send + Sync {
     async fn modify_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCertificatesMessage>,
+    ) -> Result<ModifyCertificatesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_current_db_cluster_capacity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCurrentDBClusterCapacityMessage>,
+    ) -> Result<DBClusterCapacityInfo, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_custom_db_engine_version(
@@ -960,8 +960,8 @@ pub trait Api: Send + Sync {
     async fn modify_db_cluster_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyDBClusterEndpointMessage>,
+    ) -> Result<DBClusterEndpoint, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_db_cluster_group(
@@ -1016,8 +1016,8 @@ pub trait Api: Send + Sync {
     async fn modify_db_proxy_target_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyDBProxyTargetGroupRequest>,
+    ) -> Result<ModifyDBProxyTargetGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_db_recommendation(
@@ -1030,8 +1030,8 @@ pub trait Api: Send + Sync {
     async fn modify_db_shard_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyDBShardGroupMessage>,
+    ) -> Result<DBShardGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_db_snapshot(
@@ -1072,8 +1072,8 @@ pub trait Api: Send + Sync {
     async fn modify_global_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyGlobalClusterMessage>,
+    ) -> Result<ModifyGlobalClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_integration(
@@ -1086,8 +1086,8 @@ pub trait Api: Send + Sync {
     async fn modify_option_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyOptionGroupMessage>,
+    ) -> Result<ModifyOptionGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_tenant_database(
@@ -1142,15 +1142,15 @@ pub trait Api: Send + Sync {
     async fn reboot_db_shard_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RebootDBShardGroupMessage>,
+    ) -> Result<DBShardGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_db_proxy_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterDBProxyTargetsRequest>,
+    ) -> Result<RegisterDBProxyTargetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_db_cluster_from_db_cluster_group(
@@ -1163,21 +1163,21 @@ pub trait Api: Send + Sync {
     async fn remove_from_global_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveFromGlobalClusterMessage>,
+    ) -> Result<RemoveFromGlobalClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_role_from_db_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveRoleFromDBClusterMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_role_from_db_instance(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveRoleFromDBInstanceMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1395,14 +1395,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADD_ROLE_TO_DB_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddRoleToDBClusterMessage = decode(&input.body)?;
             encode(
                 api.add_role_to_db_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ADD_ROLE_TO_DB_INSTANCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddRoleToDBInstanceMessage = decode(&input.body)?;
             encode(
                 api.add_role_to_db_instance(ctx, Request { body, raw: input })
                     .await?,
@@ -1486,7 +1486,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COPY_OPTION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyOptionGroupMessage = decode(&input.body)?;
             encode(
                 api.copy_option_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1525,7 +1525,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DB_CLUSTER_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDBClusterEndpointMessage = decode(&input.body)?;
             encode(
                 api.create_db_cluster_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -1581,14 +1581,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DB_PROXY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDBProxyRequest = decode(&input.body)?;
             encode(
                 api.create_db_proxy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_DB_PROXY_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDBProxyEndpointRequest = decode(&input.body)?;
             encode(
                 api.create_db_proxy_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -1602,7 +1602,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DB_SHARD_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDBShardGroupMessage = decode(&input.body)?;
             encode(
                 api.create_db_shard_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1630,14 +1630,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_EVENT_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateEventSubscriptionMessage = decode(&input.body)?;
             encode(
                 api.create_event_subscription(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_GLOBAL_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateGlobalClusterMessage = decode(&input.body)?;
             encode(
                 api.create_global_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -1651,7 +1651,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_OPTION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateOptionGroupMessage = decode(&input.body)?;
             encode(
                 api.create_option_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1697,7 +1697,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DB_CLUSTER_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDBClusterEndpointMessage = decode(&input.body)?;
             encode(
                 api.delete_db_cluster_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -1760,14 +1760,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DB_PROXY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDBProxyRequest = decode(&input.body)?;
             encode(
                 api.delete_db_proxy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_DB_PROXY_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDBProxyEndpointRequest = decode(&input.body)?;
             encode(
                 api.delete_db_proxy_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -1781,7 +1781,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DB_SHARD_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDBShardGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_db_shard_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1809,14 +1809,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_EVENT_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteEventSubscriptionMessage = decode(&input.body)?;
             encode(
                 api.delete_event_subscription(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_GLOBAL_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteGlobalClusterMessage = decode(&input.body)?;
             encode(
                 api.delete_global_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -1830,7 +1830,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_OPTION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteOptionGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_option_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1844,7 +1844,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_DB_PROXY_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterDBProxyTargetsRequest = decode(&input.body)?;
             encode(
                 api.deregister_db_proxy_targets(ctx, Request { body, raw: input })
                     .await?,
@@ -1872,7 +1872,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCertificatesMessage = decode(&input.body)?;
             encode(
                 api.describe_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -1900,7 +1900,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DB_CLUSTER_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBClusterEndpointsMessage = decode(&input.body)?;
             encode(
                 api.describe_db_cluster_endpoints(ctx, Request { body, raw: input })
                     .await?,
@@ -2029,28 +2029,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DB_PROXIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBProxiesRequest = decode(&input.body)?;
             encode(
                 api.describe_db_proxies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DB_PROXY_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBProxyEndpointsRequest = decode(&input.body)?;
             encode(
                 api.describe_db_proxy_endpoints(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DB_PROXY_TARGET_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBProxyTargetGroupsRequest = decode(&input.body)?;
             encode(
                 api.describe_db_proxy_target_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DB_PROXY_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBProxyTargetsRequest = decode(&input.body)?;
             encode(
                 api.describe_db_proxy_targets(ctx, Request { body, raw: input })
                     .await?,
@@ -2071,7 +2071,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DB_SHARD_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDBShardGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_db_shard_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -2134,14 +2134,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_EVENT_CATEGORIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEventCategoriesMessage = decode(&input.body)?;
             encode(
                 api.describe_event_categories(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_EVENT_SUBSCRIPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeEventSubscriptionsMessage = decode(&input.body)?;
             encode(
                 api.describe_event_subscriptions(ctx, Request { body, raw: input })
                     .await?,
@@ -2162,7 +2162,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_GLOBAL_CLUSTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeGlobalClustersMessage = decode(&input.body)?;
             encode(
                 api.describe_global_clusters(ctx, Request { body, raw: input })
                     .await?,
@@ -2176,14 +2176,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_OPTION_GROUP_OPTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeOptionGroupOptionsMessage = decode(&input.body)?;
             encode(
                 api.describe_option_group_options(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_OPTION_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeOptionGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_option_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -2246,7 +2246,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_HTTP_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableHttpEndpointRequest = decode(&input.body)?;
             encode(
                 api.disable_http_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -2260,7 +2260,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_HTTP_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableHttpEndpointRequest = decode(&input.body)?;
             encode(
                 api.enable_http_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -2274,7 +2274,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FAILOVER_GLOBAL_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: FailoverGlobalClusterMessage = decode(&input.body)?;
             encode(
                 api.failover_global_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -2295,14 +2295,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCertificatesMessage = decode(&input.body)?;
             encode(
                 api.modify_certificates(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_CURRENT_DB_CLUSTER_CAPACITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCurrentDBClusterCapacityMessage = decode(&input.body)?;
             encode(
                 api.modify_current_db_cluster_capacity(ctx, Request { body, raw: input })
                     .await?,
@@ -2330,7 +2330,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_DB_CLUSTER_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyDBClusterEndpointMessage = decode(&input.body)?;
             encode(
                 api.modify_db_cluster_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -2386,7 +2386,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_DB_PROXY_TARGET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyDBProxyTargetGroupRequest = decode(&input.body)?;
             encode(
                 api.modify_db_proxy_target_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2400,7 +2400,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_DB_SHARD_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyDBShardGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_db_shard_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2442,7 +2442,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_GLOBAL_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyGlobalClusterMessage = decode(&input.body)?;
             encode(
                 api.modify_global_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -2456,7 +2456,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_OPTION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyOptionGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_option_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2512,14 +2512,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REBOOT_DB_SHARD_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RebootDBShardGroupMessage = decode(&input.body)?;
             encode(
                 api.reboot_db_shard_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REGISTER_DB_PROXY_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterDBProxyTargetsRequest = decode(&input.body)?;
             encode(
                 api.register_db_proxy_targets(ctx, Request { body, raw: input })
                     .await?,
@@ -2533,21 +2533,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_FROM_GLOBAL_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveFromGlobalClusterMessage = decode(&input.body)?;
             encode(
                 api.remove_from_global_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REMOVE_ROLE_FROM_DB_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveRoleFromDBClusterMessage = decode(&input.body)?;
             encode(
                 api.remove_role_from_db_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REMOVE_ROLE_FROM_DB_INSTANCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveRoleFromDBInstanceMessage = decode(&input.body)?;
             encode(
                 api.remove_role_from_db_instance(ctx, Request { body, raw: input })
                     .await?,

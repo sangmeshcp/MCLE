@@ -214,6 +214,34 @@ pub mod op {
 
 const PERMISSIONS_0: &[Permission] = &[
     Permission {
+        action: IamAction("rds:AddRoleToDBCluster"),
+        resource: "cluster:{DBClusterIdentifier}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "rds.amazonaws.com")],
+    },
+];
+const PERMISSIONS_1: &[Permission] = &[
+    Permission {
+        action: IamAction("rds:AddRoleToDBInstance"),
+        resource: "db:{DBInstanceIdentifier}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "rds.amazonaws.com")],
+    },
+];
+const PERMISSIONS_2: &[Permission] = &[
+    Permission {
         action: IamAction("rds:CreateDBCluster"),
         resource: "cluster:{DBClusterIdentifier}",
         check: Check::Always,
@@ -240,7 +268,7 @@ const PERMISSIONS_0: &[Permission] = &[
 ];
 const TEMPLATE_654FBC7E067C3861: &str =
     "arn:aws:iam::{account}:instance-profile/{CustomIamInstanceProfile}";
-const PERMISSIONS_1: &[Permission] = &[
+const PERMISSIONS_3: &[Permission] = &[
     Permission {
         action: IamAction("rds:CreateDBInstance"),
         resource: "db:{DBInstanceIdentifier}",
@@ -269,7 +297,7 @@ const PERMISSIONS_1: &[Permission] = &[
         ],
     },
 ];
-const PERMISSIONS_2: &[Permission] = &[
+const PERMISSIONS_4: &[Permission] = &[
     Permission {
         action: IamAction("rds:CreateDBInstanceReadReplica"),
         resource: "db:{DBInstanceIdentifier}",
@@ -298,7 +326,21 @@ const PERMISSIONS_2: &[Permission] = &[
         ],
     },
 ];
-const PERMISSIONS_3: &[Permission] = &[
+const PERMISSIONS_5: &[Permission] = &[
+    Permission {
+        action: IamAction("rds:CreateDBProxy"),
+        resource: "db-proxy:{DBProxyName}",
+        check: Check::Always,
+        context: &[],
+    },
+    Permission {
+        action: IamAction("iam:PassRole"),
+        resource: "{RoleArn}",
+        check: Check::IfSent,
+        context: &[("iam:PassedToService", "rds.amazonaws.com")],
+    },
+];
+const PERMISSIONS_6: &[Permission] = &[
     Permission {
         action: IamAction("rds:ModifyDBCluster"),
         resource: "cluster:{DBClusterIdentifier}",
@@ -318,7 +360,7 @@ const PERMISSIONS_3: &[Permission] = &[
         context: &[("iam:PassedToService", "rds.amazonaws.com")],
     },
 ];
-const PERMISSIONS_4: &[Permission] = &[
+const PERMISSIONS_7: &[Permission] = &[
     Permission {
         action: IamAction("rds:ModifyDBInstance"),
         resource: "db:{DBInstanceIdentifier}",
@@ -338,7 +380,7 @@ const PERMISSIONS_4: &[Permission] = &[
         context: &[("iam:PassedToService", "rds.amazonaws.com")],
     },
 ];
-const PERMISSIONS_5: &[Permission] = &[
+const PERMISSIONS_8: &[Permission] = &[
     Permission {
         action: IamAction("rds:RestoreDBClusterFromSnapshot"),
         resource: "cluster:{DBClusterIdentifier}",
@@ -352,7 +394,7 @@ const PERMISSIONS_5: &[Permission] = &[
         context: &[("iam:PassedToService", "rds.amazonaws.com")],
     },
 ];
-const PERMISSIONS_6: &[Permission] = &[
+const PERMISSIONS_9: &[Permission] = &[
     Permission {
         action: IamAction("rds:RestoreDBInstanceFromDBSnapshot"),
         resource: "db:{DBInstanceIdentifier}",
@@ -391,26 +433,26 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "AddRoleToDBCluster",
         iam_action: IamAction("rds:AddRoleToDBCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_0,
     },
     OpMeta {
         name: "AddRoleToDBInstance",
         iam_action: IamAction("rds:AddRoleToDBInstance"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_1,
     },
     OpMeta {
         name: "AddSourceIdentifierToSubscription",
@@ -551,8 +593,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CopyOptionGroup",
         iam_action: IamAction("rds:CopyOptionGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("og:{TargetOptionGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -618,13 +660,13 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_0,
+        permissions: PERMISSIONS_2,
     },
     OpMeta {
         name: "CreateDBClusterEndpoint",
         iam_action: IamAction("rds:CreateDBClusterEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster-endpoint:{DBClusterEndpointIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -690,7 +732,7 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_1,
+        permissions: PERMISSIONS_3,
     },
     OpMeta {
         name: "CreateDBInstanceReadReplica",
@@ -702,7 +744,7 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_2,
+        permissions: PERMISSIONS_4,
     },
     OpMeta {
         name: "CreateDBParameterGroup",
@@ -719,20 +761,20 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBProxy",
         iam_action: IamAction("rds:CreateDBProxy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: &[],
+        permissions: PERMISSIONS_5,
     },
     OpMeta {
         name: "CreateDBProxyEndpoint",
         iam_action: IamAction("rds:CreateDBProxyEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -755,8 +797,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBShardGroup",
         iam_action: IamAction("rds:CreateDBShardGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("shard-group:{DBShardGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -803,8 +845,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateEventSubscription",
         iam_action: IamAction("rds:CreateEventSubscription"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("es:{SubscriptionName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -815,8 +857,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateGlobalCluster",
         iam_action: IamAction("rds:CreateGlobalCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -839,8 +881,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateOptionGroup",
         iam_action: IamAction("rds:CreateOptionGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("og:{OptionGroupName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -923,8 +965,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBClusterEndpoint",
         iam_action: IamAction("rds:DeleteDBClusterEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster-endpoint:{DBClusterEndpointIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1031,8 +1073,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBProxy",
         iam_action: IamAction("rds:DeleteDBProxy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1043,8 +1085,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBProxyEndpoint",
         iam_action: IamAction("rds:DeleteDBProxyEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy-endpoint:{DBProxyEndpointName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1067,8 +1109,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBShardGroup",
         iam_action: IamAction("rds:DeleteDBShardGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("shard-group:{DBShardGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1115,8 +1157,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteEventSubscription",
         iam_action: IamAction("rds:DeleteEventSubscription"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("es:{SubscriptionName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1127,8 +1169,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteGlobalCluster",
         iam_action: IamAction("rds:DeleteGlobalCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1151,8 +1193,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteOptionGroup",
         iam_action: IamAction("rds:DeleteOptionGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("og:{OptionGroupName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1175,8 +1217,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeregisterDBProxyTargets",
         iam_action: IamAction("rds:DeregisterDBProxyTargets"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1224,7 +1266,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "DescribeCertificates",
         iam_action: IamAction("rds:DescribeCertificates"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1271,8 +1313,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBClusterEndpoints",
         iam_action: IamAction("rds:DescribeDBClusterEndpoints"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1487,8 +1529,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBProxies",
         iam_action: IamAction("rds:DescribeDBProxies"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1499,8 +1541,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBProxyEndpoints",
         iam_action: IamAction("rds:DescribeDBProxyEndpoints"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy-endpoint:{DBProxyEndpointName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1511,8 +1553,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBProxyTargetGroups",
         iam_action: IamAction("rds:DescribeDBProxyTargetGroups"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1523,8 +1565,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBProxyTargets",
         iam_action: IamAction("rds:DescribeDBProxyTargets"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1559,8 +1601,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBShardGroups",
         iam_action: IamAction("rds:DescribeDBShardGroups"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("shard-group:{DBShardGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1668,7 +1710,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "DescribeEventCategories",
         iam_action: IamAction("rds:DescribeEventCategories"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1679,8 +1721,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeEventSubscriptions",
         iam_action: IamAction("rds:DescribeEventSubscriptions"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("es:{SubscriptionName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1715,8 +1757,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeGlobalClusters",
         iam_action: IamAction("rds:DescribeGlobalClusters"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1740,7 +1782,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "DescribeOptionGroupOptions",
         iam_action: IamAction("rds:DescribeOptionGroupOptions"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1751,8 +1793,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeOptionGroups",
         iam_action: IamAction("rds:DescribeOptionGroups"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("og:{OptionGroupName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1859,8 +1901,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DisableHttpEndpoint",
         iam_action: IamAction("rds:DisableHttpEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1883,8 +1925,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "EnableHttpEndpoint",
         iam_action: IamAction("rds:EnableHttpEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1907,8 +1949,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "FailoverGlobalCluster",
         iam_action: IamAction("rds:FailoverGlobalCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1944,7 +1986,7 @@ pub static OPS: [OpMeta; 193] = [
         name: "ModifyCertificates",
         iam_action: IamAction("rds:ModifyCertificates"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1955,8 +1997,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyCurrentDBClusterCapacity",
         iam_action: IamAction("rds:ModifyCurrentDBClusterCapacity"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1998,13 +2040,13 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_3,
+        permissions: PERMISSIONS_6,
     },
     OpMeta {
         name: "ModifyDBClusterEndpoint",
         iam_action: IamAction("rds:ModifyDBClusterEndpoint"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster-endpoint:{DBClusterEndpointIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2058,7 +2100,7 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_4,
+        permissions: PERMISSIONS_7,
     },
     OpMeta {
         name: "ModifyDBParameterGroup",
@@ -2099,8 +2141,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBProxyTargetGroup",
         iam_action: IamAction("rds:ModifyDBProxyTargetGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2123,8 +2165,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBShardGroup",
         iam_action: IamAction("rds:ModifyDBShardGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("shard-group:{DBShardGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2195,8 +2237,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyGlobalCluster",
         iam_action: IamAction("rds:ModifyGlobalCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2219,8 +2261,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyOptionGroup",
         iam_action: IamAction("rds:ModifyOptionGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("og:{OptionGroupName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2315,8 +2357,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RebootDBShardGroup",
         iam_action: IamAction("rds:RebootDBShardGroup"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("shard-group:{DBShardGroupIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2327,8 +2369,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RegisterDBProxyTargets",
         iam_action: IamAction("rds:RegisterDBProxyTargets"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db-proxy:{DBProxyName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2351,8 +2393,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RemoveFromGlobalCluster",
         iam_action: IamAction("rds:RemoveFromGlobalCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("global-cluster:{GlobalClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2363,8 +2405,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RemoveRoleFromDBCluster",
         iam_action: IamAction("rds:RemoveRoleFromDBCluster"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2375,8 +2417,8 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RemoveRoleFromDBInstance",
         iam_action: IamAction("rds:RemoveRoleFromDBInstance"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2454,7 +2496,7 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_5,
+        permissions: PERMISSIONS_8,
     },
     OpMeta {
         name: "RestoreDBClusterGroupFromSnapshot",
@@ -2502,7 +2544,7 @@ pub static OPS: [OpMeta; 193] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
-        permissions: PERMISSIONS_6,
+        permissions: PERMISSIONS_9,
     },
     OpMeta {
         name: "RestoreDBInstanceFromS3",
@@ -3477,5 +3519,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "db", hints: &[("arn_output", "DBInstanceArn"), ("arn_template", "arn:{partition}:rds:{region}:{account}:db:{name}"), ("display", "RDS"), ("id_field", "DBInstanceArn"), ("name_output", ""), ("xml.item.AssociatedRoles", "DBInstanceRole"), ("xml.item.AvailabilityZones", "AvailabilityZone"), ("xml.item.AvailableAdditionalStorageVolumesOptions", "AvailableAdditionalStorageVolumesOption"), ("xml.item.AvailableProcessorFeatures", "AvailableProcessorFeature"), ("xml.item.DBClusterMembers", "DBClusterMember"), ("xml.item.DBClusterOptionGroupMemberships", "DBClusterOptionGroup"), ("xml.item.DBClusterParameterGroups", "DBClusterParameterGroup"), ("xml.item.DBClusterSnapshots", "DBClusterSnapshot"), ("xml.item.DBClusters", "DBCluster"), ("xml.item.DBEngineVersions", "DBEngineVersion"), ("xml.item.DBInstanceAutomatedBackupsReplications", "DBInstanceAutomatedBackupsReplication"), ("xml.item.DBInstances", "DBInstance"), ("xml.item.DBParameterGroups", "DBParameterGroup"), ("xml.item.DBSecurityGroups", "DBSecurityGroup"), ("xml.item.DBSnapshots", "DBSnapshot"), ("xml.item.DBSubnetGroups", "DBSubnetGroup"), ("xml.item.DomainMemberships", "DomainMembership"), ("xml.item.EventCategories", "EventCategory"), ("xml.item.Events", "Event"), ("xml.item.OptionGroupMemberships", "OptionGroupMembership"), ("xml.item.OrderableDBInstanceOptions", "OrderableDBInstanceOption"), ("xml.item.Parameters", "Parameter"), ("xml.item.ProcessorFeatures", "ProcessorFeature"), ("xml.item.ReadReplicaDBClusterIdentifiers", "ReadReplicaDBClusterIdentifier"), ("xml.item.ReadReplicaDBInstanceIdentifiers", "ReadReplicaDBInstanceIdentifier"), ("xml.item.ReadReplicaIdentifiers", "ReadReplicaIdentifier"), ("xml.item.StatusInfos", "DBInstanceStatusInfo"), ("xml.item.Subnets", "Subnet"), ("xml.item.SupportedCharacterSets", "CharacterSet"), ("xml.item.SupportedNcharCharacterSets", "CharacterSet"), ("xml.item.SupportedTimezones", "Timezone"), ("xml.item.TagList", "Tag"), ("xml.item.ValidUpgradeTarget", "UpgradeTarget"), ("xml.item.VpcSecurityGroups", "VpcSecurityGroupMembership"), ("xml.ns", "http://rds.amazonaws.com/doc/2014-10-31/"), ("xml_ops", "AddTagsToResource,CopyDBClusterParameterGroup,CopyDBClusterSnapshot,CopyDBParameterGroup,CopyDBSnapshot,CreateDBCluster,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBSnapshot,CreateDBSubnetGroup,DeleteDBCluster,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBSnapshots,DescribeDBSubnetGroups,DescribeEvents,DescribeOrderableDBInstanceOptions,FailoverDBCluster,ListTagsForResource,ModifyDBCluster,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBSubnetGroup,PromoteReadReplica,RebootDBCluster,RebootDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,RestoreDBClusterFromSnapshot,RestoreDBInstanceFromDBSnapshot,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance")] },
+    CrudResource { type_name: "db", hints: &[("arn_output", "DBInstanceArn"), ("arn_template", "arn:{partition}:rds:{region}:{account}:db:{name}"), ("display", "RDS"), ("id_field", "DBInstanceArn"), ("name_output", ""), ("xml.item.AssociatedRoles", "DBInstanceRole"), ("xml.item.AvailabilityZones", "AvailabilityZone"), ("xml.item.AvailableAdditionalStorageVolumesOptions", "AvailableAdditionalStorageVolumesOption"), ("xml.item.AvailableProcessorFeatures", "AvailableProcessorFeature"), ("xml.item.Certificates", "Certificate"), ("xml.item.DBClusterEndpoints", "DBClusterEndpointList"), ("xml.item.DBClusterMembers", "DBClusterMember"), ("xml.item.DBClusterOptionGroupMemberships", "DBClusterOptionGroup"), ("xml.item.DBClusterParameterGroups", "DBClusterParameterGroup"), ("xml.item.DBClusterSnapshots", "DBClusterSnapshot"), ("xml.item.DBClusters", "DBCluster"), ("xml.item.DBEngineVersions", "DBEngineVersion"), ("xml.item.DBInstanceAutomatedBackupsReplications", "DBInstanceAutomatedBackupsReplication"), ("xml.item.DBInstances", "DBInstance"), ("xml.item.DBParameterGroups", "DBParameterGroup"), ("xml.item.DBSecurityGroupMemberships", "DBSecurityGroup"), ("xml.item.DBSecurityGroups", "DBSecurityGroup"), ("xml.item.DBShardGroups", "DBShardGroup"), ("xml.item.DBSnapshots", "DBSnapshot"), ("xml.item.DBSubnetGroups", "DBSubnetGroup"), ("xml.item.DomainMemberships", "DomainMembership"), ("xml.item.EventCategories", "EventCategory"), ("xml.item.EventCategoriesList", "EventCategory"), ("xml.item.EventCategoriesMapList", "EventCategoriesMap"), ("xml.item.EventSubscriptionsList", "EventSubscription"), ("xml.item.Events", "Event"), ("xml.item.GlobalClusterMembers", "GlobalClusterMember"), ("xml.item.GlobalClusters", "GlobalClusterMember"), ("xml.item.MinimumEngineVersionPerAllowedValue", "MinimumEngineVersionPerAllowedValue"), ("xml.item.OptionGroupMemberships", "OptionGroupMembership"), ("xml.item.OptionGroupOptionSettings", "OptionGroupOptionSetting"), ("xml.item.OptionGroupOptionVersions", "OptionVersion"), ("xml.item.OptionGroupOptions", "OptionGroupOption"), ("xml.item.OptionGroupsList", "OptionGroup"), ("xml.item.OptionSettings", "OptionSetting"), ("xml.item.Options", "Option"), ("xml.item.OptionsConflictsWith", "OptionConflictName"), ("xml.item.OptionsDependedOn", "OptionName"), ("xml.item.OrderableDBInstanceOptions", "OrderableDBInstanceOption"), ("xml.item.Parameters", "Parameter"), ("xml.item.ProcessorFeatures", "ProcessorFeature"), ("xml.item.ReadReplicaDBClusterIdentifiers", "ReadReplicaDBClusterIdentifier"), ("xml.item.ReadReplicaDBInstanceIdentifiers", "ReadReplicaDBInstanceIdentifier"), ("xml.item.ReadReplicaIdentifiers", "ReadReplicaIdentifier"), ("xml.item.SourceIdsList", "SourceId"), ("xml.item.StatusInfos", "DBInstanceStatusInfo"), ("xml.item.Subnets", "Subnet"), ("xml.item.SupportedCharacterSets", "CharacterSet"), ("xml.item.SupportedNcharCharacterSets", "CharacterSet"), ("xml.item.SupportedTimezones", "Timezone"), ("xml.item.TagList", "Tag"), ("xml.item.ValidUpgradeTarget", "UpgradeTarget"), ("xml.item.VpcSecurityGroupMemberships", "VpcSecurityGroupMembership"), ("xml.item.VpcSecurityGroups", "VpcSecurityGroupMembership"), ("xml.ns", "http://rds.amazonaws.com/doc/2014-10-31/"), ("xml_ops", "AddRoleToDBCluster,AddRoleToDBInstance,AddTagsToResource,CopyDBClusterParameterGroup,CopyDBClusterSnapshot,CopyDBParameterGroup,CopyDBSnapshot,CopyOptionGroup,CreateDBCluster,CreateDBClusterEndpoint,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBProxy,CreateDBProxyEndpoint,CreateDBShardGroup,CreateDBSnapshot,CreateDBSubnetGroup,CreateEventSubscription,CreateGlobalCluster,CreateOptionGroup,DeleteDBCluster,DeleteDBClusterEndpoint,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBProxy,DeleteDBProxyEndpoint,DeleteDBShardGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DeleteEventSubscription,DeleteGlobalCluster,DeleteOptionGroup,DeregisterDBProxyTargets,DescribeCertificates,DescribeDBClusterEndpoints,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBProxies,DescribeDBProxyEndpoints,DescribeDBProxyTargetGroups,DescribeDBProxyTargets,DescribeDBShardGroups,DescribeDBSnapshots,DescribeDBSubnetGroups,DescribeEventCategories,DescribeEventSubscriptions,DescribeEvents,DescribeGlobalClusters,DescribeOptionGroupOptions,DescribeOptionGroups,DescribeOrderableDBInstanceOptions,DisableHttpEndpoint,EnableHttpEndpoint,FailoverDBCluster,FailoverGlobalCluster,ListTagsForResource,ModifyCertificates,ModifyCurrentDBClusterCapacity,ModifyDBCluster,ModifyDBClusterEndpoint,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBProxyTargetGroup,ModifyDBShardGroup,ModifyDBSubnetGroup,ModifyGlobalCluster,ModifyOptionGroup,PromoteReadReplica,RebootDBCluster,RebootDBInstance,RebootDBShardGroup,RegisterDBProxyTargets,RemoveFromGlobalCluster,RemoveRoleFromDBCluster,RemoveRoleFromDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,RestoreDBClusterFromSnapshot,RestoreDBInstanceFromDBSnapshot,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance")] },
 ];

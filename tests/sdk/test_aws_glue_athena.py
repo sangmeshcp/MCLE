@@ -1,12 +1,12 @@
-# verifies(L1): aws/glue: CreateDatabase, GetDatabase, GetDatabases, UpdateDatabase, DeleteDatabase, CreateTable, GetTable, GetTables, UpdateTable, DeleteTable, BatchDeleteTable
-# verifies(L1): aws/glue: GetTableVersions, GetTableVersion, CreatePartition, BatchCreatePartition, GetPartition, GetPartitions, BatchGetPartition, UpdatePartition, DeletePartition, BatchDeletePartition, GetPartitionIndexes
-# verifies(L1): aws/glue: CreateCrawler, GetCrawler, GetCrawlers, ListCrawlers, BatchGetCrawlers, UpdateCrawler, DeleteCrawler, StopCrawler
-# verifies(L1): aws/glue: CreateJob, GetJob, GetJobs, ListJobs, BatchGetJobs, UpdateJob, DeleteJob
-# verifies(L1): aws/glue: CreateConnection, GetConnection, GetConnections, UpdateConnection, DeleteConnection, TagResource, UntagResource, GetTags
-# verifies(L1): aws/athena: CreateWorkGroup, GetWorkGroup, ListWorkGroups, UpdateWorkGroup, DeleteWorkGroup, CreateDataCatalog, GetDataCatalog, ListDataCatalogs, UpdateDataCatalog, DeleteDataCatalog
-# verifies(L1): aws/athena: CreateNamedQuery, GetNamedQuery, BatchGetNamedQuery, ListNamedQueries, UpdateNamedQuery, DeleteNamedQuery
-# verifies(L1): aws/athena: CreatePreparedStatement, GetPreparedStatement, BatchGetPreparedStatement, ListPreparedStatements, UpdatePreparedStatement, DeletePreparedStatement
-# verifies(L1): aws/athena: GetDatabase, ListDatabases, GetTableMetadata, ListTableMetadata, TagResource, UntagResource, ListTagsForResource
+# verifies(L2): aws/glue: CreateDatabase, GetDatabase, GetDatabases, UpdateDatabase, DeleteDatabase, CreateTable, GetTable, GetTables, UpdateTable, DeleteTable, BatchDeleteTable
+# verifies(L2): aws/glue: GetTableVersions, GetTableVersion, CreatePartition, BatchCreatePartition, GetPartition, GetPartitions, BatchGetPartition, UpdatePartition, DeletePartition, BatchDeletePartition, GetPartitionIndexes
+# verifies(L2): aws/glue: CreateCrawler, GetCrawler, GetCrawlers, ListCrawlers, BatchGetCrawlers, UpdateCrawler, DeleteCrawler, StopCrawler
+# verifies(L2): aws/glue: CreateJob, GetJob, GetJobs, ListJobs, BatchGetJobs, UpdateJob, DeleteJob
+# verifies(L2): aws/glue: CreateConnection, GetConnection, GetConnections, UpdateConnection, DeleteConnection, TagResource, UntagResource, GetTags
+# verifies(L2): aws/athena: CreateWorkGroup, GetWorkGroup, ListWorkGroups, UpdateWorkGroup, DeleteWorkGroup, CreateDataCatalog, GetDataCatalog, ListDataCatalogs, UpdateDataCatalog, DeleteDataCatalog
+# verifies(L2): aws/athena: CreateNamedQuery, GetNamedQuery, BatchGetNamedQuery, ListNamedQueries, UpdateNamedQuery, DeleteNamedQuery
+# verifies(L2): aws/athena: CreatePreparedStatement, GetPreparedStatement, BatchGetPreparedStatement, ListPreparedStatements, UpdatePreparedStatement, DeletePreparedStatement
+# verifies(L2): aws/athena: GetDatabase, ListDatabases, GetTableMetadata, ListTableMetadata, TagResource, UntagResource, ListTagsForResource
 """AWS Glue and Amazon Athena with boto3."""
 
 import threading
@@ -133,6 +133,8 @@ def test_athena_definitions(mcle):
                                  ClientRequestToken="t" * 32)["NamedQueryId"]
     assert a.create_named_query(Name="q", Database="d", QueryString="SELECT 1", WorkGroup="team",
                                 ClientRequestToken="t" * 32)["NamedQueryId"] == query
+    assert code(a.create_named_query, Name="x", Database="d", QueryString="SELECT 2",
+                ClientRequestToken="t" * 32) == "InvalidRequestException"
     a.update_named_query(NamedQueryId=query, Name="q2", QueryString="SELECT 2")
     assert a.get_named_query(NamedQueryId=query)["NamedQuery"]["Name"] == "q2"
     assert a.list_named_queries(WorkGroup="team")["NamedQueryIds"] == [query]
@@ -157,7 +159,13 @@ def test_athena_definitions(mcle):
 
     a.create_data_catalog(Name="hive", Type="HIVE", Parameters={"metadata-function": "arn:x"})
     a.update_data_catalog(Name="hive", Type="HIVE", Description="h")
-    assert a.get_data_catalog(Name="hive")["DataCatalog"]["Description"] == "h"
+    kept = a.get_data_catalog(Name="hive")["DataCatalog"]
+    assert kept["Description"] == "h" and kept["Parameters"] == {"metadata-function": "arn:x"}
+    assert code(a.update_data_catalog, Name="hive", Type="GLUE") == "InvalidRequestException"
+    assert code(a.create_data_catalog, Name="g", Type="GLUE") == "InvalidRequestException"
+    assert code(a.create_work_group, Name="low",
+                Configuration={"BytesScannedCutoffPerQuery": 10000000,
+                               "ResultConfiguration": {"OutputLocation": "nope"}}) == "InvalidRequestException"
     assert [c["CatalogName"] for c in a.list_data_catalogs()["DataCatalogsSummary"]] == ["AwsDataCatalog", "hive"]
     a.delete_data_catalog(Name="hive")
 

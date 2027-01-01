@@ -5,6 +5,10 @@ display = "CloudFormation"
 tier = "T2"
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Stack sets use self-managed permissions only: SERVICE_MANAGED, organization targets, auto-deployment and managed execution are refused. Every instance of an operation is deployed at once, so concurrency and region order settings only appear in the description; the failure tolerance decides whether the operation succeeded. StopStackSetOperation, drift detection and import of existing stacks are not implemented.",
+    "The type registry records registrations: the handler package is not read, registration completes at once, a registered type cannot be used in a template, and public types are not listed.",
+]
 
 [service.api]
 source = "aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1"
@@ -151,3 +155,107 @@ iam_action = "cloudformation:CustomResourceResponse"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.CreateStackSet]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+permissions = [
+  { action = "cloudformation:CreateStackSet" },
+  { action = "iam:PassRole", resource = "{AdministrationRoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
+
+[ops.UpdateStackSet]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+permissions = [
+  { action = "cloudformation:UpdateStackSet" },
+  { action = "iam:PassRole", resource = "{AdministrationRoleARN}", check = "if-sent", context = { "iam:PassedToService" = "cloudformation.amazonaws.com" } },
+]
+
+[ops.DeleteStackSet]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.DescribeStackSet]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.CreateStackInstances]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.UpdateStackInstances]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.DeleteStackInstances]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.DescribeStackInstance]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.ListStackInstances]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.DescribeStackSetOperation]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.ListStackSetOperations]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.ListStackSetOperationResults]
+custom = true
+level = "L2"
+resource = "template:stackset/{StackSetName}"
+
+[ops.ListStackSets]
+custom = true
+level = "L2"
+
+[ops.RegisterType]
+custom = true
+level = "L1"
+
+[ops.DeregisterType]
+custom = true
+level = "L1"
+
+[ops.DescribeType]
+custom = true
+level = "L1"
+
+[ops.DescribeTypeRegistration]
+custom = true
+level = "L1"
+
+[ops.ListTypeRegistrations]
+custom = true
+level = "L1"
+
+[ops.ListTypeVersions]
+custom = true
+level = "L1"
+
+[ops.ListTypes]
+custom = true
+level = "L1"
+
+[ops.SetTypeDefaultVersion]
+custom = true
+level = "L1"

@@ -28,7 +28,7 @@ plane = "control"
 
 [ops.CreateWorkGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{Name}"
 permissions = [
   { action = "athena:CreateWorkGroup" },
@@ -37,7 +37,7 @@ permissions = [
 
 [ops.UpdateWorkGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 permissions = [
   { action = "athena:UpdateWorkGroup" },
@@ -46,137 +46,137 @@ permissions = [
 
 [ops.GetWorkGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.DeleteWorkGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.CreateNamedQuery]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.ListNamedQueries]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.CreatePreparedStatement]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.GetPreparedStatement]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.BatchGetPreparedStatement]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.ListPreparedStatements]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.UpdatePreparedStatement]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.DeletePreparedStatement]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
 
 [ops.CreateDataCatalog]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
 
 [ops.GetDataCatalog]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
 
 [ops.UpdateDataCatalog]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
 
 [ops.DeleteDataCatalog]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{Name}"
 
 [ops.GetDatabase]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
 
 [ops.ListDatabases]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
 
 [ops.GetTableMetadata]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
 
 [ops.ListTableMetadata]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:datacatalog/{CatalogName}"
 
 [ops.ListWorkGroups]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.ListDataCatalogs]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.GetNamedQuery]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.BatchGetNamedQuery]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.UpdateNamedQuery]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.DeleteNamedQuery]
 custom = true
-level = "L1"
+level = "L2"
 resource = "scope"
 
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 resource = "body:ResourceARN"
 
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 resource = "body:ResourceARN"
 
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 resource = "body:ResourceARN"
 
 [ops.StartQueryExecution]

@@ -173,6 +173,10 @@ parameter group.
   when the engine has a sidecar or external server.
 - A read replica can be promoted unless it shares its source's running server.
 - `DescribeDBParameters` shows the parameters you set, not the engine's defaults.
+- RDS Proxy, custom cluster endpoints, DB shard groups and global clusters are records: nothing
+  is pooled, forwarded or replicated, and their endpoint names accept no connections.
+- Option groups accept a short list of well-known options per engine.
+- Event subscriptions publish to their SNS topic for the events listed above.
 
 DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
 them, and the report lists their calls under `rds`.
@@ -283,6 +287,11 @@ curl http://localhost:4700/_aws-es/us-east-1/logs/_cluster/health
 - Signatures are not verified, and fine-grained access control is not emulated.
 
 See [0067](../decisions/0067-engine-databases.md).
+
+The older Elasticsearch Service API (2015-01-01), which `aws es` and
+`aws_elasticsearch_domain` use, is served over the same domains. A domain created without
+`ElasticsearchVersion` is 7.10, not AWS's 1.5, and options that domains do not keep, such as
+`AutoTuneOptions`, are refused.
 
 ## OCI Search with OpenSearch
 

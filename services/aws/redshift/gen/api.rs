@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn authorize_cluster_security_group_ingress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AuthorizeClusterSecurityGroupIngressMessage>,
+    ) -> Result<AuthorizeClusterSecurityGroupIngressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn authorize_data_share(
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn create_cluster_security_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateClusterSecurityGroupMessage>,
+    ) -> Result<CreateClusterSecurityGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_cluster_snapshot(
@@ -197,8 +197,8 @@ pub trait Api: Send + Sync {
     async fn create_snapshot_copy_grant(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSnapshotCopyGrantMessage>,
+    ) -> Result<CreateSnapshotCopyGrantResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_snapshot_schedule(
@@ -253,7 +253,7 @@ pub trait Api: Send + Sync {
     async fn delete_cluster_security_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteClusterSecurityGroupMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -351,7 +351,7 @@ pub trait Api: Send + Sync {
     async fn delete_snapshot_copy_grant(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSnapshotCopyGrantMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -421,8 +421,8 @@ pub trait Api: Send + Sync {
     async fn describe_cluster_security_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeClusterSecurityGroupsMessage>,
+    ) -> Result<ClusterSecurityGroupMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cluster_snapshots(
@@ -491,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn describe_default_cluster_parameters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDefaultClusterParametersMessage>,
+    ) -> Result<DescribeDefaultClusterParametersResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_endpoint_access(
@@ -638,8 +638,8 @@ pub trait Api: Send + Sync {
     async fn describe_snapshot_copy_grants(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSnapshotCopyGrantsMessage>,
+    ) -> Result<SnapshotCopyGrantMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_snapshot_schedules(
@@ -680,15 +680,15 @@ pub trait Api: Send + Sync {
     async fn disable_logging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableLoggingMessage>,
+    ) -> Result<LoggingStatus, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_snapshot_copy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisableSnapshotCopyMessage>,
+    ) -> Result<DisableSnapshotCopyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_data_share_consumer(
@@ -701,15 +701,15 @@ pub trait Api: Send + Sync {
     async fn enable_logging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableLoggingMessage>,
+    ) -> Result<LoggingStatus, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_snapshot_copy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EnableSnapshotCopyMessage>,
+    ) -> Result<EnableSnapshotCopyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn failover_primary_compute(
@@ -722,8 +722,8 @@ pub trait Api: Send + Sync {
     async fn get_cluster_credentials(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetClusterCredentialsMessage>,
+    ) -> Result<ClusterCredentials, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_cluster_credentials_with_iam(
@@ -904,8 +904,8 @@ pub trait Api: Send + Sync {
     async fn modify_snapshot_copy_retention_period(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifySnapshotCopyRetentionPeriodMessage>,
+    ) -> Result<ModifySnapshotCopyRetentionPeriodResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_snapshot_schedule(
@@ -1002,8 +1002,8 @@ pub trait Api: Send + Sync {
     async fn revoke_cluster_security_group_ingress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RevokeClusterSecurityGroupIngressMessage>,
+    ) -> Result<RevokeClusterSecurityGroupIngressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn revoke_endpoint_access(
@@ -1077,7 +1077,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTHORIZE_CLUSTER_SECURITY_GROUP_INGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AuthorizeClusterSecurityGroupIngressMessage = decode(&input.body)?;
             encode(
                 api.authorize_cluster_security_group_ingress(ctx, Request { body, raw: input })
                     .await?,
@@ -1151,7 +1151,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CLUSTER_SECURITY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateClusterSecurityGroupMessage = decode(&input.body)?;
             encode(
                 api.create_cluster_security_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1235,7 +1235,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SNAPSHOT_COPY_GRANT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSnapshotCopyGrantMessage = decode(&input.body)?;
             encode(
                 api.create_snapshot_copy_grant(ctx, Request { body, raw: input })
                     .await?,
@@ -1288,7 +1288,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CLUSTER_SECURITY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteClusterSecurityGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_cluster_security_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1386,7 +1386,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SNAPSHOT_COPY_GRANT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSnapshotCopyGrantMessage = decode(&input.body)?;
             encode(
                 api.delete_snapshot_copy_grant(ctx, Request { body, raw: input })
                     .await?,
@@ -1453,7 +1453,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CLUSTER_SECURITY_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeClusterSecurityGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_cluster_security_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -1523,7 +1523,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DEFAULT_CLUSTER_PARAMETERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDefaultClusterParametersMessage = decode(&input.body)?;
             encode(
                 api.describe_default_cluster_parameters(ctx, Request { body, raw: input })
                     .await?,
@@ -1670,7 +1670,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SNAPSHOT_COPY_GRANTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSnapshotCopyGrantsMessage = decode(&input.body)?;
             encode(
                 api.describe_snapshot_copy_grants(ctx, Request { body, raw: input })
                     .await?,
@@ -1709,14 +1709,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_LOGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableLoggingMessage = decode(&input.body)?;
             encode(
                 api.disable_logging(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DISABLE_SNAPSHOT_COPY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableSnapshotCopyMessage = decode(&input.body)?;
             encode(
                 api.disable_snapshot_copy(ctx, Request { body, raw: input })
                     .await?,
@@ -1730,14 +1730,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_LOGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableLoggingMessage = decode(&input.body)?;
             encode(
                 api.enable_logging(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENABLE_SNAPSHOT_COPY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableSnapshotCopyMessage = decode(&input.body)?;
             encode(
                 api.enable_snapshot_copy(ctx, Request { body, raw: input })
                     .await?,
@@ -1751,7 +1751,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CLUSTER_CREDENTIALS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetClusterCredentialsMessage = decode(&input.body)?;
             encode(
                 api.get_cluster_credentials(ctx, Request { body, raw: input })
                     .await?,
@@ -1936,7 +1936,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_SNAPSHOT_COPY_RETENTION_PERIOD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifySnapshotCopyRetentionPeriodMessage = decode(&input.body)?;
             encode(
                 api.modify_snapshot_copy_retention_period(ctx, Request { body, raw: input })
                     .await?,
@@ -2031,7 +2031,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REVOKE_CLUSTER_SECURITY_GROUP_INGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RevokeClusterSecurityGroupIngressMessage = decode(&input.body)?;
             encode(
                 api.revoke_cluster_security_group_ingress(ctx, Request { body, raw: input })
                     .await?,

@@ -7,7 +7,12 @@ engines = ["crud", "telemetry"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "Resource policies are stored and returned; no request is judged against them. Logs Insights queries can be saved but not run.",
+    "Resource policies are stored and returned; no request is judged against them.",
+    "Logs Insights runs the CWLI commands fields, display, filter, stats, sort, limit, parse and dedup when the query is started, so a query is never seen running and StopQuery always finds it finished. Other commands, SOURCE, and the SQL and PPL languages are refused. Regular expressions are a subset: no lookaround or backreferences.",
+    "A KMS key associated with a log group is recorded; events are not encrypted with it.",
+    "Data protection policies are stored and returned; nothing is masked.",
+    "Destinations are records: subscription filters that name one deliver nothing through it.",
+    "ListLogGroups name patterns take names, ^ and | only, and filters by linked account, data source, field index and tag are refused.",
 ]
 
 [service.api]
@@ -48,6 +53,9 @@ returns = "empty"
 "merge.TagResource" = "1"
 "returns.UntagResource" = "empty"
 "list_remove.UntagResource" = "tags::tagKeys"
+"returns.UntagLogGroup" = "empty"
+"list_remove.UntagLogGroup" = "tags::tags"
+"field.UntagLogGroup" = "tags"
 "field.TagLogGroup" = "tags"
 "merge.TagLogGroup" = "1"
 not_found_code = "ResourceNotFoundException"
@@ -257,4 +265,87 @@ level = "L2"
 [ops.DeleteDelivery]
 resource = "template:delivery:{id}"
 custom = true
+level = "L2"
+
+[ops.StartQuery]
+custom = true
+level = "L2"
+permissions = [
+  { action = "logs:StartQuery", resource = "arn:aws:logs:{region}:{account}:log-group:{logGroupName}", check = "if-sent" },
+  { action = "logs:StartQuery", resource = "arn:aws:logs:{region}:{account}:log-group:{logGroupNames[]}", check = "if-sent" },
+  { action = "logs:StartQuery", resource = "arn:aws:logs:{region}:{account}:log-group:{logGroupIdentifiers[]}", check = "if-sent" },
+]
+
+[ops.GetQueryResults]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.StopQuery]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeQueries]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ListLogGroups]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.AssociateKmsKey]
+resource = "template:{logGroupName}|{resourceIdentifier}"
+custom = true
+level = "L2"
+
+[ops.DisassociateKmsKey]
+resource = "template:{logGroupName}|{resourceIdentifier}"
+custom = true
+level = "L2"
+
+[ops.PutDataProtectionPolicy]
+resource = "template:{logGroupIdentifier}"
+custom = true
+level = "L1"
+
+[ops.GetDataProtectionPolicy]
+resource = "template:{logGroupIdentifier}"
+custom = true
+level = "L1"
+
+[ops.DeleteDataProtectionPolicy]
+resource = "template:{logGroupIdentifier}"
+custom = true
+level = "L1"
+
+[ops.PutDestination]
+resource = "template:destination:{destinationName}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "logs:PutDestination" },
+  { action = "iam:PassRole", resource = "{roleArn}", check = "if-sent", context = { "iam:PassedToService" = "logs.amazonaws.com" } },
+]
+
+[ops.PutDestinationPolicy]
+resource = "template:destination:{destinationName}"
+custom = true
+level = "L2"
+
+[ops.DeleteDestination]
+resource = "template:destination:{destinationName}"
+custom = true
+level = "L2"
+
+[ops.DescribeDestinations]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.UntagLogGroup]
+resource = "template:{logGroupName}"
+crud = "log_group:update"
 level = "L2"

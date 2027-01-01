@@ -69,6 +69,43 @@ fn page(body: &Value, member: &str, items: Vec<Value>) -> Result<Value, CloudErr
     Ok(out)
 }
 
+/// Refuses a string longer than the API allows.
+fn check_length(body: &Value, k: &str, max: usize) -> Result<(), CloudError> {
+    (text(body, k).len() <= max)
+        .then_some(())
+        .ok_or_else(|| invalid(format!("{k} can have {max} characters.")))
+}
+
+fn check_configuration(config: &Value) -> Result<(), CloudError> {
+    let output = &config["ResultConfiguration"]["OutputLocation"];
+    if !output.is_null() && !output.as_str().is_some_and(|o| o.starts_with("s3://")) {
+        return Err(invalid("OutputLocation must be an s3:// location."));
+    }
+    let cutoff = &config["BytesScannedCutoffPerQuery"];
+    if !cutoff.is_null() && cutoff.as_u64().is_none_or(|n| n < 10_000_000) {
+        return Err(invalid(
+            "BytesScannedCutoffPerQuery must be at least 10000000.",
+        ));
+    }
+    Ok(())
+}
+
+/// The parameters a catalog of `kind` cannot do without.
+fn check_catalog(kind: &str, parameters: &Value) -> Result<(), CloudError> {
+    let has = |k: &str| !text(parameters, k).is_empty();
+    let (ok, needed) = match kind {
+        "GLUE" => (has("catalog-id"), "catalog-id"),
+        "HIVE" => (has("metadata-function"), "metadata-function"),
+        "LAMBDA" => (
+            has("function") || has("metadata-function") && has("record-function"),
+            "function, or metadata-function and record-function",
+        ),
+        _ => return Err(invalid("MCLE keeps LAMBDA, GLUE and HIVE data catalogs.")),
+    };
+    ok.then_some(())
+        .ok_or_else(|| invalid(format!("A {kind} data catalog needs {needed}.")))
+}
+
 fn engine_version(sent: &Value) -> Value {
     let selected = sent["SelectedEngineVersion"].as_str().unwrap_or("AUTO");
     let effective = if selected == "AUTO" {
@@ -294,6 +331,8 @@ impl Athena {
                 v.clone()
             };
         }
+        check_configuration(&config)?;
+        check_length(body, "Description", 1024)?;
         let group = json!({"Name": name, "State": "ENABLED", "Description": text(body, "Description"),
                            "Configuration": config, "CreationTime": self.now()});
         self.add_tags(ctx, &Self::arn(ctx, WORKGROUP, name), &body["Tags"])?;
@@ -316,6 +355,8 @@ impl Athena {
             Some(_) => return Err(invalid("State must be ENABLED or DISABLED.")),
         }
         apply_updates(&mut group["Configuration"], &body["ConfigurationUpdates"]);
+        check_configuration(&group["Configuration"])?;
+        check_length(body, "Description", 1024)?;
         self.put(ctx, WORKGROUP, name, &group)?;
         Ok(json!({}))
     }
@@ -358,30 +399,37 @@ impl Athena {
     ) -> Result<Value, CloudError> {
         let name = text(body, "Name");
         check_name(name)?;
-        let kind = text(body, "Type");
-        if !matches!(kind, "LAMBDA" | "GLUE" | "HIVE") {
-            return Err(invalid("MCLE keeps LAMBDA, GLUE and HIVE data catalogs."));
-        }
         if name == GLUE_CATALOG {
             return Err(invalid("AwsDataCatalog cannot be changed."));
         }
-        if create {
+        check_length(body, "Description", 1024)?;
+        let mut catalog = if create {
             if self.get(ctx, CATALOG, name).is_some() {
                 return Err(invalid(format!("Data catalog {name} already exists.")));
             }
+            json!({"Name": name, "Type": text(body, "Type"), "Parameters": {}})
         } else {
-            self.catalog(ctx, name)?;
+            let old = self.catalog(ctx, name)?;
+            if body["Type"].as_str().is_some_and(|t| old["Type"] != t) {
+                return Err(invalid("The type of a data catalog cannot be changed."));
+            }
+            old
+        };
+        for k in ["Description", "Parameters"] {
+            if !body[k].is_null() {
+                catalog[k] = body[k].clone();
+            }
         }
-        let mut catalog = json!({"Name": name, "Type": kind,
-                                 "Parameters": body["Parameters"].as_object().cloned().unwrap_or_default()});
-        if let Some(d) = body["Description"].as_str() {
-            catalog["Description"] = json!(d);
-        }
+        check_catalog(text(&catalog, "Type"), &catalog["Parameters"])?;
         if create {
             self.add_tags(ctx, &Self::arn(ctx, CATALOG, name), &body["Tags"])?;
         }
         self.put(ctx, CATALOG, name, &catalog)?;
-        Ok(json!({}))
+        Ok(if create {
+            json!({ "DataCatalog": catalog })
+        } else {
+            json!({})
+        })
     }
 
     fn create_query(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
@@ -392,6 +440,10 @@ impl Athena {
                 return Err(invalid(format!("{k} is required.")));
             }
         }
+        check_name(text(body, "Name"))?;
+        check_length(body, "Database", 255)?;
+        check_length(body, "QueryString", 262_144)?;
+        check_length(body, "Description", 1024)?;
         // A repeated request with the same token is the same query.
         let token = body["ClientRequestToken"].as_str();
         if let Some(found) = self
@@ -399,6 +451,14 @@ impl Athena {
             .into_iter()
             .find(|q| token.is_some() && q["_token"].as_str() == token)
         {
+            let same = ["Name", "Database", "QueryString"]
+                .iter()
+                .all(|k| found[k] == body[k]);
+            if !same || found["WorkGroup"] != workgroup {
+                return Err(invalid(
+                    "ClientRequestToken was used for a different request.",
+                ));
+            }
             return Ok(json!({ "NamedQueryId": found["NamedQueryId"] }));
         }
         let id = self.host.ids.uuid().to_string();
@@ -438,6 +498,8 @@ impl Athena {
         if text(body, "QueryStatement").is_empty() {
             return Err(invalid("QueryStatement is required."));
         }
+        check_length(body, "QueryStatement", 262_144)?;
+        check_length(body, "Description", 1024)?;
         let id = format!("{workgroup}/{name}");
         if create {
             if self.get(ctx, STATEMENT, &id).is_some() {
@@ -467,11 +529,15 @@ impl Athena {
 
     fn check_glue(&self, ctx: &RequestContext, body: &Value) -> Result<(), CloudError> {
         let name = text(body, "CatalogName");
-        if self.catalog(ctx, name)?["Type"] == "GLUE" {
+        let catalog = self.catalog(ctx, name)?;
+        let id = text(&catalog["Parameters"], "catalog-id");
+        if catalog["Type"] == "GLUE" && (id.is_empty() || id == location(ctx).0) {
             Ok(())
         } else {
-            Err(invalid("MCLE only reads metadata from Glue catalogs.")
-                .with_code("MetadataException"))
+            Err(
+                invalid("MCLE only reads metadata from the account's own Glue catalog.")
+                    .with_code("MetadataException"),
+            )
         }
     }
 
@@ -545,10 +611,10 @@ impl Athena {
                 if name == GLUE_CATALOG {
                     return Err(invalid("AwsDataCatalog cannot be deleted."));
                 }
-                self.catalog(ctx, name)?;
+                let catalog = self.catalog(ctx, name)?;
                 self.delete(ctx, CATALOG, name);
                 self.delete(ctx, TAGS, &Self::arn(ctx, CATALOG, name));
-                Ok(json!({}))
+                Ok(json!({ "DataCatalog": catalog }))
             }
             "CreateNamedQuery" => self.create_query(ctx, body),
             "GetNamedQuery" => {
@@ -581,6 +647,8 @@ impl Athena {
             "UpdateNamedQuery" => {
                 let id = text(body, "NamedQueryId");
                 let mut q = self.query(ctx, id)?;
+                check_length(body, "QueryString", 262_144)?;
+                check_length(body, "Description", 1024)?;
                 for k in ["Name", "QueryString"] {
                     if text(body, k).is_empty() {
                         return Err(invalid(format!("{k} is required.")));
@@ -694,7 +762,7 @@ impl Athena {
                     .into_iter()
                     .map(|(k, v)| json!({"Key": k, "Value": v}))
                     .collect();
-                Ok(json!({ "Tags": list }))
+                page(body, "Tags", list)
             }
             "StartQueryExecution" => {
                 let mut e = CloudError::not_implemented("athena", op);

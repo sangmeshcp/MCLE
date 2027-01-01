@@ -6,7 +6,11 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod avro;
+mod catalog;
+mod definitions;
 mod expression;
+mod schema;
 
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -328,7 +332,17 @@ impl Glue {
             .filter(|(a, _)| a.is_empty() || *a == account)
             .and_then(|(_, rest)| rest.split_once('/'))
             .filter(|(kind, id)| {
-                [DATABASE, CRAWLER, JOB, CONNECTION].contains(kind)
+                [
+                    DATABASE,
+                    CRAWLER,
+                    JOB,
+                    CONNECTION,
+                    definitions::TRIGGER,
+                    definitions::WORKFLOW,
+                    schema::REGISTRY,
+                    schema::SCHEMA,
+                ]
+                .contains(kind)
                     && self
                         .records
                         .get(&ctx.sandbox, &key(ctx, kind, id))
@@ -370,7 +384,15 @@ impl Glue {
 
     fn delete_database(&self, ctx: &RequestContext, name: &str) -> Result<(), CloudError> {
         self.database(ctx, name)?;
-        for kind in [TABLE, PARTITION, VERSION] {
+        for kind in [
+            TABLE,
+            PARTITION,
+            VERSION,
+            catalog::FUNCTION,
+            catalog::INDEX,
+            catalog::COLUMN_STATS,
+            catalog::PARTITION_STATS,
+        ] {
             self.delete_under(ctx, kind, &format!("{name}/"));
         }
         self.delete(ctx, DATABASE, name);
@@ -379,10 +401,8 @@ impl Glue {
     }
 
     fn create_table(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
-        for unsupported in ["OpenTableFormatInput", "TransactionId", "PartitionIndexes"] {
-            // Older Terraform providers send an empty list of indexes.
-            let empty = unsupported == "PartitionIndexes" && body[unsupported] == json!([]);
-            if !body[unsupported].is_null() && !empty {
+        for unsupported in ["OpenTableFormatInput", "TransactionId"] {
+            if !body[unsupported].is_null() {
                 return Err(invalid(format!("MCLE does not support {unsupported}.")));
             }
         }
@@ -397,6 +417,12 @@ impl Glue {
             "CreatedBy": ctx.principal.id, "IsRegisteredWithLakeFormation": false,
         });
         copy(input, &mut table, &TABLE_MEMBERS);
+        // Older Terraform providers send an empty list of indexes.
+        let indexes = body["PartitionIndexes"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        let indexes = catalog::check_indexes(&table, &indexes)?;
         self.insert(
             ctx,
             TABLE,
@@ -404,6 +430,7 @@ impl Glue {
             &table,
             &format!("Table {name}"),
         )?;
+        self.save_indexes(ctx, &db, &name, &indexes)?;
         Ok(json!({}))
     }
 
@@ -461,7 +488,13 @@ impl Glue {
 
     fn delete_table(&self, ctx: &RequestContext, db: &str, name: &str) -> Result<(), CloudError> {
         self.table(ctx, db, name)?;
-        for kind in [PARTITION, VERSION] {
+        for kind in [
+            PARTITION,
+            VERSION,
+            catalog::INDEX,
+            catalog::COLUMN_STATS,
+            catalog::PARTITION_STATS,
+        ] {
             self.delete_under(ctx, kind, &format!("{db}/{name}/"));
         }
         self.delete(ctx, TABLE, &format!("{db}/{name}"));
@@ -818,9 +851,11 @@ impl Glue {
     }
 
     fn serve(&self, ctx: &RequestContext, op: &str, body: &Value) -> Result<Value, CloudError> {
-        if body["CatalogId"]
-            .as_str()
-            .is_some_and(|c| !c.is_empty() && c != location(ctx).0)
+        // GetCatalog and DeleteCatalog name another catalog by its id.
+        if !matches!(op, "GetCatalog" | "DeleteCatalog")
+            && body["CatalogId"]
+                .as_str()
+                .is_some_and(|c| !c.is_empty() && c != location(ctx).0)
         {
             return Err(invalid("MCLE only serves the caller's own catalog."));
         }
@@ -900,11 +935,6 @@ impl Glue {
                     .ok_or_else(|| missing("Table version"))?;
                 Ok(json!({ "TableVersion": v }))
             }
-            // Indexes cannot be created, so a table has none.
-            "GetPartitionIndexes" => {
-                table()?;
-                Ok(json!({"PartitionIndexDescriptorList": []}))
-            }
             "CreatePartition" => {
                 self.create_partition(ctx, &table()?, &body["PartitionInput"])?;
                 Ok(json!({}))
@@ -951,6 +981,7 @@ impl Glue {
                 let (id, _) = Self::partition_id(&table()?, &body["PartitionValues"])?;
                 self.get(ctx, PARTITION, &id, "Partition")?;
                 self.delete(ctx, PARTITION, &id);
+                self.delete_under(ctx, catalog::PARTITION_STATS, &format!("{id}/"));
                 Ok(json!({}))
             }
             "BatchDeletePartition" => {
@@ -961,6 +992,7 @@ impl Glue {
                         Self::partition_id(&table, &wanted["Values"]).and_then(|(id, _)| {
                             self.get(ctx, PARTITION, &id, "Partition")?;
                             self.delete(ctx, PARTITION, &id);
+                            self.delete_under(ctx, catalog::PARTITION_STATS, &format!("{id}/"));
                             Ok(())
                         });
                     if let Err(e) = deleted {
@@ -1054,7 +1086,34 @@ impl Glue {
                 self.job(ctx, text(body, "JobName"))?;
                 Err(refused("StartJobRun"))
             }
-            name => Err(CloudError::not_implemented("glue", name)),
+            "GetPartitionIndexes"
+            | "CreatePartitionIndex"
+            | "DeletePartitionIndex"
+            | "CreateUserDefinedFunction"
+            | "GetUserDefinedFunction"
+            | "GetUserDefinedFunctions"
+            | "UpdateUserDefinedFunction"
+            | "DeleteUserDefinedFunction"
+            | "GetColumnStatisticsForTable"
+            | "UpdateColumnStatisticsForTable"
+            | "DeleteColumnStatisticsForTable"
+            | "GetColumnStatisticsForPartition"
+            | "UpdateColumnStatisticsForPartition"
+            | "DeleteColumnStatisticsForPartition"
+            | "BatchUpdatePartition"
+            | "GetResourcePolicy"
+            | "PutResourcePolicy"
+            | "DeleteResourcePolicy"
+            | "CreateCatalog"
+            | "GetCatalog"
+            | "GetCatalogs"
+            | "DeleteCatalog"
+            | "ImportCatalogToGlue"
+            | "GetCatalogImportStatus" => self.catalog_op(ctx, op, body),
+            name if name.contains("Registr") || name.contains("Schema") => {
+                self.schema_op(ctx, name, body)
+            }
+            name => self.definition_op(ctx, name, body),
         }
     }
 }

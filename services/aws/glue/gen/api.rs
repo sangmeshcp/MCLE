@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn batch_update_partition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchUpdatePartitionRequest>,
+    ) -> Result<BatchUpdatePartitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_data_quality_rule_recommendation_run(
@@ -197,8 +197,8 @@ pub trait Api: Send + Sync {
     async fn check_schema_version_validity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CheckSchemaVersionValidityInput>,
+    ) -> Result<CheckSchemaVersionValidityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_blueprint(
@@ -211,15 +211,15 @@ pub trait Api: Send + Sync {
     async fn create_catalog(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCatalogRequest>,
+    ) -> Result<CreateCatalogResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_classifier(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateClassifierRequest>,
+    ) -> Result<CreateClassifierResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_column_statistics_task_settings(
@@ -344,22 +344,22 @@ pub trait Api: Send + Sync {
     async fn create_partition_index(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePartitionIndexRequest>,
+    ) -> Result<CreatePartitionIndexResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_registry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRegistryInput>,
+    ) -> Result<CreateRegistryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_schema(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSchemaInput>,
+    ) -> Result<CreateSchemaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_script(
@@ -372,8 +372,8 @@ pub trait Api: Send + Sync {
     async fn create_security_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSecurityConfigurationRequest>,
+    ) -> Result<CreateSecurityConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_session(
@@ -400,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn create_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTriggerRequest>,
+    ) -> Result<CreateTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_usage_profile(
@@ -414,15 +414,15 @@ pub trait Api: Send + Sync {
     async fn create_user_defined_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateUserDefinedFunctionRequest>,
+    ) -> Result<CreateUserDefinedFunctionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_workflow(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateWorkflowRequest>,
+    ) -> Result<CreateWorkflowResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_asset(
@@ -449,29 +449,29 @@ pub trait Api: Send + Sync {
     async fn delete_catalog(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCatalogRequest>,
+    ) -> Result<DeleteCatalogResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_classifier(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteClassifierRequest>,
+    ) -> Result<DeleteClassifierResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_column_statistics_for_partition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteColumnStatisticsForPartitionRequest>,
+    ) -> Result<DeleteColumnStatisticsForPartitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_column_statistics_for_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteColumnStatisticsForTableRequest>,
+    ) -> Result<DeleteColumnStatisticsForTableResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_column_statistics_task_settings(
@@ -610,43 +610,43 @@ pub trait Api: Send + Sync {
     async fn delete_partition_index(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeletePartitionIndexRequest>,
+    ) -> Result<DeletePartitionIndexResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_registry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRegistryInput>,
+    ) -> Result<DeleteRegistryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteResourcePolicyRequest>,
+    ) -> Result<DeleteResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_schema(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteSchemaInput>,
+    ) -> Result<DeleteSchemaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_schema_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteSchemaVersionsInput>,
+    ) -> Result<DeleteSchemaVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_security_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteSecurityConfigurationRequest>,
+    ) -> Result<DeleteSecurityConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_session(
@@ -680,8 +680,8 @@ pub trait Api: Send + Sync {
     async fn delete_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTriggerRequest>,
+    ) -> Result<DeleteTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_usage_profile(
@@ -694,15 +694,15 @@ pub trait Api: Send + Sync {
     async fn delete_user_defined_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteUserDefinedFunctionRequest>,
+    ) -> Result<DeleteUserDefinedFunctionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_workflow(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteWorkflowRequest>,
+    ) -> Result<DeleteWorkflowResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_connection_type(
@@ -778,8 +778,8 @@ pub trait Api: Send + Sync {
     async fn get_catalog(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCatalogRequest>,
+    ) -> Result<GetCatalogResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_catalog_discovery(
@@ -792,43 +792,43 @@ pub trait Api: Send + Sync {
     async fn get_catalog_import_status(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCatalogImportStatusRequest>,
+    ) -> Result<GetCatalogImportStatusResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_catalogs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCatalogsRequest>,
+    ) -> Result<GetCatalogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_classifier(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetClassifierRequest>,
+    ) -> Result<GetClassifierResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_classifiers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetClassifiersRequest>,
+    ) -> Result<GetClassifiersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_column_statistics_for_partition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetColumnStatisticsForPartitionRequest>,
+    ) -> Result<GetColumnStatisticsForPartitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_column_statistics_for_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetColumnStatisticsForTableRequest>,
+    ) -> Result<GetColumnStatisticsForTableResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_column_statistics_task_run(
@@ -1072,15 +1072,15 @@ pub trait Api: Send + Sync {
     async fn get_job_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetJobRunRequest>,
+    ) -> Result<GetJobRunResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_job_runs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetJobRunsRequest>,
+    ) -> Result<GetJobRunsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_job_upgrade_analysis(
@@ -1177,8 +1177,8 @@ pub trait Api: Send + Sync {
     async fn get_registry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRegistryInput>,
+    ) -> Result<GetRegistryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policies(
@@ -1191,29 +1191,29 @@ pub trait Api: Send + Sync {
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResourcePolicyRequest>,
+    ) -> Result<GetResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_schema(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSchemaInput>,
+    ) -> Result<GetSchemaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_schema_by_definition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSchemaByDefinitionInput>,
+    ) -> Result<GetSchemaByDefinitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_schema_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSchemaVersionInput>,
+    ) -> Result<GetSchemaVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_schema_versions_diff(
@@ -1226,15 +1226,15 @@ pub trait Api: Send + Sync {
     async fn get_security_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSecurityConfigurationRequest>,
+    ) -> Result<GetSecurityConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_security_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSecurityConfigurationsRequest>,
+    ) -> Result<GetSecurityConfigurationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_session(
@@ -1324,15 +1324,15 @@ pub trait Api: Send + Sync {
     async fn get_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetTriggerRequest>,
+    ) -> Result<GetTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_triggers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetTriggersRequest>,
+    ) -> Result<GetTriggersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_unfiltered_partition_metadata(
@@ -1366,22 +1366,22 @@ pub trait Api: Send + Sync {
     async fn get_user_defined_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetUserDefinedFunctionRequest>,
+    ) -> Result<GetUserDefinedFunctionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_user_defined_functions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetUserDefinedFunctionsRequest>,
+    ) -> Result<GetUserDefinedFunctionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_workflow(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetWorkflowRequest>,
+    ) -> Result<GetWorkflowResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_workflow_run(
@@ -1408,8 +1408,8 @@ pub trait Api: Send + Sync {
     async fn import_catalog_to_glue(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportCatalogToGlueRequest>,
+    ) -> Result<ImportCatalogToGlueResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_asset_types(
@@ -1450,8 +1450,8 @@ pub trait Api: Send + Sync {
     async fn list_crawls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCrawlsRequest>,
+    ) -> Result<ListCrawlsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_custom_entity_types(
@@ -1597,22 +1597,22 @@ pub trait Api: Send + Sync {
     async fn list_registries(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRegistriesInput>,
+    ) -> Result<ListRegistriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_schema_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSchemaVersionsInput>,
+    ) -> Result<ListSchemaVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_schemas(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSchemasInput>,
+    ) -> Result<ListSchemasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_sessions(
@@ -1653,8 +1653,8 @@ pub trait Api: Send + Sync {
     async fn list_workflows(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListWorkflowsRequest>,
+    ) -> Result<ListWorkflowsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_integration(
@@ -1730,15 +1730,15 @@ pub trait Api: Send + Sync {
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyRequest>,
+    ) -> Result<PutResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_schema_version_metadata(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutSchemaVersionMetadataInput>,
+    ) -> Result<PutSchemaVersionMetadataResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_workflow_run_properties(
@@ -1751,8 +1751,8 @@ pub trait Api: Send + Sync {
     async fn query_schema_version_metadata(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<QuerySchemaVersionMetadataInput>,
+    ) -> Result<QuerySchemaVersionMetadataResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_connection_type(
@@ -1765,15 +1765,15 @@ pub trait Api: Send + Sync {
     async fn register_schema_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterSchemaVersionInput>,
+    ) -> Result<RegisterSchemaVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_schema_version_metadata(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveSchemaVersionMetadataInput>,
+    ) -> Result<RemoveSchemaVersionMetadataResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_job_bookmark(
@@ -1912,8 +1912,8 @@ pub trait Api: Send + Sync {
     async fn start_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartTriggerRequest>,
+    ) -> Result<StartTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_workflow_run(
@@ -1975,8 +1975,8 @@ pub trait Api: Send + Sync {
     async fn stop_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopTriggerRequest>,
+    ) -> Result<StopTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_workflow_run(
@@ -2031,22 +2031,22 @@ pub trait Api: Send + Sync {
     async fn update_classifier(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClassifierRequest>,
+    ) -> Result<UpdateClassifierResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_column_statistics_for_partition(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateColumnStatisticsForPartitionRequest>,
+    ) -> Result<UpdateColumnStatisticsForPartitionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_column_statistics_for_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateColumnStatisticsForTableRequest>,
+    ) -> Result<UpdateColumnStatisticsForTableResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_column_statistics_task_settings(
@@ -2171,15 +2171,15 @@ pub trait Api: Send + Sync {
     async fn update_registry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRegistryInput>,
+    ) -> Result<UpdateRegistryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_schema(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSchemaInput>,
+    ) -> Result<UpdateSchemaResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_source_control_from_job(
@@ -2213,8 +2213,8 @@ pub trait Api: Send + Sync {
     async fn update_trigger(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateTriggerRequest>,
+    ) -> Result<UpdateTriggerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_usage_profile(
@@ -2227,15 +2227,15 @@ pub trait Api: Send + Sync {
     async fn update_user_defined_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateUserDefinedFunctionRequest>,
+    ) -> Result<UpdateUserDefinedFunctionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_workflow(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateWorkflowRequest>,
+    ) -> Result<UpdateWorkflowResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -2413,7 +2413,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_UPDATE_PARTITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchUpdatePartitionRequest = decode(&input.body)?;
             encode(
                 api.batch_update_partition(ctx, Request { body, raw: input })
                     .await?,
@@ -2448,7 +2448,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CHECK_SCHEMA_VERSION_VALIDITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckSchemaVersionValidityInput = decode(&input.body)?;
             encode(
                 api.check_schema_version_validity(ctx, Request { body, raw: input })
                     .await?,
@@ -2462,14 +2462,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CATALOG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCatalogRequest = decode(&input.body)?;
             encode(
                 api.create_catalog(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CLASSIFIER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateClassifierRequest = decode(&input.body)?;
             encode(
                 api.create_classifier(ctx, Request { body, raw: input })
                     .await?,
@@ -2592,21 +2592,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_PARTITION_INDEX => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePartitionIndexRequest = decode(&input.body)?;
             encode(
                 api.create_partition_index(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_REGISTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRegistryInput = decode(&input.body)?;
             encode(
                 api.create_registry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_SCHEMA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSchemaInput = decode(&input.body)?;
             encode(api.create_schema(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_SCRIPT => {
@@ -2614,7 +2614,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_script(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_SECURITY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSecurityConfigurationRequest = decode(&input.body)?;
             encode(
                 api.create_security_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -2639,7 +2639,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTriggerRequest = decode(&input.body)?;
             encode(
                 api.create_trigger(ctx, Request { body, raw: input })
                     .await?,
@@ -2653,14 +2653,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_USER_DEFINED_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateUserDefinedFunctionRequest = decode(&input.body)?;
             encode(
                 api.create_user_defined_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_WORKFLOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateWorkflowRequest = decode(&input.body)?;
             encode(
                 api.create_workflow(ctx, Request { body, raw: input })
                     .await?,
@@ -2685,28 +2685,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CATALOG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCatalogRequest = decode(&input.body)?;
             encode(
                 api.delete_catalog(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CLASSIFIER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteClassifierRequest = decode(&input.body)?;
             encode(
                 api.delete_classifier(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_COLUMN_STATISTICS_FOR_PARTITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteColumnStatisticsForPartitionRequest = decode(&input.body)?;
             encode(
                 api.delete_column_statistics_for_partition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_COLUMN_STATISTICS_FOR_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteColumnStatisticsForTableRequest = decode(&input.body)?;
             encode(
                 api.delete_column_statistics_for_table(ctx, Request { body, raw: input })
                     .await?,
@@ -2843,39 +2843,39 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PARTITION_INDEX => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePartitionIndexRequest = decode(&input.body)?;
             encode(
                 api.delete_partition_index(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_REGISTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRegistryInput = decode(&input.body)?;
             encode(
                 api.delete_registry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SCHEMA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSchemaInput = decode(&input.body)?;
             encode(api.delete_schema(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_SCHEMA_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSchemaVersionsInput = decode(&input.body)?;
             encode(
                 api.delete_schema_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SECURITY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSecurityConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_security_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -2907,7 +2907,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTriggerRequest = decode(&input.body)?;
             encode(
                 api.delete_trigger(ctx, Request { body, raw: input })
                     .await?,
@@ -2921,14 +2921,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_USER_DEFINED_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteUserDefinedFunctionRequest = decode(&input.body)?;
             encode(
                 api.delete_user_defined_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_WORKFLOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteWorkflowRequest = decode(&input.body)?;
             encode(
                 api.delete_workflow(ctx, Request { body, raw: input })
                     .await?,
@@ -2999,7 +2999,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CATALOG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCatalogRequest = decode(&input.body)?;
             encode(api.get_catalog(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CATALOG_DISCOVERY => {
@@ -3010,39 +3010,39 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CATALOG_IMPORT_STATUS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCatalogImportStatusRequest = decode(&input.body)?;
             encode(
                 api.get_catalog_import_status(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CATALOGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCatalogsRequest = decode(&input.body)?;
             encode(api.get_catalogs(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CLASSIFIER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetClassifierRequest = decode(&input.body)?;
             encode(
                 api.get_classifier(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CLASSIFIERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetClassifiersRequest = decode(&input.body)?;
             encode(
                 api.get_classifiers(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_COLUMN_STATISTICS_FOR_PARTITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetColumnStatisticsForPartitionRequest = decode(&input.body)?;
             encode(
                 api.get_column_statistics_for_partition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_COLUMN_STATISTICS_FOR_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetColumnStatisticsForTableRequest = decode(&input.body)?;
             encode(
                 api.get_column_statistics_for_table(ctx, Request { body, raw: input })
                     .await?,
@@ -3266,11 +3266,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_JOB_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetJobRunRequest = decode(&input.body)?;
             encode(api.get_job_run(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_JOB_RUNS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetJobRunsRequest = decode(&input.body)?;
             encode(api.get_job_runs(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_JOB_UPGRADE_ANALYSIS => {
@@ -3353,7 +3353,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_plan(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_REGISTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRegistryInput = decode(&input.body)?;
             encode(api.get_registry(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_RESOURCE_POLICIES => {
@@ -3364,25 +3364,25 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SCHEMA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSchemaInput = decode(&input.body)?;
             encode(api.get_schema(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_SCHEMA_BY_DEFINITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSchemaByDefinitionInput = decode(&input.body)?;
             encode(
                 api.get_schema_by_definition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SCHEMA_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSchemaVersionInput = decode(&input.body)?;
             encode(
                 api.get_schema_version(ctx, Request { body, raw: input })
                     .await?,
@@ -3396,14 +3396,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SECURITY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSecurityConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_security_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SECURITY_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSecurityConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.get_security_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -3479,11 +3479,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetTriggerRequest = decode(&input.body)?;
             encode(api.get_trigger(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_TRIGGERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetTriggersRequest = decode(&input.body)?;
             encode(api.get_triggers(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_UNFILTERED_PARTITION_METADATA => {
@@ -3515,21 +3515,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_USER_DEFINED_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetUserDefinedFunctionRequest = decode(&input.body)?;
             encode(
                 api.get_user_defined_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_USER_DEFINED_FUNCTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetUserDefinedFunctionsRequest = decode(&input.body)?;
             encode(
                 api.get_user_defined_functions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_WORKFLOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetWorkflowRequest = decode(&input.body)?;
             encode(api.get_workflow(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_WORKFLOW_RUN => {
@@ -3554,7 +3554,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::IMPORT_CATALOG_TO_GLUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportCatalogToGlueRequest = decode(&input.body)?;
             encode(
                 api.import_catalog_to_glue(ctx, Request { body, raw: input })
                     .await?,
@@ -3593,7 +3593,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_crawlers(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CRAWLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCrawlsRequest = decode(&input.body)?;
             encode(api.list_crawls(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CUSTOM_ENTITY_TYPES => {
@@ -3731,21 +3731,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_REGISTRIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRegistriesInput = decode(&input.body)?;
             encode(
                 api.list_registries(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SCHEMA_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSchemaVersionsInput = decode(&input.body)?;
             encode(
                 api.list_schema_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SCHEMAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSchemasInput = decode(&input.body)?;
             encode(api.list_schemas(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_SESSIONS => {
@@ -3778,7 +3778,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_WORKFLOWS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListWorkflowsRequest = decode(&input.body)?;
             encode(
                 api.list_workflows(ctx, Request { body, raw: input })
                     .await?,
@@ -3849,14 +3849,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.put_form_type(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SCHEMA_VERSION_METADATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutSchemaVersionMetadataInput = decode(&input.body)?;
             encode(
                 api.put_schema_version_metadata(ctx, Request { body, raw: input })
                     .await?,
@@ -3870,7 +3870,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::QUERY_SCHEMA_VERSION_METADATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: QuerySchemaVersionMetadataInput = decode(&input.body)?;
             encode(
                 api.query_schema_version_metadata(ctx, Request { body, raw: input })
                     .await?,
@@ -3884,14 +3884,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_SCHEMA_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterSchemaVersionInput = decode(&input.body)?;
             encode(
                 api.register_schema_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REMOVE_SCHEMA_VERSION_METADATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveSchemaVersionMetadataInput = decode(&input.body)?;
             encode(
                 api.remove_schema_version_metadata(ctx, Request { body, raw: input })
                     .await?,
@@ -4016,7 +4016,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartTriggerRequest = decode(&input.body)?;
             encode(api.start_trigger(ctx, Request { body, raw: input }).await?)
         }
         super::op::START_WORKFLOW_RUN => {
@@ -4070,7 +4070,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.stop_session(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopTriggerRequest = decode(&input.body)?;
             encode(api.stop_trigger(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_WORKFLOW_RUN => {
@@ -4117,21 +4117,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CLASSIFIER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClassifierRequest = decode(&input.body)?;
             encode(
                 api.update_classifier(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_COLUMN_STATISTICS_FOR_PARTITION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateColumnStatisticsForPartitionRequest = decode(&input.body)?;
             encode(
                 api.update_column_statistics_for_partition(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_COLUMN_STATISTICS_FOR_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateColumnStatisticsForTableRequest = decode(&input.body)?;
             encode(
                 api.update_column_statistics_for_table(ctx, Request { body, raw: input })
                     .await?,
@@ -4254,14 +4254,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_REGISTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRegistryInput = decode(&input.body)?;
             encode(
                 api.update_registry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_SCHEMA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSchemaInput = decode(&input.body)?;
             encode(api.update_schema(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_SOURCE_CONTROL_FROM_JOB => {
@@ -4290,7 +4290,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_TRIGGER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateTriggerRequest = decode(&input.body)?;
             encode(
                 api.update_trigger(ctx, Request { body, raw: input })
                     .await?,
@@ -4304,14 +4304,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_USER_DEFINED_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateUserDefinedFunctionRequest = decode(&input.body)?;
             encode(
                 api.update_user_defined_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_WORKFLOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateWorkflowRequest = decode(&input.body)?;
             encode(
                 api.update_workflow(ctx, Request { body, raw: input })
                     .await?,

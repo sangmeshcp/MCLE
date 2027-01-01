@@ -15,7 +15,7 @@ async fn starts_with_service_registered() {
 }
 
 #[tokio::test]
-async fn partition_indexes_are_refused_unless_empty() {
+async fn create_table_checks_indexes_and_refuses_unsupported_members() {
     let srv = TestServer::start(|host| {
         let adapter = mcle_cloud_aws::adapter(host);
         (

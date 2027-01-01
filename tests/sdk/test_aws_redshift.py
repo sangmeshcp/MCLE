@@ -1,7 +1,7 @@
-# verifies(L1): aws/redshift: CreateCluster, DescribeClusters, ModifyCluster, ModifyClusterIamRoles, DeleteCluster, RebootCluster, PauseCluster, ResumeCluster, DescribeLoggingStatus
-# verifies(L1): aws/redshift: CreateClusterSubnetGroup, DescribeClusterSubnetGroups, ModifyClusterSubnetGroup, DeleteClusterSubnetGroup
-# verifies(L1): aws/redshift: CreateClusterParameterGroup, DescribeClusterParameterGroups, DescribeClusterParameters, ModifyClusterParameterGroup, ResetClusterParameterGroup, DeleteClusterParameterGroup
-# verifies(L1): aws/redshift: CreateClusterSnapshot, DescribeClusterSnapshots, DeleteClusterSnapshot, RestoreFromClusterSnapshot, CreateTags, DeleteTags, DescribeTags
+# verifies(L2): aws/redshift: CreateCluster, DescribeClusters, ModifyCluster, ModifyClusterIamRoles, DeleteCluster, RebootCluster, PauseCluster, ResumeCluster
+# verifies(L2): aws/redshift: CreateClusterSubnetGroup, DescribeClusterSubnetGroups, ModifyClusterSubnetGroup, DeleteClusterSubnetGroup
+# verifies(L2): aws/redshift: CreateClusterParameterGroup, DescribeClusterParameterGroups, DescribeClusterParameters, ModifyClusterParameterGroup, ResetClusterParameterGroup, DeleteClusterParameterGroup
+# verifies(L2): aws/redshift: CreateClusterSnapshot, DescribeClusterSnapshots, DeleteClusterSnapshot, RestoreFromClusterSnapshot, CreateTags, DeleteTags, DescribeTags
 """The Amazon Redshift control plane with boto3."""
 
 import threading
