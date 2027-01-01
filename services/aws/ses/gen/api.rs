@@ -442,7 +442,7 @@ pub trait Api: Send + Sync {
     async fn update_configuration_set_reputation_metrics_enabled(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateConfigurationSetReputationMetricsEnabledRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -955,7 +955,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONFIGURATION_SET_REPUTATION_METRICS_ENABLED => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConfigurationSetReputationMetricsEnabledRequest = decode(&input.body)?;
             encode(
                 api.update_configuration_set_reputation_metrics_enabled(
                     ctx,

@@ -1503,6 +1503,116 @@ pub struct UpdateConfigurationResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateConnectivityRequest {
+    #[serde(rename = "ClusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(rename = "connectivityInfo", skip_serializing_if = "Option::is_none")]
+    pub connectivity_info: Option<Box<ConnectivityInfo>>,
+    #[serde(rename = "currentVersion", skip_serializing_if = "Option::is_none")]
+    pub current_version: Option<String>,
+    #[serde(rename = "zookeeperAccess", skip_serializing_if = "Option::is_none")]
+    pub zookeeper_access: Option<Box<ZookeeperAccess>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConnectivityResponse {
+    #[serde(rename = "clusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(
+        rename = "clusterOperationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_operation_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMonitoringRequest {
+    #[serde(rename = "ClusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(rename = "currentVersion", skip_serializing_if = "Option::is_none")]
+    pub current_version: Option<String>,
+    #[serde(rename = "enhancedMonitoring", skip_serializing_if = "Option::is_none")]
+    pub enhanced_monitoring: Option<String>,
+    #[serde(rename = "loggingInfo", skip_serializing_if = "Option::is_none")]
+    pub logging_info: Option<Box<LoggingInfo>>,
+    #[serde(rename = "openMonitoring", skip_serializing_if = "Option::is_none")]
+    pub open_monitoring: Option<Box<OpenMonitoringInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMonitoringResponse {
+    #[serde(rename = "clusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(
+        rename = "clusterOperationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_operation_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateSecurityRequest {
+    #[serde(
+        rename = "clientAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub client_authentication: Option<Box<ClientAuthentication>>,
+    #[serde(rename = "ClusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(rename = "currentVersion", skip_serializing_if = "Option::is_none")]
+    pub current_version: Option<String>,
+    #[serde(rename = "encryptionInfo", skip_serializing_if = "Option::is_none")]
+    pub encryption_info: Option<Box<EncryptionInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateSecurityResponse {
+    #[serde(rename = "clusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(
+        rename = "clusterOperationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_operation_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStorageRequest {
+    #[serde(rename = "ClusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(rename = "currentVersion", skip_serializing_if = "Option::is_none")]
+    pub current_version: Option<String>,
+    #[serde(
+        rename = "provisionedThroughput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub provisioned_throughput: Option<Box<ProvisionedThroughput>>,
+    #[serde(rename = "storageMode", skip_serializing_if = "Option::is_none")]
+    pub storage_mode: Option<String>,
+    #[serde(rename = "volumeSizeGB", skip_serializing_if = "Option::is_none")]
+    pub volume_size_gb: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStorageResponse {
+    #[serde(rename = "clusterArn", skip_serializing_if = "Option::is_none")]
+    pub cluster_arn: Option<String>,
+    #[serde(
+        rename = "clusterOperationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_operation_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UserIdentity {
     #[serde(rename = "principalId", skip_serializing_if = "Option::is_none")]
     pub principal_id: Option<String>,

@@ -119,8 +119,8 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "StartDeliveryStreamEncryption",
         iam_action: IamAction("firehose:StartDeliveryStreamEncryption"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("deliverystream/{DeliveryStreamName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -131,8 +131,8 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "StopDeliveryStreamEncryption",
         iam_action: IamAction("firehose:StopDeliveryStreamEncryption"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("deliverystream/{DeliveryStreamName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

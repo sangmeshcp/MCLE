@@ -84,6 +84,21 @@ fn add_tags(into: &mut Map<String, Value>, tags: &Value) -> Result<(), CloudErro
     Ok(())
 }
 
+/// Refuses members that would change how the listener admits or reports clients. Allowing
+/// unauthenticated clients is what it does anyway.
+pub(crate) fn no_listener_change(b: &Value, members: &[&str]) -> Result<(), CloudError> {
+    for member in members {
+        let mut rest = b[*member].clone();
+        if let Some(o) = rest.as_object_mut() {
+            o.remove("unauthenticated");
+        }
+        if enabled(&rest, 0) {
+            return Err(bad(format!("MCLE does not support {member} on a cluster")));
+        }
+    }
+    Ok(())
+}
+
 /// A provisioned cluster's settings from a request, checked.
 fn provisioned(b: &Value) -> Result<Value, CloudError> {
     let unsupported = |m: &str| Err(bad(format!("MCLE does not support {m} on a cluster")));
@@ -92,17 +107,10 @@ fn provisioned(b: &Value) -> Result<Value, CloudError> {
             return unsupported(member);
         }
     }
-    for member in ["clientAuthentication", "openMonitoring", "loggingInfo"] {
-        let v = &b[member];
-        // Allowing unauthenticated clients is what the listener does anyway.
-        let mut rest = v.clone();
-        if let Some(o) = rest.as_object_mut() {
-            o.remove("unauthenticated");
-        }
-        if enabled(&rest, 0) {
-            return unsupported(member);
-        }
-    }
+    no_listener_change(
+        b,
+        &["clientAuthentication", "openMonitoring", "loggingInfo"],
+    )?;
     let group = &b["brokerNodeGroupInfo"];
     if group["connectivityInfo"]["publicAccess"]["type"]
         .as_str()

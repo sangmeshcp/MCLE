@@ -517,8 +517,8 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeMetricCollectionTypes",
         iam_action: IamAction("autoscaling:DescribeMetricCollectionTypes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
