@@ -18,6 +18,7 @@
 /services/aws/bedrockruntime/ @mcle/aws
 /services/aws/cloudformation/ @mcle/aws
 /services/aws/cloudfront/ @mcle/aws
+/services/aws/cloudfrontkeyvaluestore/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
 /services/aws/cognitoidentity/ @mcle/aws
 /services/aws/cognitoidp/ @mcle/aws
