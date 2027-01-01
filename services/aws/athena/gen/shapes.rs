@@ -654,11 +654,6 @@ pub struct MonitoringConfiguration {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct NamedQuery {
-    #[serde(
-        rename = "CompatibilityResult",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub compatibility_result: Option<Box<NamedQueryCompatibilityResult>>,
     #[serde(rename = "Database", skip_serializing_if = "Option::is_none")]
     pub database: Option<String>,
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
@@ -671,21 +666,6 @@ pub struct NamedQuery {
     pub query_string: Option<String>,
     #[serde(rename = "WorkGroup", skip_serializing_if = "Option::is_none")]
     pub work_group: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct NamedQueryCompatibilityResult {
-    #[serde(rename = "Confidence", skip_serializing_if = "Option::is_none")]
-    pub confidence: Option<String>,
-    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "ResultSummary", skip_serializing_if = "Option::is_none")]
-    pub result_summary: Option<String>,
-    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    #[serde(rename = "TargetQuery", skip_serializing_if = "Option::is_none")]
-    pub target_query: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -836,8 +816,6 @@ pub struct StartQueryExecutionInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub engine_configuration: Option<Box<EngineConfiguration>>,
-    #[serde(rename = "EngineVersion", skip_serializing_if = "Option::is_none")]
-    pub engine_version: Option<String>,
     #[serde(
         rename = "ExecutionParameters",
         skip_serializing_if = "Option::is_none"

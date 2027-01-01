@@ -706,6 +706,22 @@ mod tests {
         );
     }
 
+    /// Two entries that follow one upstream file would end up the same, losing what the older
+    /// one is kept for.
+    #[test]
+    fn one_entry_follows_each_upstream_file() {
+        let lock = std::fs::read_to_string(root().join("specs/specs.lock")).unwrap();
+        let mut seen = BTreeMap::new();
+        for e in entries(&toml::from_str(&lock).unwrap()).0 {
+            if let Some(other) = seen.insert((e.repo, e.upstream), e.path.clone()) {
+                panic!(
+                    "{other} and {} follow the same file: mark the older one `retained`",
+                    e.path
+                );
+            }
+        }
+    }
+
     #[test]
     fn edits_one_lock_block() {
         let lock = "# c\n\n[[spec]]\npath = \"a.json\"\nref = \"1\"\n\n[[spec]]\npath = \"b.json\"\nref = \"1\"\n";
