@@ -934,8 +934,8 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "ListTagsForResources",
         iam_action: IamAction("route53:ListTagsForResources"),
-        resource: ResourceExtractor::PathParam("ResourceType"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{ResourceType}/*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

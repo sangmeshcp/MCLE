@@ -498,8 +498,8 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourcesRequest>,
+    ) -> Result<ListTagsForResourcesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_traffic_policies(
@@ -1095,7 +1095,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourcesRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resources(ctx, Request { body, raw: input })
                     .await?,
