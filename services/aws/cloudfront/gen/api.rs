@@ -1181,6 +1181,104 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn viewer_delete_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_delete_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_get_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_get_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_head_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_head_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_options_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_options_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_patch_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_patch_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_post_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_post_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_put_path(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerPathRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn viewer_put_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ViewerRootRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -2368,6 +2466,104 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.verify_dns_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_DELETE_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_delete_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_DELETE_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_delete_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_GET_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_get_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_GET_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_get_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_HEAD_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_head_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_HEAD_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_head_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_OPTIONS_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_options_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_OPTIONS_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_options_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_PATCH_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_patch_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_PATCH_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_patch_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_POST_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_post_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_POST_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_post_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_PUT_PATH => {
+            let body: ViewerPathRequest = decode(&input.body)?;
+            encode(
+                api.viewer_put_path(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::VIEWER_PUT_ROOT => {
+            let body: ViewerRootRequest = decode(&input.body)?;
+            encode(
+                api.viewer_put_root(ctx, Request { body, raw: input })
                     .await?,
             )
         }

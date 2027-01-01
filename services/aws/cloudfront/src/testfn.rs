@@ -12,6 +12,14 @@ fn invalid(msg: impl Into<String>) -> CloudError {
     err(400, "InvalidArgument", msg)
 }
 
+/// The code of a function stage.
+pub(crate) fn decoded(stage: &Value) -> Option<String> {
+    base64::engine::general_purpose::STANDARD
+        .decode(crate::str_of(stage, "Code"))
+        .ok()
+        .and_then(|b| String::from_utf8(b).ok())
+}
+
 /// The ARN of the key value store a function configuration names.
 pub(crate) fn associated_store(config: &Value) -> Option<String> {
     crate::items(
@@ -109,10 +117,7 @@ impl CloudFront {
                 "EventObject needs version \"1.0\", context.eventType viewer-request or viewer-response, and the request (and response) of that event.",
             ));
         }
-        let code = base64::engine::general_purpose::STANDARD
-            .decode(crate::str_of(current, "Code"))
-            .ok()
-            .and_then(|b| String::from_utf8(b).ok())
+        let code = decoded(current)
             .ok_or_else(|| err(500, "TestFunctionFailed", "The function code is not UTF-8."))?;
         let config = &current["Config"];
         let kvs = associated_store(config).map_or(Value::Null, |arn| {

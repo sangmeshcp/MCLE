@@ -3,10 +3,12 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod edge;
 mod jsfn;
 mod managed;
 mod rules;
 mod testfn;
+mod validate;
 
 use base64::Engine as _;
 use mcle_cloud_aws::{query::xml_output, targets, xml};
@@ -66,7 +68,7 @@ const DISTRIBUTION: Kind = Kind {
     summary: "DistributionSummary",
     plural: "Distributions",
 };
-const OAI: Kind = Kind {
+pub(crate) const OAI: Kind = Kind {
     ty: "origin-access-identity/cloudfront",
     noun: "CloudFrontOriginAccessIdentity",
     config: "CloudFrontOriginAccessIdentityConfig",
@@ -76,7 +78,7 @@ const OAI: Kind = Kind {
     summary: "CloudFrontOriginAccessIdentitySummary",
     plural: "CloudFrontOriginAccessIdentities",
 };
-const OAC: Kind = Kind {
+pub(crate) const OAC: Kind = Kind {
     ty: "origin-access-control",
     noun: "OriginAccessControl",
     config: "OriginAccessControlConfig",
@@ -439,6 +441,9 @@ impl CloudFront {
                 self.record(ctx, PUBLIC_KEY, k.as_str().unwrap_or_default())?;
             }
         }
+        if kind.noun == "Distribution" {
+            self.check_distribution(ctx, &normalize(kind, config.clone()), None)?;
+        }
         let id = match kind.noun {
             "PublicKey" => self.short_id("K"),
             "Distribution" | "CloudFrontOriginAccessIdentity" | "OriginAccessControl" => {
@@ -545,6 +550,9 @@ impl CloudFront {
         }
         let etag = self.etag();
         let mut body = rec.body.clone();
+        if kind.noun == "Distribution" {
+            self.check_distribution(ctx, &normalize(kind, config.clone()), Some(id))?;
+        }
         body["Config"] = normalize(kind, config);
         body["ETag"] = json!(etag);
         body["LastModifiedTime"] = json!(self.now());
@@ -1228,6 +1236,9 @@ impl CloudFront {
                 };
                 self.engine
                     .create(&ctx.sandbox, INVALIDATION, &t, body.clone())?;
+                let paths =
+                    edge::config::strings(&input.body["InvalidationBatch"], "Paths", "Path");
+                edge::invalidate(&self.host, &ctx.sandbox, &dist, &paths);
                 Ok(document(201, "Invalidation", &body).with_header(
                     "Location",
                     format!("{API}/distribution/{dist}/invalidation/{id}"),
@@ -1378,6 +1389,9 @@ impl ServiceFacade for CloudFront {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let name = meta.name;
         // These wait on other work, so they take no turn.
+        if name.starts_with("Viewer") {
+            return self.serve(ctx, input).await;
+        }
         if name == "TestFunction" {
             return self.test_function(ctx, &input).await;
         }

@@ -7,6 +7,7 @@ mod arn;
 pub mod authz;
 pub mod bedrock;
 pub mod cbor;
+pub mod cloudfront;
 pub mod egress;
 pub mod es;
 pub mod eventstream;
@@ -90,6 +91,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix(es::PREFIX),
     DetectionRule::HostContains(".es.localhost"),
     DetectionRule::PathPrefix(CFN_RESPONSE),
+    DetectionRule::HostContains(".cloudfront.net"),
+    DetectionRule::HostContains(".cloudfront.localhost"),
+    DetectionRule::PathPrefix(cloudfront::PREFIX),
 ];
 
 const COPY_SOURCE: &str = "x-amz-copy-source";
@@ -179,7 +183,8 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        // A distribution's viewers send what they like; it is read as bytes.
+        if raw.is_empty() || head.path.starts_with(cloudfront::PREFIX) {
             return Ok(Value::Null);
         }
         if chunked::is_chunked(&head.headers) {
@@ -237,7 +242,11 @@ impl CloudAdapter for AwsAdapter {
 
     fn normalize_head(&self, mut head: RequestHead) -> RequestHead {
         mcle_identity::verify::keep_target(&mut head.headers, &head.path, &head.query);
-        let head = in_session_sandbox(&self.host, head);
+        let mut head = in_session_sandbox(&self.host, head);
+        let public_base = self.host.config().public_base_url;
+        if cloudfront::rewrite(&self.host, &public_base, &mut head) {
+            return head;
+        }
         let head = match apigw::api_host(&head.host) {
             Some(host) => {
                 let mut head = head;
@@ -263,7 +272,9 @@ impl CloudAdapter for AwsAdapter {
             query_keys: is_copy(head).then_some(COPY_SOURCE).into_iter().collect(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
-            service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {
+            service_hint: if head.path.starts_with(cloudfront::PREFIX) {
+                Some(cloudfront::DATA_SERVICE)
+            } else if head.path.starts_with(HTTP_ENDPOINTS) {
                 Some("httpendpoints")
             } else if head.path.starts_with(apigw::PREFIX) {
                 Some(apigw::DATA_SERVICE)

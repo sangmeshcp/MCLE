@@ -11,6 +11,7 @@ facade = "custom"
 source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
 format = "smithy"
 spec = "specs/aws/api/cloudfront.json"
+extra_specs = ["specs/aws/api/cloudfront-viewer.json"]
 version = "2020-05-31"
 
 known_gaps = [
@@ -326,3 +327,87 @@ level = "L2"
 resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"
+
+[ops.ViewerGetRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerHeadRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPostRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPutRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPatchRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerDeleteRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerOptionsRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerGetPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerHeadPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPostPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPutPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPatchPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerDeletePath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerOptionsPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"

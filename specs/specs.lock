@@ -3377,3 +3377,10 @@ ref = "3d711031c80d8b198bf8f308d4e5cb446b28954b"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/cloudfront-viewer.json"
+source = "MCLE-authored (see the service documentation in the file)"
+format = "smithy"
+ref = "UNPINNED"
+status = "excerpt"
