@@ -19,7 +19,7 @@ There is no single score. It would need weights for operations and services, and
 | Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
-| IBM Cloud | 31 | 791 | 770 | 97% | 770 | 0 | 82 |
+| IBM Cloud | 31 | 791 | 776 | 98% | 776 | 0 | 82 |
 
 ## Speed and size
 
@@ -263,7 +263,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Object Storage Resource Configuration | 2 | 2 | 100% | 2 | 2 |
 | DNS Services | 46 | 46 | 100% | 46 | 5 |
 | Event Notifications | 41 | 41 | 100% | 41 | 3 |
-| Event Streams | 7 | 0 | 0% | 0 | 0 |
+| Event Streams | 7 | 6 | 85% | 6 | 0 |
 | Global Catalog | 3 | 3 | 100% | 3 | 17 |
 | Global Search and Tagging | 7 | 7 | 100% | 7 | 37 |
 | IAM Access Groups | 14 | 14 | 100% | 14 | 3 |

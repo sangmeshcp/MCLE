@@ -307,6 +307,38 @@ impl LogEngine {
         Ok(())
     }
 
+    /// Drops a partition's records below `offset`, which may not be past the next offset.
+    pub fn delete_before(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        p: u32,
+        offset: u64,
+    ) -> Result<(), LogError> {
+        let _g = WRITE.lock();
+        let mut l = self.load(sb, key)?;
+        let part = l
+            .partitions
+            .get_mut(p as usize)
+            .ok_or(LogError::NoSuchPartition)?;
+        if offset > part.next {
+            return Err(LogError::OffsetOutOfRange {
+                start: part.start,
+                next: part.next,
+            });
+        }
+        if offset <= part.start {
+            return Ok(());
+        }
+        part.start = offset;
+        let rk = Self::rkey(key, p);
+        let mut stored = self.records.get(sb, &rk).unwrap_or_default();
+        stored.retain(|r| r.offset >= offset);
+        self.records.put(sb, &rk, &stored)?;
+        self.logs.put(sb, key, &l)?;
+        Ok(())
+    }
+
     /// Appends records to one partition; returns their offsets and arrival time.
     pub fn append(
         &self,
@@ -577,6 +609,25 @@ mod tests {
             value: v.as_bytes().to_vec(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn deletes_records_before_an_offset() {
+        let (e, _) = engine();
+        e.create(&sb(), L, vec![Value::Null], Config::default())
+            .unwrap();
+        e.append(&sb(), L, 0, vec![rec("a"), rec("b"), rec("c")])
+            .unwrap();
+        e.delete_before(&sb(), L, 0, 2).unwrap();
+        assert!(matches!(
+            e.read(&sb(), L, 0, 1, 10),
+            Err(LogError::OffsetOutOfRange { start: 2, next: 3 })
+        ));
+        assert_eq!(e.read(&sb(), L, 0, 2, 10).unwrap().records[0].value, b"c");
+        assert!(e.delete_before(&sb(), L, 0, 4).is_err());
+        e.delete_before(&sb(), L, 0, 3).unwrap();
+        assert_eq!(e.append(&sb(), L, 0, vec![rec("d")]).unwrap().0, [3]);
+        assert_eq!(e.read(&sb(), L, 0, 3, 10).unwrap().records[0].value, b"d");
     }
 
     #[test]

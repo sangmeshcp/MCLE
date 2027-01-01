@@ -2,6 +2,23 @@
   "cloud": "gcp",
   "results": [
     {
+      "resource": "google_alloydb_instance",
+      "ok": true,
+      "ops": {
+        "gcp/alloydb": [
+          "projects.locations.clusters.create",
+          "projects.locations.clusters.delete",
+          "projects.locations.clusters.get",
+          "projects.locations.clusters.instances.create",
+          "projects.locations.clusters.instances.delete",
+          "projects.locations.clusters.instances.get",
+          "projects.locations.clusters.users.create",
+          "projects.locations.clusters.users.delete",
+          "projects.locations.clusters.users.get"
+        ]
+      }
+    },
+    {
       "resource": "google_artifact_registry_repository",
       "ok": true,
       "ops": {
@@ -78,6 +95,29 @@
           "projects.instances.create",
           "projects.instances.delete",
           "projects.instances.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_certificate_manager_certificate_map_entry",
+      "ok": true,
+      "ops": {
+        "gcp/certificatemanager": [
+          "projects.locations.certificateMaps.certificateMapEntries.create",
+          "projects.locations.certificateMaps.certificateMapEntries.delete",
+          "projects.locations.certificateMaps.certificateMapEntries.get",
+          "projects.locations.certificateMaps.create",
+          "projects.locations.certificateMaps.delete",
+          "projects.locations.certificateMaps.get",
+          "projects.locations.certificates.create",
+          "projects.locations.certificates.delete",
+          "projects.locations.certificates.get",
+          "projects.locations.dnsAuthorizations.create",
+          "projects.locations.dnsAuthorizations.delete",
+          "projects.locations.dnsAuthorizations.get",
+          "projects.locations.trustConfigs.create",
+          "projects.locations.trustConfigs.delete",
+          "projects.locations.trustConfigs.get"
         ]
       }
     },
@@ -285,6 +325,29 @@
       }
     },
     {
+      "resource": "google_compute_url_map",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "backendServices.delete",
+          "backendServices.get",
+          "backendServices.insert",
+          "globalForwardingRules.delete",
+          "globalForwardingRules.get",
+          "globalForwardingRules.insert",
+          "healthChecks.delete",
+          "healthChecks.get",
+          "healthChecks.insert",
+          "targetHttpProxies.delete",
+          "targetHttpProxies.get",
+          "targetHttpProxies.insert",
+          "urlMaps.delete",
+          "urlMaps.get",
+          "urlMaps.insert"
+        ]
+      }
+    },
+    {
       "resource": "google_container_cluster",
       "ok": true,
       "ops": {
@@ -311,6 +374,31 @@
           "projects.locations.clusters.nodePools.delete",
           "projects.locations.clusters.nodePools.get",
           "projects.locations.clusters.nodePools.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_dataflow_job",
+      "ok": true,
+      "ops": {
+        "gcp/dataflow": [
+          "projects.locations.jobs.get",
+          "projects.locations.jobs.update",
+          "projects.locations.templates.create"
+        ]
+      }
+    },
+    {
+      "resource": "google_discovery_engine_search_engine",
+      "ok": true,
+      "ops": {
+        "gcp/discoveryengine": [
+          "projects.locations.collections.dataStores.create",
+          "projects.locations.collections.dataStores.delete",
+          "projects.locations.collections.dataStores.get",
+          "projects.locations.collections.engines.create",
+          "projects.locations.collections.engines.delete",
+          "projects.locations.collections.engines.get"
         ]
       }
     },
@@ -375,6 +463,20 @@
           "objects.get",
           "objects.insert.media",
           "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_firestore_database",
+      "ok": true,
+      "ops": {
+        "gcp/firestore": [
+          "projects.databases.collectionGroups.indexes.create",
+          "projects.databases.collectionGroups.indexes.delete",
+          "projects.databases.collectionGroups.indexes.get",
+          "projects.databases.create",
+          "projects.databases.delete",
+          "projects.databases.get"
         ]
       }
     },
@@ -480,6 +582,20 @@
       }
     },
     {
+      "resource": "google_managed_kafka_topic",
+      "ok": true,
+      "ops": {
+        "gcp/managedkafka": [
+          "projects.locations.clusters.create",
+          "projects.locations.clusters.delete",
+          "projects.locations.clusters.get",
+          "projects.locations.clusters.topics.create",
+          "projects.locations.clusters.topics.delete",
+          "projects.locations.clusters.topics.get"
+        ]
+      }
+    },
+    {
       "resource": "google_monitoring_alert_policy",
       "ok": true,
       "ops": {
@@ -509,6 +625,17 @@
           "projects.notificationChannels.create",
           "projects.notificationChannels.delete",
           "projects.notificationChannels.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_monitoring_uptime_check_config",
+      "ok": true,
+      "ops": {
+        "gcp/monitoring": [
+          "projects.uptimeCheckConfigs.create",
+          "projects.uptimeCheckConfigs.delete",
+          "projects.uptimeCheckConfigs.get"
         ]
       }
     },

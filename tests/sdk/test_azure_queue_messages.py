@@ -89,7 +89,7 @@ def test_access_policy_and_service_properties(svc):
     from azure.storage.queue import AccessPolicy, QueueSasPermissions, QueueAnalyticsLogging
     q = svc.create_queue("acl")
     q.set_queue_access_policy({"read-only": AccessPolicy(permission=QueueSasPermissions(read=True),
-                                                         start="2026-01-01T00:00:00Z", expiry="2027-01-01T00:00:00Z")})
+                                                         start="2026-01-01T00:00:00Z", expiry="2099-01-01T00:00:00Z")})
     ids = q.get_queue_access_policy()
     assert list(ids) == ["read-only"] and ids["read-only"].permission == "r"
     with pytest.raises((HttpResponseError, ValueError)):

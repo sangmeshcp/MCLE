@@ -146,6 +146,9 @@ pub(crate) type Reply = oneshot::Sender<Result<Bytes, Bytes>>;
 /// A pool's configuration digest and its warm workers.
 type Pool = (String, Vec<Arc<Worker>>);
 
+/// How long code may take to start before its own timeout begins to count, as in AWS Lambda.
+const INIT_LIMIT: Duration = Duration::from_secs(10);
+
 struct Worker {
     jobs: mpsc::Sender<Job>,
     shared: Arc<Shared>,
@@ -378,6 +381,13 @@ impl ProcessRuntime {
                         ),
                     ));
                 }
+            }
+        } else {
+            let mut gone = exited.clone();
+            tokio::select! {
+                _ = shared.ready.notified() => {}
+                _ = async { let _ = gone.wait_for(|s| s.is_some()).await.map(|_| ()); } => {}
+                _ = tokio::time::sleep(INIT_LIMIT) => {}
             }
         }
         Ok(Arc::new(Worker {

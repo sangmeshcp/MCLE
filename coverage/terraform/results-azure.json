@@ -40,6 +40,11 @@
       "resource": "azurerm_application_gateway",
       "ok": true,
       "ops": {
+        "azure/applicationgateway": [
+          "ApplicationGateways_CreateOrUpdate",
+          "ApplicationGateways_Delete",
+          "ApplicationGateways_Get"
+        ],
         "azure/arm": [
           "Metadata_Endpoints",
           "ResourceGroups_CreateOrUpdate",
@@ -271,6 +276,42 @@
           "DatabaseAccounts_ListConnectionStrings",
           "DatabaseAccounts_ListKeys",
           "DatabaseAccounts_ListReadOnlyKeys"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_data_factory_pipeline",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/datafactory": [
+          "Datasets_CreateOrUpdate",
+          "Datasets_Delete",
+          "Datasets_Get",
+          "Factories_CreateOrUpdate",
+          "Factories_Delete",
+          "Factories_Get",
+          "LinkedServices_CreateOrUpdate",
+          "LinkedServices_Delete",
+          "LinkedServices_Get",
+          "ManagedVirtualNetworks_ListByFactory",
+          "Pipelines_CreateOrUpdate",
+          "Pipelines_Delete",
+          "Pipelines_Get",
+          "Triggers_CreateOrUpdate",
+          "Triggers_Delete",
+          "Triggers_Get",
+          "Triggers_Start",
+          "Triggers_Stop"
         ],
         "azure/managedidentity": [
           "imdsToken"
@@ -747,6 +788,27 @@
           "Workspaces_CreateOrUpdate",
           "Workspaces_Delete",
           "Workspaces_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_logic_app_workflow",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/logic": [
+          "Workflows_CreateOrUpdate",
+          "Workflows_Delete",
+          "Workflows_Get"
         ],
         "azure/managedidentity": [
           "imdsToken"
@@ -1247,6 +1309,29 @@
       }
     },
     {
+      "resource": "azurerm_search_service",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/search": [
+          "AdminKeys_Get",
+          "QueryKeys_ListBySearchService",
+          "Services_CreateOrUpdate",
+          "Services_Delete",
+          "Services_Get"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_service_plan",
       "ok": true,
       "ops": {
@@ -1492,6 +1577,40 @@
         ],
         "azure/managedidentity": [
           "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_synapse_workspace",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/synapse": [
+          "BigDataPools_CreateOrUpdate",
+          "BigDataPools_Delete",
+          "BigDataPools_Get",
+          "IpFirewallRules_CreateOrUpdate",
+          "IpFirewallRules_Delete",
+          "IpFirewallRules_Get",
+          "SqlPoolGeoBackupPolicies_Get",
+          "SqlPoolTransparentDataEncryptions_Get",
+          "SqlPools_Create",
+          "SqlPools_Delete",
+          "SqlPools_Get",
+          "WorkspaceManagedIdentitySqlControlSettings_CreateOrUpdate",
+          "WorkspaceManagedIdentitySqlControlSettings_Get",
+          "Workspaces_CreateOrUpdate",
+          "Workspaces_Delete",
+          "Workspaces_Get"
         ]
       }
     },

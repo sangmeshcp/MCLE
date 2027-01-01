@@ -26,6 +26,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Testing and tools
 
+- [Seed files](docs/seeding.md) cover all five clouds, with identities and permissions, and functions
+  from local directories.
 - Fault injection for failed long-running operations (Azure), short pages, connection resets,
   unavailable Kafka brokers, and function timeouts and throttling
   ([testing](docs/testing.md#fault-injection)).
@@ -38,6 +40,11 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - Bazel rules: `mcle_test` with clouds, seeds, snapshots, faults and IAM; `mcle_state`, which builds a
   snapshot once from a seed file or a Terraform module; `mcle_function`; and `mcle_terraform_test`.
   They fetch a release themselves ([Bazel](integrations/bazel)).
+- Terraform tests in Go ([`mcletf`](docs/terraform.md#terratest)): values for Terratest's options, and
+  module upgrade tests that check what a new version creates, updates, replaces and deletes, with an
+  example on every cloud.
+- Crossplane manifests for the AWS provider ([example](examples/crossplane)), not run on a cluster yet.
+  The other clouds' providers cannot be pointed at an endpoint.
 - Terraform state locking is tested on the `s3`, `azurerm`, `gcs` and `oci` backends.
 
 ### AWS: SAM, databases, networking and sign-in
@@ -175,6 +182,14 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 
 ### Changed
 
+- A seed file with an unknown key, or an entry without its name, stops the start; it was ignored. Seeds
+  are not held to `--iam enforce`, except their `requests`
+  ([0093](docs/decisions/0093-seeds-and-module-tests.md)).
+- IBM Event Streams: `topic_filter` matches whole names, with `*` as the wildcard, `partition_count`
+  wins over `partitions`, and errors have the service's own format.
+- `/_mcle/ready` and `mcle wait` report ready once the seed file and init scripts have finished; they
+  did so as soon as the port was open. An init script must not wait for readiness itself.
+- A function's timeout no longer counts the time its runtime takes to start, for up to 10 seconds.
 - Writes to one service take turns, and an update that loses a race with a delete is answered with
   "not found" ([0088](docs/decisions/0088-simultaneous-changes.md)). Of two Google Cloud
   `setIamPolicy` calls with the same etag, only one succeeds.

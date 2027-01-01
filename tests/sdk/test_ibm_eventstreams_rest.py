@@ -1,6 +1,7 @@
-# verifies(L1): ibm/eventstreams: create_topic, list_topics, get_topic, update_topic, delete_topic, produce_record
+# verifies(L1): ibm/eventstreams: produce_record
 """The Event Streams admin REST and REST producer APIs, at the `kafka_http_url` of an instance.
-No approved SDK covers them, so these are plain HTTP calls; the topics are read over Kafka."""
+IBM's client for the admin API is used in test_ibm_go_clients.py and none covers the producer, so these
+are plain HTTP calls; the topics are read over Kafka."""
 import requests
 from conftest import start
 from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
@@ -41,7 +42,7 @@ def test_topics_and_records(mcle_https):
     call("POST", "/admin/topics", 422, json={"name": "rest-other", "configs": [{"name": "no.such", "value": "1"}]})
     got = call("GET", "/admin/topics/rest-orders", 200)
     assert (got["partitions"], got["retentionMs"], got["cleanupPolicy"]) == (2, 3600000, "delete")
-    assert [t["name"] for t in call("GET", "/admin/topics?topic_filter=rest-", 200)] == ["rest-orders"]
+    assert [t["name"] for t in call("GET", "/admin/topics?topic_filter=rest-*", 200)] == ["rest-orders"]
 
     call("PATCH", "/admin/topics/rest-orders", 422, json={"new_total_partition_count": 1})
     call("PATCH", "/admin/topics/rest-orders", 422, json={"new_total_partition_count": 4,

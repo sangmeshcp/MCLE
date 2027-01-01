@@ -12,7 +12,15 @@ only partly emulates. CI runs all of them.
 | Oracle Cloud | Queue → Functions → Object Storage | [oci/python](oci/python) | — | — |
 | IBM Cloud | Object Storage → Code Engine function → Object Storage | [ibm/python](ibm/python) | — | — |
 
+[seed](seed) is a seed file for all five clouds ([guide](../docs/seeding.md)).
+
 [build-tools](build-tools) has recipes for Make, Just, Turborepo, Nx, Pants and Buck2.
+
+[module-upgrade](module-upgrade) tests that upgrading a Terraform module changes only what it
+should, on all five clouds ([guide](../docs/terraform.md#module-upgrades)).
+
+[crossplane](crossplane) has manifests that point Crossplane's AWS provider at MCLE. They have not
+been run against a cluster.
 
 [pulumi](pulumi) is a Pulumi program applied to MCLE ([guide](../docs/pulumi.md)).
 

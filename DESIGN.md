@@ -194,7 +194,7 @@ mcle/
 > `schedule` and `upstream` were added. Test libraries are in `integrations/<language>`. The Jenkins,
 > Tekton and Gradle integrations are in `integrations/`, recipes for other build tools in
 > `examples/build-tools/` ([0092](docs/decisions/0092-platform-items.md)); Jenkins and Tekton have not
-> run on a server, and there is no Rust Testcontainers module (it would need a new dependency).
+> run on a server, and there is no Rust Testcontainers module (the owner left it out on 2027-01-01).
 > Open: `plugins-external/` and `tests/e2e/`. End-to-end tests of the CLI are in
 > `crates/mcle-cli/tests/e2e.rs`.
 
@@ -664,6 +664,9 @@ Start → ready → inject env → exec child → forward signals → artifacts 
 ### 15.6 Seeding & cached state
 `mcle.seed.yaml` (declarative resources incl. IAM, functions from local dirs, topics, secrets), `--init-dir`, `mcle state export/import` (versioned format) for CI caching keyed by infra hash.
 
+> **As built.** Seeds cover the five clouds ([seed files](docs/seeding.md),
+> [0093](docs/decisions/0093-seeds-and-module-tests.md)).
+
 ### 15.7 Distribution
 Static musl binaries (linux x86_64/arm64), macOS universal (no Windows until requested, §22.10); distroless multi-arch image; SHA256SUMS, cosign, SLSA provenance; Homebrew; `cargo binstall`. Docs always pin versions.
 
@@ -683,11 +686,11 @@ Each has an e2e workflow in its own CI. Marketplace mirrors as required `[VERIFY
 > **As built.** `--functions` and `MCLE_FUNCTIONS` set the mode. Every kind of
 > fault in §15.5 is built ([fault injection](docs/testing.md#fault-injection)); long-running
 > operation failure reaches Azure only, the one cloud whose services report unfinished operations.
-> A seed file creates AWS buckets, secrets, parameters, queues and topics, and sends other
-> requests as written. Of §15.8, the GitHub action, Buildkite plugin, CircleCI orb source, GitLab
+> Seed files create storage, secrets, queues, topics, permissions and functions on the five clouds
+> ([seed files](docs/seeding.md)). Of §15.8, the GitHub action, Buildkite plugin, CircleCI orb source, GitLab
 > template, Compose file, Helm chart, test libraries, Jenkins shared library and Tekton Task exist. The
-> last two have not run on a server, and the Task has no sidecar. A Rust Testcontainers module is
-> open: it would need a new dependency.
+> last two have not run on a server, and the Task has no sidecar. There is no Rust
+> Testcontainers module: the owner left it out.
 
 ---
 
@@ -727,6 +730,8 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 
 ### 17.4 Frameworks
 `terraform test` / `tofu test`; Terratest helpers; module-upgrade tests (apply vN → snapshot → plan vN+1 → assert expected diff).
+
+> **As built.** `integrations/go/mcletf` has both ([Terraform](docs/terraform.md#terratest)).
 
 ### 17.5 Resource-type coverage
 `coverage/terraform/<provider>.json` (generated): resource type → ops → level. `--strict` reports e.g. `azurerm_key_vault → Microsoft.KeyVault/vaults PUT: L1 (CRUD only)`. Stretch: provider acceptance-test subsets (`TF_ACC=1`) as parity suite.
@@ -834,7 +839,7 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 > ([0068](docs/decisions/0068-reference-apps.md)), the docs site, budgets and signed releases. Open for
 > the 1.0 gate: running the reference apps on Buildkite and CircleCI (written, never run; `bazel test`
 > passes) and `mcle-sdk` 1.0 ([review](docs/sdk-1.0-review.md)). An out-of-tree service is shown in
-> `examples/external-plugin`; the plugin processes of §6.6 are not built
+> `examples/external-plugin`; the plugin processes of §6.6 wait until after 0.3.0
 > ([0083](docs/decisions/0083-release-gate-items.md)).
 
 ---

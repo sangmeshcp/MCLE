@@ -77,9 +77,11 @@ pub struct Gateway {
     pub(crate) requests: crate::requests::RequestLog,
     pub(crate) provisioner: std::sync::OnceLock<Arc<dyn crate::Provisioner>>,
     snapshot_hooks: std::sync::OnceLock<Arc<dyn crate::SnapshotHooks>>,
+    pub(crate) owner_key: std::sync::OnceLock<String>,
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
+    ready_held: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
     held_restore: std::sync::Mutex<Option<Vec<SandboxId>>>,
     wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
@@ -200,9 +202,11 @@ impl Gateway {
             requests: Default::default(),
             provisioner: Default::default(),
             snapshot_hooks: Default::default(),
+            owner_key: Default::default(),
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
+            ready_held: AtomicBool::new(false),
             ports: Default::default(),
             held_restore: Default::default(),
             wire: Default::default(),
@@ -245,6 +249,22 @@ impl Gateway {
     /// Enables seeding through the management API. Only the first call takes effect.
     pub fn set_provisioner(&self, p: Arc<dyn crate::Provisioner>) {
         let _ = self.provisioner.set(p);
+    }
+
+    /// Requests that carry `key` in [`crate::OWNER_HEADER`] skip IAM, so the host can create
+    /// resources whatever the policies say. Only the first call takes effect.
+    pub fn set_owner_key(&self, key: String) {
+        let _ = self.owner_key.set(key);
+    }
+
+    /// Keeps `/_mcle/ready` at 503 once served, until [`Gateway::mark_ready`]: the host still has
+    /// resources to create.
+    pub fn hold_ready(&self) {
+        self.ready_held.store(true, Ordering::SeqCst);
+    }
+
+    pub fn mark_ready(&self) {
+        self.ready.store(true, Ordering::SeqCst);
     }
 
     /// Connections held open after an upgrade.
@@ -525,7 +545,9 @@ impl Gateway {
             let drain = async { tokio::join!(graceful.shutdown(), gw.sessions.drained()) };
             let _ = tokio::time::timeout(Duration::from_millis(1500), drain).await;
         });
-        self.ready.store(true, Ordering::SeqCst);
+        if !self.ready_held.load(Ordering::SeqCst) {
+            self.ready.store(true, Ordering::SeqCst);
+        }
         Ok(RunningGateway {
             addr,
             gateway: self.clone(),

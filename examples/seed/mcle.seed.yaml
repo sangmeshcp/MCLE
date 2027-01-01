@@ -1,0 +1,166 @@
+# Resources MCLE creates at startup:
+#   mcle start --seed-file examples/seed/mcle.seed.yaml
+# Paths are relative to this file. Leave out the clouds and keys you do not need.
+
+aws:
+  buckets:
+    - uploads
+    - name: assets
+      objects:
+        - key: motd.txt
+          body: hello
+        - key: docs/greeting.txt
+          file: greeting.txt
+  secrets:
+    - name: db/password
+      value: s3cret
+  parameters:
+    - name: /app/level
+      value: debug
+  queues: [jobs]
+  topics: [events]
+  policies:
+    - name: read-assets
+      document:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: arn:aws:s3:::assets/*
+  roles:
+    - name: app
+      service: lambda.amazonaws.com
+      policies: [read-assets]
+  users:
+    - name: ci
+      policies: [read-assets]
+  functions:
+    - name: hello
+      runtime: python3.12
+      handler: app.handler
+      role: app
+      code: aws
+      environment:
+        GREETING: Hello
+
+azure:
+  resource_group: app
+  storage_accounts:
+    - name: seedassets
+      containers:
+        - name: assets
+          objects:
+            - key: docs/greeting.txt
+              file: greeting.txt
+      queues: [jobs]
+      tables: [people]
+  key_vaults:
+    - name: seed-vault
+      secrets:
+        - name: db-password
+          value: s3cret
+  service_buses:
+    - name: seed-bus
+      queues: [orders]
+      topics:
+        - name: events
+          subscriptions: [audit]
+  identities: [app]
+  role_assignments:
+    - role: Storage Blob Data Reader
+      identity: app
+    - role: Key Vault Secrets User
+      identity: app
+  functions:
+    - name: seed-hello
+      runtime: python
+      code: azure
+      environment:
+        GREETING: Hello
+
+gcp:
+  buckets:
+    - name: seed-assets
+      objects:
+        - key: docs/greeting.txt
+          file: greeting.txt
+  secrets:
+    - name: db-password
+      value: s3cret
+  topics:
+    - name: events
+      subscriptions: [audit]
+  service_accounts: [app-runner]
+  iam:
+    - role: roles/storage.objectViewer
+      members: [app-runner]
+  functions:
+    - name: hello
+      runtime: python312
+      entry_point: hello
+      code: gcp
+      environment:
+        GREETING: Hello
+
+oci:
+  buckets:
+    - name: assets
+      objects:
+        - key: docs/greeting.txt
+          file: greeting.txt
+  secrets:
+    - name: db-password
+      value: s3cret
+  queues: [jobs]
+  topics: [events]
+  groups: [readers]
+  users:
+    - name: ci
+      groups: [readers]
+  dynamic_groups:
+    - name: functions
+      rule: ALL {resource.type = 'fnfunc'}
+  policies:
+    - name: read-assets
+      statements:
+        - Allow group readers to read objects in tenancy
+    - name: functions-read
+      statements:
+        - Allow dynamic-group functions to read objects in tenancy
+  functions:
+    - name: hello
+      runtime: python3.11
+      handler: func.handler
+      code: oci
+      environment:
+        GREETING: Hello
+
+ibm:
+  buckets:
+    - name: seed-assets
+      objects:
+        - key: docs/greeting.txt
+          file: greeting.txt
+  secrets:
+    - name: db-password
+      value: s3cret
+  topics:
+    - name: events
+      partitions: 2
+  service_ids: [app]
+  access_groups:
+    - name: readers
+      members: [app]
+  policies:
+    - access_group: readers
+      roles: [Viewer, Reader]
+      service: cloud-object-storage
+    - service_id: app
+      roles: [Reader]
+      service: secrets-manager
+  functions:
+    - name: hello
+      runtime: python-3.11
+      code: ibm
+      environment:
+        GREETING: Hello

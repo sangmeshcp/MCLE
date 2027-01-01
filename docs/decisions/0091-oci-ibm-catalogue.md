@@ -25,6 +25,7 @@ OpenShift support.
   would be false, and `FAILED` would break a caller that only launches runs.
 - **Event Streams admin REST** (L1): topics and the REST producer v2 on MCLE's Kafka listener.
   No approved SDK covers it, so the tests use plain HTTP and read the topics over Kafka.
+  (Since 2027-01-01 the topic operations are L2, see [0062](0062-ibm-test-clients.md).)
 - **Db2** (control plane, L1): `dashdb-for-transactions` resource instances. Resource keys are
   refused because there is no server to name, and the Db2 SaaS API is not served.
 - **Red Hat OpenShift on IBM Cloud** (control plane): clusters with a `4.x_openshift` version

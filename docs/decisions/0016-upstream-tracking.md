@@ -33,6 +33,7 @@ Backward compatibility:
 - **Operations never disappear.** When upstream drops an operation, the previous file is kept
   as a retained spec (`<name>.<ref12>.json`, `retained = …` in `specs.lock`) and listed in the
   service's `extra_specs`; codegen merges newest-first, so old routes keep resolving.
+  An older model vendored by hand needs `retained` too, or the sync moves it to the newest one.
 - **Responses are supersets.** Stored records keep every member ever written; SDKs ignore
   members they do not model, so a newer contract does not break older clients.
 - **Requests are lenient.** Members that became required upstream are not enforced unless a

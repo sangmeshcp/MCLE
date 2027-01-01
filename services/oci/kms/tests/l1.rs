@@ -232,10 +232,10 @@ async fn vaults_and_keys() {
         &s,
         "POST",
         &format!("/vaults/{vid}/actions/scheduleDeletion"),
-        json!({"timeOfDeletion": "2027-01-01T00:00:00.000Z"}),
+        json!({"timeOfDeletion": "2099-01-01T00:00:00.000Z"}),
     )
     .await;
-    assert_eq!(d["timeOfDeletion"], "2027-01-01T00:00:00.000Z");
+    assert_eq!(d["timeOfDeletion"], "2099-01-01T00:00:00.000Z");
     assert!(d.get("x-mcle-slug").is_none());
     assert_eq!(
         on(&s, &mgmt, "POST", "/keys", json!({"compartmentId": T}))

@@ -4,7 +4,7 @@ Each test starts an emulator and runs one test function of tests/sdk/go against 
 toolchain fails the test: these are the only proof of the levels claimed below."""
 # The client of each service: IBM/cloud-databases-go-sdk, IBM/appconfiguration-go-admin-sdk and
 # IBM/ibm-cos-sdk-go-config, IBM-Cloud/container-services-go-sdk, IBM/logs-go-sdk and
-# IBM/platform-services-go-sdk (Activity Tracker and Logs Routing), at the versions pinned in go/go.mod.
+# IBM/platform-services-go-sdk (Activity Tracker and Logs Routing) and IBM/eventstreams-go-sdk, at the versions pinned in go/go.mod.
 #
 # verifies(L2): ibm/clouddatabases: list_deployables, list_regions, get_deployment_info, create_database_user, update_user
 # verifies(L2): ibm/clouddatabases: get_connection, complete_connection, list_remotes, list_deployment_tasks, get_task
@@ -29,6 +29,7 @@ toolchain fails the test: these are the only proof of the levels claimed below."
 # verifies(L2): ibm/atracker: create_target, list_targets, get_target, replace_target, delete_target
 # verifies(L2): ibm/atracker: create_route, list_routes, get_route, replace_route, delete_route, get_settings, put_settings
 # verifies(L2): ibm/logs-router: create_target, list_targets, get_target, update_target, delete_target
+# verifies(L2): ibm/eventstreams: create_topic, list_topics, get_topic, update_topic, delete_topic, delete_topic_records
 import os
 import shutil
 import subprocess
@@ -73,6 +74,9 @@ def run_go(name, url=None):
     "TestCloudLogsQuery",
     "TestEventRouting",
     "TestLogsRouting",
+    "TestEventStreamsTopics",
+    "TestEventStreamsRecords",
+    "TestEventStreamsAccess",
 ])
 def test_ibm_go_sdk(name):
     run_go(name)

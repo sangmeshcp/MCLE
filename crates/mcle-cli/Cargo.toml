@@ -38,6 +38,7 @@ mcle-wire-dns.workspace = true
 mcle-wire-kafka.workspace = true
 mcle-wire-oci-distribution.workspace = true
 rsa.workspace = true
+saphyr-parser.workspace = true
 time.workspace = true
 tokio.workspace = true
 tokio-rustls.workspace = true

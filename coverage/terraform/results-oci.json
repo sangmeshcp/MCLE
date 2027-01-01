@@ -2,6 +2,30 @@
   "cloud": "oci",
   "results": [
     {
+      "resource": "oci_apigateway_api",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateApi",
+          "DeleteApi",
+          "GetApi",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_apigateway_certificate",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateCertificate",
+          "DeleteCertificate",
+          "GetCertificate",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
       "resource": "oci_apigateway_deployment",
       "ok": true,
       "ops": {
@@ -56,6 +80,50 @@
       }
     },
     {
+      "resource": "oci_certificates_management_certificate",
+      "ok": true,
+      "ops": {
+        "oci/certificates": [
+          "CreateCaBundle",
+          "CreateCertificate",
+          "CreateCertificateAuthority",
+          "DeleteCaBundle",
+          "GetCaBundle",
+          "GetCertificate",
+          "GetCertificateAuthority",
+          "ScheduleCertificateAuthorityDeletion",
+          "ScheduleCertificateDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_addon",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "DeleteCluster",
+          "DisableAddon",
+          "GetAddon",
+          "GetCluster",
+          "GetNodePoolOptions",
+          "GetWorkRequest",
+          "InstallAddon"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
       "resource": "oci_containerengine_cluster",
       "ok": true,
       "ops": {
@@ -96,6 +164,62 @@
           "DeleteVcn",
           "GetSubnet",
           "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_virtual_node_pool",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "CreateVirtualNodePool",
+          "DeleteCluster",
+          "DeleteVirtualNodePool",
+          "GetCluster",
+          "GetNodePoolOptions",
+          "GetVirtualNodePool",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_console_history",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CaptureConsoleHistory",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteConsoleHistory",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetBootVolume",
+          "GetConsoleHistory",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
         ],
         "oci/identity": [
           "ListAvailabilityDomains"
@@ -177,6 +301,38 @@
       }
     },
     {
+      "resource": "oci_core_image",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateImage",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteImage",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetBootVolume",
+          "GetImage",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
       "resource": "oci_core_instance",
       "ok": true,
       "ops": {
@@ -196,6 +352,51 @@
           "ListIpv6s",
           "ListVnicAttachments",
           "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_instance_configuration",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateInstanceConfiguration",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteInstanceConfiguration",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetInstanceConfiguration",
+          "GetSubnet",
+          "GetVcn",
+          "ListImages"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_instance_pool",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateInstanceConfiguration",
+          "CreateInstancePool",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteInstanceConfiguration",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetInstanceConfiguration",
+          "GetInstancePool",
+          "GetSubnet",
+          "GetVcn",
+          "ListImages",
+          "TerminateInstancePool"
         ],
         "oci/identity": [
           "ListAvailabilityDomains"
@@ -273,6 +474,35 @@
           "GetVcn",
           "ListNetworkSecurityGroupSecurityRules",
           "RemoveNetworkSecurityGroupSecurityRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_private_ip",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreatePrivateIp",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeletePrivateIp",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetBootVolume",
+          "GetInstance",
+          "GetPrivateIp",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
         ]
       }
     },
@@ -468,6 +698,34 @@
       }
     },
     {
+      "resource": "oci_database_autonomous_database_backup",
+      "ok": true,
+      "ops": {
+        "oci/database": [
+          "CreateAutonomousDatabase",
+          "CreateAutonomousDatabaseBackup",
+          "DeleteAutonomousDatabase",
+          "DeleteAutonomousDatabaseBackup",
+          "GetAutonomousDatabase",
+          "GetAutonomousDatabaseBackup"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dataflow_application",
+      "ok": true,
+      "ops": {
+        "oci/dataflow": [
+          "CreateApplication",
+          "DeleteApplication",
+          "GetApplication"
+        ]
+      }
+    },
+    {
       "resource": "oci_dns_rrset",
       "ok": true,
       "ops": {
@@ -478,6 +736,56 @@
           "GetRRSet",
           "GetZone",
           "PatchRRSet"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_steering_policy",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateSteeringPolicy",
+          "DeleteSteeringPolicy",
+          "GetSteeringPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_steering_policy_attachment",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateSteeringPolicy",
+          "CreateSteeringPolicyAttachment",
+          "CreateZone",
+          "DeleteSteeringPolicy",
+          "DeleteSteeringPolicyAttachment",
+          "DeleteZone",
+          "GetSteeringPolicy",
+          "GetSteeringPolicyAttachment",
+          "GetZone"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_tsig_key",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateTsigKey",
+          "DeleteTsigKey",
+          "GetTsigKey"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_view",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateView",
+          "DeleteView",
+          "GetView"
         ]
       }
     },
@@ -619,6 +927,17 @@
       }
     },
     {
+      "resource": "oci_identity_network_source",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateNetworkSource",
+          "DeleteNetworkSource",
+          "GetNetworkSource"
+        ]
+      }
+    },
+    {
       "resource": "oci_identity_policy",
       "ok": true,
       "ops": {
@@ -649,6 +968,26 @@
           "ListFaultDomains",
           "ListRegionSubscriptions",
           "ListRegions",
+          "UpdateTag",
+          "UpdateTagNamespace"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_tag_default",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateTag",
+          "CreateTagDefault",
+          "CreateTagNamespace",
+          "DeleteTag",
+          "DeleteTagDefault",
+          "DeleteTagNamespace",
+          "GetTag",
+          "GetTagDefault",
+          "GetTagNamespace",
+          "GetTaggingWorkRequest",
           "UpdateTag",
           "UpdateTagNamespace"
         ]
@@ -814,6 +1153,58 @@
       }
     },
     {
+      "resource": "oci_load_balancer_load_balancer_routing_policy",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "CreateRoutingPolicy",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "DeleteRoutingPolicy",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetRoutingPolicy",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_ssl_cipher_suite",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "CreateSSLCipherSuite",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "DeleteSSLCipherSuite",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetSSLCipherSuite",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
       "resource": "oci_logging_log",
       "ok": true,
       "ops": {
@@ -847,6 +1238,17 @@
       }
     },
     {
+      "resource": "oci_logging_log_saved_search",
+      "ok": true,
+      "ops": {
+        "oci/logging": [
+          "CreateLogSavedSearch",
+          "DeleteLogSavedSearch",
+          "GetLogSavedSearch"
+        ]
+      }
+    },
+    {
       "resource": "oci_monitoring_alarm",
       "ok": true,
       "ops": {
@@ -859,6 +1261,20 @@
           "CreateTopic",
           "DeleteTopic",
           "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_monitoring_alarm_suppression",
+      "ok": true,
+      "ops": {
+        "oci/monitoring": [
+          "CreateAlarm",
+          "CreateAlarmSuppression",
+          "DeleteAlarm",
+          "DeleteAlarmSuppression",
+          "GetAlarm",
+          "GetAlarmSuppression"
         ]
       }
     },
@@ -914,6 +1330,22 @@
       }
     },
     {
+      "resource": "oci_objectstorage_preauthrequest",
+      "ok": true,
+      "ops": {
+        "oci/objectstorage": [
+          "CreateBucket",
+          "CreatePreauthenticatedRequest",
+          "DeleteBucket",
+          "DeletePreauthenticatedRequest",
+          "GetBucket",
+          "GetNamespace",
+          "GetPreauthenticatedRequest",
+          "ListRetentionRules"
+        ]
+      }
+    },
+    {
       "resource": "oci_ons_notification_topic",
       "ok": true,
       "ops": {
@@ -935,6 +1367,63 @@
           "DeleteTopic",
           "GetSubscription",
           "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_queue_consumer_group",
+      "ok": true,
+      "ops": {
+        "oci/queue": [
+          "CreateConsumerGroup",
+          "CreateQueue",
+          "DeleteConsumerGroup",
+          "DeleteQueue",
+          "GetConsumerGroup",
+          "GetQueue",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_redis_redis_cluster",
+      "ok": true,
+      "ops": {
+        "oci/redis": [
+          "CreateRedisCluster",
+          "DeleteRedisCluster",
+          "GetRedisCluster",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_sch_service_connector",
+      "ok": true,
+      "ops": {
+        "oci/connectorhub": [
+          "CreateServiceConnector",
+          "DeleteServiceConnector",
+          "GetServiceConnector",
+          "GetWorkRequest"
+        ],
+        "oci/streaming": [
+          "CreateStream",
+          "DeleteStream",
+          "GetStream",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_streaming_connect_harness",
+      "ok": true,
+      "ops": {
+        "oci/streaming": [
+          "CreateConnectHarness",
+          "DeleteConnectHarness",
+          "GetConnectHarness",
+          "GetWorkRequest"
         ]
       }
     },

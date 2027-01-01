@@ -7,6 +7,7 @@ require (
 	github.com/IBM-Cloud/container-services-go-sdk v0.0.0-20250409011111-61af13302654
 	github.com/IBM/appconfiguration-go-admin-sdk v0.10.0
 	github.com/IBM/cloud-databases-go-sdk v0.8.3
+	github.com/IBM/eventstreams-go-sdk v1.4.1
 	github.com/IBM/go-sdk-core/v5 v5.25.4
 	github.com/IBM/ibm-cos-sdk-go-config/v2 v2.3.1
 	github.com/IBM/logs-go-sdk v0.5.0

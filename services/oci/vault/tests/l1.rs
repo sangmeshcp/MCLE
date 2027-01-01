@@ -131,7 +131,7 @@ async fn secrets_and_versions() {
             &s,
             "POST",
             &format!("/secrets/{sid}/actions/scheduleDeletion"),
-            json!({"timeOfDeletion": "2027-01-01T00:00:00.000Z"})
+            json!({"timeOfDeletion": "2099-01-01T00:00:00.000Z"})
         )
         .await
         .status,
@@ -139,7 +139,7 @@ async fn secrets_and_versions() {
     );
     let g = ok(&s, "GET", &format!("/secrets/{sid}"), Value::Null).await;
     assert_eq!(g["lifecycleState"], "PENDING_DELETION");
-    assert_eq!(g["timeOfDeletion"], "2027-01-01T00:00:00.000Z");
+    assert_eq!(g["timeOfDeletion"], "2099-01-01T00:00:00.000Z");
     assert_eq!(
         call(
             &s,

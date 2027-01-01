@@ -1090,12 +1090,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(0),
+            matcher: RouteMatch::Target("AmazonAthena.BatchGetNamedQuery"),
+        },
+        Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/workgroups/{WorkGroup}/batch-get-prepared-statements",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Target("AmazonAthena.BatchGetPreparedStatement"),
         },
         Route {
             op: OpId(2),
@@ -1106,12 +1114,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(2),
+            matcher: RouteMatch::Target("AmazonAthena.BatchGetQueryExecution"),
+        },
+        Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/capacity-reservations/{Name}/cancel",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(3),
+            matcher: RouteMatch::Target("AmazonAthena.CancelCapacityReservation"),
         },
         Route {
             op: OpId(4),
@@ -1122,12 +1138,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(4),
+            matcher: RouteMatch::Target("AmazonAthena.CreateCapacityReservation"),
+        },
+        Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/data-catalogs",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Target("AmazonAthena.CreateDataCatalog"),
         },
         Route {
             op: OpId(6),
@@ -1138,12 +1162,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(6),
+            matcher: RouteMatch::Target("AmazonAthena.CreateNamedQuery"),
+        },
+        Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/workgroups/{WorkGroup}/notebooks",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Target("AmazonAthena.CreateNotebook"),
         },
         Route {
             op: OpId(8),
@@ -1154,12 +1186,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(8),
+            matcher: RouteMatch::Target("AmazonAthena.CreatePreparedStatement"),
+        },
+        Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/sessions/{SessionId}/presigned-notebook-url",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Target("AmazonAthena.CreatePresignedNotebookUrl"),
         },
         Route {
             op: OpId(10),
@@ -1170,12 +1210,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(10),
+            matcher: RouteMatch::Target("AmazonAthena.CreateSystemTableConfiguration"),
+        },
+        Route {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/workgroups",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Target("AmazonAthena.CreateWorkGroup"),
         },
         Route {
             op: OpId(12),
@@ -1186,12 +1234,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(12),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteCapacityReservation"),
+        },
+        Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/data-catalogs/{Name}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteDataCatalog"),
         },
         Route {
             op: OpId(14),
@@ -1202,12 +1258,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(14),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteNamedQuery"),
+        },
+        Route {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/notebooks/{NotebookId}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteNotebook"),
         },
         Route {
             op: OpId(16),
@@ -1218,12 +1282,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(16),
+            matcher: RouteMatch::Target("AmazonAthena.DeletePreparedStatement"),
+        },
+        Route {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/system-tables/configurations/{TableName}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteSystemTableConfiguration"),
         },
         Route {
             op: OpId(18),
@@ -1234,12 +1306,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(18),
+            matcher: RouteMatch::Target("AmazonAthena.DeleteWorkGroup"),
+        },
+        Route {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/notebooks/{NotebookId}/export",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Target("AmazonAthena.ExportNotebook"),
         },
         Route {
             op: OpId(20),
@@ -1250,12 +1330,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(20),
+            matcher: RouteMatch::Target("AmazonAthena.GetCalculationExecution"),
+        },
+        Route {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/calculations/{CalculationExecutionId}/code",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Target("AmazonAthena.GetCalculationExecutionCode"),
         },
         Route {
             op: OpId(22),
@@ -1266,12 +1354,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(22),
+            matcher: RouteMatch::Target("AmazonAthena.GetCalculationExecutionStatus"),
+        },
+        Route {
             op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(23),
+            matcher: RouteMatch::Target("AmazonAthena.GetCapacityAssignmentConfiguration"),
         },
         Route {
             op: OpId(24),
@@ -1282,12 +1378,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(24),
+            matcher: RouteMatch::Target("AmazonAthena.GetCapacityReservation"),
+        },
+        Route {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/data-catalogs/{Name}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Target("AmazonAthena.GetDataCatalog"),
         },
         Route {
             op: OpId(26),
@@ -1298,12 +1402,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(26),
+            matcher: RouteMatch::Target("AmazonAthena.GetDatabase"),
+        },
+        Route {
             op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/named-queries/{NamedQueryId}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(27),
+            matcher: RouteMatch::Target("AmazonAthena.GetNamedQuery"),
         },
         Route {
             op: OpId(28),
@@ -1314,6 +1426,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(28),
+            matcher: RouteMatch::Target("AmazonAthena.GetNotebookMetadata"),
+        },
+        Route {
             op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
@@ -1322,12 +1438,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(29),
+            matcher: RouteMatch::Target("AmazonAthena.GetPreparedStatement"),
+        },
+        Route {
             op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/query-executions/{QueryExecutionId}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(30),
+            matcher: RouteMatch::Target("AmazonAthena.GetQueryExecution"),
         },
         Route {
             op: OpId(31),
@@ -1346,12 +1470,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(32),
+            matcher: RouteMatch::Target("AmazonAthena.GetQueryResults"),
+        },
+        Route {
             op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/query-executions/{QueryExecutionId}/runtime-statistics",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(33),
+            matcher: RouteMatch::Target("AmazonAthena.GetQueryRuntimeStatistics"),
         },
         Route {
             op: OpId(34),
@@ -1362,12 +1494,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(34),
+            matcher: RouteMatch::Target("AmazonAthena.GetResourceDashboard"),
+        },
+        Route {
             op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/sessions/{SessionId}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(35),
+            matcher: RouteMatch::Target("AmazonAthena.GetSession"),
         },
         Route {
             op: OpId(36),
@@ -1378,12 +1518,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(36),
+            matcher: RouteMatch::Target("AmazonAthena.GetSessionEndpoint"),
+        },
+        Route {
             op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/sessions/{SessionId}/status",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(37),
+            matcher: RouteMatch::Target("AmazonAthena.GetSessionStatus"),
         },
         Route {
             op: OpId(38),
@@ -1394,12 +1542,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(38),
+            matcher: RouteMatch::Target("AmazonAthena.GetSystemTableConfiguration"),
+        },
+        Route {
             op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(39),
+            matcher: RouteMatch::Target("AmazonAthena.GetTableMetadata"),
         },
         Route {
             op: OpId(40),
@@ -1410,12 +1566,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(40),
+            matcher: RouteMatch::Target("AmazonAthena.GetWorkGroup"),
+        },
+        Route {
             op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/workgroups/{WorkGroup}/notebooks/import",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(41),
+            matcher: RouteMatch::Target("AmazonAthena.ImportNotebook"),
         },
         Route {
             op: OpId(42),
@@ -1426,12 +1590,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(42),
+            matcher: RouteMatch::Target("AmazonAthena.ListApplicationDPUSizes"),
+        },
+        Route {
             op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/sessions/{SessionId}/calculations",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(43),
+            matcher: RouteMatch::Target("AmazonAthena.ListCalculationExecutions"),
         },
         Route {
             op: OpId(44),
@@ -1442,12 +1614,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(44),
+            matcher: RouteMatch::Target("AmazonAthena.ListCapacityReservations"),
+        },
+        Route {
             op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/data-catalogs",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Target("AmazonAthena.ListDataCatalogs"),
         },
         Route {
             op: OpId(46),
@@ -1458,12 +1638,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(46),
+            matcher: RouteMatch::Target("AmazonAthena.ListDatabases"),
+        },
+        Route {
             op: OpId(47),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/engine-versions",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(47),
+            matcher: RouteMatch::Target("AmazonAthena.ListEngineVersions"),
         },
         Route {
             op: OpId(48),
@@ -1474,12 +1662,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(48),
+            matcher: RouteMatch::Target("AmazonAthena.ListExecutors"),
+        },
+        Route {
             op: OpId(49),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/named-queries",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(49),
+            matcher: RouteMatch::Target("AmazonAthena.ListNamedQueries"),
         },
         Route {
             op: OpId(50),
@@ -1490,12 +1686,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(50),
+            matcher: RouteMatch::Target("AmazonAthena.ListNotebookMetadata"),
+        },
+        Route {
             op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/notebooks/{NotebookId}/sessions",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(51),
+            matcher: RouteMatch::Target("AmazonAthena.ListNotebookSessions"),
         },
         Route {
             op: OpId(52),
@@ -1506,12 +1710,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(52),
+            matcher: RouteMatch::Target("AmazonAthena.ListPreparedStatements"),
+        },
+        Route {
             op: OpId(53),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/query-executions",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(53),
+            matcher: RouteMatch::Target("AmazonAthena.ListQueryExecutions"),
         },
         Route {
             op: OpId(54),
@@ -1522,12 +1734,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(54),
+            matcher: RouteMatch::Target("AmazonAthena.ListSessions"),
+        },
+        Route {
             op: OpId(55),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/system-tables/statuses",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(55),
+            matcher: RouteMatch::Target("AmazonAthena.ListSystemTableStatuses"),
         },
         Route {
             op: OpId(56),
@@ -1538,12 +1758,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(56),
+            matcher: RouteMatch::Target("AmazonAthena.ListTableMetadata"),
+        },
+        Route {
             op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/tags/{ResourceARN}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(57),
+            matcher: RouteMatch::Target("AmazonAthena.ListTagsForResource"),
         },
         Route {
             op: OpId(58),
@@ -1554,12 +1782,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(58),
+            matcher: RouteMatch::Target("AmazonAthena.ListWorkGroups"),
+        },
+        Route {
             op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(59),
+            matcher: RouteMatch::Target("AmazonAthena.PutCapacityAssignmentConfiguration"),
         },
         Route {
             op: OpId(60),
@@ -1570,12 +1806,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(60),
+            matcher: RouteMatch::Target("AmazonAthena.StartCalculationExecution"),
+        },
+        Route {
             op: OpId(61),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/query-executions",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(61),
+            matcher: RouteMatch::Target("AmazonAthena.StartQueryExecution"),
         },
         Route {
             op: OpId(62),
@@ -1586,12 +1830,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(62),
+            matcher: RouteMatch::Target("AmazonAthena.StartSession"),
+        },
+        Route {
             op: OpId(63),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/calculations/{CalculationExecutionId}/stop",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(63),
+            matcher: RouteMatch::Target("AmazonAthena.StopCalculationExecution"),
         },
         Route {
             op: OpId(64),
@@ -1602,12 +1854,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(64),
+            matcher: RouteMatch::Target("AmazonAthena.StopQueryExecution"),
+        },
+        Route {
             op: OpId(65),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/tags/{ResourceARN}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(65),
+            matcher: RouteMatch::Target("AmazonAthena.TagResource"),
         },
         Route {
             op: OpId(66),
@@ -1618,12 +1878,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(66),
+            matcher: RouteMatch::Target("AmazonAthena.TerminateSession"),
+        },
+        Route {
             op: OpId(67),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/tags/{ResourceARN}",
                 query: &["TagKeys"],
             },
+        },
+        Route {
+            op: OpId(67),
+            matcher: RouteMatch::Target("AmazonAthena.UntagResource"),
         },
         Route {
             op: OpId(68),
@@ -1634,12 +1902,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(68),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateCapacityReservation"),
+        },
+        Route {
             op: OpId(69),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/data-catalogs/{Name}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(69),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateDataCatalog"),
         },
         Route {
             op: OpId(70),
@@ -1650,12 +1926,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(70),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateNamedQuery"),
+        },
+        Route {
             op: OpId(71),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/notebooks/{NotebookId}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(71),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateNotebook"),
         },
         Route {
             op: OpId(72),
@@ -1666,12 +1950,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(72),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateNotebookMetadata"),
+        },
+        Route {
             op: OpId(73),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(73),
+            matcher: RouteMatch::Target("AmazonAthena.UpdatePreparedStatement"),
         },
         Route {
             op: OpId(74),
@@ -1682,12 +1974,20 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
+            op: OpId(74),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateSystemTableConfiguration"),
+        },
+        Route {
             op: OpId(75),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/workgroups/{WorkGroup}",
                 query: &[],
             },
+        },
+        Route {
+            op: OpId(75),
+            matcher: RouteMatch::Target("AmazonAthena.UpdateWorkGroup"),
         },
     ],
 };

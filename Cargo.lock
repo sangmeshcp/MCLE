@@ -1487,6 +1487,7 @@ dependencies = [
  "mcle-wire-oci-distribution",
  "rsa",
  "rustix",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -1579,6 +1580,7 @@ name = "mcle-cloud-ibm"
 version = "0.3.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "bytes",
  "mcle-core",
  "mcle-engine-dbserver",

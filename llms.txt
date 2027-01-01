@@ -239,7 +239,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Cloud Object Storage Resource Configuration (`cosconfig`): 2 of 2 operations at L2 or above, 0 at L1
 - DNS Services (`dnssvcs`): 46 of 46 operations at L2 or above, 0 at L1
 - Event Notifications (`eventnotifications`): 41 of 41 operations at L2 or above, 0 at L1
-- Event Streams (`eventstreams`): 0 of 7 operations at L2 or above, 6 at L1
+- Event Streams (`eventstreams`): 6 of 7 operations at L2 or above, 1 at L1
 - Global Catalog (`globalcatalog`): 3 of 3 operations at L2 or above, 0 at L1
 - Global Search and Tagging (`globaltagging`): 7 of 7 operations at L2 or above, 0 at L1
 - IAM Access Groups (`iamaccessgroups`): 14 of 14 operations at L2 or above, 0 at L1

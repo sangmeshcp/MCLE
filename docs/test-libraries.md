@@ -136,6 +136,9 @@ across tests, call `mcletest.New` in `TestMain` and `Sandbox(t)` in each test; d
 that with `t.Parallel` if the code uses clouds other than AWS. The core package uses only the
 standard library.
 
+For Terraform tests, `integrations/go/mcletf` supplies Terratest options and module upgrade
+tests: see [Terraform](terraform.md#terratest).
+
 ### Testcontainers
 
 `integrations/go/testcontainers` is a separate module (`mcletc`), so its dependencies reach

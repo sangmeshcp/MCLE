@@ -376,6 +376,35 @@ jobs:
         if: failure()
         run: find /tmp -name terraform.log -path '*tmp*' -exec sh -c 'echo "== $1"; tail -40 "$1"' _ {} \;
 
+  # The Go helpers for Terraform, and a module upgrade on every cloud.
+  terraform-modules:
+    runs-on: ubuntu-latest
+    env:
+      TERRAFORM_VERSION: "1.17.3"
+      TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/target/tf-plugins
+      MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: Install Terraform
+        run: |
+          base=https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION
+          curl -sfLO "$base/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -sfL "$base/terraform_${TERRAFORM_VERSION}_SHA256SUMS" | grep linux_amd64 | sha256sum -c -
+          unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo build -p mcle-cli
+      - run: mkdir -p "$TF_PLUGIN_CACHE_DIR"
+      - run: go test -count=1 -v ./mcletf
+        working-directory: integrations/go
+      - run: go test -count=1 -v ./...
+        working-directory: examples/module-upgrade
+
   deny:
     runs-on: ubuntu-latest
     steps:

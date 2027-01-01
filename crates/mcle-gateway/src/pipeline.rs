@@ -535,6 +535,10 @@ pub(crate) fn authorize(
     if meta.iam_action.0.is_empty() || meta.iam_action.0.starts_with("none:") {
         return ("n/a".into(), None);
     }
+    let owner = input.header(crate::OWNER_HEADER);
+    if owner.is_some() && owner == gw.owner_key.get().map(String::as_str) {
+        return ("off".into(), None);
+    }
     let request = |action: &str, resource: Option<String>, extra: &[(&str, &str)]| {
         let mut context: std::collections::BTreeMap<String, String> = [
             ("mcle:sandbox".to_string(), ctx.sandbox.0.clone()),
