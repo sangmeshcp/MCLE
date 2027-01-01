@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn batch_get_repository_scanning_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchGetRepositoryScanningConfigurationRequest>,
+    ) -> Result<BatchGetRepositoryScanningConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn complete_layer_upload(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn delete_registry_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRegistryPolicyRequest>,
+    ) -> Result<DeleteRegistryPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_repository(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn describe_image_scan_findings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImageScanFindingsRequest>,
+    ) -> Result<DescribeImageScanFindingsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_image_signing_status(
@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn describe_registry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeRegistryRequest>,
+    ) -> Result<DescribeRegistryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_replication_backfill_results(
@@ -218,22 +218,22 @@ pub trait Api: Send + Sync {
     async fn get_lifecycle_policy_preview(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLifecyclePolicyPreviewRequest>,
+    ) -> Result<GetLifecyclePolicyPreviewResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_registry_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRegistryPolicyRequest>,
+    ) -> Result<GetRegistryPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_registry_scanning_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRegistryScanningConfigurationRequest>,
+    ) -> Result<GetRegistryScanningConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_repository_policy(
@@ -330,22 +330,22 @@ pub trait Api: Send + Sync {
     async fn put_registry_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutRegistryPolicyRequest>,
+    ) -> Result<PutRegistryPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_registry_scanning_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutRegistryScanningConfigurationRequest>,
+    ) -> Result<PutRegistryScanningConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_replication_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutReplicationConfigurationRequest>,
+    ) -> Result<PutReplicationConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_signing_configuration(
@@ -372,15 +372,15 @@ pub trait Api: Send + Sync {
     async fn start_image_scan(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartImageScanRequest>,
+    ) -> Result<StartImageScanResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_lifecycle_policy_preview(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartLifecyclePolicyPreviewRequest>,
+    ) -> Result<StartLifecyclePolicyPreviewResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_replication_backfill(
@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_image_storage_class(
@@ -492,7 +492,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_GET_REPOSITORY_SCANNING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchGetRepositoryScanningConfigurationRequest = decode(&input.body)?;
             encode(
                 api.batch_get_repository_scanning_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -541,7 +541,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REGISTRY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRegistryPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_registry_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -590,7 +590,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGE_SCAN_FINDINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImageScanFindingsRequest = decode(&input.body)?;
             encode(
                 api.describe_image_scan_findings(ctx, Request { body, raw: input })
                     .await?,
@@ -618,7 +618,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_REGISTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeRegistryRequest = decode(&input.body)?;
             encode(
                 api.describe_registry(ctx, Request { body, raw: input })
                     .await?,
@@ -674,21 +674,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_LIFECYCLE_POLICY_PREVIEW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLifecyclePolicyPreviewRequest = decode(&input.body)?;
             encode(
                 api.get_lifecycle_policy_preview(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_REGISTRY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRegistryPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_registry_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_REGISTRY_SCANNING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRegistryScanningConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_registry_scanning_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -780,21 +780,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_REGISTRY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRegistryPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_registry_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_REGISTRY_SCANNING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRegistryScanningConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_registry_scanning_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_REPLICATION_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutReplicationConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_replication_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -822,14 +822,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_IMAGE_SCAN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartImageScanRequest = decode(&input.body)?;
             encode(
                 api.start_image_scan(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::START_LIFECYCLE_POLICY_PREVIEW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartLifecyclePolicyPreviewRequest = decode(&input.body)?;
             encode(
                 api.start_lifecycle_policy_preview(ctx, Request { body, raw: input })
                     .await?,
@@ -854,7 +854,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,

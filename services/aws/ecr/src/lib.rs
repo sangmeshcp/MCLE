@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod registry;
+
 use base64::Engine as _;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_registry::{Image, RegistryEngine, RegistryError};
@@ -664,6 +666,9 @@ impl ServiceFacade for Ecr {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         if meta.crud.is_none() {
+            if let Some(out) = self.registry_op(ctx, meta.name, &body)? {
+                return Ok(OpOutput::json(out));
+            }
             return Ok(OpOutput::json(self.images_op(ctx, meta.name, &body)?));
         }
         self.precheck(ctx, meta.name, &body)?;
