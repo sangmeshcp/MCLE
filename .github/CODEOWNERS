@@ -51,6 +51,7 @@
 /services/aws/opensearchdata/ @mcle/aws
 /services/aws/organizations/ @mcle/aws
 /services/aws/pipes/ @mcle/aws
+/services/aws/ram/ @mcle/aws
 /services/aws/rds/ @mcle/aws
 /services/aws/redshift/ @mcle/aws
 /services/aws/resourcegroups/ @mcle/aws

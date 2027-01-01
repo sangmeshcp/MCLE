@@ -35,3 +35,10 @@ Groups with a tag query list their members through the Resource Groups Tagging A
 see the tagged resources of the services that API covers; other resource types are reported as
 `RESOURCE_TYPE_NOT_SUPPORTED`. Service configurations are stored without effect.
 CloudFormation stack queries, `GroupResources` and tag sync tasks are not implemented.
+
+## Resource Access Manager
+
+Resource shares with principal and resource associations, invitations between accounts of one
+sandbox (accept and reject), customer managed permissions and tags. A share grants no access:
+no other service reads it. Accounts do not see shares made to their organization or
+organizational unit, and AWS managed permissions are not provided.

@@ -63,6 +63,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "opensearchdata", "aws-opensearchdata"),
     ("aws", "organizations", "aws-organizations"),
     ("aws", "pipes", "aws-pipes"),
+    ("aws", "ram", "aws-ram"),
     ("aws", "rds", "aws-rds"),
     ("aws", "redshift", "aws-redshift"),
     ("aws", "resourcegroups", "aws-resourcegroups"),
@@ -386,6 +387,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_organizations::facade(host, &*adapter));
         #[cfg(feature = "aws-pipes")]
         p.services.push(mcle_svc_aws_pipes::facade(host, &*adapter));
+        #[cfg(feature = "aws-ram")]
+        p.services.push(mcle_svc_aws_ram::facade(host, &*adapter));
         #[cfg(feature = "aws-rds")]
         p.services.push(mcle_svc_aws_rds::facade(host, &*adapter));
         #[cfg(feature = "aws-redshift")]
