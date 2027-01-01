@@ -1,0 +1,144 @@
+[service]
+cloud = "aws"
+name = "cloudtrail"
+display = "CloudTrail"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "No events are recorded or delivered: trails write nothing to their S3 bucket, CloudWatch log group or SNS topic, event data stores hold no events, and GetTrailStatus reports no delivery time.",
+    "LookupEvents is not implemented: a service cannot read the calls the gateway records.",
+    "Queries, imports, channels, dashboards, federation and organization trails and event data stores are not modelled.",
+    "The bucket policy of a trail's bucket is not checked; only that the bucket, topic, log group and KMS key exist.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/cloudtrail.json"
+version = "2013-11-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateTrail]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.GetTrail]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.UpdateTrail]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.DeleteTrail]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.GetTrailStatus]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.StartLogging]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.StopLogging]
+custom = true
+level = "L2"
+resource = "template:trail/{Name}"
+
+[ops.PutEventSelectors]
+custom = true
+level = "L2"
+resource = "template:trail/{TrailName}"
+
+[ops.GetEventSelectors]
+custom = true
+level = "L2"
+resource = "template:trail/{TrailName}"
+
+[ops.PutInsightSelectors]
+custom = true
+level = "L2"
+resource = "template:trail/{TrailName}"
+
+[ops.GetInsightSelectors]
+custom = true
+level = "L2"
+resource = "template:trail/{TrailName}"
+
+[ops.DescribeTrails]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTrails]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.AddTags]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.RemoveTags]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateEventDataStore]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListEventDataStores]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetEventDataStore]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"
+
+[ops.UpdateEventDataStore]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"
+
+[ops.DeleteEventDataStore]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"
+
+[ops.RestoreEventDataStore]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"
+
+[ops.StartEventDataStoreIngestion]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"
+
+[ops.StopEventDataStoreIngestion]
+custom = true
+level = "L2"
+resource = "template:eventdatastore/{EventDataStore}"

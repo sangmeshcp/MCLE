@@ -3234,6 +3234,7 @@ license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 
 # Athena's model before it moved to restJson1: released SDKs still speak awsJson1_1.
+
 [[spec]]
 path = "specs/aws/api/athena-awsjson.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/athena/service/2017-05-18/athena-2017-05-18.json"
@@ -3402,3 +3403,12 @@ source = "MCLE-authored (see the service documentation in the file)"
 format = "smithy"
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/cloudtrail.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

@@ -272,7 +272,7 @@ impl CloudAdapter for AwsAdapter {
             method: &head.method,
             path: &head.path,
             query_keys: is_copy(head).then_some(COPY_SOURCE).into_iter().collect(),
-            target: head.header("x-amz-target"),
+            target: head.header("x-amz-target").map(short_target),
             action: body.get("Action").and_then(Value::as_str),
             service_hint: if head.path.starts_with(cloudfront::PREFIX) {
                 Some(cloudfront::DATA_SERVICE)
@@ -562,6 +562,18 @@ impl CloudAdapter for AwsAdapter {
             ("AWS_DEFAULT_REGION".into(), cfg.default_region.clone()),
             ("AWS_REGION".into(), cfg.default_region),
         ]
+    }
+}
+
+/// `Service.Operation` of a target. Some services, CloudTrail among them, are also sent the
+/// service's full namespace in front of it.
+fn short_target(target: &str) -> &str {
+    match target.starts_with("com.amazonaws.") {
+        true => target
+            .rmatch_indices('.')
+            .nth(1)
+            .map_or(target, |(i, _)| &target[i + 1..]),
+        false => target,
     }
 }
 
@@ -906,6 +918,16 @@ mod tests {
         );
         h.path = "/dir/k.txt".into();
         assert_eq!(path_style(h).path, "/b/dir/k.txt");
+    }
+
+    #[test]
+    fn a_target_loses_the_namespace_in_front_of_its_service() {
+        let full = "com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.CreateTrail";
+        assert_eq!(short_target(full), "CloudTrail_20131101.CreateTrail");
+        assert_eq!(
+            short_target("DynamoDB_20120810.GetItem"),
+            "DynamoDB_20120810.GetItem"
+        );
     }
 
     #[test]

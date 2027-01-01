@@ -103,6 +103,7 @@ nav:
       - Databases: services/databases.md
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
+      - Audit and resource management: services/governance.md
       - DNS and load balancers: services/networking.md
       - CloudFront and edge code: services/cloudfront.md
       - Virtual machines and disks: services/virtual-machines.md
