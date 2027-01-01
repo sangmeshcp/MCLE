@@ -141,6 +141,21 @@ pub struct DeregisterStreamConsumerInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeAccountSettingsInput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeAccountSettingsOutput {
+    #[serde(
+        rename = "MinimumThroughputBillingCommitment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_throughput_billing_commitment:
+        Option<Box<MinimumThroughputBillingCommitmentOutput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeLimitsInput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -540,6 +555,29 @@ pub struct MergeShardsInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MinimumThroughputBillingCommitmentInput {
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MinimumThroughputBillingCommitmentOutput {
+    #[serde(
+        rename = "EarliestAllowedEndAt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub earliest_allowed_end_at: Option<serde_json::Value>,
+    #[serde(rename = "EndedAt", skip_serializing_if = "Option::is_none")]
+    pub ended_at: Option<serde_json::Value>,
+    #[serde(rename = "StartedAt", skip_serializing_if = "Option::is_none")]
+    pub started_at: Option<serde_json::Value>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutRecordInput {
     #[serde(rename = "Data", skip_serializing_if = "Option::is_none")]
     pub data: Option<String>,
@@ -764,6 +802,17 @@ pub struct StartStreamEncryptionInput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StartingPosition {
+    #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<String>,
+    #[serde(rename = "Timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<serde_json::Value>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct StopStreamEncryptionInput {
     #[serde(rename = "EncryptionType", skip_serializing_if = "Option::is_none")]
     pub encryption_type: Option<String>,
@@ -885,6 +934,28 @@ pub struct StreamSummary {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SubscribeToShardInput {
+    #[serde(rename = "ConsumerARN", skip_serializing_if = "Option::is_none")]
+    pub consumer_arn: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "ShardId", skip_serializing_if = "Option::is_none")]
+    pub shard_id: Option<String>,
+    #[serde(rename = "StartingPosition", skip_serializing_if = "Option::is_none")]
+    pub starting_position: Option<Box<StartingPosition>>,
+    #[serde(rename = "StreamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SubscribeToShardOutput {
+    #[serde(rename = "EventStream", skip_serializing_if = "Option::is_none")]
+    pub event_stream: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tag {
     #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -912,6 +983,38 @@ pub struct UntagResourceInput {
     pub stream_id: Option<String>,
     #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
     pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateAccountSettingsInput {
+    #[serde(
+        rename = "MinimumThroughputBillingCommitment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_throughput_billing_commitment: Option<Box<MinimumThroughputBillingCommitmentInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateAccountSettingsOutput {
+    #[serde(
+        rename = "MinimumThroughputBillingCommitment",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_throughput_billing_commitment:
+        Option<Box<MinimumThroughputBillingCommitmentOutput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateMaxRecordSizeInput {
+    #[serde(rename = "MaxRecordSizeInKiB", skip_serializing_if = "Option::is_none")]
+    pub max_record_size_in_ki_b: Option<i64>,
+    #[serde(rename = "StreamARN", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "StreamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -956,6 +1059,47 @@ pub struct UpdateStreamModeInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub warm_throughput_mi_bps: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStreamRecordDistributionStrategyInput {
+    #[serde(
+        rename = "RecordDistributionStrategy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub record_distribution_strategy: Option<String>,
+    #[serde(rename = "StreamARN", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "StreamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStreamWarmThroughputInput {
+    #[serde(rename = "StreamARN", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "StreamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
+    #[serde(rename = "StreamName", skip_serializing_if = "Option::is_none")]
+    pub stream_name: Option<String>,
+    #[serde(
+        rename = "WarmThroughputMiBps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub warm_throughput_mi_bps: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateStreamWarmThroughputOutput {
+    #[serde(rename = "StreamARN", skip_serializing_if = "Option::is_none")]
+    pub stream_arn: Option<String>,
+    #[serde(rename = "StreamName", skip_serializing_if = "Option::is_none")]
+    pub stream_name: Option<String>,
+    #[serde(rename = "WarmThroughput", skip_serializing_if = "Option::is_none")]
+    pub warm_throughput: Option<Box<WarmThroughputObject>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

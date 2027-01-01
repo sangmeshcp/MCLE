@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod extras;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -14,7 +15,7 @@ use mcle_sdk::{
 use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
-use time::{Duration, OffsetDateTime};
+use time::OffsetDateTime;
 
 /// Streams are logs in the log engine keyed `kinesis/{account}/{region}/{name}`; shards are
 /// its partitions, with their ids and hash key ranges in the partition metadata.
@@ -129,7 +130,20 @@ struct Req<'a> {
     region: String,
 }
 
-impl Req<'_> {
+impl<'a> Req<'a> {
+    fn new(ctx: &'a RequestContext, body: &'a Value) -> Self {
+        let (account, region) = match &ctx.scope {
+            Scope::Aws { account, region } => (account.clone(), region.clone()),
+            _ => ("000000000000".to_string(), "us-east-1".to_string()),
+        };
+        Req {
+            ctx,
+            body,
+            account,
+            region,
+        }
+    }
+
     fn str(&self, k: &str) -> Option<&str> {
         self.body[k].as_str().filter(|s| !s.is_empty())
     }
@@ -263,13 +277,25 @@ impl Kinesis {
             (_, None) => return Err(invalid("ShardCount is required for PROVISIONED streams")),
         };
         let tags = r.body["Tags"].as_object().cloned().unwrap_or_default();
-        let cfg = Config {
+        let mut cfg = Config {
             retention: Some(24 * 3600),
             meta: json!({
                 "mode": mode, "created": epoch(self.host.clock.now()), "tags": tags,
                 "encryption": "NONE", "metrics": [], "next_shard": shards, "consumers": {},
             }),
         };
+        if let Some(size) = r.body["MaxRecordSizeInKiB"].as_u64() {
+            if !(1024..=10240).contains(&size) {
+                return Err(invalid("MaxRecordSizeInKiB must be 1024 to 10240"));
+            }
+            cfg.meta["max_record_kib"] = json!(size);
+        }
+        if let Some(warm) = r.body["WarmThroughputMiBps"].as_u64() {
+            if mode != "ON_DEMAND" {
+                return Err(invalid("Warm throughput applies to on-demand streams only"));
+            }
+            cfg.meta["warm"] = json!(warm);
+        }
         if !self
             .logs
             .create(&r.ctx.sandbox, &r.key(name), even(0, shards), cfg)
@@ -296,6 +322,15 @@ impl Kinesis {
         let (cfg, parts) = self.meta(r, &name)?;
         let mut d = Self::summary(r, &name, &cfg);
         d["RetentionPeriodHours"] = json!(cfg.retention.unwrap_or(0) / 3600);
+        if summary_only {
+            d["MaxRecordSizeInKiB"] = json!(cfg.meta["max_record_kib"].as_u64().unwrap_or(1024));
+            if let Some(warm) = cfg.meta["warm"].as_u64() {
+                d["WarmThroughput"] = json!({"TargetMiBps": warm, "CurrentMiBps": warm});
+            }
+            if let Some(s) = cfg.meta["distribution"].as_str() {
+                d["RecordDistributionStrategy"] = json!(s);
+            }
+        }
         d["EncryptionType"] = cfg.meta["encryption"].clone();
         if let Some(k) = cfg.meta["key"].as_str() {
             d["KeyId"] = json!(k);
@@ -418,8 +453,15 @@ impl Kinesis {
         let data = B64
             .decode(rec["Data"].as_str().unwrap_or_default())
             .map_err(|_| invalid("Data is not valid base64"))?;
-        if data.len() + pk.len() > MAX_RECORD {
-            return Err(invalid("Record size exceeds the maximum of 1 MiB"));
+        let cfg = self.meta(r, name)?.0;
+        let max = cfg.meta["max_record_kib"]
+            .as_u64()
+            .map_or(MAX_RECORD, |k| k as usize * 1024);
+        if data.len() + pk.len() > max {
+            return Err(invalid(format!(
+                "Record size exceeds the maximum of {} KiB",
+                max / 1024
+            )));
         }
         let hash = match rec["ExplicitHashKey"].as_str() {
             Some(h) => h
@@ -427,8 +469,23 @@ impl Kinesis {
                 .map_err(|_| invalid(format!("Invalid ExplicitHashKey {h}")))?,
             None => hash_key(pk),
         };
-        let p =
-            Self::route(parts, hash).ok_or_else(|| invalid("No open shard covers the hash key"))?;
+        let p = match cfg.meta["distribution"].as_str() {
+            // Evenly, whatever the key: to the open shard holding the fewest records.
+            Some("AUTO") => parts
+                .iter()
+                .enumerate()
+                .filter(|(_, p)| !p.closed)
+                .map(|(i, _)| i as u32)
+                .min_by_key(|i| {
+                    self.logs
+                        .partitions(&r.ctx.sandbox, &r.key(name))
+                        .ok()
+                        .and_then(|now| now.get(*i as usize).map(|p| p.next))
+                        .unwrap_or(0)
+                }),
+            _ => Self::route(parts, hash),
+        }
+        .ok_or_else(|| invalid("No open shard covers the hash key"))?;
         let (offsets, _) = self
             .logs
             .append(
@@ -465,6 +522,7 @@ impl Kinesis {
         let part = &parts[p as usize];
         let at_seq = |after: bool| -> Result<u64, CloudError> {
             let s = r.str("StartingSequenceNumber").unwrap_or_default();
+            let after = after && !extras::is_continuation(s);
             let (sp, o) = parse_seq(s)
                 .filter(|(sp, _)| *sp == p)
                 .ok_or_else(|| invalid(format!("StartingSequenceNumber {s} used in GetShardIterator on shard {sid} in stream {name} under account {} is invalid.", r.account)))?;
@@ -988,7 +1046,7 @@ impl Kinesis {
                     .collect();
                 Ok(json!({"Consumers": cs}))
             }
-            _ => Err(CloudError::not_implemented("kinesis", op)),
+            _ => self.extra(r, op),
         }
     }
 }
@@ -998,7 +1056,7 @@ fn shard_id_of(parts: &[Partition], p: u32) -> Value {
 }
 
 // One change at a time: a handler reads records, changes them and writes them back.
-static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+pub(crate) static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 #[async_trait::async_trait]
 impl ServiceFacade for Kinesis {
@@ -1021,23 +1079,16 @@ impl ServiceFacade for Kinesis {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
-        let _turn = TURN
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        let (account, region) = match &ctx.scope {
-            Scope::Aws { account, region } => (account.clone(), region.clone()),
-            _ => ("000000000000".to_string(), "us-east-1".to_string()),
-        };
-        let r = Req {
-            ctx,
-            body: &input.body,
-            account,
-            region,
-        };
-        let _ = Duration::ZERO;
+        if meta.name == "SubscribeToShard" {
+            return self.subscribe(ctx, &input).await;
+        }
+        let _turn = TURN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let r = Req::new(ctx, &input.body);
         Ok(OpOutput::json(self.handle(&r, meta.name)?))
     }
 }

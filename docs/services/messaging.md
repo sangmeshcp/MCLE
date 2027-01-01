@@ -28,6 +28,10 @@ SNS mobile push has platform applications and device endpoints; notifications ar
 
 ## Streams
 
+Kinesis `SubscribeToShard` returns the records there are and ends the event stream, waiting up
+to a second for one; a consumer subscribes again from the continuation sequence number, as it
+does when AWS ends a subscription.
+
 Kinesis Data Streams, Event Hubs, OCI Streaming and Kafka topics are logs with partitions,
 offsets, retention and consumer groups in one log engine. Kinesis shard iterators,
 resharding and stream consumers, and OCI cursors and groups, work as in each cloud. Event

@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["log"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "SubscribeToShard sends the records there are and ends at once, waiting at most a second for one; it does not keep the connection open for five minutes.",
+    "Channels are not implemented; warm throughput and billing commitments are recorded and change nothing.",
+]
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -185,6 +189,35 @@ custom = true
 level = "L2"
 
 [ops.ListStreamConsumers]
+resource = "template:{StreamARN}"
+custom = true
+level = "L2"
+
+[ops.SubscribeToShard]
+resource = "template:{ConsumerARN}"
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.DescribeAccountSettings]
+custom = true
+level = "L2"
+
+[ops.UpdateAccountSettings]
+custom = true
+level = "L2"
+
+[ops.UpdateMaxRecordSize]
+resource = "template:{StreamARN}"
+custom = true
+level = "L2"
+
+[ops.UpdateStreamWarmThroughput]
+resource = "template:{StreamARN}|{StreamName}"
+custom = true
+level = "L2"
+
+[ops.UpdateStreamRecordDistributionStrategy]
 resource = "template:{StreamARN}"
 custom = true
 level = "L2"
