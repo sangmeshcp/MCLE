@@ -256,7 +256,7 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | Method and path | Purpose |
 |---|---|
 | `GET /_mcle/health` | Liveness. |
-| `GET /_mcle/ready` | `200` once the emulator accepts requests, `503` before. |
+| `GET /_mcle/ready` | `200` once the emulator accepts requests and the seed file and init scripts have finished, `503` before. |
 | `GET /_mcle/info` | Enabled clouds, services with their fidelity levels, and settings. |
 | `GET /_mcle/env?format=sh\|json&cloud=<cloud>` | The variables `mcle env` prints. |
 | `GET /_mcle/ca.pem` | The local CA certificate. |

@@ -596,6 +596,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             .map_err(|e| Failure::Config(format!("bad faults file: {e}")))?;
         gw.faults().set(rules);
     }
+    gw.hold_ready();
     let running = gw
         .serve(SocketAddr::new(a.bind, port))
         .await
@@ -664,6 +665,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         }
     }
     ready.start();
+    running.gateway.mark_ready();
     Ok(running)
 }
 

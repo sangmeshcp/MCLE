@@ -81,6 +81,7 @@ pub struct Gateway {
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
+    ready_held: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
     held_restore: std::sync::Mutex<Option<Vec<SandboxId>>>,
     wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
@@ -205,6 +206,7 @@ impl Gateway {
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
+            ready_held: AtomicBool::new(false),
             ports: Default::default(),
             held_restore: Default::default(),
             wire: Default::default(),
@@ -253,6 +255,16 @@ impl Gateway {
     /// resources whatever the policies say. Only the first call takes effect.
     pub fn set_owner_key(&self, key: String) {
         let _ = self.owner_key.set(key);
+    }
+
+    /// Keeps `/_mcle/ready` at 503 once served, until [`Gateway::mark_ready`]: the host still has
+    /// resources to create.
+    pub fn hold_ready(&self) {
+        self.ready_held.store(true, Ordering::SeqCst);
+    }
+
+    pub fn mark_ready(&self) {
+        self.ready.store(true, Ordering::SeqCst);
     }
 
     /// Connections held open after an upgrade.
@@ -533,7 +545,9 @@ impl Gateway {
             let drain = async { tokio::join!(graceful.shutdown(), gw.sessions.drained()) };
             let _ = tokio::time::timeout(Duration::from_millis(1500), drain).await;
         });
-        self.ready.store(true, Ordering::SeqCst);
+        if !self.ready_held.load(Ordering::SeqCst) {
+            self.ready.store(true, Ordering::SeqCst);
+        }
         Ok(RunningGateway {
             addr,
             gateway: self.clone(),

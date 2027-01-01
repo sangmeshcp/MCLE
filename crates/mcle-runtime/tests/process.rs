@@ -96,6 +96,21 @@ async fn python_lambda_warm_errors_and_timeouts() {
 }
 
 #[tokio::test]
+async fn a_slow_start_is_not_charged_to_the_timeout() {
+    if !have("python3") {
+        return;
+    }
+    let rt = ProcessRuntime::default();
+    let src = "import time\ntime.sleep(1.5)\ndef handler(event, ctx):\n    return ctx.get_remaining_time_in_millis() > 800\n";
+    let mut i = inv("py-slow", "python3.12", "app.handler", &[("app.py", src)]);
+    i.payload = Bytes::from_static(b"{}");
+    i.timeout = Duration::from_secs(1);
+    let o = rt.invoke(&i).await;
+    assert_eq!(o.error, None, "{}", o.logs);
+    assert_eq!(body(&o), true);
+}
+
+#[tokio::test]
 async fn node_lambda_async_callback_and_esm() {
     if !have("node") {
         return;

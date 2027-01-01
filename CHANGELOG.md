@@ -187,6 +187,9 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
   ([0093](docs/decisions/0093-seeds-and-module-tests.md)).
 - IBM Event Streams: `topic_filter` matches whole names, with `*` as the wildcard, `partition_count`
   wins over `partitions`, and errors have the service's own format.
+- `/_mcle/ready` and `mcle wait` report ready once the seed file and init scripts have finished; they
+  did so as soon as the port was open. An init script must not wait for readiness itself.
+- A function's timeout no longer counts the time its runtime takes to start, for up to 10 seconds.
 - Writes to one service take turns, and an update that loses a race with a delete is answered with
   "not found" ([0088](docs/decisions/0088-simultaneous-changes.md)). Of two Google Cloud
   `setIamPolicy` calls with the same etag, only one succeeds.
