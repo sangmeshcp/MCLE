@@ -185,6 +185,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - A seed file with an unknown key, or an entry without its name, stops the start; it was ignored. Seeds
   are not held to `--iam enforce`, except their `requests`
   ([0093](docs/decisions/0093-seeds-and-module-tests.md)).
+- IBM Event Streams: `topic_filter` matches whole names, with `*` as the wildcard, `partition_count`
+  wins over `partitions`, and errors have the service's own format.
 - Writes to one service take turns, and an update that loses a race with a delete is answered with
   "not found" ([0088](docs/decisions/0088-simultaneous-changes.md)). Of two Google Cloud
   `setIamPolicy` calls with the same etag, only one succeeds.

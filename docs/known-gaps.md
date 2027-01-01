@@ -16,7 +16,7 @@ This page cannot list everything that is missing:
 | Azure | 50 | 2638 | 1416 | 90 |
 | Google Cloud | 48 | 3531 | 2119 | 56 |
 | Oracle Cloud | 34 | 838 | 0 | 12 |
-| IBM Cloud | 31 | 791 | 1 | 20 |
+| IBM Cloud | 31 | 791 | 0 | 15 |
 
 ## AWS
 
@@ -1319,15 +1319,15 @@ This page cannot list everything that is missing:
 
 ### Event Streams (`ibm/eventstreams`)
 
-**L1** (6): `create_topic`, `delete_topic`, `get_topic`, `list_topics`, `produce_record`, `update_topic`
-
-**L0** (1): `delete_topic_records`
+**L1** (1): `produce_record`
 
 **Known differences**
 
 - Topics are those of MCLE's one Kafka broker, so every instance of a sandbox shares them; the Kafka protocol side does not check IAM
 - The REST API answers on the instance's `kafka_http_url` host (through `mcle run --proxy` or your own name resolution) and on MCLE's own address
-- Deleting records before an offset, quotas, schema registry, consumer group and mirroring operations are not implemented
+- Quota, broker, cluster, consumer group, mirroring and schema registry operations are not implemented
+- `topic_filter` takes `*` wildcards; a regular expression is refused
+- `produce_record` is L1: IBM publishes no client for the REST producer
 - The REST producer refuses Avro values and schemas
 
 ### IAM Access Groups (`ibm/iamaccessgroups`)

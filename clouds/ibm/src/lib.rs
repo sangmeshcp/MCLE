@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+use base64::{engine::general_purpose::STANDARD, Engine as _};
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::crud::CrudResult;
@@ -133,6 +134,32 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
         Some("dataplatform" | "dai") => Some("ml"),
         l => l,
     }
+}
+
+/// The API key of an Event Streams request, which takes one in place of a token: as the
+/// password of the user `token`, as the bearer token or in `X-Auth-Token`.
+fn eventstreams_key(head: &RequestHead) -> Option<String> {
+    if api_host(head) != Some("eventstreams")
+        && !head.path.starts_with("/admin/topics")
+        && !head.path.starts_with("/v2/topics/")
+    {
+        return None;
+    }
+    let key = match head.header("authorization") {
+        None => head.header("x-auth-token")?.to_string(),
+        Some(a) => match bearer(a) {
+            Some(token) => token.to_string(),
+            None => {
+                let (scheme, pair) = a.split_once(' ')?;
+                let pair = STANDARD
+                    .decode(pair.trim())
+                    .ok()
+                    .filter(|_| scheme.eq_ignore_ascii_case("basic"))?;
+                String::from_utf8(pair).ok()?.strip_prefix("token:")?.into()
+            }
+        },
+    };
+    (!key.is_empty()).then_some(key)
 }
 
 fn head_is_function(head: &RequestHead) -> bool {
@@ -286,11 +313,16 @@ impl CloudAdapter for IbmAdapter {
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
-        match head
-            .header("authorization")
-            .and_then(bearer)
-            .and_then(jwt_claims)
-        {
+        let token = head.header("authorization").and_then(bearer);
+        let claims = token.and_then(jwt_claims).or_else(|| {
+            let key = eventstreams_key(head)?;
+            let iam_id =
+                access::apikey_owner(&self.host, &key).unwrap_or_else(|| tokens::service_id(&key));
+            Some(json!({
+                "iam_id": iam_id, "sub_type": "ServiceId", "account": {"bss": DEFAULT_ACCOUNT},
+            }))
+        });
+        match claims {
             Some(c) => Principal {
                 cloud: Some(CloudId::IBM),
                 id: c
@@ -367,6 +399,18 @@ impl CloudAdapter for IbmAdapter {
                 &json!({"Code": code, "Message": err.message, "RequestId": ctx.request_id}),
             )
             .with_header("x-amz-request-id", ctx.request_id.to_string());
+        }
+        if ctx.service == "eventstreams" {
+            let kafka = err.details["kafka"].as_u64().unwrap_or(0);
+            return OpOutput::json_status(
+                err.http_status,
+                json!({
+                    "error_code": u64::from(err.http_status) * 100 + kafka,
+                    "message": err.message,
+                    "incident_id": ctx.request_id,
+                }),
+            )
+            .with_header("x-global-transaction-id", ctx.request_id.clone());
         }
         OpOutput::json_status(
             err.http_status,

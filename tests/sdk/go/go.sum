@@ -5,6 +5,8 @@ github.com/IBM/appconfiguration-go-admin-sdk v0.10.0 h1:aVYwjbkePItih6oLdvQmcHNi
 github.com/IBM/appconfiguration-go-admin-sdk v0.10.0/go.mod h1:jvi+QwuP/Z83s8RZaZShgtTc8h1cfAqWGyLeV7rSDwA=
 github.com/IBM/cloud-databases-go-sdk v0.8.3 h1:HFwPKmEoFkapALeUmBtFEE0Xvz41vqVEcaneX+YHMkQ=
 github.com/IBM/cloud-databases-go-sdk v0.8.3/go.mod h1:exrHZg9ubo5/yjYfozrWMyrlzT8fmEgyGOu49G87m2Y=
+github.com/IBM/eventstreams-go-sdk v1.4.1 h1:DQPhTX8dqp1j3WMWlvRO8mV9mMHA30m2XUVMsuwDgGA=
+github.com/IBM/eventstreams-go-sdk v1.4.1/go.mod h1:9dLFAoISNzj3Xi1wSAfMX8uAhFI0eUc1wUPs72/uASc=
 github.com/IBM/go-sdk-core/v5 v5.5.1/go.mod h1:Sn+z+qTDREQvCr+UFa22TqqfXNxx3o723y8GsfLV8e0=
 github.com/IBM/go-sdk-core/v5 v5.25.4 h1:Xmlv8hvj6PdJQpPcACHoDOqPGWa3jf6UUWCFAMiE1F4=
 github.com/IBM/go-sdk-core/v5 v5.25.4/go.mod h1:83BKM+mYr4eUlkiCJWf36wjF7PSdOOAxeIjTfoSCnTg=

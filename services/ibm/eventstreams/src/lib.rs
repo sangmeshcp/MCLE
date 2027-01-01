@@ -20,6 +20,8 @@ use std::sync::Arc;
 
 /// The REST producer's limit on a request's payload.
 const MAX_PAYLOAD: usize = 64 * 1024;
+/// The admin API's limit on a new topic.
+const MAX_PARTITIONS: usize = 1000;
 
 pub struct EventStreams {
     logs: LogEngine,
@@ -39,17 +41,103 @@ fn unprocessable(message: impl Into<String>) -> CloudError {
         .with_code("unprocessable_entity")
 }
 
+/// The Kafka protocol's error number, which ends the `error_code` of the response.
+fn kafka(number: u8, e: CloudError) -> CloudError {
+    e.with_details(json!({ "kafka": number }))
+}
+
 fn topic_error(name: &str) -> impl Fn(TopicError) -> CloudError + '_ {
     move |e| match e {
-        TopicError::NotFound => not_found("Topic", name),
-        TopicError::Exists => unprocessable(format!("Topic '{name}' already exists.")),
-        TopicError::InvalidName => unprocessable(format!("Topic name '{name}' is not valid.")),
-        TopicError::Partitions => unprocessable(format!(
-            "The partition count must be between 1 and {} and can only be increased.",
-            topics::MAX_PARTITIONS
-        )),
-        TopicError::Config(why) => unprocessable(why),
+        TopicError::NotFound => kafka(3, not_found("Topic", name)),
+        TopicError::Exists => kafka(36, unprocessable(format!("Topic '{name}' already exists."))),
+        TopicError::InvalidName => kafka(
+            17,
+            unprocessable(format!("Topic name '{name}' is not valid.")),
+        ),
+        TopicError::Partitions => partitions_error(topics::MAX_PARTITIONS),
+        TopicError::Config(why) => kafka(40, unprocessable(why)),
     }
+}
+
+fn partitions_error(max: usize) -> CloudError {
+    kafka(
+        37,
+        unprocessable(format!(
+            "The partition count must be between 1 and {max} and can only be increased."
+        )),
+    )
+}
+
+/// Whether `name` matches `pattern`, in which `*` stands for any characters.
+fn matches(pattern: &str, name: &str) -> bool {
+    let mut parts = pattern.split('*');
+    let first = parts.next().unwrap_or_default();
+    let Some(mut rest) = name.strip_prefix(first) else {
+        return false;
+    };
+    let Some(last) = parts.next_back() else {
+        return rest.is_empty();
+    };
+    for part in parts {
+        match rest.find(part) {
+            Some(at) => rest = &rest[at + part.len()..],
+            None => return false,
+        }
+    }
+    rest.ends_with(last)
+}
+
+/// One page of the topics, with the `Link` and `X-Total-Count` headers.
+fn page(ctx: &RequestContext, input: &OpInput, all: &[Topic]) -> Result<OpOutput, CloudError> {
+    let filter = input.query("topic_filter").filter(|f| !f.is_empty());
+    if filter.is_some_and(|f| f.len() > 1 && f.starts_with('/') && f.ends_with('/')) {
+        return Err(unprocessable(
+            "MCLE does not support regular expressions in topic_filter",
+        ));
+    }
+    let found: Vec<&Topic> = all
+        .iter()
+        .filter(|t| filter.is_none_or(|f| matches(f, &t.name)))
+        .collect();
+    let number = |k: &str| match input.query(k) {
+        None => Ok(None),
+        Some(v) => match v.parse::<usize>() {
+            Ok(n) if n > 0 => Ok(Some(n)),
+            _ => Err(records::invalid(format!("{k} must be a positive number"))),
+        },
+    };
+    let (per_page, at) = (number("per_page")?, number("page")?.unwrap_or(1));
+    let size = per_page.unwrap_or(usize::MAX);
+    let items: Vec<Value> = found
+        .iter()
+        .skip((at - 1).saturating_mul(size))
+        .take(size)
+        .map(|t| detail(t))
+        .collect();
+    let out =
+        OpOutput::json(Value::Array(items)).with_header("x-total-count", found.len().to_string());
+    let Some(size) = per_page else {
+        return Ok(out);
+    };
+    let last = found.len().div_ceil(size).max(1);
+    let filter = filter.map_or(String::new(), |f| {
+        format!("&topic_filter={}", mcle_sdk::util::percent_encode(f))
+    });
+    let mut links = vec![("first", 1), ("last", last)];
+    if at > 1 {
+        links.push(("prev", (at - 1).min(last)));
+    }
+    if at < last {
+        links.push(("next", at + 1));
+    }
+    let base = &ctx.public_base_url;
+    let links: Vec<String> = links
+        .iter()
+        .map(|(rel, n)| {
+            format!("<{base}/admin/topics?page={n}&per_page={size}{filter}>; rel=\"{rel}\"")
+        })
+        .collect();
+    Ok(out.with_header("link", links.join(", ")))
 }
 
 fn detail(t: &Topic) -> Value {
@@ -219,6 +307,48 @@ impl EventStreams {
         ))
     }
 
+    /// Every entry is checked before any record is deleted.
+    fn delete_records(
+        &self,
+        sb: &SandboxId,
+        name: &str,
+        body: &Value,
+    ) -> Result<OpOutput, CloudError> {
+        let log = topics::log_key(name);
+        let partitions = self
+            .logs
+            .partitions(sb, &log)
+            .map_err(|_| kafka(3, not_found("Topic", name)))?;
+        let entries = body["records_to_delete"]
+            .as_array()
+            .filter(|e| !e.is_empty())
+            .ok_or_else(|| unprocessable("records_to_delete is required"))?;
+        let mut cuts = Vec::new();
+        for e in entries {
+            let partition = e["partition"]
+                .as_u64()
+                .and_then(|p| u32::try_from(p).ok())
+                .ok_or_else(|| unprocessable("each entry needs a partition"))?;
+            let p = partitions
+                .get(partition as usize)
+                .ok_or_else(|| kafka(3, not_found("Partition", &partition.to_string())))?;
+            let before = e["before_offset"]
+                .as_i64()
+                .ok_or_else(|| unprocessable("each entry needs before_offset"))?;
+            let before = u64::try_from(before)
+                .ok()
+                .filter(|n| (p.start..=p.next).contains(n))
+                .ok_or_else(|| kafka(1, not_found("Offset", &before.to_string())))?;
+            cuts.push((partition, before));
+        }
+        for (partition, before) in cuts {
+            self.logs
+                .delete_before(sb, &log, partition, before)
+                .map_err(|e| CloudError::new(ErrorKind::Internal, format!("{e:?}")))?;
+        }
+        Ok(OpOutput::empty(202))
+    }
+
     fn serve(
         &self,
         ctx: &RequestContext,
@@ -234,27 +364,17 @@ impl EventStreams {
                 let name = body["name"]
                     .as_str()
                     .ok_or_else(|| records::invalid("name is required"))?;
-                let partitions = count(body, "partitions")?
-                    .or(count(body, "partition_count")?)
+                let partitions = count(body, "partition_count")?
+                    .or(count(body, "partitions")?)
                     .unwrap_or(1);
+                if partitions > MAX_PARTITIONS {
+                    return Err(partitions_error(MAX_PARTITIONS));
+                }
                 topics::create(&self.logs, sb, name, partitions, &settings(body)?)
                     .map_err(topic_error(name))?;
                 OpOutput::empty(202)
             }
-            "list_topics" => {
-                let filter = input.query("topic_filter").unwrap_or_default();
-                let number = |k: &str| input.query(k).and_then(|v| v.parse::<usize>().ok());
-                let per_page = number("per_page").unwrap_or(usize::MAX);
-                let skip = (number("page").unwrap_or(1).max(1) - 1).saturating_mul(per_page);
-                let items: Vec<Value> = topics::list(&self.logs, sb)
-                    .iter()
-                    .filter(|t| t.name.contains(filter))
-                    .skip(skip)
-                    .take(per_page)
-                    .map(detail)
-                    .collect();
-                OpOutput::json(Value::Array(items))
-            }
+            "list_topics" => page(ctx, input, &topics::list(&self.logs, sb))?,
             "get_topic" => OpOutput::json(detail(
                 &topics::get(&self.logs, sb, name).map_err(topic_error(name))?,
             )),
@@ -268,6 +388,7 @@ impl EventStreams {
                 topics::delete(&self.logs, sb, name).map_err(topic_error(name))?;
                 OpOutput::empty(202)
             }
+            "delete_topic_records" => self.delete_records(sb, name, &input.body)?,
             "produce_record" => self.produce(sb, name, &input.body)?,
             _ => return Err(CloudError::not_implemented("eventstreams", op)),
         })
@@ -295,6 +416,30 @@ impl ServiceFacade for EventStreams {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.serve(ctx, meta.name, &input)
+        Ok(self
+            .serve(ctx, meta.name, &input)?
+            .with_header("x-global-transaction-id", ctx.request_id.clone()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::matches;
+
+    #[test]
+    fn topic_filters() {
+        for (pattern, name, expected) in [
+            ("orders", "orders", true),
+            ("orders", "orders-eu", false),
+            ("orders*", "orders-eu", true),
+            ("*-eu", "orders-eu", true),
+            ("*-eu", "orders-eu-1", false),
+            ("a*b*c", "a-b-b-c", true),
+            ("a*b*c", "a-c-b", false),
+            ("ab*ba", "aba", false),
+            ("*", "", true),
+        ] {
+            assert_eq!(matches(pattern, name), expected, "{pattern} {name}");
+        }
     }
 }

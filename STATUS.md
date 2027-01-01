@@ -183,7 +183,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 46 | 0 | 0 | 46 | 0 | 46/46 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 41 | 0 | 0 | 41 | 0 | 41/41 |
-| ibm | [Event Streams](#ibm-eventstreams) | T0 | custom | 7 | 1 | 6 | 0 | 0 | 7/7 |
+| ibm | [Event Streams](#ibm-eventstreams) | T0 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
@@ -13124,13 +13124,13 @@ Event Streams — `mcle-svc-ibm-eventstreams` — spec `specs/ibm/api/eventstrea
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
-| `delete_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
-| `delete_topic_records` | L0 | — | `messagehub.topic.manage` | — | none | control |
-| `get_topic` | L1 | ✔ | `messagehub.topic.read` | custom | none | control |
-| `list_topics` | L1 | ✔ | `messagehub.topic.read` | custom | none | control |
+| `create_topic` | L2 | ✔ | `messagehub.topic.manage` | custom | none | control |
+| `delete_topic` | L2 | ✔ | `messagehub.topic.manage` | custom | none | control |
+| `delete_topic_records` | L2 | ✔ | `messagehub.topic.manage` | custom | none | data |
+| `get_topic` | L2 | ✔ | `messagehub.topic.read` | custom | none | control |
+| `list_topics` | L2 | ✔ | `messagehub.topic.read` | custom | none | control |
 | `produce_record` | L1 | ✔ | `messagehub.topic.write` | custom | none | data |
-| `update_topic` | L1 | ✔ | `messagehub.topic.manage` | custom | none | control |
+| `update_topic` | L2 | ✔ | `messagehub.topic.manage` | custom | none | control |
 
 ### ibm-globalcatalog
 

@@ -76,3 +76,23 @@ published under `github.com/IBM`, pinned in `tests/sdk/go/go.mod` and never link
 used. `ibm/logs` `IngestSingles` stays at L1: IBM has no ingestion client. The `Query` row under
 "Left at L1" is resolved: each instance now keeps its own records, and a policy can name one
 (see [decision 0087](0087-ibm-wave-8-part-2.md)).
+
+## 2027-01-01: Event Streams
+
+The owner approved (2027-01-01) `github.com/IBM/eventstreams-go-sdk` 1.4.1 (Apache-2.0) for tests
+only. It covers the admin API, so six operations are L2. It has no call for the REST producer, and
+IBM publishes no other client for it, so `produce_record` stays at L1.
+
+The API definition that ships with the client showed differences, now fixed:
+
+- `partition_count` wins over `partitions`, and a new topic takes at most 1000.
+- `topic_filter` takes `*` wildcards; it matched any part of a name. A regular expression between
+  slashes is refused, since MCLE has no regular expression engine for it.
+- Lists carry `X-Total-Count` and, with `per_page`, `Link`.
+- Errors are `{"error_code", "message", "incident_id"}`, the code being the HTTP status followed by
+  the Kafka error.
+- An API key is accepted as the password of the user `token`, as the bearer token and in
+  `X-Auth-Token`, and its owner's policies apply.
+
+[VERIFY] The `Link` addresses name MCLE's own address, and which Kafka error each refusal carries
+follows the Kafka protocol, not a recording.

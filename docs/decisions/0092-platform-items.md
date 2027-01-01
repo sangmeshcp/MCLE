@@ -49,7 +49,8 @@ The SDK suite passes with the setting on.
 - The Jenkins step is checked with stand-ins for pipeline steps, the Tekton step script outside a
   cluster. Neither has run on a server `[VERIFY]`, the Jenkins *Library Path* setting included.
 - A Rust Testcontainers module would need the `testcontainers` crate, a new dependency, so it was
-  not written.
+  not written. The owner left it out on 2027-01-01, and put off plugins that run as separate
+  processes (DESIGN.md §6.6) until after 0.3.0.
 - The build tool recipes other than Make were run once by hand and are not in CI.
 
 ## Pulumi

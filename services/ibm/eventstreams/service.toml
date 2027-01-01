@@ -11,7 +11,9 @@ protocol = "ibmRest"
 known_gaps = [
   "Topics are those of MCLE's one Kafka broker, so every instance of a sandbox shares them; the Kafka protocol side does not check IAM",
   "The REST API answers on the instance's `kafka_http_url` host (through `mcle run --proxy` or your own name resolution) and on MCLE's own address",
-  "Deleting records before an offset, quotas, schema registry, consumer group and mirroring operations are not implemented",
+  "Quota, broker, cluster, consumer group, mirroring and schema registry operations are not implemented",
+  "`topic_filter` takes `*` wildcards; a regular expression is refused",
+  "`produce_record` is L1: IBM publishes no client for the REST producer",
   "The REST producer refuses Avro values and schemas",
 ]
 
@@ -27,27 +29,33 @@ plane = "control"
 
 [ops.create_topic]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{host}/topics/{name}"
 
 [ops.list_topics]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{host}"
 
 [ops.get_topic]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{host}/topics/{topic_name}"
 
 [ops.update_topic]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{host}/topics/{topic_name}"
 
 [ops.delete_topic]
 custom = true
-level = "L1"
+level = "L2"
+resource = "template:{host}/topics/{topic_name}"
+
+[ops.delete_topic_records]
+custom = true
+level = "L2"
+plane = "data"
 resource = "template:{host}/topics/{topic_name}"
 
 [ops.produce_record]
