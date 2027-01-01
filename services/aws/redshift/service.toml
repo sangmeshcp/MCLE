@@ -7,9 +7,11 @@ engines = []
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-  "No database: nothing listens at a cluster endpoint and the Redshift Data API is not served",
+  "No database: nothing listens at a cluster endpoint and the Redshift Data API is not served. GetClusterCredentials returns a password that nothing accepts or checks, and AutoCreate does not ask for redshift:CreateClusterUser",
   "Cluster changes apply at once; clusters do not pass through resizing, rebooting or modifying",
-  "No automated snapshots, snapshot schedules or cross-region copy, audit logging, resize, managed passwords or security groups other than VPC ids",
+  "Snapshot copy and audit logging settings are recorded: no snapshot is copied and no log is delivered, and the log bucket is not checked",
+  "Security group rules are recorded and never enforced, and a cluster cannot be created in a Classic security group",
+  "No automated snapshots, snapshot schedules, resize or managed passwords",
   "Subnet, security group and KMS key ids are not checked, nor that an attached IAM role exists",
   "Parameter groups hold a subset of the parameters",
   "Redshift Serverless is not served",
@@ -27,7 +29,7 @@ plane = "control"
 
 [ops.CreateCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 permissions = [
   { action = "redshift:CreateCluster" },
@@ -36,17 +38,17 @@ permissions = [
 
 [ops.DescribeClusters]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.ModifyCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.ModifyClusterIamRoles]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 permissions = [
   { action = "redshift:ModifyClusterIamRoles" },
@@ -55,22 +57,22 @@ permissions = [
 
 [ops.DeleteCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.RebootCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.PauseCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.ResumeCluster]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 
 [ops.DescribeLoggingStatus]
@@ -80,72 +82,72 @@ resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentif
 
 [ops.CreateClusterSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
 
 [ops.ModifyClusterSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
 
 [ops.DescribeClusterSubnetGroups]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
 
 [ops.DeleteClusterSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:subnetgroup:{ClusterSubnetGroupName}"
 
 [ops.CreateClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.DescribeClusterParameterGroups]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.DescribeClusterParameters]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.ModifyClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.ResetClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.DeleteClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:parametergroup:{ParameterGroupName}"
 
 [ops.CreateClusterSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{ClusterIdentifier}/{SnapshotIdentifier}"
 
 [ops.DescribeClusterSnapshots]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{ClusterIdentifier}/{SnapshotIdentifier}"
 
 [ops.DeleteClusterSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:snapshot:{SnapshotClusterIdentifier}/{SnapshotIdentifier}"
 
 [ops.RestoreFromClusterSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
 permissions = [
   { action = "redshift:RestoreFromClusterSnapshot" },
@@ -154,15 +156,95 @@ permissions = [
 
 [ops.CreateTags]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{ResourceName}"
 
 [ops.DeleteTags]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{ResourceName}"
 
 [ops.DescribeTags]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:{ResourceName}"
+
+[ops.CreateClusterSecurityGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:securitygroup:{ClusterSecurityGroupName}"
+
+[ops.DeleteClusterSecurityGroup]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:securitygroup:{ClusterSecurityGroupName}"
+
+[ops.AuthorizeClusterSecurityGroupIngress]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:securitygroup:{ClusterSecurityGroupName}"
+
+[ops.RevokeClusterSecurityGroupIngress]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:securitygroup:{ClusterSecurityGroupName}"
+
+[ops.DescribeClusterSecurityGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:securitygroup:{ClusterSecurityGroupName}"
+
+[ops.CreateSnapshotCopyGrant]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshotcopygrant:{SnapshotCopyGrantName}"
+
+[ops.DeleteSnapshotCopyGrant]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshotcopygrant:{SnapshotCopyGrantName}"
+
+[ops.DescribeSnapshotCopyGrants]
+custom = true
+level = "L2"
+resource = "template:arn:aws:redshift:{region}:{account}:snapshotcopygrant:{SnapshotCopyGrantName}"
+
+[ops.EnableSnapshotCopy]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.DisableSnapshotCopy]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.ModifySnapshotCopyRetentionPeriod]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.EnableLogging]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.DisableLogging]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:cluster:{ClusterIdentifier}"
+
+[ops.DescribeDefaultClusterParameters]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetClusterCredentials]
+custom = true
+level = "L1"
+resource = "template:arn:aws:redshift:{region}:{account}:dbuser:{ClusterIdentifier}/{DbUser}"
+permissions = [
+  { action = "redshift:GetClusterCredentials" },
+  { action = "redshift:GetClusterCredentials", resource = "arn:aws:redshift:{region}:{account}:dbname:{ClusterIdentifier}/{DbName}", check = "if-sent" },
+  { action = "redshift:JoinGroup", resource = "arn:aws:redshift:{region}:{account}:dbgroup:{ClusterIdentifier}/{DbGroups.DbGroup[]}", check = "if-sent" },
+]

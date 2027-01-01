@@ -29,5 +29,7 @@ tags. `GetDatabase`, `ListDatabases` and the table metadata calls read the Glue 
 ## Amazon Redshift
 
 Clusters, including pause, resume and restore from a snapshot, subnet groups, parameter groups,
-manual snapshots and tags. A cluster reports an endpoint, but no database listens there. IAM roles
-cannot be attached yet. Redshift Serverless and the Redshift Data API are not served.
+manual snapshots, Classic security groups, snapshot copy grants, IAM role attachment and tags. A
+cluster reports an endpoint, but no database listens there, so `GetClusterCredentials` returns a
+password that nothing accepts. Snapshot copy and audit logging settings are recorded: nothing is
+copied or delivered. Redshift Serverless and the Redshift Data API are not served.

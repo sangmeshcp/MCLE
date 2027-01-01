@@ -4,6 +4,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod more;
 
 use mcle_cloud_aws::{query, xml};
 use mcle_sdk::{
@@ -18,6 +19,14 @@ const CLUSTER: &str = "cluster";
 const SUBNETS: &str = "subnetgroup";
 const PARAMETERS: &str = "parametergroup";
 const SNAPSHOT: &str = "snapshot";
+const TAGGED: [&str; 6] = [
+    CLUSTER,
+    SUBNETS,
+    PARAMETERS,
+    SNAPSHOT,
+    more::SECURITY,
+    more::GRANT,
+];
 const FAMILIES: [&str; 2] = ["redshift-1.0", "redshift-2.0"];
 const NODE_TYPES: [&str; 7] = [
     "dc2.large",
@@ -268,6 +277,10 @@ fn item_name(key: &str) -> Option<&'static str> {
         "TaggedResources" => "TaggedResource",
         "VpcSecurityGroups" => "VpcSecurityGroup",
         "IamRoles" => "ClusterIamRole",
+        "ClusterSecurityGroups" => "ClusterSecurityGroup",
+        "EC2SecurityGroups" => "EC2SecurityGroup",
+        "IPRanges" => "IPRange",
+        "SnapshotCopyGrants" => "SnapshotCopyGrant",
         _ => return None,
     })
 }
@@ -289,7 +302,10 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 
 impl Redshift {
     fn now(&self) -> String {
-        let t = self.host.clock.now();
+        Self::stamp(self.host.clock.now())
+    }
+
+    fn stamp(t: time::OffsetDateTime) -> String {
         format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z",
             t.year(),
@@ -736,9 +752,7 @@ impl Redshift {
             .filter(|(a, _)| a.is_empty() || *a == account)
             .and_then(|(_, rest)| rest.split_once(':'))
             .and_then(|(kind, id)| {
-                let kind = [CLUSTER, SUBNETS, PARAMETERS, SNAPSHOT]
-                    .into_iter()
-                    .find(|k| *k == kind)?;
+                let kind = TAGGED.into_iter().find(|k| *k == kind)?;
                 let id = match kind {
                     SNAPSHOT => id.split_once('/')?.1,
                     _ => id,
@@ -771,22 +785,12 @@ impl Redshift {
         match text(body, "ResourceName") {
             "" => {
                 let wanted = text(body, "ResourceType");
-                for kind in [CLUSTER, SUBNETS, PARAMETERS, SNAPSHOT] {
+                for kind in TAGGED {
                     if !wanted.is_empty() && wanted != kind {
                         continue;
                     }
                     for record in self.all(ctx, kind) {
-                        let id = match kind {
-                            CLUSTER => text(&record, "ClusterIdentifier").to_string(),
-                            SUBNETS => text(&record, "ClusterSubnetGroupName").to_string(),
-                            PARAMETERS => text(&record, "ParameterGroupName").to_string(),
-                            _ => format!(
-                                "{}/{}",
-                                text(&record, "ClusterIdentifier"),
-                                text(&record, "SnapshotIdentifier")
-                            ),
-                        };
-                        add(kind, arn(ctx, kind, &id), &record);
+                        add(kind, Self::record_arn(ctx, kind, &record), &record);
                     }
                 }
             }
@@ -893,10 +897,6 @@ impl Redshift {
             }
             "PauseCluster" => self.set_status(ctx, body, "available", "paused"),
             "ResumeCluster" => self.set_status(ctx, body, "paused", "available"),
-            "DescribeLoggingStatus" => {
-                self.cluster(ctx, required(body, "ClusterIdentifier")?)?;
-                Ok(json!({"LoggingEnabled": false}))
-            }
             "CreateClusterSubnetGroup" | "ModifyClusterSubnetGroup" => {
                 let name = required(body, "ClusterSubnetGroupName")?.to_ascii_lowercase();
                 let subnets = list(body, "SubnetIds", "SubnetIdentifier");
@@ -1042,6 +1042,18 @@ impl Redshift {
                 Ok(json!({"Snapshot": self.snapshot(ctx, &cluster, &id, tags, retention)?}))
             }
             "DescribeClusterSnapshots" => {
+                only(
+                    body,
+                    &[
+                        "ClusterIdentifier",
+                        "SnapshotIdentifier",
+                        "SnapshotType",
+                        "Marker",
+                        "MaxRecords",
+                        "TagKeys",
+                        "TagValues",
+                    ],
+                )?;
                 let all = match text(body, "SnapshotIdentifier") {
                     "" => self.all(ctx, SNAPSHOT),
                     id => vec![self.find_snapshot(ctx, id)?],
@@ -1114,7 +1126,7 @@ impl Redshift {
                 Ok(json!({}))
             }
             "DescribeTags" => self.describe_tags(ctx, body),
-            other => Err(CloudError::not_implemented("redshift", other)),
+            other => self.more(ctx, other, body),
         }
     }
 }
