@@ -23,11 +23,11 @@ pub fn stack_error(e: StackError) -> CloudError {
     out
 }
 
-fn invalid(message: impl Into<String>) -> CloudError {
+pub(crate) fn invalid(message: impl Into<String>) -> CloudError {
     CloudError::invalid(message).with_code("ValidationError")
 }
 
-fn coded(code: &str, message: impl Into<String>, status: u16) -> CloudError {
+pub(crate) fn coded(code: &str, message: impl Into<String>, status: u16) -> CloudError {
     let mut e = CloudError::invalid(message).with_code(code);
     e.http_status = status;
     e
@@ -44,16 +44,16 @@ fn flag(body: &Value, key: &str) -> bool {
     types::boolean(&body[key])
 }
 
-fn str_of<'a>(body: &'a Value, key: &str) -> Option<&'a str> {
+pub(crate) fn str_of<'a>(body: &'a Value, key: &str) -> Option<&'a str> {
     body[key].as_str().filter(|s| !s.is_empty())
 }
 
-fn required<'a>(body: &'a Value, key: &str) -> Result<&'a str, CloudError> {
+pub(crate) fn required<'a>(body: &'a Value, key: &str) -> Result<&'a str, CloudError> {
     str_of(body, key).ok_or_else(|| invalid(format!("{key} must not be null")))
 }
 
 /// Rejects arguments that would change what an operation does and are not implemented.
-fn accept(body: &Value, supported: &[&str]) -> Result<(), CloudError> {
+pub(crate) fn accept(body: &Value, supported: &[&str]) -> Result<(), CloudError> {
     let ignorable = [
         "Action",
         "Version",
@@ -80,7 +80,7 @@ fn accept(body: &Value, supported: &[&str]) -> Result<(), CloudError> {
     Ok(())
 }
 
-fn page(items: Vec<Value>, body: &Value, key: &str) -> Value {
+pub(crate) fn page(items: Vec<Value>, body: &Value, key: &str) -> Value {
     let from: usize = body["NextToken"]
         .as_str()
         .and_then(|t| t.parse().ok())
@@ -104,10 +104,10 @@ pub struct Request<'a> {
 }
 
 /// A template with everything a stack operation needs to run it.
-struct Submission {
-    source: Value,
-    extra: Value,
-    principal: Principal,
+pub(crate) struct Submission {
+    pub(crate) source: Value,
+    pub(crate) extra: Value,
+    pub(crate) principal: Principal,
 }
 
 impl<'a> Request<'a> {
@@ -377,7 +377,7 @@ impl<'a> Request<'a> {
         }
     }
 
-    fn passed_role(&self, arn: &str) -> Principal {
+    pub(crate) fn passed_role(&self, arn: &str) -> Principal {
         let (account, region) = aws_scope(&self.ctx.scope);
         let mut principal = targets::session_principal(
             arn,
@@ -414,7 +414,10 @@ impl<'a> Request<'a> {
         Ok((self.passed_role(&arn), json!(arn)))
     }
 
-    async fn submission(&self, current: Option<&Stack>) -> Result<Submission, CloudError> {
+    pub(crate) async fn submission(
+        &self,
+        current: Option<&Stack>,
+    ) -> Result<Submission, CloudError> {
         let body = self.template_body(current).await?;
         let template = template::parse(&body).map_err(stack_error)?;
         let (values, parameters) = self.parameters(&template, current).await?;
@@ -444,7 +447,7 @@ impl<'a> Request<'a> {
         })
     }
 
-    fn new_stack(&self, name: &str, s: Submission) -> Result<NewStack, CloudError> {
+    pub(crate) fn new_stack(&self, name: &str, s: Submission) -> Result<NewStack, CloudError> {
         let valid = name.len() <= 128
             && name.starts_with(|c: char| c.is_ascii_alphabetic())
             && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
@@ -512,7 +515,7 @@ impl<'a> Request<'a> {
         Ok(json!({"StackId": stack.id}))
     }
 
-    fn unchanged(&self, stack: &Stack, s: &Submission) -> Result<bool, CloudError> {
+    pub(crate) fn unchanged(&self, stack: &Stack, s: &Submission) -> Result<bool, CloudError> {
         let outputs = |source: &Value| {
             source["body"]
                 .as_str()

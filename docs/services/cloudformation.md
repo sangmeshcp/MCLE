@@ -168,3 +168,19 @@ or, for values only known during deployment, fails that resource.
 - `TimeoutInMinutes` is accepted; stacks here finish far sooner.
 - Not implemented: stack sets, drift detection, stack policies, `RollbackStack`, resource
   import, notification ARNs, rollback triggers.
+
+## Stack sets
+
+Stack sets with self-managed permissions deploy real stacks, one per account and region, through
+the same engine as `CreateStack`. Operations run in the background; poll
+`DescribeStackSetOperation`.
+
+- Every instance of an operation is deployed at once. The failure tolerance decides whether the
+  operation is `SUCCEEDED` or `FAILED`.
+- `SERVICE_MANAGED` permissions, organization targets, auto-deployment, drift detection and
+  `StopStackSetOperation` are not supported.
+
+## Type registry
+
+`RegisterType` and the operations around it keep records only: the handler package is not read,
+and a registered type cannot be used in a template.
