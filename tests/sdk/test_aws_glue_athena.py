@@ -1,8 +1,8 @@
-# verifies(L1): aws/glue: CreateDatabase, GetDatabase, GetDatabases, UpdateDatabase, DeleteDatabase, CreateTable, GetTable, GetTables, UpdateTable, DeleteTable, BatchDeleteTable
-# verifies(L1): aws/glue: GetTableVersions, GetTableVersion, CreatePartition, BatchCreatePartition, GetPartition, GetPartitions, BatchGetPartition, UpdatePartition, DeletePartition, BatchDeletePartition, GetPartitionIndexes
-# verifies(L1): aws/glue: CreateCrawler, GetCrawler, GetCrawlers, ListCrawlers, BatchGetCrawlers, UpdateCrawler, DeleteCrawler, StopCrawler
-# verifies(L1): aws/glue: CreateJob, GetJob, GetJobs, ListJobs, BatchGetJobs, UpdateJob, DeleteJob
-# verifies(L1): aws/glue: CreateConnection, GetConnection, GetConnections, UpdateConnection, DeleteConnection, TagResource, UntagResource, GetTags
+# verifies(L2): aws/glue: CreateDatabase, GetDatabase, GetDatabases, UpdateDatabase, DeleteDatabase, CreateTable, GetTable, GetTables, UpdateTable, DeleteTable, BatchDeleteTable
+# verifies(L2): aws/glue: GetTableVersions, GetTableVersion, CreatePartition, BatchCreatePartition, GetPartition, GetPartitions, BatchGetPartition, UpdatePartition, DeletePartition, BatchDeletePartition, GetPartitionIndexes
+# verifies(L2): aws/glue: CreateCrawler, GetCrawler, GetCrawlers, ListCrawlers, BatchGetCrawlers, UpdateCrawler, DeleteCrawler, StopCrawler
+# verifies(L2): aws/glue: CreateJob, GetJob, GetJobs, ListJobs, BatchGetJobs, UpdateJob, DeleteJob
+# verifies(L2): aws/glue: CreateConnection, GetConnection, GetConnections, UpdateConnection, DeleteConnection, TagResource, UntagResource, GetTags
 # verifies(L1): aws/athena: CreateWorkGroup, GetWorkGroup, ListWorkGroups, UpdateWorkGroup, DeleteWorkGroup, CreateDataCatalog, GetDataCatalog, ListDataCatalogs, UpdateDataCatalog, DeleteDataCatalog
 # verifies(L1): aws/athena: CreateNamedQuery, GetNamedQuery, BatchGetNamedQuery, ListNamedQueries, UpdateNamedQuery, DeleteNamedQuery
 # verifies(L1): aws/athena: CreatePreparedStatement, GetPreparedStatement, BatchGetPreparedStatement, ListPreparedStatements, UpdatePreparedStatement, DeletePreparedStatement
