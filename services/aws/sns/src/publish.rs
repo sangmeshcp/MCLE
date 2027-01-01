@@ -208,12 +208,18 @@ impl Sns {
                         "Invalid parameter: Endpoint must match the specified protocol",
                     ));
                 }
+                if protocol == "application" {
+                    self.endpoint(ctx, endpoint)?;
+                }
                 if let Some(p) = attributes(&input.body["Attributes"])
                     .get("FilterPolicy")
                     .and_then(Value::as_str)
                 {
                     check_policy(p)?;
                 }
+            }
+            "CreateTopic" => {
+                Self::check_protection(input.body_str("DataProtectionPolicy"))?;
             }
             "SetSubscriptionAttributes"
                 if input.body_str("AttributeName") == Some("FilterPolicy") =>
@@ -259,8 +265,15 @@ impl Sns {
                     set_output_field(out, "SubscriptionArn", &arn, "pending confirmation");
                 }
             }
+            "CreateTopic" => {
+                if let Some(p) = input.body_str("DataProtectionPolicy") {
+                    let arn = output_field(out, "TopicArn").unwrap_or_default();
+                    self.put_protection(ctx, &arn, p)?;
+                }
+            }
             "DeleteTopic" => {
                 let arn = input.body_str("TopicArn").unwrap_or_default();
+                self.forget_protection(ctx, arn);
                 for r in self.subscriptions(ctx) {
                     if r.body["TopicArn"] == arn {
                         self.generic
@@ -308,7 +321,7 @@ impl Sns {
         );
     }
 
-    fn timestamp(&self) -> String {
+    pub(crate) fn timestamp(&self) -> String {
         let t = self.host.clock.now();
         let t = t
             .replace_nanosecond(t.millisecond() as u32 * 1_000_000)
@@ -332,6 +345,19 @@ impl Sns {
             | "GetSMSAttributes"
             | "CheckIfPhoneNumberIsOptedOut"
             | "OptInPhoneNumber" => return self.sms_op(ctx, op, &input.body),
+            "ListPhoneNumbersOptedOut" => return self.sms_op(ctx, op, &input.body),
+            "PutDataProtectionPolicy" => {
+                self.put_protection(
+                    ctx,
+                    input.body_str("ResourceArn").unwrap_or_default(),
+                    input.body_str("DataProtectionPolicy").unwrap_or_default(),
+                )?;
+                json!({})
+            }
+            "GetDataProtectionPolicy" => {
+                let arn = input.body_str("ResourceArn").unwrap_or_default();
+                json!({"DataProtectionPolicy": self.protection(ctx, arn)?})
+            }
             "Publish" => self.publish(ctx, &input.body)?,
             "PublishBatch" => {
                 let entries = input.body["PublishBatchRequestEntries"]
@@ -484,6 +510,26 @@ impl Sns {
             return Err(invalid(
                 "Invalid parameter: TopicArn or TargetArn Reason: no value for required parameter",
             ));
+        }
+        if arn.contains(":endpoint/") {
+            let message = body["Message"].as_str().unwrap_or_default();
+            if message.is_empty() {
+                return Err(invalid("Invalid parameter: Empty message"));
+            }
+            let structured = (body["MessageStructure"] == "json")
+                .then(|| {
+                    serde_json::from_str::<Map<String, Value>>(message)
+                        .ok()
+                        .filter(|m| m.contains_key("default"))
+                        .ok_or_else(|| {
+                            invalid("Invalid parameter: Message Structure - No default entry in JSON message body")
+                        })
+                })
+                .transpose()?;
+            let id = self.host.ids.uuid().to_string();
+            let attrs = attributes(&body["MessageAttributes"]);
+            self.push(ctx, &arn, message, structured.as_ref(), &attrs, &id)?;
+            return Ok(json!({ "MessageId": id }));
         }
         let topic = self.topic(ctx, &arn)?;
         let message = body["Message"].as_str().unwrap_or_default();
@@ -687,7 +733,19 @@ impl Sns {
                     // One bad subscriber does not fail the publish.
                     let _ = self.text(ctx, number, &text, &attrs, format!("{id}/{}", sub.name));
                 }
-                // Email, mobile and Firehose endpoints are not delivered to.
+                "application" => {
+                    let endpoint = s["Endpoint"].as_str().unwrap_or_default();
+                    // One disabled device does not fail the publish.
+                    let _ = self.push(
+                        ctx,
+                        endpoint,
+                        &text,
+                        structured.as_ref(),
+                        &attrs,
+                        &format!("{id}/{}", sub.name).replace('/', "-"),
+                    );
+                }
+                // Email and Firehose endpoints are not delivered to.
                 _ => {}
             }
         }

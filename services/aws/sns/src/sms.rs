@@ -195,6 +195,8 @@ impl Sns {
                     &style,
                 ))
             }
+            // No number opts out by itself.
+            "ListPhoneNumbersOptedOut" => Ok(OpOutput::json(json!({ "phoneNumbers": [] }))),
             "CheckIfPhoneNumberIsOptedOut" => {
                 let number = phone_number(&body["phoneNumber"])?;
                 let out = self

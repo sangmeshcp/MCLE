@@ -23,6 +23,9 @@ A queue engine and a pub/sub engine back every cloud's queues and topics. See
 An EventBridge archive keeps the events its bus receives that match its pattern, and a replay
 sends those of a time window through the bus's rules again, marked with `replay-name`.
 
+SNS mobile push has platform applications and device endpoints; notifications are kept for
+`GET /_mcle/mailbox` (`channel` `push`) and never sent.
+
 ## Streams
 
 Kinesis Data Streams, Event Hubs, OCI Streaming and Kafka topics are logs with partitions,
