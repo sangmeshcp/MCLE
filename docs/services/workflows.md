@@ -24,6 +24,16 @@ Standard and Express state machines with JSONPath definitions.
 - `GetActivityTask` waits 5 seconds for a task, not 60.
 - JSONata, distributed Map, aliases, redrive and `TestState` are not implemented.
 
+## AWS Simple Workflow (SWF)
+
+Domains, workflow and activity types, and executions with real histories. Deciders take decision
+tasks, workers take activity tasks, and every decision except Lambda tasks is carried out: timers,
+signals, cancellation, child workflows and continue-as-new.
+
+Timers and timeouts follow the emulator's clock, so a test that starts MCLE with
+`MCLE_CLOCK=fixed:<time>` can move an execution hours ahead with `POST /_mcle/clock/advance`.
+A poll with no task answers after 5 seconds.
+
 ## Google Workflows
 
 Workflows in YAML or JSON, run through the Workflow Executions API.

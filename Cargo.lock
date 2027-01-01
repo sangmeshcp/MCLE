@@ -1303,6 +1303,7 @@ dependencies = [
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-ssoadmin",
  "mcle-svc-aws-sts",
+ "mcle-svc-aws-swf",
  "mcle-svc-aws-tagging",
  "mcle-svc-aws-verifiedpermissions",
  "mcle-svc-aws-wafv2",
@@ -3250,6 +3251,19 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-swf"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

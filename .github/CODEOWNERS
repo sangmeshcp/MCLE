@@ -79,6 +79,7 @@
 /services/aws/ssm/ @mcle/aws
 /services/aws/ssoadmin/ @mcle/aws
 /services/aws/sts/ @mcle/aws
+/services/aws/swf/ @mcle/aws
 /services/aws/tagging/ @mcle/aws
 /services/aws/verifiedpermissions/ @mcle/aws
 /services/aws/wafv2/ @mcle/aws
