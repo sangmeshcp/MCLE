@@ -1238,6 +1238,7 @@ dependencies = [
  "mcle-svc-aws-apprunner",
  "mcle-svc-aws-athena",
  "mcle-svc-aws-autoscaling",
+ "mcle-svc-aws-backup",
  "mcle-svc-aws-bedrock",
  "mcle-svc-aws-bedrockruntime",
  "mcle-svc-aws-cloudformation",
@@ -2197,6 +2198,18 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-backup"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

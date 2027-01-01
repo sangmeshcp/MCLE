@@ -78,3 +78,10 @@ data. File systems, mount targets (each with a network interface in EC2), access
 system policies, lifecycle and backup settings, replication configuration and tags are kept and
 returned. Policies are not enforced, no backups are taken, and replication creates the
 destination file system without copying anything.
+
+## AWS Backup
+
+Vaults, access policies, plans, selections, tags, and on-demand backup and restore jobs of
+DynamoDB tables. A job takes a real DynamoDB backup and a restore creates a real table from it;
+jobs for other resource types are refused. Plans and selections are stored but never run, so no
+schedule starts, copies or expires a backup.

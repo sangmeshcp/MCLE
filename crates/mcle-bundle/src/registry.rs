@@ -22,6 +22,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "apprunner", "aws-apprunner"),
     ("aws", "athena", "aws-athena"),
     ("aws", "autoscaling", "aws-autoscaling"),
+    ("aws", "backup", "aws-backup"),
     ("aws", "bedrock", "aws-bedrock"),
     ("aws", "bedrockruntime", "aws-bedrockruntime"),
     ("aws", "cloudformation", "aws-cloudformation"),
@@ -289,6 +290,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-autoscaling")]
         p.services
             .push(mcle_svc_aws_autoscaling::facade(host, &*adapter));
+        #[cfg(feature = "aws-backup")]
+        p.services
+            .push(mcle_svc_aws_backup::facade(host, &*adapter));
         #[cfg(feature = "aws-bedrock")]
         p.services
             .push(mcle_svc_aws_bedrock::facade(host, &*adapter));
