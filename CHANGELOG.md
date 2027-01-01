@@ -15,6 +15,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### AWS
 
+- S3: object lock retention and legal holds (also enforced by lifecycle), object ACLs,
+  `GetObjectAttributes`, `RestoreObject`, `RenameObject` on directory buckets and bucket policy status.
+  Archived objects answer `InvalidObjectState` until they are restored.
+- S3 Control: access points that serve requests, multi-region access points and Storage Lens.
+- Lambda: provisioned concurrency, code signing configurations, layer version permissions, and function
+  resource policies that IAM enforces.
+- EventBridge: archives and replays. SNS: mobile push, captured in the mailbox.
+- Secrets Manager: rotation with its four Lambda steps, replication and `ValidateResourcePolicy`.
+- Kinesis: `SubscribeToShard` (ends after the records available), account and stream settings.
+- DynamoDB: Kinesis streaming destinations, 2017 global tables, limits and contributor insights.
+- API Gateway: OpenAPI import and export for REST and HTTP APIs, gateway responses, documentation,
+  client certificates, usage and `TestInvokeMethod`.
+- IAM and STS: password change, service-specific credentials, credential report, authorization details
+  and federation tokens.
+- Smaller additions in Organizations, Cognito, MSK, Firehose, AppConfig, Route 53, SES and Auto Scaling.
 - RDS: proxies, option groups, global clusters, cluster endpoints, event subscriptions, IAM roles and
   certificates.
 - CloudWatch Logs: Logs Insights queries, `ListLogGroups`, KMS key association, destinations and data
