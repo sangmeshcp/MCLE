@@ -37,6 +37,7 @@ resource "aws_redshift_cluster" "this" {
   cluster_subnet_group_name    = aws_redshift_subnet_group.this.name
   cluster_parameter_group_name = aws_redshift_parameter_group.this.name
   iam_roles                    = [aws_iam_role.this.arn]
+  encrypted                    = true # the AWS default, which provider 5.x takes to be false
   skip_final_snapshot          = true
   tags                         = { env = "test" }
 }

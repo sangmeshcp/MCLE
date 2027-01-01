@@ -91,4 +91,5 @@ changes upstream stays served from the retained previous spec. Remaining:
   to v0.57.0 and secrets-manager-go-sdk v2.0.27 to v2.0.37; v2.0.36 to v2.0.37 changed only
   the version and `go.mod`, and `tracks_ref` moved to it. azure-cosmos 4.17.2 was not compared
   file by file; the Cosmos DB SDK tests pass with it.
+- 2027-01-01: secrets-manager-go-sdk v2.0.37 to v2.0.38 changed only the version and `go.mod`.
 
