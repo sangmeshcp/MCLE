@@ -1,0 +1,289 @@
+[service]
+cloud = "aws"
+name = "route53resolver"
+display = "Route 53 Resolver"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Nothing is resolved through these resources: no query is forwarded, logged or blocked, and no DNSSEC validation is done.",
+    "VPCs, security groups and the existence of a subnet's security groups are not checked; only subnets are.",
+    "Resolver rules are not shared with other accounts, and the autodefined internet resolver rule is not listed.",
+    "Importing firewall domains from a file, AWS managed domain lists, DNS threat protection rules, Outpost resolvers and DNS64 are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/route53resolver.json"
+version = "2018-04-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateResolverEndpoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverEndpoints]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateResolverRule]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverRules]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverRuleAssociations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateResolverQueryLogConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverQueryLogConfigs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverQueryLogConfigAssociations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateFirewallDomainList]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListFirewallDomainLists]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateFirewallRuleGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListFirewallRuleGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListFirewallRuleGroupAssociations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListFirewallConfigs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResolverDnssecConfigs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResolverEndpoint]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.UpdateResolverEndpoint]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.DeleteResolverEndpoint]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.ListResolverEndpointIpAddresses]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.AssociateResolverEndpointIpAddress]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.DisassociateResolverEndpointIpAddress]
+custom = true
+level = "L2"
+resource = "template:resolver-endpoint/{ResolverEndpointId}"
+
+[ops.GetResolverRule]
+custom = true
+level = "L2"
+resource = "template:resolver-rule/{ResolverRuleId}"
+
+[ops.UpdateResolverRule]
+custom = true
+level = "L2"
+resource = "template:resolver-rule/{ResolverRuleId}"
+
+[ops.DeleteResolverRule]
+custom = true
+level = "L2"
+resource = "template:resolver-rule/{ResolverRuleId}"
+
+[ops.AssociateResolverRule]
+custom = true
+level = "L2"
+resource = "template:resolver-rule/{ResolverRuleId}"
+
+[ops.DisassociateResolverRule]
+custom = true
+level = "L2"
+resource = "template:resolver-rule/{ResolverRuleId}"
+
+[ops.GetResolverRuleAssociation]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResolverQueryLogConfig]
+custom = true
+level = "L2"
+resource = "template:resolver-query-log-config/{ResolverQueryLogConfigId}"
+
+[ops.DeleteResolverQueryLogConfig]
+custom = true
+level = "L2"
+resource = "template:resolver-query-log-config/{ResolverQueryLogConfigId}"
+
+[ops.AssociateResolverQueryLogConfig]
+custom = true
+level = "L2"
+resource = "template:resolver-query-log-config/{ResolverQueryLogConfigId}"
+
+[ops.DisassociateResolverQueryLogConfig]
+custom = true
+level = "L2"
+resource = "template:resolver-query-log-config/{ResolverQueryLogConfigId}"
+
+[ops.GetResolverQueryLogConfigAssociation]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetFirewallDomainList]
+custom = true
+level = "L2"
+resource = "template:firewall-domain-list/{FirewallDomainListId}"
+
+[ops.DeleteFirewallDomainList]
+custom = true
+level = "L2"
+resource = "template:firewall-domain-list/{FirewallDomainListId}"
+
+[ops.UpdateFirewallDomains]
+custom = true
+level = "L2"
+resource = "template:firewall-domain-list/{FirewallDomainListId}"
+
+[ops.ListFirewallDomains]
+custom = true
+level = "L2"
+resource = "template:firewall-domain-list/{FirewallDomainListId}"
+
+[ops.GetFirewallRuleGroup]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.DeleteFirewallRuleGroup]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.CreateFirewallRule]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.UpdateFirewallRule]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.DeleteFirewallRule]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.ListFirewallRules]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.AssociateFirewallRuleGroup]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group/{FirewallRuleGroupId}"
+
+[ops.GetFirewallRuleGroupAssociation]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group-association/{FirewallRuleGroupAssociationId}"
+
+[ops.UpdateFirewallRuleGroupAssociation]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group-association/{FirewallRuleGroupAssociationId}"
+
+[ops.DisassociateFirewallRuleGroup]
+custom = true
+level = "L2"
+resource = "template:firewall-rule-group-association/{FirewallRuleGroupAssociationId}"
+
+[ops.GetFirewallConfig]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.UpdateFirewallConfig]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.GetResolverDnssecConfig]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.UpdateResolverDnssecConfig]
+custom = true
+level = "L2"
+resource = "template:{ResourceId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"

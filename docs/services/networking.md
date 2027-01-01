@@ -184,3 +184,11 @@ change `operationalState`. No traffic is routed and backend health is not served
   boto3).
 - Custom health status is honoured. No health checks are run; `AWS_ALIAS_DNS_NAME` and
   `AWS_EC2_INSTANCE_ID` are rejected.
+
+## Route 53 Resolver and DNS Firewall
+
+Inbound and outbound endpoints (addresses are taken from the subnets in EC2), forwarding and
+system rules and their VPC associations, query logging configurations, firewall domain lists,
+rule groups and rules, per-VPC firewall and DNSSEC settings, and tags. These are configuration
+only: no query is forwarded, logged, blocked or validated. VPCs and security groups are not
+checked to exist.
