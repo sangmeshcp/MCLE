@@ -264,7 +264,7 @@ sh mcle-ci.sh stop
 | Tekton | [`integrations/tekton`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/tekton): a `Task`. Not yet run on a Tekton cluster. |
 
 For build tools there is a [Gradle plugin](https://github.com/sangmeshcp/MCLE/tree/main/integrations/gradle),
-[Bazel rules](https://github.com/sangmeshcp/MCLE/tree/main/integrations/bazel) (not yet run) and
+[Bazel rules](https://github.com/sangmeshcp/MCLE/tree/main/integrations/bazel) and
 [recipes](https://github.com/sangmeshcp/MCLE/tree/main/examples/build-tools) for Make, Just,
 Turborepo, Nx, Pants and Buck2.
 

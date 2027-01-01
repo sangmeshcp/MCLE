@@ -62,7 +62,6 @@ returns at once.
 
 ## Smaller items
 
-- `SDK_VERSION` is written by hand. Use `env!("CARGO_PKG_VERSION")`.
 - `CloudError::not_implemented` names `STATUS.md`, a file a plugin's user does not have.
 - No item-level documentation on much of the crate: turn on `missing_docs`.
 - `publish = false` on every crate. Publishing needs crate metadata, a name check on crates.io, and

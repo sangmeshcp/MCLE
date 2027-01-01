@@ -154,6 +154,11 @@ pub fn run() -> Result<()> {
             wrong.join("\n")
         );
     }
+    let bazel = std::fs::read_to_string(root().join("integrations/bazel/extensions.bzl"))?;
+    let got = version_after(&bazel, "_VERSION = \"");
+    if got != Some(DOC_RELEASE.trim_start_matches('v')) {
+        bail!("integrations/bazel/extensions.bzl: release {got:?} differs from {DOC_RELEASE}");
+    }
     println!("doc pins: ok ({DOC_RELEASE})");
     Ok(())
 }

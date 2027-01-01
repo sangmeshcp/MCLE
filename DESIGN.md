@@ -707,8 +707,10 @@ Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turbor
 
 > **As built.** Of §16, the JUnit 5 extension and a Testcontainers module for Java exist
 > ([test libraries](docs/test-libraries.md#java)), as do a Gradle plugin and `mcle run` recipes
-> ([build tools](examples/build-tools)). The Bazel rules are `mcle_test` and `mcle_script_test` only,
-> not the rest of §16.1, and have not run with Bazel.
+> ([build tools](examples/build-tools)) and the [Bazel rules](integrations/bazel) of §16.1. CI
+> runs them, except those that need Terraform. They are not in the Bazel Central Registry, Terraform is a label or `$TERRAFORM` rather than a
+> toolchain, seed and clock are not fixed by default, and neither remote execution nor
+> `block-network` was tried.
 
 ---
 
@@ -742,7 +744,8 @@ Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the 
 > [`mcle tf check`](docs/terraform.md#check-a-configuration) runs init, validate, plan, apply, a second
 > plan that must be empty, `terraform test`, destroy and a leftover-state check. MCLE's own fixtures
 > run through `tests/terraform/run.py`. The `s3` backend works
-> ([Terraform](docs/terraform.md#state-backends)); the other backends have no test. CloudFormation
+> ([Terraform](docs/terraform.md#state-backends)); `azurerm`, `gcs` and `oci` are
+> tested too, locking included. CloudFormation
 > ([RFC 0013](rfcs/0013-stack-engine.md)) and ARM deployments are built. Coverage results are
 > `coverage/terraform/results-<cloud>.json`. Provider acceptance tests run nightly
 > ([0071](docs/decisions/0071-fidelity-evidence.md)).
@@ -829,8 +832,8 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 > **As built.** The project is in P2 (see [STATUS.md](STATUS.md)). Parts of P3 and P4 already exist:
 > CI connectors, `mcle tf`, faults, seeding, sandboxes, reference apps
 > ([0068](docs/decisions/0068-reference-apps.md)), the docs site, budgets and signed releases. Open for
-> the 1.0 gate: running the reference apps on Buildkite, CircleCI and under `bazel test` (written,
-> never run) and `mcle-sdk` 1.0 ([review](docs/sdk-1.0-review.md)). An out-of-tree service is shown in
+> the 1.0 gate: running the reference apps on Buildkite and CircleCI (written, never run; `bazel test`
+> passes) and `mcle-sdk` 1.0 ([review](docs/sdk-1.0-review.md)). An out-of-tree service is shown in
 > `examples/external-plugin`; the plugin processes of §6.6 are not built
 > ([0083](docs/decisions/0083-release-gate-items.md)).
 

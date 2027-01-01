@@ -1,0 +1,7 @@
+module(name = "mcle_example")
+
+bazel_dep(name = "mcle", version = "0.2.0")
+local_path_override(
+    module_name = "mcle",
+    path = "..",
+)

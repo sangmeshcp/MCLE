@@ -42,4 +42,4 @@ pub use scope::Scope;
 pub use traits::*;
 pub use upgrade::{Duplex, Message, Session, Upgrade, UpgradeLimits};
 
-pub const SDK_VERSION: &str = "0.2.0";
+pub const SDK_VERSION: &str = env!("CARGO_PKG_VERSION");

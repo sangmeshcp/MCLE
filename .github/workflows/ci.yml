@@ -225,6 +225,13 @@ jobs:
         run: JAVA_HOME="$JAVA_HOME_17_X64" gradle -p integrations/gradle/sample check
       - name: Jenkins shared library step
         run: JAVA_HOME="$JAVA_HOME_17_X64" MCLE_CI_BIN="$MCLE_BIN" gradle -p integrations/jenkins/test check
+      # Not the targets that need Terraform.
+      - name: Bazel rules
+        working-directory: integrations/bazel/example
+        run: bazel test --test_output=errors -- //... -//:infra_test
+      - name: Bazel rules with the released binary
+        working-directory: integrations/bazel/example
+        run: env -u MCLE_BIN bazel test --test_output=errors -- //... -//:infra_test
       - name: .NET tests
         run: |
           dotnet restore --locked-mode integrations/dotnet/Mcle.Testing.Tests

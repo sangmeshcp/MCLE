@@ -1,0 +1,4 @@
+aws:
+  secrets:
+    - name: orders
+      value: s3cret

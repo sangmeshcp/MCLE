@@ -931,8 +931,23 @@ impl Vpc {
     }
 
     fn update(&self, r: &Req, kind: &Kind, id: &str) -> Result<OpOutput, CloudError> {
+        match kind.store.key {
+            "vpc.ike_policy" => return self.update_security_policy(r, &IKE, id),
+            "vpc.ipsec_policy" => return self.update_security_policy(r, &IPSEC, id),
+            _ => {}
+        }
+        let patch = r.input.body.as_object().cloned().unwrap_or_default();
+        self.update_with(r, kind, id, patch)
+    }
+
+    fn update_with(
+        &self,
+        r: &Req,
+        kind: &Kind,
+        id: &str,
+        mut patch: Map<String, Value>,
+    ) -> Result<OpOutput, CloudError> {
         self.owned(r, kind, id)?;
-        let mut patch = r.input.body.as_object().cloned().unwrap_or_default();
         for k in ["id", "crn", "href", "created_at", "resource_type"] {
             patch.remove(k);
         }

@@ -35,6 +35,9 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - With `--kubernetes`, cluster nodes carry the labels of their node pools.
 - A Jenkins shared library and a Tekton task (neither has run on a real server yet), a Gradle plugin,
   recipes for Make, Just, Turborepo, Nx, Pants and Buck2, and a Pulumi example.
+- Bazel rules: `mcle_test` with clouds, seeds, snapshots, faults and IAM; `mcle_state`, which builds a
+  snapshot once from a seed file or a Terraform module; `mcle_function`; and `mcle_terraform_test`.
+  They fetch a release themselves ([Bazel](integrations/bazel)).
 - Terraform state locking is tested on the `s3`, `azurerm`, `gcs` and `oci` backends.
 
 ### AWS: SAM, databases, networking and sign-in
@@ -209,6 +212,8 @@ On the `main` branch and in no release yet: 0.2.0 has none of what is listed her
 - IBM Cloud: bucket protection and Object Lock default retention are enforced in Cloud Object Storage.
   A partitioned Cloudant database needs `partition:id` document ids, and a Cloud Logs query sees only the
   records of its own instance.
+- IBM Cloud: VPC IKE and IPsec policies take the list-valued proposal fields that the current
+  Terraform provider sends.
 - The certificate directory holds a `ca.lock` file, and building MCLE needs Rust 1.90 or newer.
 - IBM Cloud: creating a Kubernetes Service cluster needs a VPC, a subnet and at least one worker.
 - `iam:ListPolicies` returns AWS managed policies too, as AWS does; pass `Scope=Local` for your own.
@@ -1079,5 +1084,6 @@ These are stricter under `--iam enforce`:
 Release candidates `0.1.0-rc.1` to `0.1.0-rc.8` are described on
 [GitHub Releases](https://github.com/sangmeshcp/MCLE/releases).
 
-[Unreleased]: https://github.com/sangmeshcp/MCLE/compare/v0.1.0...main
+[Unreleased]: https://github.com/sangmeshcp/MCLE/compare/v0.2.0...main
+[0.2.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.2.0
 [0.1.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.1.0
