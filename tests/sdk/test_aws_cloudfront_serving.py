@@ -10,6 +10,7 @@ import boto3
 import pytest
 import requests
 from botocore.exceptions import ClientError
+from conftest import start
 
 # Managed policies.
 CACHING_OPTIMIZED = "658327ea-f89d-4fab-a63d-7e88639e58f6"
@@ -288,6 +289,25 @@ def test_response_headers_policy_geo_and_disabled(sandbox, cf, origins):
     config["DistributionConfig"]["Enabled"] = False
     cf.update_distribution(Id=off["Id"], IfMatch=config["ETag"], DistributionConfig=config["DistributionConfig"])
     assert get(sandbox, off).status_code == 403
+
+
+@pytest.fixture(scope="module")
+def enforcing():
+    yield from start({"MCLE_IAM": "enforce"})
+
+
+def test_viewers_need_no_credentials_under_iam_enforce(enforcing):
+    body = requests.post(f"{enforcing}/_mcle/sandboxes", json={"id": "cf-iam-admin"}).json()
+    sandbox = (enforcing, body)
+    cf, s3 = client(sandbox, "cloudfront"), client(sandbox, "s3")
+    bucket = bucket_with(s3, {"x": "private"})
+    dist = distribution(cf, [s3_origin(bucket, OriginAccessControlId=oac(cf))], behaviour("s3"))
+    assert get(sandbox, dist, "/x").status_code == 403
+    allow(s3, bucket, SERVICE, {"StringEquals": {"AWS:SourceArn": dist["ARN"]}})
+    cf.create_invalidation(DistributionId=dist["Id"], InvalidationBatch={
+        "CallerReference": "1", "Paths": items(["/*"])})
+    r = get(sandbox, dist, "/x")
+    assert r.status_code == 200 and r.text == "private", r.text
 
 
 def make_function(cf, code, stores=(), publish=True):

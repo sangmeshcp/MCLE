@@ -7,7 +7,7 @@ use super::Exchange;
 use bytes::Bytes;
 use mcle_cloud_aws::authz::evaluate_documents;
 use mcle_cloud_aws::{egress, outbound, targets};
-use mcle_sdk::{Body, CloudError, Principal};
+use mcle_sdk::{Body, CloudError, CloudId, Principal};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::time::Duration;
@@ -200,10 +200,17 @@ impl Exchange<'_> {
         if let Some(range) = req.headers.get("range") {
             call.headers.push(("range".into(), range.into()));
         }
-        // The policy was judged above, as CloudFront would be; the read itself is unsigned.
-        let mut principal = Principal::anonymous();
-        principal.account = Some(bucket.account.clone());
-        principal.region = Some(bucket.region.clone());
+        // The bucket policy was judged above, as CloudFront would be. The read itself is made
+        // as the bucket's account, which IAM enforcement lets through.
+        let principal = Principal {
+            cloud: Some(CloudId::AWS),
+            id: format!("arn:aws:iam::{}:root", bucket.account),
+            kind: "root".into(),
+            access_key: None,
+            account: Some(bucket.account.clone()),
+            region: Some(bucket.region.clone()),
+            claims: Value::Null,
+        };
         let who = targets::As {
             sandbox: &self.ctx.sandbox,
             principal,
@@ -236,7 +243,6 @@ impl Exchange<'_> {
                         &format!("arn:aws:s3:::{name}"),
                     ) =>
             {
-                let _ = e;
                 Ok(denied())
             }
             Err(e) => Ok(s3_failure(&e)),
