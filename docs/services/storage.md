@@ -93,3 +93,10 @@ zonal and regional placement, deletion protection, restore and revert are checke
 write is a finished long-running operation. No NFS server runs, so nothing can be mounted and no
 data is kept. Networks are recorded as given. Replication, directory services, customer-managed
 keys, custom performance, shares and volume pools are refused or not implemented.
+
+## OCI File Storage
+
+File systems, mount targets, export sets, exports and snapshots are a control plane, with the
+`file-family` policy verbs. A mount target needs an existing subnet and gets its export set; no
+NFS server runs and it has no private IP. Cloning, KMS keys, snapshot policies, replication and
+LDAP or Kerberos are refused or not implemented.

@@ -1473,6 +1473,7 @@ dependencies = [
  "mcle-svc-oci-dns",
  "mcle-svc-oci-email",
  "mcle-svc-oci-events",
+ "mcle-svc-oci-filestorage",
  "mcle-svc-oci-functions",
  "mcle-svc-oci-generativeai",
  "mcle-svc-oci-identity",
@@ -5823,6 +5824,19 @@ dependencies = [
  "async-trait",
  "mcle-cloud-oci",
  "mcle-engine-pubsub",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-filestorage"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

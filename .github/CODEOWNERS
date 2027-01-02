@@ -249,6 +249,7 @@
 /services/oci/dns/ @mcle/oci
 /services/oci/email/ @mcle/oci
 /services/oci/events/ @mcle/oci
+/services/oci/filestorage/ @mcle/oci
 /services/oci/functions/ @mcle/oci
 /services/oci/generativeai/ @mcle/oci
 /services/oci/identity/ @mcle/oci
