@@ -69,3 +69,4 @@ def test_validators_run(mcle):
 
     assert code(deploy, version=bad) == "BadRequestException"
     assert deploy(good)["State"] == "COMPLETE"
+    client(mcle, "lambda").delete_function(FunctionName="appconfig-validator")
