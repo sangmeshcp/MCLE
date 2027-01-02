@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 106 | 7340 | 3568 | 48% | 3568 | 0 | 297 |
+| AWS | 109 | 7460 | 3650 | 48% | 3650 | 0 | 299 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
 | Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
@@ -49,7 +49,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Runner | 37 | 25 | 67% | 25 | 2 |
 | AppSync | 74 | 39 | 52% | 39 | 3 |
 | AppSync GraphQL endpoint | 3 | 3 | 100% | 3 | 0 |
-| Athena | 76 | 29 | 38% | 29 | 1 |
+| Athena | 76 | 35 | 46% | 35 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
 | Backup | 116 | 29 | 25% | 29 | 1 |
 | Batch | 48 | 32 | 66% | 32 | 4 |
@@ -85,12 +85,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Elastic Beanstalk | 47 | 21 | 44% | 21 | 4 |
 | Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
 | Elastic Load Balancing v2 | 51 | 43 | 84% | 43 | 4 |
+| EMR | 67 | 34 | 50% | 34 | 2 |
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
 | Fault Injection Service | 26 | 12 | 46% | 12 | 1 |
 | S3 Glacier | 33 | 25 | 75% | 25 | 1 |
-| Glue | 318 | 98 | 30% | 98 | 2 |
+| Glue | 318 | 102 | 32% | 102 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 155 | 73% | 155 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
@@ -100,6 +101,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | IoT Wireless | 112 | 33 | 29% | 33 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
+| Managed Service for Apache Flink | 41 | 29 | 70% | 29 | 0 |
 | Key Management Service | 56 | 47 | 83% | 47 | 3 |
 | Lake Formation | 71 | 12 | 16% | 12 | 3 |
 | Lambda | 99 | 70 | 70% | 70 | 3 |
@@ -108,6 +110,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Elemental MediaConvert | 34 | 22 | 64% | 22 | 1 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
 | Amazon MQ | 25 | 24 | 96% | 24 | 2 |
+| Managed Workflows for Apache Airflow | 12 | 9 | 75% | 9 | 0 |
 | OpenSearch Service | 135 | 20 | 14% | 20 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 41 | 64% | 41 | 0 |

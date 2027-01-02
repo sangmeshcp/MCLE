@@ -23,7 +23,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [App Runner](#aws-apprunner) | T1 | custom | 37 | 12 | 0 | 25 | 0 | 37/37 |
 | aws | [AppSync](#aws-appsync) | T1 | custom | 74 | 35 | 0 | 39 | 0 | 74/74 |
 | aws | [AppSync GraphQL endpoint](#aws-appsyncdata) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
+| aws | [Athena](#aws-athena) | T2 | custom | 76 | 41 | 0 | 35 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 4 | 0 | 64 | 0 | 68/68 |
 | aws | [Backup](#aws-backup) | T1 | custom | 116 | 87 | 0 | 29 | 0 | 116/116 |
 | aws | [Batch](#aws-batch) | T2 | custom | 48 | 16 | 0 | 32 | 0 | 48/48 |
@@ -59,12 +59,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Beanstalk](#aws-elasticbeanstalk) | T2 | custom | 47 | 26 | 0 | 21 | 0 | 47/47 |
 | aws | [Elastic Load Balancing (Classic)](#aws-elb) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 8 | 0 | 43 | 0 | 51/51 |
+| aws | [EMR](#aws-emr) | T2 | custom | 67 | 33 | 0 | 34 | 0 | 67/67 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 58 | 15 | 0 | 43 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Fault Injection Service](#aws-fis) | T2 | custom | 26 | 14 | 0 | 12 | 0 | 26/26 |
 | aws | [S3 Glacier](#aws-glacier) | T2 | custom | 33 | 8 | 0 | 25 | 0 | 33/33 |
-| aws | [Glue](#aws-glue) | T2 | custom | 318 | 208 | 12 | 98 | 0 | 318/318 |
+| aws | [Glue](#aws-glue) | T2 | custom | 318 | 206 | 10 | 102 | 0 | 318/318 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 211 | 56 | 0 | 155 | 0 | 211/211 |
 | aws | [IAM Identity Center identity store](#aws-identitystore) | T0 | custom | 22 | 1 | 0 | 21 | 0 | 22/22 |
@@ -74,6 +75,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [IoT Wireless](#aws-iotwireless) | T2 | custom | 112 | 79 | 0 | 33 | 0 | 112/112 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 41 | 0 | 32 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 17 | 1 | 39 | 0 | 57/57 |
+| aws | [Managed Service for Apache Flink](#aws-kinesisanalyticsv2) | T2 | custom | 41 | 10 | 2 | 29 | 0 | 41/41 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 9 | 0 | 47 | 0 | 56/56 |
 | aws | [Lake Formation](#aws-lakeformation) | T2 | custom | 71 | 59 | 0 | 12 | 0 | 71/71 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 29 | 0 | 70 | 0 | 99/99 |
@@ -82,6 +84,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elemental MediaConvert](#aws-mediaconvert) | T2 | custom | 34 | 12 | 0 | 22 | 0 | 34/34 |
 | aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
 | aws | [Amazon MQ](#aws-mq) | T2 | custom | 25 | 1 | 0 | 24 | 0 | 25/25 |
+| aws | [Managed Workflows for Apache Airflow](#aws-mwaa) | T2 | custom | 12 | 1 | 2 | 9 | 0 | 12/12 |
 | aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 135 | 115 | 0 | 20 | 0 | 135/135 |
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 23 | 0 | 41 | 0 | 64/64 |
@@ -960,7 +963,7 @@ Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, a
 |---|---|---|---|---|---|---|
 | `BatchGetNamedQuery` | L2 | ✔ | `athena:BatchGetNamedQuery` | custom | none | control |
 | `BatchGetPreparedStatement` | L2 | ✔ | `athena:BatchGetPreparedStatement` | custom | none | control |
-| `BatchGetQueryExecution` | L0 | — | `athena:BatchGetQueryExecution` | — | none | control |
+| `BatchGetQueryExecution` | L2 | ✔ | `athena:BatchGetQueryExecution` | custom | none | control |
 | `CancelCapacityReservation` | L0 | — | `athena:CancelCapacityReservation` | — | none | control |
 | `CreateCapacityReservation` | L0 | — | `athena:CreateCapacityReservation` | — | none | control |
 | `CreateDataCatalog` | L2 | ✔ | `athena:CreateDataCatalog` | custom | none | control |
@@ -988,9 +991,9 @@ Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, a
 | `GetNamedQuery` | L2 | ✔ | `athena:GetNamedQuery` | custom | none | control |
 | `GetNotebookMetadata` | L0 | — | `athena:GetNotebookMetadata` | — | none | control |
 | `GetPreparedStatement` | L2 | ✔ | `athena:GetPreparedStatement` | custom | none | control |
-| `GetQueryExecution` | L0 | — | `athena:GetQueryExecution` | — | none | control |
+| `GetQueryExecution` | L2 | ✔ | `athena:GetQueryExecution` | custom | none | control |
 | `GetQueryResultStream` | L0 | — | `athena:GetQueryResultStream` | — | none | control |
-| `GetQueryResults` | L0 | — | `athena:GetQueryResults` | — | none | control |
+| `GetQueryResults` | L2 | ✔ | `athena:GetQueryResults` | custom | none | control |
 | `GetQueryRuntimeStatistics` | L0 | — | `athena:GetQueryRuntimeStatistics` | — | none | control |
 | `GetResourceDashboard` | L0 | — | `athena:GetResourceDashboard` | — | none | control |
 | `GetSession` | L0 | — | `athena:GetSession` | — | none | control |
@@ -1011,7 +1014,7 @@ Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, a
 | `ListNotebookMetadata` | L0 | — | `athena:ListNotebookMetadata` | — | none | control |
 | `ListNotebookSessions` | L0 | — | `athena:ListNotebookSessions` | — | none | control |
 | `ListPreparedStatements` | L2 | ✔ | `athena:ListPreparedStatements` | custom | none | control |
-| `ListQueryExecutions` | L0 | — | `athena:ListQueryExecutions` | — | none | control |
+| `ListQueryExecutions` | L2 | ✔ | `athena:ListQueryExecutions` | custom | none | control |
 | `ListSessions` | L0 | — | `athena:ListSessions` | — | none | control |
 | `ListSystemTableStatuses` | L0 | — | `athena:ListSystemTableStatuses` | — | none | control |
 | `ListTableMetadata` | L2 | ✔ | `athena:ListTableMetadata` | custom | none | control |
@@ -1019,10 +1022,10 @@ Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, a
 | `ListWorkGroups` | L2 | ✔ | `athena:ListWorkGroups` | custom | none | control |
 | `PutCapacityAssignmentConfiguration` | L0 | — | `athena:PutCapacityAssignmentConfiguration` | — | none | control |
 | `StartCalculationExecution` | L0 | — | `athena:StartCalculationExecution` | — | none | control |
-| `StartQueryExecution` | L0 | — | `athena:StartQueryExecution` | custom | none | control |
+| `StartQueryExecution` | L2 | ✔ | `athena:StartQueryExecution` | custom | none | control |
 | `StartSession` | L0 | — | `athena:StartSession` | — | none | control |
 | `StopCalculationExecution` | L0 | — | `athena:StopCalculationExecution` | — | none | control |
-| `StopQueryExecution` | L0 | — | `athena:StopQueryExecution` | — | none | control |
+| `StopQueryExecution` | L2 | ✔ | `athena:StopQueryExecution` | custom | none | control |
 | `TagResource` | L2 | ✔ | `athena:TagResource` | custom | none | control |
 | `TerminateSession` | L0 | — | `athena:TerminateSession` | — | none | control |
 | `UntagResource` | L2 | ✔ | `athena:UntagResource` | custom | none | control |
@@ -4260,6 +4263,80 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | `SetSecurityGroups` | L2 | ✔ | `elasticloadbalancing:SetSecurityGroups` | custom | none | control |
 | `SetSubnets` | L2 | ✔ | `elasticloadbalancing:SetSubnets` | custom | none | control |
 
+### aws-emr
+
+EMR — `mcle-svc-aws-emr` — spec `specs/aws/api/emr.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2009-03-31), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddInstanceFleet` | L2 | ✔ | `elasticmapreduce:AddInstanceFleet` | custom | none | control |
+| `AddInstanceGroups` | L2 | ✔ | `elasticmapreduce:AddInstanceGroups` | custom | none | control |
+| `AddJobFlowSteps` | L2 | ✔ | `elasticmapreduce:AddJobFlowSteps` | custom | none | control |
+| `AddTags` | L2 | ✔ | `elasticmapreduce:AddTags` | custom | none | control |
+| `CancelSteps` | L2 | ✔ | `elasticmapreduce:CancelSteps` | custom | none | control |
+| `CreatePersistentAppUI` | L0 | — | `elasticmapreduce:CreatePersistentAppUI` | — | none | control |
+| `CreateSecurityConfiguration` | L2 | ✔ | `elasticmapreduce:CreateSecurityConfiguration` | custom | none | control |
+| `CreateStudio` | L0 | — | `elasticmapreduce:CreateStudio` | — | none | control |
+| `CreateStudioSessionMapping` | L0 | — | `elasticmapreduce:CreateStudioSessionMapping` | — | none | control |
+| `DeleteSecurityConfiguration` | L2 | ✔ | `elasticmapreduce:DeleteSecurityConfiguration` | custom | none | control |
+| `DeleteStudio` | L0 | — | `elasticmapreduce:DeleteStudio` | — | none | control |
+| `DeleteStudioSessionMapping` | L0 | — | `elasticmapreduce:DeleteStudioSessionMapping` | — | none | control |
+| `DescribeCluster` | L2 | ✔ | `elasticmapreduce:DescribeCluster` | custom | none | control |
+| `DescribeJobFlows` | L0 | — | `elasticmapreduce:DescribeJobFlows` | — | none | control |
+| `DescribeNotebookExecution` | L0 | — | `elasticmapreduce:DescribeNotebookExecution` | — | none | control |
+| `DescribePersistentAppUI` | L0 | — | `elasticmapreduce:DescribePersistentAppUI` | — | none | control |
+| `DescribeReleaseLabel` | L0 | — | `elasticmapreduce:DescribeReleaseLabel` | — | none | control |
+| `DescribeSecurityConfiguration` | L2 | ✔ | `elasticmapreduce:DescribeSecurityConfiguration` | custom | none | control |
+| `DescribeStep` | L2 | ✔ | `elasticmapreduce:DescribeStep` | custom | none | control |
+| `DescribeStudio` | L0 | — | `elasticmapreduce:DescribeStudio` | — | none | control |
+| `GetAutoTerminationPolicy` | L2 | ✔ | `elasticmapreduce:GetAutoTerminationPolicy` | custom | none | control |
+| `GetBlockPublicAccessConfiguration` | L2 | ✔ | `elasticmapreduce:GetBlockPublicAccessConfiguration` | custom | none | control |
+| `GetClusterSessionCredentials` | L0 | — | `elasticmapreduce:GetClusterSessionCredentials` | — | none | control |
+| `GetManagedScalingPolicy` | L2 | ✔ | `elasticmapreduce:GetManagedScalingPolicy` | custom | none | control |
+| `GetOnClusterAppUIPresignedURL` | L0 | — | `elasticmapreduce:GetOnClusterAppUIPresignedURL` | — | none | control |
+| `GetPersistentAppUIPresignedURL` | L0 | — | `elasticmapreduce:GetPersistentAppUIPresignedURL` | — | none | control |
+| `GetSession` | L0 | — | `elasticmapreduce:GetSession` | — | none | control |
+| `GetSessionEndpoint` | L0 | — | `elasticmapreduce:GetSessionEndpoint` | — | none | control |
+| `GetStudioSessionMapping` | L0 | — | `elasticmapreduce:GetStudioSessionMapping` | — | none | control |
+| `GetSystemTablesConfiguration` | L0 | — | `elasticmapreduce:GetSystemTablesConfiguration` | — | none | control |
+| `ListBootstrapActions` | L2 | ✔ | `elasticmapreduce:ListBootstrapActions` | custom | none | control |
+| `ListClusters` | L2 | ✔ | `elasticmapreduce:ListClusters` | custom | none | control |
+| `ListInstanceFleets` | L2 | ✔ | `elasticmapreduce:ListInstanceFleets` | custom | none | control |
+| `ListInstanceGroups` | L2 | ✔ | `elasticmapreduce:ListInstanceGroups` | custom | none | control |
+| `ListInstances` | L0 | — | `elasticmapreduce:ListInstances` | — | none | control |
+| `ListNotebookExecutions` | L0 | — | `elasticmapreduce:ListNotebookExecutions` | — | none | control |
+| `ListReleaseLabels` | L0 | — | `elasticmapreduce:ListReleaseLabels` | — | none | control |
+| `ListSecurityConfigurations` | L2 | ✔ | `elasticmapreduce:ListSecurityConfigurations` | custom | none | control |
+| `ListSessions` | L0 | — | `elasticmapreduce:ListSessions` | — | none | control |
+| `ListSteps` | L2 | ✔ | `elasticmapreduce:ListSteps` | custom | none | control |
+| `ListStudioSessionMappings` | L0 | — | `elasticmapreduce:ListStudioSessionMappings` | — | none | control |
+| `ListStudios` | L0 | — | `elasticmapreduce:ListStudios` | — | none | control |
+| `ListSupportedInstanceTypes` | L0 | — | `elasticmapreduce:ListSupportedInstanceTypes` | — | none | control |
+| `ModifyCluster` | L2 | ✔ | `elasticmapreduce:ModifyCluster` | custom | none | control |
+| `ModifyInstanceFleet` | L2 | ✔ | `elasticmapreduce:ModifyInstanceFleet` | custom | none | control |
+| `ModifyInstanceGroups` | L2 | ✔ | `elasticmapreduce:ModifyInstanceGroups` | custom | none | control |
+| `PutAutoScalingPolicy` | L0 | — | `elasticmapreduce:PutAutoScalingPolicy` | — | none | control |
+| `PutAutoTerminationPolicy` | L2 | ✔ | `elasticmapreduce:PutAutoTerminationPolicy` | custom | none | control |
+| `PutBlockPublicAccessConfiguration` | L2 | ✔ | `elasticmapreduce:PutBlockPublicAccessConfiguration` | custom | none | control |
+| `PutManagedScalingPolicy` | L2 | ✔ | `elasticmapreduce:PutManagedScalingPolicy` | custom | none | control |
+| `PutSystemTablesConfiguration` | L0 | — | `elasticmapreduce:PutSystemTablesConfiguration` | — | none | control |
+| `RemoveAutoScalingPolicy` | L0 | — | `elasticmapreduce:RemoveAutoScalingPolicy` | — | none | control |
+| `RemoveAutoTerminationPolicy` | L2 | ✔ | `elasticmapreduce:RemoveAutoTerminationPolicy` | custom | none | control |
+| `RemoveManagedScalingPolicy` | L2 | ✔ | `elasticmapreduce:RemoveManagedScalingPolicy` | custom | none | control |
+| `RemoveTags` | L2 | ✔ | `elasticmapreduce:RemoveTags` | custom | none | control |
+| `RunJobFlow` | L2 | ✔ | `elasticmapreduce:RunJobFlow` | custom | none | control |
+| `SetKeepJobFlowAliveWhenNoSteps` | L2 | ✔ | `elasticmapreduce:SetKeepJobFlowAliveWhenNoSteps` | custom | none | control |
+| `SetTerminationProtection` | L2 | ✔ | `elasticmapreduce:SetTerminationProtection` | custom | none | control |
+| `SetUnhealthyNodeReplacement` | L2 | ✔ | `elasticmapreduce:SetUnhealthyNodeReplacement` | custom | none | control |
+| `SetVisibleToAllUsers` | L2 | ✔ | `elasticmapreduce:SetVisibleToAllUsers` | custom | none | control |
+| `StartNotebookExecution` | L0 | — | `elasticmapreduce:StartNotebookExecution` | — | none | control |
+| `StartSession` | L0 | — | `elasticmapreduce:StartSession` | — | none | control |
+| `StopNotebookExecution` | L0 | — | `elasticmapreduce:StopNotebookExecution` | — | none | control |
+| `TerminateJobFlows` | L2 | ✔ | `elasticmapreduce:TerminateJobFlows` | custom | none | control |
+| `TerminateSession` | L0 | — | `elasticmapreduce:TerminateSession` | — | none | control |
+| `UpdateStudio` | L0 | — | `elasticmapreduce:UpdateStudio` | — | none | control |
+| `UpdateStudioSessionMapping` | L0 | — | `elasticmapreduce:UpdateStudioSessionMapping` | — | none | control |
+
 ### aws-events
 
 EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-10-07), protocol `awsJson1_1`
@@ -4464,7 +4541,7 @@ Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api
 | `BatchGetTriggers` | L0 | — | `glue:BatchGetTriggers` | — | none | control |
 | `BatchGetWorkflows` | L0 | — | `glue:BatchGetWorkflows` | — | none | control |
 | `BatchPutDataQualityStatisticAnnotation` | L0 | — | `glue:BatchPutDataQualityStatisticAnnotation` | — | none | control |
-| `BatchStopJobRun` | L0 | — | `glue:BatchStopJobRun` | — | none | control |
+| `BatchStopJobRun` | L2 | ✔ | `glue:BatchStopJobRun` | custom | none | control |
 | `BatchUpdatePartition` | L2 | ✔ | `glue:BatchUpdatePartition` | custom | none | control |
 | `CancelDataQualityRuleRecommendationRun` | L0 | — | `glue:CancelDataQualityRuleRecommendationRun` | — | none | control |
 | `CancelDataQualityRulesetEvaluationRun` | L0 | — | `glue:CancelDataQualityRulesetEvaluationRun` | — | none | control |
@@ -4595,8 +4672,8 @@ Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api
 | `GetIntegrationTableProperties` | L0 | — | `glue:GetIntegrationTableProperties` | — | none | control |
 | `GetJob` | L2 | ✔ | `glue:GetJob` | custom | none | control |
 | `GetJobBookmark` | L0 | — | `glue:GetJobBookmark` | — | none | control |
-| `GetJobRun` | L1 | ✔ | `glue:GetJobRun` | custom | none | control |
-| `GetJobRuns` | L1 | ✔ | `glue:GetJobRuns` | custom | none | control |
+| `GetJobRun` | L2 | ✔ | `glue:GetJobRun` | custom | none | control |
+| `GetJobRuns` | L2 | ✔ | `glue:GetJobRuns` | custom | none | control |
 | `GetJobUpgradeAnalysis` | L0 | — | `glue:GetJobUpgradeAnalysis` | — | none | control |
 | `GetJobs` | L2 | ✔ | `glue:GetJobs` | custom | none | control |
 | `GetLineageNode` | L0 | — | `glue:GetLineageNode` | — | none | control |
@@ -4710,7 +4787,7 @@ Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api
 | `StartDataQualityRulesetEvaluationRun` | L0 | — | `glue:StartDataQualityRulesetEvaluationRun` | — | none | control |
 | `StartExportLabelsTaskRun` | L0 | — | `glue:StartExportLabelsTaskRun` | — | none | control |
 | `StartImportLabelsTaskRun` | L0 | — | `glue:StartImportLabelsTaskRun` | — | none | control |
-| `StartJobRun` | L0 | — | `glue:StartJobRun` | custom | none | control |
+| `StartJobRun` | L2 | ✔ | `glue:StartJobRun` | custom | none | control |
 | `StartJobUpgradeAnalysis` | L0 | — | `glue:StartJobUpgradeAnalysis` | — | none | control |
 | `StartMLEvaluationTaskRun` | L0 | — | `glue:StartMLEvaluationTaskRun` | — | none | control |
 | `StartMLLabelingSetGenerationTaskRun` | L0 | — | `glue:StartMLLabelingSetGenerationTaskRun` | — | none | control |
@@ -5604,6 +5681,54 @@ Kinesis Data Streams — `mcle-svc-aws-kinesis` — spec `specs/aws/api/kinesis.
 | `UpdateStreamRecordDistributionStrategy` | L2 | ✔ | `kinesis:UpdateStreamRecordDistributionStrategy` | custom | none | control |
 | `UpdateStreamWarmThroughput` | L2 | ✔ | `kinesis:UpdateStreamWarmThroughput` | custom | none | control |
 
+### aws-kinesisanalyticsv2
+
+Managed Service for Apache Flink — `mcle-svc-aws-kinesisanalyticsv2` — spec `specs/aws/api/kinesisanalyticsv2.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2018-05-23), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddApplicationCloudWatchLoggingOption` | L2 | ✔ | `kinesisanalytics:AddApplicationCloudWatchLoggingOption` | custom | none | control |
+| `AddApplicationInput` | L2 | ✔ | `kinesisanalytics:AddApplicationInput` | custom | none | control |
+| `AddApplicationInputProcessingConfiguration` | L2 | ✔ | `kinesisanalytics:AddApplicationInputProcessingConfiguration` | custom | none | control |
+| `AddApplicationOutput` | L2 | ✔ | `kinesisanalytics:AddApplicationOutput` | custom | none | control |
+| `AddApplicationReferenceDataSource` | L2 | ✔ | `kinesisanalytics:AddApplicationReferenceDataSource` | custom | none | control |
+| `AddApplicationVpcConfiguration` | L2 | ✔ | `kinesisanalytics:AddApplicationVpcConfiguration` | custom | none | control |
+| `CreateApplication` | L2 | ✔ | `kinesisanalytics:CreateApplication` | custom | none | control |
+| `CreateApplicationPresignedUrl` | L0 | — | `kinesisanalytics:CreateApplicationPresignedUrl` | — | none | control |
+| `CreateApplicationSnapshot` | L1 | ✔ | `kinesisanalytics:CreateApplicationSnapshot` | custom | none | control |
+| `CreateSnapshot` | L0 | — | `kinesisanalytics:CreateSnapshot` | — | none | control |
+| `DeleteApplication` | L2 | ✔ | `kinesisanalytics:DeleteApplication` | custom | none | control |
+| `DeleteApplicationCloudWatchLoggingOption` | L2 | ✔ | `kinesisanalytics:DeleteApplicationCloudWatchLoggingOption` | custom | none | control |
+| `DeleteApplicationInputProcessingConfiguration` | L2 | ✔ | `kinesisanalytics:DeleteApplicationInputProcessingConfiguration` | custom | none | control |
+| `DeleteApplicationOutput` | L2 | ✔ | `kinesisanalytics:DeleteApplicationOutput` | custom | none | control |
+| `DeleteApplicationReferenceDataSource` | L2 | ✔ | `kinesisanalytics:DeleteApplicationReferenceDataSource` | custom | none | control |
+| `DeleteApplicationSnapshot` | L2 | ✔ | `kinesisanalytics:DeleteApplicationSnapshot` | custom | none | control |
+| `DeleteApplicationVpcConfiguration` | L2 | ✔ | `kinesisanalytics:DeleteApplicationVpcConfiguration` | custom | none | control |
+| `DeleteSnapshot` | L0 | — | `kinesisanalytics:DeleteSnapshot` | — | none | control |
+| `DescribeApplication` | L2 | ✔ | `kinesisanalytics:DescribeApplication` | custom | none | control |
+| `DescribeApplicationOperation` | L2 | ✔ | `kinesisanalytics:DescribeApplicationOperation` | custom | none | control |
+| `DescribeApplicationSnapshot` | L2 | ✔ | `kinesisanalytics:DescribeApplicationSnapshot` | custom | none | control |
+| `DescribeApplicationVersion` | L2 | ✔ | `kinesisanalytics:DescribeApplicationVersion` | custom | none | control |
+| `DescribeSnapshot` | L0 | — | `kinesisanalytics:DescribeSnapshot` | — | none | control |
+| `DescribeSnapshotOperation` | L0 | — | `kinesisanalytics:DescribeSnapshotOperation` | — | none | control |
+| `DiscoverInputSchema` | L0 | — | `kinesisanalytics:DiscoverInputSchema` | — | none | control |
+| `ExportSnapshot` | L0 | — | `kinesisanalytics:ExportSnapshot` | — | none | control |
+| `ImportSnapshot` | L0 | — | `kinesisanalytics:ImportSnapshot` | — | none | control |
+| `ListApplicationOperations` | L2 | ✔ | `kinesisanalytics:ListApplicationOperations` | custom | none | control |
+| `ListApplicationSnapshots` | L2 | ✔ | `kinesisanalytics:ListApplicationSnapshots` | custom | none | control |
+| `ListApplicationVersions` | L2 | ✔ | `kinesisanalytics:ListApplicationVersions` | custom | none | control |
+| `ListApplications` | L2 | ✔ | `kinesisanalytics:ListApplications` | custom | none | control |
+| `ListSnapshotOperations` | L0 | — | `kinesisanalytics:ListSnapshotOperations` | — | none | control |
+| `ListSnapshots` | L0 | — | `kinesisanalytics:ListSnapshots` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `kinesisanalytics:ListTagsForResource` | custom | none | control |
+| `RollbackApplication` | L1 | ✔ | `kinesisanalytics:RollbackApplication` | custom | none | control |
+| `StartApplication` | L2 | ✔ | `kinesisanalytics:StartApplication` | custom | none | control |
+| `StopApplication` | L2 | ✔ | `kinesisanalytics:StopApplication` | custom | none | control |
+| `TagResource` | L2 | ✔ | `kinesisanalytics:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `kinesisanalytics:UntagResource` | custom | none | control |
+| `UpdateApplication` | L2 | ✔ | `kinesisanalytics:UpdateApplication` | custom | none | control |
+| `UpdateApplicationMaintenanceConfiguration` | L2 | ✔ | `kinesisanalytics:UpdateApplicationMaintenanceConfiguration` | custom | none | control |
+
 ### aws-kms
 
 Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` (smithy, aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0 @ 2014-11-01), protocol `awsJson1_1`
@@ -6134,6 +6259,25 @@ Amazon MQ — `mcle-svc-aws-mq` — spec `specs/aws/api/mq.json` (smithy, aws/ap
 | `UpdateBroker` | L2 | ✔ | `mq:UpdateBroker` | custom | none | control |
 | `UpdateConfiguration` | L2 | ✔ | `mq:UpdateConfiguration` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `mq:UpdateUser` | custom | none | control |
+
+### aws-mwaa
+
+Managed Workflows for Apache Airflow — `mcle-svc-aws-mwaa` — spec `specs/aws/api/mwaa.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2020-07-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCliToken` | L1 | ✔ | `airflow:CreateCliToken` | custom | none | control |
+| `CreateEnvironment` | L2 | ✔ | `airflow:CreateEnvironment` | custom | none | control |
+| `CreateWebLoginToken` | L1 | ✔ | `airflow:CreateWebLoginToken` | custom | none | control |
+| `DeleteEnvironment` | L2 | ✔ | `airflow:DeleteEnvironment` | custom | none | control |
+| `GetEnvironment` | L2 | ✔ | `airflow:GetEnvironment` | custom | none | control |
+| `InvokeRestApi` | L2 | ✔ | `airflow:InvokeRestApi` | custom | none | control |
+| `ListEnvironments` | L2 | ✔ | `airflow:ListEnvironments` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `airflow:ListTagsForResource` | custom | none | control |
+| `PublishMetrics` | L0 | — | `airflow:PublishMetrics` | — | none | control |
+| `TagResource` | L2 | ✔ | `airflow:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `airflow:UntagResource` | custom | none | control |
+| `UpdateEnvironment` | L2 | ✔ | `airflow:UpdateEnvironment` | custom | none | control |
 
 ### aws-opensearch
 

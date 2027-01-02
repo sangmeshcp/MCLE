@@ -33,7 +33,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - App Runner (`apprunner`): 25 of 37 operations at L2 or above, 0 at L1
 - AppSync (`appsync`): 39 of 74 operations at L2 or above, 0 at L1
 - AppSync GraphQL endpoint (`appsyncdata`): 3 of 3 operations at L2 or above, 0 at L1
-- Athena (`athena`): 29 of 76 operations at L2 or above, 0 at L1
+- Athena (`athena`): 35 of 76 operations at L2 or above, 0 at L1
 - Auto Scaling (`autoscaling`): 64 of 68 operations at L2 or above, 0 at L1
 - Backup (`backup`): 29 of 116 operations at L2 or above, 0 at L1
 - Batch (`batch`): 32 of 48 operations at L2 or above, 0 at L1
@@ -69,12 +69,13 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Elastic Beanstalk (`elasticbeanstalk`): 21 of 47 operations at L2 or above, 0 at L1
 - Elastic Load Balancing (Classic) (`elb`): 29 of 29 operations at L2 or above, 0 at L1
 - Elastic Load Balancing v2 (`elbv2`): 43 of 51 operations at L2 or above, 0 at L1
+- EMR (`emr`): 34 of 67 operations at L2 or above, 0 at L1
 - EventBridge (`events`): 43 of 58 operations at L2 or above, 0 at L1
 - API Gateway invoke URLs (`executeapi`): 14 of 14 operations at L2 or above, 0 at L1
 - Data Firehose (`firehose`): 12 of 12 operations at L2 or above, 0 at L1
 - Fault Injection Service (`fis`): 12 of 26 operations at L2 or above, 0 at L1
 - S3 Glacier (`glacier`): 25 of 33 operations at L2 or above, 0 at L1
-- Glue (`glue`): 98 of 318 operations at L2 or above, 12 at L1
+- Glue (`glue`): 102 of 318 operations at L2 or above, 10 at L1
 - Application Load Balancer and Lambda function URL endpoints (`httpendpoints`): 12 of 12 operations at L2 or above, 0 at L1
 - IAM (`iam`): 155 of 211 operations at L2 or above, 0 at L1
 - IAM Identity Center identity store (`identitystore`): 21 of 22 operations at L2 or above, 0 at L1
@@ -84,6 +85,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - IoT Wireless (`iotwireless`): 33 of 112 operations at L2 or above, 0 at L1
 - Amazon MSK (`kafka`): 32 of 73 operations at L2 or above, 0 at L1
 - Kinesis Data Streams (`kinesis`): 39 of 57 operations at L2 or above, 1 at L1
+- Managed Service for Apache Flink (`kinesisanalyticsv2`): 29 of 41 operations at L2 or above, 2 at L1
 - Key Management Service (`kms`): 47 of 56 operations at L2 or above, 0 at L1
 - Lake Formation (`lakeformation`): 12 of 71 operations at L2 or above, 0 at L1
 - Lambda (`lambda`): 70 of 99 operations at L2 or above, 0 at L1
@@ -92,6 +94,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Elemental MediaConvert (`mediaconvert`): 22 of 34 operations at L2 or above, 0 at L1
 - MemoryDB (`memorydb`): 26 of 45 operations at L2 or above, 0 at L1
 - Amazon MQ (`mq`): 24 of 25 operations at L2 or above, 0 at L1
+- Managed Workflows for Apache Airflow (`mwaa`): 9 of 12 operations at L2 or above, 2 at L1
 - OpenSearch Service (`opensearch`): 20 of 135 operations at L2 or above, 0 at L1
 - OpenSearch Service domain endpoints (`opensearchdata`): 7 of 7 operations at L2 or above, 0 at L1
 - Organizations (`organizations`): 41 of 64 operations at L2 or above, 0 at L1

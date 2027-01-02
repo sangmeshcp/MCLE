@@ -31,6 +31,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   run and accept clients.
 - Amazon DocumentDB and Neptune through the RDS API. With `--sidecars` they run on documentdb-local and
   ArcadeDB, which approximate them.
+- Amazon EMR: clusters, steps, security configurations and policies. With `--sidecars`, `spark-submit`
+  steps run on Apache Spark.
+- AWS Glue job runs: with `--sidecars`, Spark and Python shell scripts run, without the `awsglue`
+  library.
+- Managed Service for Apache Flink: applications. With `--sidecars`, Flink 1.20 and 2.2 jars run.
+- Amazon MWAA: environments. With `--sidecars`, Airflow 3 runs the DAGs in your bucket.
+- Athena can run real queries on Trino, with `--sidecars` and `MCLE_ATHENA_QUERIES=trino`.
 
 ### Google Cloud
 

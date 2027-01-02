@@ -1302,6 +1302,7 @@ dependencies = [
  "mcle-svc-aws-mediaconvert",
  "mcle-svc-aws-memorydb",
  "mcle-svc-aws-mq",
+ "mcle-svc-aws-mwaa",
  "mcle-svc-aws-opensearch",
  "mcle-svc-aws-opensearchdata",
  "mcle-svc-aws-organizations",
@@ -3259,6 +3260,21 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-mwaa"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-compute",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
