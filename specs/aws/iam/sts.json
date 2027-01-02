@@ -9,6 +9,7 @@
     "sts:GetAccessKeyInfo",
     "sts:GetFederationToken",
     "sts:GetSessionToken",
+    "sts:GetWebIdentityToken",
     "sts:TagSession"
   ],
   "operations": {}

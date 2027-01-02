@@ -13,6 +13,7 @@ pub mod cloudfront;
 pub mod egress;
 pub mod es;
 pub mod eventstream;
+pub mod federation;
 pub mod grants;
 pub mod http_event;
 pub mod keys;

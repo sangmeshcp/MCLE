@@ -168,8 +168,53 @@ impl Iam {
         Ok(())
     }
 
+    fn federation(&self, ctx: &RequestContext, op: &str) -> Result<Value, CloudError> {
+        use mcle_cloud_aws::federation;
+        let Scope::Aws { account, .. } = &ctx.scope else {
+            return Err(CloudError::internal("not an AWS request"));
+        };
+        let current = federation::of(&self.host, &ctx.sandbox, account);
+        let enabled = current.as_ref().is_some_and(|i| i.enabled);
+        let disabled = || {
+            more::conflict(
+                "FeatureDisabled",
+                "Outbound web identity federation is not enabled for this account",
+            )
+            .with_status(404)
+        };
+        let describe = |i: &federation::Issuer| federation::url(&ctx.public_base_url, &i.id);
+        Ok(match op {
+            "EnableOutboundWebIdentityFederation" => {
+                if enabled {
+                    return Err(more::conflict(
+                        "FeatureEnabled",
+                        "Outbound web identity federation is already enabled",
+                    ));
+                }
+                let issuer = federation::set(&self.host, &ctx.sandbox, account, true)?;
+                json!({"IssuerIdentifier": describe(&issuer)})
+            }
+            "DisableOutboundWebIdentityFederation" => {
+                if !enabled {
+                    return Err(disabled());
+                }
+                federation::set(&self.host, &ctx.sandbox, account, false)?;
+                json!({})
+            }
+            _ => {
+                let issuer = current.ok_or_else(disabled)?;
+                json!({"IssuerIdentifier": describe(&issuer), "JwtVendingEnabled": issuer.enabled})
+            }
+        })
+    }
+
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let (kind, name_field) = principal_kind(op);
+        if op.ends_with("OutboundWebIdentityFederation")
+            || op == "GetOutboundWebIdentityFederationInfo"
+        {
+            return self.federation(ctx, op);
+        }
         Ok(match op {
             "AttachRolePolicy" | "AttachGroupPolicy" | "AttachUserPolicy" | "DetachRolePolicy"
             | "DetachGroupPolicy" | "DetachUserPolicy" => {

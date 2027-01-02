@@ -12,7 +12,7 @@ known_gaps = [
     "UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).",
     "Deleting a server certificate that a load balancer uses is not refused.",
     "SAML providers are stored; there is no AssumeRoleWithSAML.",
-    "Service-specific credentials do not expire, and no service accepts them; outbound web identity federation is not implemented.",
+    "Service-specific credentials do not expire, and no service accepts them.",
 ]
 
 [service.api]
@@ -737,5 +737,20 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetAccountAuthorizationDetails]
+custom = true
+level = "L2"
+
+[ops.EnableOutboundWebIdentityFederation]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DisableOutboundWebIdentityFederation]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.GetOutboundWebIdentityFederationInfo]
+resource = "scope"
 custom = true
 level = "L2"
