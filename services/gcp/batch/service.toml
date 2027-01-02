@@ -1,0 +1,97 @@
+[service]
+cloud = "gcp"
+name = "batch"
+display = "Batch"
+tier = "T1"
+engines = ["compute", "telemetry"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Jobs need --sidecars; there are no VMs, so allocationPolicy is recorded and changes nothing, and the job's service account gives the containers no credentials",
+  "One task group with one container runnable: script and barrier runnables, background and alwaysRun, volumes, secrets, registry passwords, container options, GPUs, host files, SSH, notifications, priority and logs to a path are refused",
+  "At most 1000 tasks per job and 20 at once; bootDiskMib is not applied",
+  "Tasks running when MCLE stops are marked FAILED when it starts again",
+  "List filters are `field=value` and `field:value` terms joined by AND; orderBy is refused; state.report is the VM agent's own method and is not implemented",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (batch/v1)"
+format = "discovery"
+spec = "specs/gcp/api/batch.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.jobs.create"]
+iam_action = "batch.jobs.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.get"]
+iam_action = "batch.jobs.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.list"]
+iam_action = "batch.jobs.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.delete"]
+iam_action = "batch.jobs.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.cancel"]
+iam_action = "batch.jobs.cancel"
+resource = "template:projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.taskGroups.tasks.get"]
+iam_action = "batch.tasks.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.jobs.taskGroups.tasks.list"]
+iam_action = "batch.tasks.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "batch.operations.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "batch.operations.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "batch.operations.cancel"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "batch.operations.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"

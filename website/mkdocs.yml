@@ -105,8 +105,15 @@ nav:
       - Batch: services/batch.md
       - Cloud Control API: services/cloudcontrol.md
       - Private CA: services/acm-pca.md
+      - Certificate Authority Service: services/certificate-authority.md
       - S3 Tables: services/s3tables.md
       - Verified Permissions: services/verifiedpermissions.md
+      - Lake Formation: services/lakeformation.md
+      - Fault Injection Service: services/fis.md
+      - Serverless Application Repository: services/serverlessrepo.md
+      - Amplify Hosting: services/amplify.md
+      - Elastic Beanstalk: services/elasticbeanstalk.md
+      - Database Migration Service: services/dms.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

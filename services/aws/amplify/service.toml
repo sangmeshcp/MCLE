@@ -1,0 +1,143 @@
+[service]
+cloud = "aws"
+name = "amplify"
+display = "Amplify Hosting"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Nothing is built or hosted: repositories are not read, defaultDomain serves nothing, jobs and deployments are not implemented, and a webhook call is refused.",
+    "Basic auth is refused, as nothing is served. Access and OAuth tokens are accepted and not kept.",
+    "Domain associations are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/amplify.json"
+version = "2017-07-25"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApp]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetApp]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.ListApps]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateApp]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.DeleteApp]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.CreateBranch]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.GetBranch]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.ListBranches]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.UpdateBranch]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.DeleteBranch]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.CreateBackendEnvironment]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.GetBackendEnvironment]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.ListBackendEnvironments]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.DeleteBackendEnvironment]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.CreateWebhook]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.GetWebhook]
+custom = true
+level = "L2"
+resource = "path:webhookId"
+
+[ops.ListWebhooks]
+custom = true
+level = "L2"
+resource = "path:appId"
+
+[ops.UpdateWebhook]
+custom = true
+level = "L2"
+resource = "path:webhookId"
+
+[ops.DeleteWebhook]
+custom = true
+level = "L2"
+resource = "path:webhookId"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+# The address a webhook hands out; it says that nothing is built.
+[extra_ops.TriggerWebhook]
+method = "POST"
+path = "/amplify-webhooks/{webhookId}"
+iam_action = "none:unauthenticated"
+
+[ops.TriggerWebhook]
+custom = true
+level = "L1"

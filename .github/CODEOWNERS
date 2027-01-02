@@ -7,6 +7,7 @@
 /services/aws/account/ @mcle/aws
 /services/aws/acm/ @mcle/aws
 /services/aws/acm-pca/ @mcle/aws
+/services/aws/amplify/ @mcle/aws
 /services/aws/apigateway/ @mcle/aws
 /services/aws/apigatewaymanagementapi/ @mcle/aws
 /services/aws/apigatewayv2/ @mcle/aws
@@ -39,6 +40,7 @@
 /services/aws/config/ @mcle/aws
 /services/aws/costexplorer/ @mcle/aws
 /services/aws/dax/ @mcle/aws
+/services/aws/dms/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
 /services/aws/dynamodbstreams/ @mcle/aws
 /services/aws/ec2/ @mcle/aws
@@ -47,11 +49,13 @@
 /services/aws/efs/ @mcle/aws
 /services/aws/eks/ @mcle/aws
 /services/aws/elasticache/ @mcle/aws
+/services/aws/elasticbeanstalk/ @mcle/aws
 /services/aws/elb/ @mcle/aws
 /services/aws/elbv2/ @mcle/aws
 /services/aws/events/ @mcle/aws
 /services/aws/executeapi/ @mcle/aws
 /services/aws/firehose/ @mcle/aws
+/services/aws/fis/ @mcle/aws
 /services/aws/glacier/ @mcle/aws
 /services/aws/glue/ @mcle/aws
 /services/aws/httpendpoints/ @mcle/aws
@@ -63,6 +67,7 @@
 /services/aws/kafka/ @mcle/aws
 /services/aws/kinesis/ @mcle/aws
 /services/aws/kms/ @mcle/aws
+/services/aws/lakeformation/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
 /services/aws/memorydb/ @mcle/aws
@@ -81,6 +86,7 @@
 /services/aws/s3tables/ @mcle/aws
 /services/aws/scheduler/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
+/services/aws/serverlessrepo/ @mcle/aws
 /services/aws/servicediscovery/ @mcle/aws
 /services/aws/ses/ @mcle/aws
 /services/aws/sesv2/ @mcle/aws
@@ -157,9 +163,13 @@
 /services/gcp/apigateway/ @mcle/gcp
 /services/gcp/apikeys/ @mcle/gcp
 /services/gcp/artifactregistry/ @mcle/gcp
+/services/gcp/batch/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp
 /services/gcp/bigtable/ @mcle/gcp
 /services/gcp/certificatemanager/ @mcle/gcp
+/services/gcp/cloudasset/ @mcle/gcp
+/services/gcp/cloudbuild/ @mcle/gcp
+/services/gcp/clouddeploy/ @mcle/gcp
 /services/gcp/cloudfunctions/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp
@@ -174,6 +184,7 @@
 /services/gcp/discoveryengine/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/eventarc/ @mcle/gcp
+/services/gcp/file/ @mcle/gcp
 /services/gcp/firestore/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
@@ -186,11 +197,13 @@
 /services/gcp/monitoringv1/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp
 /services/gcp/parametermanager/ @mcle/gcp
+/services/gcp/privateca/ @mcle/gcp
 /services/gcp/pubsub/ @mcle/gcp
 /services/gcp/redis/ @mcle/gcp
 /services/gcp/run/ @mcle/gcp
 /services/gcp/runv1/ @mcle/gcp
 /services/gcp/secretmanager/ @mcle/gcp
+/services/gcp/servicedirectory/ @mcle/gcp
 /services/gcp/servicenetworking/ @mcle/gcp
 /services/gcp/serviceusage/ @mcle/gcp
 /services/gcp/spanner/ @mcle/gcp
@@ -244,6 +257,7 @@
 /services/oci/dns/ @mcle/oci
 /services/oci/email/ @mcle/oci
 /services/oci/events/ @mcle/oci
+/services/oci/filestorage/ @mcle/oci
 /services/oci/functions/ @mcle/oci
 /services/oci/generativeai/ @mcle/oci
 /services/oci/identity/ @mcle/oci
@@ -259,9 +273,11 @@
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
 /services/oci/opensearch/ @mcle/oci
+/services/oci/query/ @mcle/oci
 /services/oci/queue/ @mcle/oci
 /services/oci/redis/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci
+/services/oci/usage/ @mcle/oci
 /services/oci/vault/ @mcle/oci
 /services/oci/workrequests/ @mcle/oci

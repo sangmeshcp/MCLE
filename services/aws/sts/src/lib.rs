@@ -4,14 +4,17 @@
 pub mod gen;
 
 use mcle_cloud_aws::targets;
-use mcle_cloud_aws::{keys, mfa, query, sessions};
+use mcle_cloud_aws::{federation, keys, mfa, query, sessions};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 
 const XMLNS: &str = "https://sts.amazonaws.com/doc/2011-06-15/";
 
@@ -27,6 +30,23 @@ fn account(ctx: &RequestContext) -> String {
     match &ctx.scope {
         Scope::Aws { account, .. } => account.clone(),
         _ => "000000000000".into(),
+    }
+}
+
+fn signer(issuer: &str) -> Result<Arc<mcle_identity::RsaSigner>, CloudError> {
+    mcle_identity::shared_signer(&federation::signer_name(issuer))
+        .ok_or_else(|| CloudError::internal("no signing key"))
+}
+
+/// Discovery documents are JSON, whatever the protocol of the service's operations.
+fn document(status: u16, value: &Value) -> OpOutput {
+    OpOutput {
+        status,
+        headers: vec![],
+        body: Body::Text {
+            content_type: "application/json".into(),
+            data: value.to_string(),
+        },
     }
 }
 
@@ -54,6 +74,18 @@ fn role_parts(arn: &str) -> Result<(String, String), CloudError> {
             path.rsplit('/').next().unwrap_or(path).to_string(),
         )),
         _ => Err(validation(format!("{arn} is invalid"))),
+    }
+}
+
+/// The role a session is of, as `sub` names it; other principals name themselves.
+fn subject(arn: &str) -> String {
+    let parts: Vec<&str> = arn.splitn(6, ':').collect();
+    match parts.get(5).and_then(|r| r.strip_prefix("assumed-role/")) {
+        Some(session) => {
+            let role = session.rsplit_once('/').map_or(session, |(r, _)| r);
+            format!("arn:{}:iam::{}:role/{role}", parts[1], parts[4])
+        }
+        None => arn.to_string(),
     }
 }
 
@@ -89,6 +121,127 @@ impl Sts {
     fn caller_session(&self, ctx: &RequestContext) -> Option<sessions::Session> {
         let key = ctx.principal.access_key.as_deref()?;
         sessions::lookup(&self.host, key)
+    }
+
+    fn web_identity_token(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let audiences: Vec<&str> = input.body["Audience"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        if audiences.is_empty() || audiences.len() > 10 {
+            return Err(validation("Audience takes 1 to 10 values"));
+        }
+        match input.body_str("SigningAlgorithm") {
+            Some("RS256") => {}
+            Some("ES384") => return Err(validation("MCLE signs these tokens with RS256 only")),
+            _ => return Err(validation("SigningAlgorithm must be RS256 or ES384")),
+        }
+        for (member, plain) in [("TokenType", "AWSIdentity"), ("SubjectMode", "AWSIdentity")] {
+            if input.body_str(member).is_some_and(|v| v != plain) {
+                return Err(validation(format!("MCLE supports {member} {plain} only")));
+            }
+        }
+        if input.body_str("Scope").is_some() {
+            return Err(validation("MCLE does not support Scope"));
+        }
+        let seconds = match input.body_str("DurationSeconds") {
+            None => 300,
+            Some(d) => d
+                .parse::<i64>()
+                .ok()
+                .filter(|d| (60..=3600).contains(d))
+                .ok_or_else(|| validation("DurationSeconds must be between 60 and 3600"))?,
+        };
+        let account = account(ctx);
+        let issuer = federation::of(&self.host, &ctx.sandbox, &account)
+            .filter(|i| i.enabled)
+            .ok_or_else(|| {
+                CloudError::new(
+                    ErrorKind::AccessDenied,
+                    "Outbound web identity federation is not enabled for this account",
+                )
+                .with_code("OutboundWebIdentityFederationDisabledException")
+                .with_status(403)
+            })?;
+        let now = self.host.clock.now();
+        let expires = (now + time::Duration::seconds(seconds))
+            .replace_nanosecond(0)
+            .unwrap_or(now);
+        let session = self.caller_session(ctx);
+        let outlives = session.as_ref().is_some_and(|s| {
+            OffsetDateTime::parse(&s.expiration, &Rfc3339).is_ok_and(|end| expires > end)
+        });
+        if outlives {
+            return Err(CloudError::new(
+                ErrorKind::AccessDenied,
+                "The token cannot outlast the credentials that ask for it",
+            )
+            .with_code("SessionDurationEscalationException")
+            .with_status(403));
+        }
+        let tags: serde_json::Map<String, Value> = input.body["Tags"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|t| Some((t["Key"].as_str()?.to_string(), t["Value"].clone())))
+            .collect();
+        let subject = session
+            .and_then(|s| s.role_arn)
+            .unwrap_or_else(|| subject(&ctx.principal.id));
+        let region = match &ctx.scope {
+            Scope::Aws { region, .. } => region.clone(),
+            _ => String::new(),
+        };
+        let mut claims = json!({
+            "iss": federation::url(&ctx.public_base_url, &issuer.id),
+            "sub": subject,
+            "aud": if audiences.len() == 1 { json!(audiences[0]) } else { json!(audiences) },
+            "iat": now.unix_timestamp(),
+            "exp": expires.unix_timestamp(),
+            "jti": self.host.ids.uuid().to_string(),
+            "https://sts.amazonaws.com/": {"aws_account": account, "source_region": region},
+        });
+        if !tags.is_empty() {
+            claims["https://sts.amazonaws.com/"]["request_tags"] = Value::Object(tags);
+        }
+        let token = signer(&issuer.id)?.sign(&claims);
+        Ok(json!({
+            "WebIdentityToken": token,
+            "Expiration": expires.format(&Rfc3339).unwrap_or_default(),
+        }))
+    }
+
+    /// The discovery documents a verifier of the tokens reads.
+    fn issuer_document(
+        &self,
+        ctx: &RequestContext,
+        keys: bool,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let Some(id) = input
+            .param("issuerId")
+            .filter(|id| federation::exists(&self.host, id))
+        else {
+            return Ok(document(404, &json!({"error": "not_found"})));
+        };
+        if keys {
+            return Ok(document(200, &signer(id)?.jwks()));
+        }
+        let issuer = federation::url(&ctx.public_base_url, id);
+        let config = json!({
+            "jwks_uri": format!("{issuer}/.well-known/jwks.json"),
+            "issuer": issuer,
+            "response_types_supported": ["id_token"],
+            "subject_types_supported": ["public"],
+            "id_token_signing_alg_values_supported": ["RS256"],
+        });
+        Ok(document(200, &config))
     }
 
     /// Whether the request carried an MFA code, which must then be that of a device assigned to
@@ -291,7 +444,11 @@ impl ServiceFacade for Sts {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         use gen::op::*;
+        if op == JWKS || op == OPENID_CONFIGURATION {
+            return self.issuer_document(ctx, op == JWKS, &input);
+        }
         let result = match op {
+            GET_WEB_IDENTITY_TOKEN => self.web_identity_token(ctx, &input)?,
             GET_CALLER_IDENTITY => {
                 let acct = account(ctx);
                 let user_id = ctx.principal.claims["user_id"]

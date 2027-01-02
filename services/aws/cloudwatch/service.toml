@@ -152,3 +152,9 @@ iam_action = "cloudwatch:DisableAlarmActions"
 resource = "template:alarm:*"
 custom = true
 level = "L2"
+
+[ops.PutCompositeAlarm]
+iam_action = "cloudwatch:PutCompositeAlarm"
+resource = "template:alarm:{AlarmName}"
+custom = true
+level = "L2"

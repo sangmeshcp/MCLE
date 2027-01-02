@@ -61,12 +61,7 @@ impl Batch {
         if b["type"] != "container" {
             return Err(refused("MCLE runs only job definitions of type container"));
         }
-        for member in [
-            "nodeProperties",
-            "eksProperties",
-            "ecsProperties",
-            "consumableResourceProperties",
-        ] {
+        for member in ["nodeProperties", "eksProperties", "ecsProperties"] {
             if !b[member].is_null() {
                 return Err(refused(format!("MCLE does not support {member}")));
             }
@@ -79,6 +74,10 @@ impl Batch {
         spec::check_properties(&b["containerProperties"], fargate)?;
         retry(&b["retryStrategy"])?;
         timeout(&b["timeout"])?;
+        if !b["consumableResourceProperties"].is_null() {
+            // The resources must exist; the definition keeps them as written.
+            self.resolved_requirements(place, &b["consumableResourceProperties"])?;
+        }
         let _guard = self.lock();
         let revision = self
             .definitions
@@ -106,6 +105,7 @@ impl Batch {
             "timeout",
             "schedulingPriority",
             "propagateTags",
+            "consumableResourceProperties",
         ] {
             if !b[member].is_null() {
                 record[member] = b[member].clone();

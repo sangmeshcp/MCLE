@@ -5,6 +5,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod consumable;
 mod definitions;
 mod jobs;
 mod queues;
@@ -27,6 +28,7 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         policies: store("batch-policies"),
         definitions: store("batch-definitions"),
         jobs: store("batch-jobs"),
+        consumables: store("batch-consumables"),
         lock: Mutex::new(()),
         waiting: scheduler::Waiting::default(),
     })))
@@ -40,6 +42,7 @@ pub(crate) struct Batch {
     pub policies: Store<Value>,
     pub definitions: Store<Value>,
     pub jobs: Store<Value>,
+    pub consumables: Store<Value>,
     lock: Mutex<()>,
     /// Where jobs are waiting to be started.
     pub waiting: scheduler::Waiting,
@@ -111,6 +114,14 @@ impl ServiceFacade for Service {
             "ListJobs" => s.list_jobs(&place, b),
             "CancelJob" => s.stop_job(&place, b, false),
             "TerminateJob" => s.stop_job(&place, b, true),
+            "CancelJobs" => s.stop_jobs(&place, b, false),
+            "TerminateJobs" => s.stop_jobs(&place, b, true),
+            "CreateConsumableResource" => s.create_consumable(&place, b),
+            "DescribeConsumableResource" => s.describe_consumable(&place, b),
+            "ListConsumableResources" => s.list_consumables(&place, b),
+            "UpdateConsumableResource" => s.update_consumable(&place, b),
+            "DeleteConsumableResource" => s.delete_consumable(&place, b),
+            "ListJobsByConsumableResource" => s.jobs_by_consumable(&place, b),
             "CreateComputeEnvironment" => s.create_environment(&place, b),
             "DescribeComputeEnvironments" => s.describe_environments(&place, b),
             "UpdateComputeEnvironment" => s.update_environment(&place, b),
@@ -233,6 +244,7 @@ impl Batch {
             "scheduling-policy" => &self.policies,
             "job-definition" => &self.definitions,
             "job" => &self.jobs,
+            "consumable-resource" => &self.consumables,
             _ => return Err(refused(format!("{arn} is not a Batch resource ARN here"))),
         };
         let key = place.key(name);

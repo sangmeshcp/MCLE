@@ -10,8 +10,10 @@ known_gaps = [
     "There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.",
     "Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.",
     "Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.",
-    "Job rollout, abort, retry, timeout and scheduling settings, documentSource and job templates are refused.",
-    "Thing type mqtt5Configuration and dynamic thing groups are not supported.",
+    "Job rollout, abort, retry, timeout and scheduling settings, documentSource and documentParameters are refused, and there are no AWS managed job templates.",
+    "Thing type mqtt5Configuration is not supported.",
+    "Fleet indexing covers the registry (AWS_Things) and thing groups: no shadow, connectivity or Device Defender data, and queries must name a field. Search results and dynamic group membership are current at once.",
+    "Role aliases are records: there is no credentials provider endpoint.",
 ]
 
 [service.api]
@@ -511,6 +513,96 @@ plane = "control"
 resource = "body:resourceArn"
 
 [ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateRoleAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rolealias/{roleAlias}"
+
+[ops.DescribeRoleAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rolealias/{roleAlias}"
+
+[ops.UpdateRoleAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rolealias/{roleAlias}"
+
+[ops.DeleteRoleAlias]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:rolealias/{roleAlias}"
+
+[ops.CreateJobTemplate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}"
+
+[ops.DescribeJobTemplate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}"
+
+[ops.DeleteJobTemplate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}"
+
+[ops.CreateDynamicThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.UpdateDynamicThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.DeleteDynamicThingGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}"
+
+[ops.ListRoleAliases]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListJobTemplates]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetIndexingConfiguration]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateIndexingConfiguration]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.SearchIndex]
 custom = true
 level = "L2"
 plane = "control"

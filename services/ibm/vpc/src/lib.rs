@@ -10,6 +10,7 @@ mod groups;
 mod lb;
 mod members;
 mod network;
+mod shares;
 mod statics;
 
 use mcle_cloud_ibm::access::not_found;
@@ -425,7 +426,49 @@ pub(crate) static IMAGE: Kind = kind!(
     true
 );
 
-static KINDS: [&Kind; 36] = [
+pub(crate) static SHARE: Kind = kind!(
+    "share",
+    "Share",
+    "shares",
+    "shares",
+    "share",
+    None,
+    Some(("lifecycle_state", "stable")),
+    true
+);
+pub(crate) static SHARE_TARGET: Kind = kind!(
+    "share_mount_target",
+    "Share mount target",
+    "share_mount_targets",
+    "mount_targets",
+    "share_mount_target",
+    Some(("share_id", &SHARE)),
+    Some(("lifecycle_state", "stable")),
+    false
+);
+pub(crate) static SHARE_SNAPSHOT: Kind = kind!(
+    "share_snapshot",
+    "Share snapshot",
+    "share_snapshots",
+    "snapshots",
+    "share_snapshot",
+    Some(("share_id", &SHARE)),
+    Some(("lifecycle_state", "stable")),
+    true
+);
+
+pub(crate) static VNI: Kind = kind!(
+    "virtual_network_interface",
+    "Virtual network interface",
+    "virtual_network_interfaces",
+    "virtual_network_interfaces",
+    "virtual_network_interface",
+    None,
+    Some(("lifecycle_state", "stable")),
+    true
+);
+
+static KINDS: [&Kind; 40] = [
     &VPC,
     &PREFIX,
     &TABLE,
@@ -462,6 +505,10 @@ static KINDS: [&Kind; 36] = [
     &DEDICATED_GROUP,
     &PLACEMENT,
     &IMAGE,
+    &SHARE,
+    &SHARE_TARGET,
+    &SHARE_SNAPSHOT,
+    &VNI,
 ];
 
 /// Fields whose value is a reference to another resource, and the kind it names.
@@ -849,6 +896,13 @@ impl Vpc {
                 .filter(|h| h["group"]["id"] == id)
                 .map(|h| self.reference(h))
                 .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &SHARE) {
+            out["mount_targets"] = json!(self
+                .children(r, &SHARE_TARGET, id)
+                .iter()
+                .map(|c| self.reference(c))
+                .collect::<Vec<_>>());
+            out["snapshot_count"] = json!(self.children(r, &SHARE_SNAPSHOT, id).len());
         } else if std::ptr::eq(kind, &PREFIX) {
             let has = self.all(r, &SUBNET).iter().any(|s| s["_prefix"] == id);
             out["has_subnets"] = json!(has);
@@ -925,6 +979,13 @@ impl Vpc {
             "vpc.dedicated_host_group" => self.create_host_group(r, body)?,
             "vpc.placement_group" => self.create_placement_group(r, body)?,
             "vpc.image" => self.create_image(r, body)?,
+            "vpc.share" => self.create_share(r, body)?,
+            "vpc.share_mount_target" => {
+                self.create_share_target(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.share_snapshot" => {
+                self.create_share_snapshot(r, body, parent.as_deref().unwrap_or_default())?
+            }
             _ => return Err(CloudError::not_implemented("vpc", kind.noun)),
         };
         Ok(OpOutput::json_status(201, self.render(r, kind, &v)))
@@ -1014,11 +1075,17 @@ impl Vpc {
             self.check_group_use(r, id)?;
         }
         let users: Vec<(&Kind, &str)> = match kind.store.key {
-            "vpc.vpc" => vec![(&SUBNET, "vpc"), (&INSTANCE, "vpc"), (&PGW, "vpc")],
+            "vpc.vpc" => vec![
+                (&SUBNET, "vpc"),
+                (&INSTANCE, "vpc"),
+                (&PGW, "vpc"),
+                (&SHARE_TARGET, "vpc"),
+            ],
             "vpc.subnet" => vec![
                 (&INSTANCE, "_subnets"),
                 (&LB, "_subnets"),
                 (&VPN_GATEWAY, "subnet"),
+                (&VNI, "subnet"),
             ],
             "vpc.public_gateway" => vec![(&SUBNET, "public_gateway")],
             "vpc.network_acl" => vec![(&SUBNET, "network_acl")],
@@ -1100,6 +1167,9 @@ impl Vpc {
                 "vpc.instance_group_manager" => self.update_manager(r, kind, &id),
                 "vpc.load_balancer_listener_policy" => self.update_lb_policy(r, &id),
                 "vpc.public_address_range" => self.update_address_range(r, &id),
+                key @ ("vpc.share" | "vpc.share_mount_target" | "vpc.share_snapshot") => {
+                    self.update_share_resource(r, key, &id)
+                }
                 _ => self.update(r, kind, &id),
             },
             "delete" => self.delete(r, kind, &id),
@@ -1112,6 +1182,9 @@ impl Vpc {
         let id = r.param("id").to_string();
         Ok(Some(match op {
             "list_regions" => statics::regions(r),
+            "delete_share" | "delete_share_mount_target" | "delete_share_snapshot" => {
+                self.delete_share_resource(r, op, &id)?
+            }
             "list_region_zones" => statics::zones(r, r.param("region_name"))?,
             "get_image" if self.find(r, &IMAGE, &id).is_none() => statics::image(r, &id)?,
             "list_instance_profiles" => statics::instance_profiles(r),

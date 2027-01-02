@@ -1231,6 +1231,7 @@ dependencies = [
  "mcle-svc-aws-account",
  "mcle-svc-aws-acm",
  "mcle-svc-aws-acm-pca",
+ "mcle-svc-aws-amplify",
  "mcle-svc-aws-apigateway",
  "mcle-svc-aws-apigatewaymanagementapi",
  "mcle-svc-aws-apigatewayv2",
@@ -1263,6 +1264,7 @@ dependencies = [
  "mcle-svc-aws-config",
  "mcle-svc-aws-costexplorer",
  "mcle-svc-aws-dax",
+ "mcle-svc-aws-dms",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-dynamodbstreams",
  "mcle-svc-aws-ec2",
@@ -1271,11 +1273,13 @@ dependencies = [
  "mcle-svc-aws-efs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
+ "mcle-svc-aws-elasticbeanstalk",
  "mcle-svc-aws-elb",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
  "mcle-svc-aws-firehose",
+ "mcle-svc-aws-fis",
  "mcle-svc-aws-glacier",
  "mcle-svc-aws-glue",
  "mcle-svc-aws-httpendpoints",
@@ -1287,6 +1291,7 @@ dependencies = [
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
+ "mcle-svc-aws-lakeformation",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
  "mcle-svc-aws-memorydb",
@@ -1305,6 +1310,7 @@ dependencies = [
  "mcle-svc-aws-s3tables",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-serverlessrepo",
  "mcle-svc-aws-servicediscovery",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
@@ -1381,9 +1387,13 @@ dependencies = [
  "mcle-svc-gcp-apigateway",
  "mcle-svc-gcp-apikeys",
  "mcle-svc-gcp-artifactregistry",
+ "mcle-svc-gcp-batch",
  "mcle-svc-gcp-bigquery",
  "mcle-svc-gcp-bigtable",
  "mcle-svc-gcp-certificatemanager",
+ "mcle-svc-gcp-cloudasset",
+ "mcle-svc-gcp-cloudbuild",
+ "mcle-svc-gcp-clouddeploy",
  "mcle-svc-gcp-cloudfunctions",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
@@ -1398,6 +1408,7 @@ dependencies = [
  "mcle-svc-gcp-discoveryengine",
  "mcle-svc-gcp-dns",
  "mcle-svc-gcp-eventarc",
+ "mcle-svc-gcp-file",
  "mcle-svc-gcp-firestore",
  "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
@@ -1410,11 +1421,13 @@ dependencies = [
  "mcle-svc-gcp-monitoringv1",
  "mcle-svc-gcp-oauth2",
  "mcle-svc-gcp-parametermanager",
+ "mcle-svc-gcp-privateca",
  "mcle-svc-gcp-pubsub",
  "mcle-svc-gcp-redis",
  "mcle-svc-gcp-run",
  "mcle-svc-gcp-runv1",
  "mcle-svc-gcp-secretmanager",
+ "mcle-svc-gcp-servicedirectory",
  "mcle-svc-gcp-servicenetworking",
  "mcle-svc-gcp-serviceusage",
  "mcle-svc-gcp-spanner",
@@ -1468,6 +1481,7 @@ dependencies = [
  "mcle-svc-oci-dns",
  "mcle-svc-oci-email",
  "mcle-svc-oci-events",
+ "mcle-svc-oci-filestorage",
  "mcle-svc-oci-functions",
  "mcle-svc-oci-generativeai",
  "mcle-svc-oci-identity",
@@ -1483,10 +1497,12 @@ dependencies = [
  "mcle-svc-oci-objectstorage",
  "mcle-svc-oci-ons",
  "mcle-svc-oci-opensearch",
+ "mcle-svc-oci-query",
  "mcle-svc-oci-queue",
  "mcle-svc-oci-redis",
  "mcle-svc-oci-secrets",
  "mcle-svc-oci-streaming",
+ "mcle-svc-oci-usage",
  "mcle-svc-oci-vault",
  "mcle-svc-oci-workrequests",
 ]
@@ -1844,6 +1860,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-pki"
+version = "0.3.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-engine-kms",
+ "rcgen",
+ "ring",
+ "time",
+]
+
+[[package]]
 name = "mcle-engine-pubsub"
 version = "0.3.0"
 dependencies = [
@@ -2133,6 +2161,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-kms",
+ "mcle-engine-pki",
  "mcle-sdk",
  "mcle-testkit",
  "rcgen",
@@ -2140,6 +2169,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-amplify"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2389,7 +2431,6 @@ dependencies = [
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
- "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -2612,6 +2653,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-dms"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-directory",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-dynamodb"
 version = "0.3.0"
 dependencies = [
@@ -2744,6 +2800,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-elasticbeanstalk"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-elb"
 version = "0.3.0"
 dependencies = [
@@ -2824,6 +2894,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-fis"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2995,6 +3078,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-lakeformation"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3215,6 +3311,7 @@ dependencies = [
  "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",
+ "mcle-wire-gzip",
  "serde",
  "serde_json",
  "time",
@@ -3276,6 +3373,20 @@ dependencies = [
  "mcle-sdk",
  "mcle-testkit",
  "ring",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-serverlessrepo"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
  "serde",
  "serde_json",
  "time",
@@ -3438,6 +3549,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -3499,7 +3611,10 @@ name = "mcle-svc-aws-verifiedpermissions"
 version = "0.3.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
+ "mcle-engine-directory",
+ "mcle-identity",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -4439,6 +4554,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-batch"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-compute",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "mcle-svc-gcp-bigquery"
 version = "0.3.0"
 dependencies = [
@@ -4487,6 +4618,45 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudasset"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudbuild"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-clouddeploy"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -4701,6 +4871,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-file"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-firestore"
 version = "0.3.0"
 dependencies = [
@@ -4888,6 +5071,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-privateca"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-gcp",
+ "mcle-engine-kms",
+ "mcle-engine-pki",
+ "mcle-sdk",
+ "mcle-testkit",
+ "rcgen",
+ "ring",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-pubsub"
 version = "0.3.0"
 dependencies = [
@@ -4965,6 +5168,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-servicedirectory"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -5739,6 +5955,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-filestorage"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-functions"
 version = "0.3.0"
 dependencies = [
@@ -5961,6 +6190,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-query"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-queue"
 version = "0.3.0"
 dependencies = [
@@ -6016,6 +6259,19 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-usage"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

@@ -16,6 +16,7 @@ mcle-engine-object.workspace = true
 mcle-engine-pubsub.workspace = true
 mcle-engine-queue.workspace = true
 mcle-s3.workspace = true
+mcle-wire-gzip.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
 tokio.workspace = true

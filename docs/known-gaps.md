@@ -12,11 +12,11 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 94 | 6770 | 3429 | 61 |
+| AWS | 100 | 7088 | 3599 | 62 |
 | Azure | 54 | 2868 | 1525 | 93 |
-| Google Cloud | 48 | 3531 | 2119 | 56 |
-| Oracle Cloud | 34 | 838 | 0 | 12 |
-| IBM Cloud | 31 | 791 | 0 | 15 |
+| Google Cloud | 55 | 3793 | 2250 | 56 |
+| Oracle Cloud | 37 | 874 | 0 | 12 |
+| IBM Cloud | 31 | 808 | 0 | 15 |
 
 ## AWS
 
@@ -49,6 +49,18 @@ This page cannot list everything that is missing:
 - only the V1 root, subordinate, end-entity, code-signing and OCSP-signing templates; passthrough templates, ApiPassthrough and CsrExtensions are refused
 - CustomAttributes in a subject, repeated subject attributes and SM2 and ML-DSA keys are refused
 - audit reports and resource policies are not implemented
+
+### Amplify Hosting (`aws/amplify`)
+
+**L1** (1): `TriggerWebhook`
+
+**L0** (15): `CreateDeployment`, `CreateDomainAssociation`, `DeleteDomainAssociation`, `DeleteJob`, `GenerateAccessLogs`, `GetArtifactUrl`, `GetDomainAssociation`, `GetJob`, `ListArtifacts`, `ListDomainAssociations`, `ListJobs`, `StartDeployment`, `StartJob`, `StopJob`, `UpdateDomainAssociation`
+
+**Known differences**
+
+- Nothing is built or hosted: repositories are not read, defaultDomain serves nothing, jobs and deployments are not implemented, and a webhook call is refused.
+- Basic auth is refused, as nothing is served. Access and OAuth tokens are accepted and not kept.
+- Domain associations are not implemented.
 
 ### API Gateway REST APIs (`aws/apigateway`)
 
@@ -146,7 +158,7 @@ This page cannot list everything that is missing:
 
 ### Batch (`aws/batch`)
 
-**L0** (24): `CancelJobs`, `CreateConsumableResource`, `CreateQuotaShare`, `CreateServiceEnvironment`, `DeleteConsumableResource`, `DeleteQuotaShare`, `DeleteServiceEnvironment`, `DescribeConsumableResource`, `DescribeQuotaShare`, `DescribeServiceEnvironments`, `DescribeServiceJob`, `GetJobQueueSnapshot`, `ListConsumableResources`, `ListJobsByConsumableResource`, `ListQuotaShares`, `ListServiceJobs`, `SubmitServiceJob`, `TerminateJobs`, `TerminateServiceJob`, `TerminateServiceJobs`, `UpdateConsumableResource`, `UpdateQuotaShare`, `UpdateServiceEnvironment`, `UpdateServiceJob`
+**L0** (16): `CreateQuotaShare`, `CreateServiceEnvironment`, `DeleteQuotaShare`, `DeleteServiceEnvironment`, `DescribeQuotaShare`, `DescribeServiceEnvironments`, `DescribeServiceJob`, `GetJobQueueSnapshot`, `ListQuotaShares`, `ListServiceJobs`, `SubmitServiceJob`, `TerminateServiceJob`, `TerminateServiceJobs`, `UpdateQuotaShare`, `UpdateServiceEnvironment`, `UpdateServiceJob`
 
 **Known differences**
 
@@ -155,7 +167,7 @@ This page cannot list everything that is missing:
 - compute environments only describe capacity: no instances or ECS cluster are made, and jobs queued on an UNMANAGED environment stay RUNNABLE
 - shareDecaySeconds is stored but past usage is not weighed: fair share looks at the vCPUs running now
 - array jobs have at most 1000 children
-- service environments, service jobs, consumable resources, quota shares, CancelJobs, TerminateJobs and GetJobQueueSnapshot are not implemented
+- service environments, service jobs, quota shares and GetJobQueueSnapshot are not implemented
 
 ### Bedrock (`aws/bedrock`)
 
@@ -225,7 +237,7 @@ This page cannot list everything that is missing:
 
 ### CloudWatch (`aws/cloudwatch`)
 
-**L0** (40): `AssociateDatasetKmsKey`, `CreateResourceMetricsConfiguration`, `DeleteAlarmMuteRule`, `DeleteAnomalyDetector`, `DeleteInsightRules`, `DeleteMetricDataQueryDefinition`, `DeleteMetricStream`, `DeleteResourceMetricsConfiguration`, `DescribeAlarmContributors`, `DescribeAnomalyDetectors`, `DescribeInsightRules`, `DisableInsightRules`, `DisassociateDatasetKmsKey`, `EnableInsightRules`, `GetAlarmMuteRule`, `GetDataset`, `GetInsightRuleReport`, `GetMetricDataQueryDefinition`, `GetMetricStream`, `GetMetricWidgetImage`, `GetOTelEnrichment`, `GetResourceMetricsConfiguration`, `ListAlarmMuteRules`, `ListManagedInsightRules`, `ListMetricDataQueryDefinitions`, `ListMetricStreams`, `PutAlarmMuteRule`, `PutAnomalyDetector`, `PutCompositeAlarm`, `PutInsightRule`, `PutLogAlarm`, `PutManagedInsightRules`, `PutMetricDataQueryDefinition`, `PutMetricStream`, `StartMetricStreams`, `StartOTelEnrichment`, `StopMetricStreams`, `StopOTelEnrichment`, `UpdateOTelEnrichment`, `UpdateResourceMetricsConfiguration`
+**L0** (39): `AssociateDatasetKmsKey`, `CreateResourceMetricsConfiguration`, `DeleteAlarmMuteRule`, `DeleteAnomalyDetector`, `DeleteInsightRules`, `DeleteMetricDataQueryDefinition`, `DeleteMetricStream`, `DeleteResourceMetricsConfiguration`, `DescribeAlarmContributors`, `DescribeAnomalyDetectors`, `DescribeInsightRules`, `DisableInsightRules`, `DisassociateDatasetKmsKey`, `EnableInsightRules`, `GetAlarmMuteRule`, `GetDataset`, `GetInsightRuleReport`, `GetMetricDataQueryDefinition`, `GetMetricStream`, `GetMetricWidgetImage`, `GetOTelEnrichment`, `GetResourceMetricsConfiguration`, `ListAlarmMuteRules`, `ListManagedInsightRules`, `ListMetricDataQueryDefinitions`, `ListMetricStreams`, `PutAlarmMuteRule`, `PutAnomalyDetector`, `PutInsightRule`, `PutLogAlarm`, `PutManagedInsightRules`, `PutMetricDataQueryDefinition`, `PutMetricStream`, `StartMetricStreams`, `StartOTelEnrichment`, `StopMetricStreams`, `StopOTelEnrichment`, `UpdateOTelEnrichment`, `UpdateResourceMetricsConfiguration`
 
 ### CodeArtifact (`aws/codeartifact`)
 
@@ -340,6 +352,16 @@ This page cannot list everything that is missing:
 - Cost categories and anomaly monitors are definitions only; no anomaly alert is ever sent.
 - Cost allocation tag status, reservations, savings plans and rightsizing are not served.
 
+### Database Migration Service (`aws/dms`)
+
+**L0** (92): `ApplyPendingMaintenanceAction`, `BatchStartRecommendations`, `CancelMetadataModelConversion`, `CancelMetadataModelCreation`, `CancelReplicationTaskAssessmentRun`, `CreateDataMigration`, `CreateDataProvider`, `CreateEventSubscription`, `CreateFleetAdvisorCollector`, `CreateInstanceProfile`, `CreateMigrationProject`, `DeleteCertificate`, `DeleteConnection`, `DeleteDataMigration`, `DeleteDataProvider`, `DeleteEventSubscription`, `DeleteFleetAdvisorCollector`, `DeleteFleetAdvisorDatabases`, `DeleteInstanceProfile`, `DeleteMigrationProject`, `DeleteReplicationTaskAssessmentRun`, `DescribeAccountAttributes`, `DescribeApplicableIndividualAssessments`, `DescribeCertificates`, `DescribeConversionConfiguration`, `DescribeDataMigrations`, `DescribeDataProviders`, `DescribeEndpointSettings`, `DescribeEndpointTypes`, `DescribeEngineVersions`, `DescribeEventCategories`, `DescribeEventSubscriptions`, `DescribeEvents`, `DescribeExtensionPackAssociations`, `DescribeFleetAdvisorCollectors`, `DescribeFleetAdvisorDatabases`, `DescribeFleetAdvisorLsaAnalysis`, `DescribeFleetAdvisorSchemaObjectSummary`, `DescribeFleetAdvisorSchemas`, `DescribeInstanceProfiles`, `DescribeMetadataModel`, `DescribeMetadataModelAssessments`, `DescribeMetadataModelChildren`, `DescribeMetadataModelConversions`, `DescribeMetadataModelCreations`, `DescribeMetadataModelExportsAsScript`, `DescribeMetadataModelExportsToTarget`, `DescribeMetadataModelImports`, `DescribeMigrationProjects`, `DescribeOrderableReplicationInstances`, `DescribePendingMaintenanceActions`, `DescribeRecommendationLimitations`, `DescribeRecommendations`, `DescribeRefreshSchemasStatus`, `DescribeReplicationInstanceTaskLogs`, `DescribeReplicationTaskAssessmentResults`, `DescribeReplicationTaskAssessmentRuns`, `DescribeReplicationTaskIndividualAssessments`, `DescribeSchemas`, `ExportMetadataModelAssessment`, `GetTargetSelectionRules`, `ImportCertificate`, `ModifyConversionConfiguration`, `ModifyDataMigration`, `ModifyDataProvider`, `ModifyEventSubscription`, `ModifyInstanceProfile`, `ModifyMigrationProject`, `MoveReplicationTask`, `RebootReplicationInstance`, `RefreshSchemas`, `ReloadReplicationTables`, `ReloadTables`, `RunFleetAdvisorLsaAnalysis`, `StartDataMigration`, `StartExtensionPackAssociation`, `StartMetadataModelAssessment`, `StartMetadataModelConversion`, `StartMetadataModelCreation`, `StartMetadataModelExportAsScript`, `StartMetadataModelExportToTarget`, `StartMetadataModelImport`, `StartRecommendations`, `StartReplication`, `StartReplicationTask`, `StartReplicationTaskAssessment`, `StartReplicationTaskAssessmentRun`, `StopDataMigration`, `StopReplication`, `StopReplicationTask`, `TestConnection`, `UpdateSubscriptionsToEventBridge`
+
+**Known differences**
+
+- No data is moved: endpoints are not contacted, TestConnection and starting or stopping a task or replication are not implemented, and table statistics are always empty.
+- Endpoint passwords are kept hashed and never returned; passwords inside engine settings are dropped.
+- Endpoint types and settings listings, certificates, event subscriptions, assessments, data providers and migration projects are not implemented.
+
 ### DynamoDB (`aws/dynamodb`)
 
 **L1** (3): `DescribeContributorInsights`, `ListContributorInsights`, `UpdateContributorInsights`
@@ -420,6 +442,16 @@ This page cannot list everything that is missing:
 
 **L0** (41): `AuthorizeCacheSecurityGroupIngress`, `BatchApplyUpdateAction`, `BatchStopUpdateAction`, `CompleteMigration`, `CopyServerlessCacheSnapshot`, `CopySnapshot`, `CreateCacheSecurityGroup`, `CreateGlobalReplicationGroup`, `CreateServerlessCacheSnapshot`, `CreateSnapshot`, `DecreaseNodeGroupsInGlobalReplicationGroup`, `DeleteCacheSecurityGroup`, `DeleteGlobalReplicationGroup`, `DeleteServerlessCacheSnapshot`, `DeleteSnapshot`, `DescribeCacheSecurityGroups`, `DescribeEngineDefaultParameters`, `DescribeEvents`, `DescribeGlobalReplicationGroups`, `DescribeReservedCacheNodes`, `DescribeReservedCacheNodesOfferings`, `DescribeServerlessCacheSnapshots`, `DescribeServiceUpdates`, `DescribeSnapshots`, `DescribeUpdateActions`, `DisassociateGlobalReplicationGroup`, `ExportServerlessCacheSnapshot`, `FailoverGlobalReplicationGroup`, `IncreaseNodeGroupsInGlobalReplicationGroup`, `ListAllowedNodeTypeModifications`, `ModifyGlobalReplicationGroup`, `ModifyReplicationGroupShardConfiguration`, `PrepareMigration`, `PurchaseReservedCacheNodesOffering`, `RebalanceSlotsInGlobalReplicationGroup`, `RebootCacheCluster`, `RevokeCacheSecurityGroupIngress`, `StartMigration`, `StopMigration`, `TestFailover`, `TestMigration`
 
+### Elastic Beanstalk (`aws/elasticbeanstalk`)
+
+**L0** (26): `AbortEnvironmentUpdate`, `ApplyEnvironmentManagedAction`, `AssociateEnvironmentOperationsRole`, `CheckDNSAvailability`, `ComposeEnvironments`, `CreatePlatformVersion`, `CreateStorageLocation`, `DeletePlatformVersion`, `DescribeAccountAttributes`, `DescribeConfigurationOptions`, `DescribeEnvironmentHealth`, `DescribeEnvironmentManagedActionHistory`, `DescribeEnvironmentManagedActions`, `DescribeInstancesHealth`, `DescribePlatformVersion`, `DisassociateEnvironmentOperationsRole`, `ListAvailableSolutionStacks`, `ListPlatformBranches`, `ListPlatformVersions`, `RebuildEnvironment`, `RequestEnvironmentInfo`, `RestartAppServer`, `RetrieveEnvironmentInfo`, `SwapEnvironmentCNAMEs`, `UpdateApplicationResourceLifecycle`, `ValidateConfigurationSettings`
+
+**Known differences**
+
+- Environments are records: nothing is launched, their health stays Grey, they have no CNAME or endpoint, no resources and no events.
+- DescribeConfigurationSettings lists only the options that were set; option names and values are not checked.
+- Source builds, image builds, processing, lifecycle rules, DeleteSourceBundle, solution stack and platform listings, and environment links are not implemented; a source bundle is not checked to exist.
+
 ### Elastic Load Balancing (Classic) (`aws/elb`)
 
 **Known differences**
@@ -462,6 +494,16 @@ This page cannot list everything that is missing:
 - GZIP objects are written with stored blocks: any reader opens them, but they are not smaller.
 - Buffered records are flushed on the MCLE clock; a write in flight when state is exported may be repeated after import.
 
+### Fault Injection Service (`aws/fis`)
+
+**L0** (14): `CreateTargetAccountConfiguration`, `DeleteTargetAccountConfiguration`, `GetAction`, `GetExperimentTargetAccountConfiguration`, `GetSafetyLever`, `GetTargetAccountConfiguration`, `GetTargetResourceType`, `ListActions`, `ListExperimentResolvedTargets`, `ListExperimentTargetAccountConfigurations`, `ListTargetAccountConfigurations`, `ListTargetResourceTypes`, `UpdateSafetyLeverState`, `UpdateTargetAccountConfiguration`
+
+**Known differences**
+
+- The actions are aws:fis:wait, aws:ec2:stop-instances, reboot-instances, terminate-instances and aws:ecs:stop-task; others are refused when the template is written.
+- Targets are resource ARNs, or EC2 instances by tag: target filters and parameters are refused.
+- Experiment logs and reports, multi-account experiments, safety levers and target account configurations are not implemented.
+
 ### S3 Glacier (`aws/glacier`)
 
 **L0** (8): `AbortVaultLock`, `CompleteVaultLock`, `GetDataRetrievalPolicy`, `GetVaultLock`, `InitiateVaultLock`, `ListProvisionedCapacity`, `PurchaseProvisionedCapacity`, `SetDataRetrievalPolicy`
@@ -494,7 +536,7 @@ This page cannot list everything that is missing:
 
 ### IAM (`aws/iam`)
 
-**L0** (59): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `CreateDelegationRequest`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableOutboundWebIdentityFederation`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableOutboundWebIdentityFederation`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetOrganizationsAccessReport`, `GetOutboundWebIdentityFederationInfo`, `GetRoleTemplateVersion`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `SendDelegationToken`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateWorkloadIdentityProviderOutboundSigner`
+**L0** (56): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `CreateDelegationRequest`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetOrganizationsAccessReport`, `GetRoleTemplateVersion`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `SendDelegationToken`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateWorkloadIdentityProviderOutboundSigner`
 
 **Known differences**
 
@@ -503,7 +545,7 @@ This page cannot list everything that is missing:
 - UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).
 - Deleting a server certificate that a load balancer uses is not refused.
 - SAML providers are stored; there is no AssumeRoleWithSAML.
-- Service-specific credentials do not expire, and no service accepts them; outbound web identity federation is not implemented.
+- Service-specific credentials do not expire, and no service accepts them.
 
 ### IAM Identity Center identity store (`aws/identitystore`)
 
@@ -516,15 +558,17 @@ This page cannot list everything that is missing:
 
 ### IoT Core (`aws/iot`)
 
-**L0** (190): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateDynamicThingGroup`, `CreateFleetMetric`, `CreateJobTemplate`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateRoleAlias`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCACertificate`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteDynamicThingGroup`, `DeleteFleetMetric`, `DeleteJobTemplate`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteRegistrationCode`, `DeleteRoleAlias`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCACertificate`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeJobTemplate`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeRoleAlias`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetIndexingConfiguration`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetRegistrationCode`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCACertificates`, `ListCertificateProviders`, `ListCertificatesByCA`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListJobTemplates`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListRoleAliases`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterCACertificate`, `RegisterThing`, `RejectCertificateTransfer`, `SearchIndex`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCACertificate`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateDynamicThingGroup`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateIndexingConfiguration`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateRoleAlias`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
+**L0** (175): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateFleetMetric`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCACertificate`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteFleetMetric`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteRegistrationCode`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCACertificate`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetRegistrationCode`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCACertificates`, `ListCertificateProviders`, `ListCertificatesByCA`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterCACertificate`, `RegisterThing`, `RejectCertificateTransfer`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCACertificate`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
 
 **Known differences**
 
 - There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.
 - Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.
 - Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.
-- Job rollout, abort, retry, timeout and scheduling settings, documentSource and job templates are refused.
-- Thing type mqtt5Configuration and dynamic thing groups are not supported.
+- Job rollout, abort, retry, timeout and scheduling settings, documentSource and documentParameters are refused, and there are no AWS managed job templates.
+- Thing type mqtt5Configuration is not supported.
+- Fleet indexing covers the registry (AWS_Things) and thing groups: no shadow, connectivity or Device Defender data, and queries must name a field. Search results and dynamic group membership are current at once.
+- Role aliases are records: there is no credentials provider endpoint.
 
 ### IoT Data Plane (`aws/iotdata`)
 
@@ -563,6 +607,15 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - Grants take effect at once; grant constraints are not supported, and a grant token is not needed to use a grant.
+
+### Lake Formation (`aws/lakeformation`)
+
+**L0** (59): `AddLFTagsToResource`, `AssumeDecoratedRoleWithSAML`, `AttachRLSPolicy`, `CancelTransaction`, `CommitTransaction`, `CreateDataCellsFilter`, `CreateLFTag`, `CreateLFTagExpression`, `CreateLakeFormationIdentityCenterConfiguration`, `CreateLakeFormationOptIn`, `CreateRLSPolicy`, `DeleteDataCellsFilter`, `DeleteLFTag`, `DeleteLFTagExpression`, `DeleteLakeFormationIdentityCenterConfiguration`, `DeleteLakeFormationOptIn`, `DeleteObjectsOnCancel`, `DeleteRLSPolicy`, `DescribeLakeFormationIdentityCenterConfiguration`, `DescribeTransaction`, `DetachRLSPolicy`, `ExtendTransaction`, `GetDataCellsFilter`, `GetDataLakePrincipal`, `GetEffectivePermissionsForPath`, `GetGlueFunctionSessionContext`, `GetLFTag`, `GetLFTagExpression`, `GetQueryState`, `GetQueryStatistics`, `GetRLSPolicy`, `GetResourceLFTags`, `GetTableObjects`, `GetTemporaryDataLocationCredentials`, `GetTemporaryGlueFunctionCredentials`, `GetTemporaryGluePartitionCredentials`, `GetTemporaryGlueTableCredentials`, `GetWorkUnitResults`, `GetWorkUnits`, `ListDataCellsFilter`, `ListLFTagExpressions`, `ListLFTags`, `ListLakeFormationOptIns`, `ListRLSPolicies`, `ListRLSPolicyAttachments`, `ListTableStorageOptimizers`, `ListTransactions`, `RemoveLFTagsFromResource`, `SearchDatabasesByLFTags`, `SearchTablesByLFTags`, `StartQueryPlanning`, `StartTransaction`, `UpdateDataCellsFilter`, `UpdateLFTag`, `UpdateLFTagExpression`, `UpdateLakeFormationIdentityCenterConfiguration`, `UpdateRLSPolicy`, `UpdateTableObjects`, `UpdateTableStorageOptimizer`
+
+**Known differences**
+
+- Grants, settings and registrations are records: Glue, Athena, S3 and IAM decisions do not consult them, and granted databases and tables are not checked to exist.
+- LF-tags, data cells filters, grant conditions, federation, transactions, governed tables and temporary credentials are not implemented.
 
 ### Lambda (`aws/lambda`)
 
@@ -702,7 +755,7 @@ This page cannot list everything that is missing:
 
 **L1** (6): `CreateBucketMetadataConfiguration`, `DeleteBucketMetadataConfiguration`, `GetBucketMetadataConfiguration`, `UpdateBucketMetadataAnnotationTableConfiguration`, `UpdateBucketMetadataInventoryTableConfiguration`, `UpdateBucketMetadataJournalTableConfiguration`
 
-**L0** (16): `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketDefaultStorageClass`, `GetBucketMetadataTableConfiguration`, `GetObjectAnnotation`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketDefaultStorageClass`, `PutObjectAnnotation`, `SelectObjectContent`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
+**L0** (15): `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketDefaultStorageClass`, `GetBucketMetadataTableConfiguration`, `GetObjectAnnotation`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketDefaultStorageClass`, `PutObjectAnnotation`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
 
 **Known differences**
 
@@ -711,7 +764,8 @@ This page cannot list everything that is missing:
 - GetObjectAttributes returns no Checksum, and no part list for objects with checksums: object checksums are not stored.
 - RestoreObject completes at once; select restores are refused.
 - Directory buckets have no CreateSession: rename needs a client with S3 Express session authentication off.
-- SelectObjectContent is not implemented.
+- SelectObjectContent reads CSV and JSON (optionally GZIP) with the SQL subset in docs/services/s3.md; Parquet, BZIP2, ScanRange and other SQL are refused.
+- ListDirectoryBuckets is answered for requests signed for s3express and judged as s3:ListAllMyBuckets.
 - ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.
 
 ### S3 Control (`aws/s3control`)
@@ -754,6 +808,16 @@ This page cannot list everything that is missing:
 - A rotation runs once: a step that fails is not retried, and the rotation function's resource policy is not checked.
 - Scheduled rotations run when the secret is next read, not at a set time; cron() schedules are refused.
 - A replica's values are the primary's own; replication never lags or fails for reasons of KMS.
+
+### Serverless Application Repository (`aws/serverlessrepo`)
+
+**L0** (4): `GetApplicationPolicy`, `ListApplicationDependencies`, `PutApplicationPolicy`, `UnshareApplication`
+
+**Known differences**
+
+- Only the account's own applications exist: there is no public repository, sharing, application policy or dependency listing.
+- Templates are given as TemplateBody; TemplateUrl is refused. Templates expire after an hour.
+- SAM transforms are as CloudFormation handles them.
 
 ### Cloud Map (`aws/servicediscovery`)
 
@@ -852,11 +916,12 @@ This page cannot list everything that is missing:
 
 ### Security Token Service (`aws/sts`)
 
-**L0** (9): `AssumeRoleWithSAML`, `AssumeRoot`, `DecodeAuthorizationMessage`, `GetCertificate`, `GetDelegatedAccessToken`, `GetScopedCredentials`, `GetTrustBundles`, `GetWebIdentityToken`, `IssueWorkloadIdentityContext`
+**L0** (8): `AssumeRoleWithSAML`, `AssumeRoot`, `DecodeAuthorizationMessage`, `GetCertificate`, `GetDelegatedAccessToken`, `GetScopedCredentials`, `GetTrustBundles`, `IssueWorkloadIdentityContext`
 
 **Known differences**
 
-- AssumeRoleWithSAML is not implemented, as assertion signatures are not checked; nor is GetWebIdentityToken.
+- AssumeRoleWithSAML is not implemented, as assertion signatures are not checked.
+- GetWebIdentityToken signs with RS256 only, and refuses Scope, JWT_SVID and OriginIdentity; signing keys do not survive a restart.
 - Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.
 - Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.
 - AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.
@@ -900,14 +965,14 @@ This page cannot list everything that is missing:
 
 ### Verified Permissions (`aws/verifiedpermissions`)
 
-**L0** (11): `BatchIsAuthorizedWithToken`, `CreateIdentitySource`, `CreatePolicyStoreAlias`, `DeleteIdentitySource`, `DeletePolicyStoreAlias`, `GetIdentitySource`, `GetPolicyStoreAlias`, `IsAuthorizedWithToken`, `ListIdentitySources`, `ListPolicyStoreAliases`, `UpdateIdentitySource`
-
 **Known differences**
 
 - Cedar is evaluated for a subset: extension types and functions (ip, decimal, datetime, duration) and entity tags are refused, never approximated
 - STRICT validation only checks that the entity types and actions a policy's scope names are in the schema; conditions are not type checked and requests are not validated against the schema
 - schemas are accepted in the cedarJson format only
-- identity sources, IsAuthorizedWithToken, BatchIsAuthorizedWithToken and policy store aliases are not implemented
+- identity sources are Cognito user pools only; other OpenID Connect providers are refused, as their keys are not fetched
+- token claims are not coerced to the schema's types, and without principalEntityType it is User in the schema's only namespace
+- a soft-deleted policy store alias stays PendingDeletion until it is hard-deleted; IAM sees an aliased request's alias, not its store
 - customer KMS encryption is refused
 - BatchGetPolicy is checked as GetPolicy on *, not on each policy store it names
 
@@ -1312,6 +1377,18 @@ This page cannot list everything that is missing:
 
 - Cleanup policies and rules are stored: nothing is cleaned up and downloads are not refused by a rule; files, attachments, language package listings and project settings are not implemented
 
+### Batch (`gcp/batch`)
+
+**L0** (3): `projects.locations.get`, `projects.locations.list`, `projects.locations.state.report`
+
+**Known differences**
+
+- Jobs need --sidecars; there are no VMs, so allocationPolicy is recorded and changes nothing, and the job's service account gives the containers no credentials
+- One task group with one container runnable: script and barrier runnables, background and alwaysRun, volumes, secrets, registry passwords, container options, GPUs, host files, SSH, notifications, priority and logs to a path are refused
+- At most 1000 tasks per job and 20 at once; bootDiskMib is not applied
+- Tasks running when MCLE stops are marked FAILED when it starts again
+- List filters are `field=value` and `field:value` terms joined by AND; orderBy is refused; state.report is the VM agent's own method and is not implemented
+
 ### BigQuery (`gcp/bigquery`)
 
 **L0** (18): `datasets.undelete`, `jobs.insert.media`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.list`, `routines.getIamPolicy`, `routines.setIamPolicy`, `routines.testIamPermissions`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`
@@ -1350,6 +1427,38 @@ This page cannot list everything that is missing:
 - No certificate is issued: a Google-managed certificate with DNS authorizations is ACTIVE once their CNAME records are in a Cloud DNS zone of the sandbox, and one without them stays PROVISIONING
 - Nothing is served with these certificates or maps; a map lists no load balancer targets
 - A self-managed certificate's private key is not checked against it, and is not kept
+
+### Cloud Asset Inventory (`gcp/cloudasset`)
+
+**L0** (22): `analyzeIamPolicy`, `analyzeIamPolicyLongrunning`, `analyzeMove`, `analyzeOrgPolicies`, `analyzeOrgPolicyGovernedAssets`, `analyzeOrgPolicyGovernedContainers`, `batchGetAssetsHistory`, `effectiveIamPolicies.batchGet`, `exportAssets`, `feeds.create`, `feeds.delete`, `feeds.get`, `feeds.list`, `feeds.patch`, `operations.get`, `queryAssets`, `savedQueries.create`, `savedQueries.delete`, `savedQueries.get`, `savedQueries.list`, `savedQueries.patch`, `searchAllIamPolicies`
+
+**Known differences**
+
+- searchAllResources and assets.list cover only these asset types: Pub/Sub Topic and Subscription, Storage Bucket, Secret, IAM ServiceAccount, Compute Network, Subnetwork, Firewall, Address, Instance and Disk, DNS ManagedZone, BigQuery Dataset, Filestore Instance, Batch Job, CA Service CaPool and Service Directory Namespace; resources of other services are not listed
+- The scope is one project; folders and organizations are refused
+- Each service is listed as the caller, so under IAM enforcement the caller also needs each type's list permission
+- No history, feeds, exports, IAM policy content or analysis; readTime, snapshotTime, relationships, orderBy, readMask and assetTypes patterns other than a trailing `.*` are refused
+- Queries are words and `field:value` or `field=value` terms joined by AND; OR, NOT and parentheses are refused
+
+### Cloud Build (`gcp/cloudbuild`)
+
+**L0** (47): `githubDotComWebhook.receive`, `locations.regionalWebhook`, `operations.cancel`, `operations.get`, `projects.builds.approve`, `projects.builds.cancel`, `projects.builds.create`, `projects.builds.get`, `projects.builds.list`, `projects.builds.retry`, `projects.githubEnterpriseConfigs.create`, `projects.githubEnterpriseConfigs.delete`, `projects.githubEnterpriseConfigs.get`, `projects.githubEnterpriseConfigs.list`, `projects.githubEnterpriseConfigs.patch`, `projects.locations.bitbucketServerConfigs.connectedRepositories.batchCreate`, `projects.locations.bitbucketServerConfigs.create`, `projects.locations.bitbucketServerConfigs.delete`, `projects.locations.bitbucketServerConfigs.get`, `projects.locations.bitbucketServerConfigs.list`, `projects.locations.bitbucketServerConfigs.patch`, `projects.locations.bitbucketServerConfigs.removeBitbucketServerConnectedRepository`, `projects.locations.bitbucketServerConfigs.repos.list`, `projects.locations.builds.approve`, `projects.locations.builds.cancel`, `projects.locations.builds.create`, `projects.locations.builds.get`, `projects.locations.builds.list`, `projects.locations.builds.retry`, `projects.locations.getDefaultServiceAccount`, `projects.locations.githubEnterpriseConfigs.create`, `projects.locations.githubEnterpriseConfigs.delete`, `projects.locations.githubEnterpriseConfigs.get`, `projects.locations.githubEnterpriseConfigs.list`, `projects.locations.githubEnterpriseConfigs.patch`, `projects.locations.operations.cancel`, `projects.locations.operations.get`, `projects.locations.triggers.run`, `projects.locations.triggers.webhook`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.triggers.run`, `projects.triggers.webhook`, `webhook`
+
+**Known differences**
+
+- Only build triggers: they are records, and MCLE runs no builds, so triggers.run, triggers.webhook and builds are not implemented
+- No repository, Pub/Sub topic or webhook is watched, so no event starts a trigger, and a pubsubConfig gets no subscription
+- Substitutions, filters and build configurations are stored and not evaluated
+
+### Cloud Deploy (`gcp/clouddeploy`)
+
+**L0** (34): `projects.locations.deliveryPipelines.automationRuns.cancel`, `projects.locations.deliveryPipelines.automationRuns.get`, `projects.locations.deliveryPipelines.automationRuns.list`, `projects.locations.deliveryPipelines.automations.create`, `projects.locations.deliveryPipelines.automations.delete`, `projects.locations.deliveryPipelines.automations.get`, `projects.locations.deliveryPipelines.automations.list`, `projects.locations.deliveryPipelines.automations.patch`, `projects.locations.deliveryPipelines.releases.abandon`, `projects.locations.deliveryPipelines.releases.create`, `projects.locations.deliveryPipelines.releases.get`, `projects.locations.deliveryPipelines.releases.list`, `projects.locations.deliveryPipelines.releases.rollouts.advance`, `projects.locations.deliveryPipelines.releases.rollouts.approve`, `projects.locations.deliveryPipelines.releases.rollouts.cancel`, `projects.locations.deliveryPipelines.releases.rollouts.create`, `projects.locations.deliveryPipelines.releases.rollouts.get`, `projects.locations.deliveryPipelines.releases.rollouts.ignoreJob`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.get`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.list`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.terminate`, `projects.locations.deliveryPipelines.releases.rollouts.list`, `projects.locations.deliveryPipelines.releases.rollouts.retryJob`, `projects.locations.deliveryPipelines.rollbackTarget`, `projects.locations.deployPolicies.create`, `projects.locations.deployPolicies.delete`, `projects.locations.deployPolicies.get`, `projects.locations.deployPolicies.getIamPolicy`, `projects.locations.deployPolicies.list`, `projects.locations.deployPolicies.patch`, `projects.locations.deployPolicies.setIamPolicy`, `projects.locations.get`, `projects.locations.getConfig`, `projects.locations.list`
+
+**Known differences**
+
+- Delivery pipelines, targets and custom target types are records; MCLE renders and deploys nothing, so releases, rollouts, job runs, rollbacks, automations and deploy policies are not implemented
+- Clusters, Cloud Run locations, service accounts, worker pools and buckets a target names are not checked
+- A pipeline's condition reports only which of its targets exist; validateOnly and allowMissing are refused
 
 ### Cloud Functions (`gcp/cloudfunctions`)
 
@@ -1441,6 +1550,17 @@ This page cannot list everything that is missing:
 - Destinations are Cloud Functions, named directly or as their Cloud Run service; other destinations are rejected.
 - A delivery still being retried when MCLE stops is not repeated after a restart.
 
+### Filestore (`gcp/file`)
+
+**L0** (17): `projects.locations.get`, `projects.locations.instances.pauseReplica`, `projects.locations.instances.promoteReplica`, `projects.locations.instances.resumeReplica`, `projects.locations.list`, `projects.locations.volumePools.create`, `projects.locations.volumePools.delete`, `projects.locations.volumePools.get`, `projects.locations.volumePools.list`, `projects.locations.volumePools.patch`, `projects.locations.volumePools.volumes.create`, `projects.locations.volumePools.volumes.createFromSource`, `projects.locations.volumePools.volumes.delete`, `projects.locations.volumePools.volumes.get`, `projects.locations.volumePools.volumes.list`, `projects.locations.volumePools.volumes.patch`, `projects.locations.volumePools.volumes.unfreeze`
+
+**Known differences**
+
+- No NFS server: instances, snapshots and backups are records; nothing can be mounted and no data is kept, so restore and revert change none
+- Networks are recorded and not checked against Compute Engine
+- Replication, directory services, customer-managed keys, custom performance, Private Service Connect, Backup and DR sources, shares and volume pools are refused or not implemented
+- Backups and snapshots report no size; list filters are `field=value` and `field:value` terms joined by AND; orderBy is refused
+
 ### Firestore (Native mode) (`gcp/firestore`)
 
 **L0** (26): `projects.databases.bulkDeleteDocuments`, `projects.databases.changeStreams.create`, `projects.databases.changeStreams.delete`, `projects.databases.changeStreams.get`, `projects.databases.changeStreams.list`, `projects.databases.clone`, `projects.databases.documents.executePipeline`, `projects.databases.exportDocuments`, `projects.databases.importDocuments`, `projects.databases.operations.cancel`, `projects.databases.operations.delete`, `projects.databases.operations.get`, `projects.databases.operations.list`, `projects.databases.restore`, `projects.databases.userCreds.create`, `projects.databases.userCreds.delete`, `projects.databases.userCreds.disable`, `projects.databases.userCreds.enable`, `projects.databases.userCreds.get`, `projects.databases.userCreds.list`, `projects.databases.userCreds.resetPassword`, `projects.locations.backups.delete`, `projects.locations.backups.get`, `projects.locations.backups.list`, `projects.locations.get`, `projects.locations.list`
@@ -1514,6 +1634,19 @@ This page cannot list everything that is missing:
 
 **L0** (13): `projects.locations.get`, `projects.locations.list`, `projects.locations.templates.create`, `projects.locations.templates.delete`, `projects.locations.templates.get`, `projects.locations.templates.list`, `projects.locations.templates.patch`, `projects.locations.templates.versions.create`, `projects.locations.templates.versions.delete`, `projects.locations.templates.versions.get`, `projects.locations.templates.versions.list`, `projects.locations.templates.versions.patch`, `projects.locations.templates.versions.render`
 
+### Certificate Authority Service (`gcp/privateca`)
+
+**L0** (6): `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.getIamPolicy`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.patch`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.setIamPolicy`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.testIamPermissions`, `projects.locations.get`, `projects.locations.list`
+
+**Known differences**
+
+- Keys are made locally: Cloud KMS keys, RSA-PSS and other algorithms are refused
+- Publication writes to Cloud Storage as the caller, into gcsBucket or a public-read bucket made in the caller's project; userDefinedAccessUrls and the daily republication of CRLs are not implemented
+- Certificate policies, name constraints, OCSP servers, custom subject alternative names, RDN sequences, SPIFFE subjects and CEL identity constraints are refused
+- Certificate revocation lists have no patch or IAM policy
+- requestId is not used to make retries idempotent
+- Certificate authorities do not expire into a new state when their lifetime ends; they stop issuing
+
 ### Pub/Sub (`gcp/pubsub`)
 
 **Known differences**
@@ -1539,6 +1672,16 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - projects.secrets.create accepts a secret without `replication`, which the real service requires
+
+### Service Directory (`gcp/servicedirectory`)
+
+**L0** (2): `projects.locations.get`, `projects.locations.list`
+
+**Known differences**
+
+- Nothing is published to Cloud DNS: a managed zone cannot be backed by a namespace
+- List and resolve filters are `field=value` and `field:value` terms joined by AND; orderBy is refused
+- An endpoint's network is recorded and not checked
 
 ### Service Networking (`gcp/servicenetworking`)
 
@@ -1691,6 +1834,15 @@ This page cannot list everything that is missing:
 - Email domains are not DNS-verified, and DKIM, return paths, IP pools, locks and the email configuration are not implemented
 - Permission names, limits (2 MB, 50 recipients) and message id formats are unverified
 
+### File Storage (`oci/filestorage`)
+
+**Known differences**
+
+- No NFS server: file systems, mount targets, exports and snapshots are records; nothing can be mounted and no data is kept
+- Mount targets have no private IP, so `privateIpIds` is empty; network security groups are recorded and not applied
+- Cloning from a snapshot, KMS keys, snapshot policies, locks, quota rules, LDAP and Kerberos, requested throughput, chosen IP addresses and host names are refused
+- Replication, outbound connectors, quota rules and snapshot policies are not implemented
+
 ### Generative AI (inference) (`oci/generativeai`)
 
 **Known differences**
@@ -1740,6 +1892,14 @@ This page cannot list everything that is missing:
 - Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1
 - Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented
 
+### Search (`oci/query`)
+
+**Known differences**
+
+- Only these resource types are found: Vcn, Subnet, Instance, Volume, FunctionsApplication, Stream, Vault, OnsTopic, LogGroup, ClustersCluster, LoadBalancer, AutonomousDatabase, FileSystem and MountTarget
+- Structured queries are `query <types|all> resources [where <condition> && ...]` on compartmentId, displayName, lifecycleState, identifier and freeformTags.key or .value with =, != or =~; ||, sorting, related resources and other fields are refused
+- Highlighted matching context, additional details and resource type descriptions are not implemented
+
 ### Queue (`oci/queue`)
 
 **Known differences**
@@ -1754,6 +1914,12 @@ This page cannot list everything that is missing:
 - With one, a cluster is a single Valkey node without TLS or AUTH, on the standard port: node count, memory and shards are recorded and not applied, and a sharded cluster serves every hash slot from that node
 - An external Redis server is shared by every cluster that uses it
 - Backups, config sets, OCI Cache users, imports and cross-region replication are not implemented; requests that name them are refused
+
+### Budgets (`oci/usage`)
+
+**Known differences**
+
+- Nothing is metered: budgets report no actual or forecast spend, and alert rules never fire
 
 ### Vault Secrets (`oci/vault`)
 
@@ -1868,6 +2034,15 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - Invited users are records: no mail is sent and they cannot sign in; `iam_policy` and `access_groups` on an invitation are refused
+
+### VPC Infrastructure (`ibm/vpc`)
+
+**Known differences**
+
+- File shares are control plane only: nothing is served over NFS and no mount path is reported
+- File shares take the dp2 profile only; iops defaults to 100, which is unconfirmed (docs/decisions/0068)
+- Virtual network interfaces are made by share mount targets only, with default settings, and are read with get and list
+- Share replication, accessor bindings, share profiles and creating a share from a snapshot are not implemented
 
 ### watsonx.ai (inference) (`ibm/watsonx`)
 

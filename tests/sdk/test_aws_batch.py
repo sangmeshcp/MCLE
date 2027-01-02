@@ -192,3 +192,65 @@ def test_registering_a_definition_needs_pass_role(enforced):
     for extra, ok in [((), False), ([{"Effect": "Allow", "Action": "iam:PassRole", "Resource": ROLE}], True)]:
         batch = client(enforced, "batch", **user(enforced, actions, "*", extra=extra))
         assert allowed(lambda: definition(batch, "d", container={"jobRoleArn": ROLE})) is ok
+
+
+# verifies(L2): aws/batch: CreateConsumableResource, DescribeConsumableResource, ListConsumableResources
+# verifies(L2): aws/batch: UpdateConsumableResource, DeleteConsumableResource, ListJobsByConsumableResource
+# verifies(L2): aws/batch: CancelJobs, TerminateJobs
+def test_consumable_resources_hold_jobs_and_bulk_stops(tmp_path):
+    for mcle in emulator(tmp_path, {"FAKE_DELAY": "1"}):
+        batch = client(mcle.url, "batch")
+        queue(batch, "q", environment(batch, "ce", vcpus=16))
+        licence = batch.create_consumable_resource(consumableResourceName="licence", totalQuantity=1,
+                                                   tags={"a": "1"})["consumableResourceArn"]
+        batch.create_consumable_resource(consumableResourceName="tokens", totalQuantity=5,
+                                         resourceType="NON_REPLENISHABLE")
+        with pytest.raises(ClientError) as e:
+            batch.create_consumable_resource(consumableResourceName="licence")
+        assert code(e) == "ClientException"
+        assert batch.list_tags_for_resource(resourceArn=licence)["tags"] == {"a": "1"}
+
+        def needs(**quantities):
+            return {"consumableResourceList": [{"consumableResource": k, "quantity": v}
+                                               for k, v in quantities.items()]}
+
+        definition(batch, "def", image="forever", consumableResourceProperties=needs(licence=1))
+
+        def submit(name, **extra):
+            return batch.submit_job(jobName=name, jobQueue="q", jobDefinition="def", **extra)["jobId"]
+
+        first = submit("first")
+        until(lambda: job(batch, first)["status"] == "RUNNING", "the first job")
+        second = submit("second")
+        assert job(batch, second)["status"] == "RUNNABLE"
+        held = batch.describe_consumable_resource(consumableResource="licence")
+        assert held["inUseQuantity"] == 1 and held["availableQuantity"] == 0
+        listed = batch.list_jobs_by_consumable_resource(consumableResource=licence)["jobs"]
+        assert sorted(j["jobName"] for j in listed) == ["first", "second"] and listed[0]["quantity"] == 1
+
+        assert batch.update_consumable_resource(consumableResource="licence", operation="ADD", quantity=1,
+                                                clientToken="one")["totalQuantity"] == 2
+        assert batch.update_consumable_resource(consumableResource="licence", operation="ADD", quantity=1,
+                                                clientToken="one")["totalQuantity"] == 2
+        until(lambda: job(batch, second)["status"] == "RUNNING", "the second job")
+
+        spender = submit("spender", consumableResourcePropertiesOverride=needs(tokens=5))
+        until(lambda: job(batch, spender)["status"] == "RUNNING", "the spender")
+        assert batch.describe_consumable_resource(consumableResource="tokens")["inUseQuantity"] == 5
+
+        out = batch.terminate_jobs(jobs=[first, second, spender, "missing"], reason="done")
+        assert out["successful"] == [first, second, spender]
+        assert [x["job"] for x in out["errors"]] == ["missing"]
+        finished(batch, spender)
+        # A used-up resource stays used.
+        assert batch.describe_consumable_resource(consumableResource="tokens")["availableQuantity"] == 0
+        waiting = submit("waiting", consumableResourcePropertiesOverride=needs(tokens=1))
+        assert batch.cancel_jobs(jobs=[waiting], reason="never")["successful"] == [waiting]
+        assert job(batch, waiting)["status"] == "FAILED"
+        names = [r["consumableResourceName"] for r in batch.list_consumable_resources(
+            filters=[{"name": "CONSUMABLE_RESOURCE_NAME", "values": ["lic*"]}])["consumableResources"]]
+        assert names == ["licence"]
+        batch.delete_consumable_resource(consumableResource="tokens")
+        with pytest.raises(ClientError) as e:
+            batch.describe_consumable_resource(consumableResource="tokens")
+        assert code(e) == "ClientException"

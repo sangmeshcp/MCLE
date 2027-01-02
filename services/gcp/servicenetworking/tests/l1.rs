@@ -31,9 +31,14 @@ async fn connections() {
     );
     let name = op["name"].as_str().unwrap();
     assert_eq!(
-        s.json("GET", &format!("/v1/{name}"), &[], &Value::Null)
-            .await
-            .json()["done"],
+        s.json(
+            "GET",
+            &format!("/v1/{name}"),
+            &[("host", "servicenetworking.googleapis.com")],
+            &Value::Null
+        )
+        .await
+        .json()["done"],
         true
     );
 
@@ -89,9 +94,14 @@ async fn connections() {
         json!([])
     );
     assert_eq!(
-        s.json("GET", "/v1/operations/nope", &[], &Value::Null)
-            .await
-            .status,
+        s.json(
+            "GET",
+            "/v1/operations/nope",
+            &[("host", "servicenetworking.googleapis.com")],
+            &Value::Null
+        )
+        .await
+        .status,
         404
     );
 }

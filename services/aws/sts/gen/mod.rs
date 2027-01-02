@@ -32,6 +32,8 @@ pub mod op {
     pub const GET_TRUST_BUNDLES: OpId = OpId(12);
     pub const GET_WEB_IDENTITY_TOKEN: OpId = OpId(13);
     pub const ISSUE_WORKLOAD_IDENTITY_CONTEXT: OpId = OpId(14);
+    pub const JWKS: OpId = OpId(15);
+    pub const OPENID_CONFIGURATION: OpId = OpId(16);
 }
 
 const PERMISSIONS_0: &[Permission] = &[Permission {
@@ -45,7 +47,7 @@ const PERMISSIONS_0: &[Permission] = &[Permission {
         ("sts:RoleSessionName", "{RoleSessionName}"),
     ],
 }];
-pub static OPS: [OpMeta; 15] = [
+pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "AssumeRole",
         iam_action: IamAction("sts:AssumeRole"),
@@ -206,7 +208,7 @@ pub static OPS: [OpMeta; 15] = [
         name: "GetWebIdentityToken",
         iam_action: IamAction("sts:GetWebIdentityToken"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -219,6 +221,30 @@ pub static OPS: [OpMeta; 15] = [
         iam_action: IamAction("sts:IssueWorkloadIdentityContext"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "Jwks",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("issuerId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "OpenidConfiguration",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::PathParam("issuerId"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -290,6 +316,22 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(14),
             matcher: RouteMatch::QueryAction("IssueWorkloadIdentityContext"),
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/sts-issuers/{issuerId}/.well-known/jwks.json",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/sts-issuers/{issuerId}/.well-known/openid-configuration",
+                query: &[],
+            },
         },
     ],
 };

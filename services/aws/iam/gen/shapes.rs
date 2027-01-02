@@ -738,6 +738,13 @@ pub struct EnableMFADeviceRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct EnableOutboundWebIdentityFederationResponse {
+    #[serde(rename = "IssuerIdentifier", skip_serializing_if = "Option::is_none")]
+    pub issuer_identifier: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EvaluationResult {
     #[serde(rename = "EvalActionName", skip_serializing_if = "Option::is_none")]
     pub eval_action_name: Option<String>,
@@ -981,6 +988,15 @@ pub struct GetOpenIDConnectProviderResponse {
     pub thumbprint_list: Option<Vec<String>>,
     #[serde(rename = "Url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOutboundWebIdentityFederationInfoResponse {
+    #[serde(rename = "IssuerIdentifier", skip_serializing_if = "Option::is_none")]
+    pub issuer_identifier: Option<String>,
+    #[serde(rename = "JwtVendingEnabled", skip_serializing_if = "Option::is_none")]
+    pub jwt_vending_enabled: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

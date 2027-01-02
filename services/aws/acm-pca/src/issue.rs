@@ -1,16 +1,16 @@
 //! Keys, names and certificates: what an authority signs with rcgen.
 
-use crate::x509::{self, AltName, Attribute, KeyType};
 use crate::{invalid_args, malformed};
 use mcle_engine_kms::{KeySpec, KmsEngine};
+use mcle_engine_pki::x509::{self, Attribute, KeyType};
+use mcle_engine_pki::PkiError;
+pub(crate) use mcle_engine_pki::Signer;
 use mcle_sdk::CloudError;
 use rcgen::{
-    BasicConstraints, CertificateParams, DistinguishedName, DnType, DnValue,
-    ExtendedKeyUsagePurpose, IsCa, Issuer, KeyPair, KeyUsagePurpose, PublicKeyData, SanType,
+    BasicConstraints, CertificateParams, ExtendedKeyUsagePurpose, IsCa, KeyUsagePurpose,
     SerialNumber, SignatureAlgorithm,
 };
 use serde_json::Value;
-use std::net::IpAddr;
 use time::OffsetDateTime;
 
 /// Subject members, the attribute each becomes (DER of its identifier) and whether its value is
@@ -32,8 +32,12 @@ const SUBJECT: [(&str, &[u8], bool); 14] = [
     ("Pseudonym", &[0x55, 4, 65], false),
 ];
 
-fn internal(e: impl std::fmt::Display) -> CloudError {
-    CloudError::internal(e.to_string())
+fn failed(e: PkiError) -> CloudError {
+    match e {
+        PkiError::Name(m) => invalid_args(m),
+        PkiError::AltName(m) => malformed(m),
+        PkiError::Internal(m) => CloudError::internal(m),
+    }
 }
 
 /// `(the KMS key spec, the key type)` of a `KeyAlgorithm`.
@@ -74,10 +78,7 @@ pub(crate) fn signature(
 
 /// A new private key as PKCS#8 PEM.
 pub(crate) fn new_key(kms: &KmsEngine, spec: KeySpec) -> Result<String, CloudError> {
-    let (der, _) = kms.key_pair(spec).map_err(|e| internal(format!("{e:?}")))?;
-    Ok(KeyPair::try_from(der.as_slice())
-        .map_err(internal)?
-        .serialize_pem())
+    mcle_engine_pki::new_key(kms, spec).map_err(failed)
 }
 
 /// The distinguished name of a `Subject`.
@@ -105,53 +106,6 @@ pub(crate) fn subject_attributes(subject: &Value) -> Result<Vec<Attribute>, Clou
                 value: value.to_string(),
             });
         }
-    }
-    Ok(out)
-}
-
-/// The object identifier arcs of its DER content.
-fn arcs(der: &[u8]) -> Vec<u64> {
-    let mut out = Vec::new();
-    let mut value = 0u64;
-    for byte in der {
-        value = (value << 7) | u64::from(byte & 0x7f);
-        if byte & 0x80 == 0 {
-            if out.is_empty() {
-                let first = (value / 40).min(2);
-                out.extend([first, value - first * 40]);
-            } else {
-                out.push(value);
-            }
-            value = 0;
-        }
-    }
-    out
-}
-
-fn distinguished_name(attributes: &[Attribute]) -> Result<DistinguishedName, CloudError> {
-    let mut out = DistinguishedName::new();
-    for (i, a) in attributes.iter().enumerate() {
-        if attributes[..i].iter().any(|b| b.oid == a.oid) {
-            return Err(invalid_args(
-                "MCLE cannot write a subject that repeats an attribute",
-            ));
-        }
-        let kind = match a.oid.as_slice() {
-            [0x55, 4, 3] => DnType::CommonName,
-            [0x55, 4, 6] => DnType::CountryName,
-            [0x55, 4, 7] => DnType::LocalityName,
-            [0x55, 4, 8] => DnType::StateOrProvinceName,
-            [0x55, 4, 10] => DnType::OrganizationName,
-            [0x55, 4, 11] => DnType::OrganizationalUnitName,
-            other => DnType::CustomDnType(arcs(other)),
-        };
-        let bad = |_| invalid_args("A subject value has characters its type does not allow");
-        let value = match a.tag {
-            0x13 => DnValue::PrintableString(a.value.clone().try_into().map_err(bad)?),
-            0x16 => DnValue::Ia5String(a.value.clone().try_into().map_err(bad)?),
-            _ => DnValue::Utf8String(a.value.clone()),
-        };
-        out.push(kind, value);
     }
     Ok(out)
 }
@@ -235,30 +189,6 @@ impl Template {
     }
 }
 
-struct Subject<'a> {
-    bits: &'a [u8],
-    algorithm: &'static SignatureAlgorithm,
-}
-
-impl PublicKeyData for Subject<'_> {
-    fn der_bytes(&self) -> &[u8] {
-        self.bits
-    }
-
-    fn algorithm(&self) -> &'static SignatureAlgorithm {
-        self.algorithm
-    }
-}
-
-/// The algorithm rcgen names a public key by.
-fn public_algorithm(kind: KeyType) -> &'static SignatureAlgorithm {
-    match kind {
-        KeyType::Rsa => &rcgen::PKCS_RSA_SHA256,
-        KeyType::P256 => &rcgen::PKCS_ECDSA_P256_SHA256,
-        KeyType::P384 => &rcgen::PKCS_ECDSA_P384_SHA384,
-    }
-}
-
 pub(crate) struct Order<'a> {
     pub request: &'a x509::Request,
     pub template: Template,
@@ -267,49 +197,23 @@ pub(crate) struct Order<'a> {
     pub serial: &'a [u8],
 }
 
-/// The authority that signs: its name, key and signature algorithm.
-pub(crate) struct Signer<'a> {
-    pub subject: &'a [Attribute],
-    pub key_pem: &'a str,
-    pub algorithm: &'static SignatureAlgorithm,
-}
-
 /// The PEM certificate of `order`.
 pub(crate) fn issue(order: &Order, signer: &Signer) -> Result<String, CloudError> {
     let mut p = CertificateParams::default();
-    p.distinguished_name = distinguished_name(&order.request.subject)?;
     p.not_before = order.not_before;
     p.not_after = order.not_after;
     p.serial_number = Some(SerialNumber::from(order.serial.to_vec()));
-    for name in &order.request.alternative_names {
-        let bad = |_| malformed("A subject alternative name is not valid");
-        p.subject_alt_names.push(match name {
-            AltName::Dns(n) => SanType::DnsName(n.clone().try_into().map_err(bad)?),
-            AltName::Email(n) => SanType::Rfc822Name(n.clone().try_into().map_err(bad)?),
-            AltName::Uri(n) => SanType::URI(n.clone().try_into().map_err(bad)?),
-            AltName::Ip(b) => SanType::IpAddress(
-                match b.len() {
-                    4 => <[u8; 4]>::try_from(b.as_slice()).map(IpAddr::from).ok(),
-                    16 => <[u8; 16]>::try_from(b.as_slice()).map(IpAddr::from).ok(),
-                    _ => None,
-                }
-                .ok_or_else(|| malformed("An IP address in the request is not valid"))?,
-            ),
-        });
-    }
     order.template.apply(&mut p);
     p.use_authority_key_identifier_extension = order.template != Template::Root;
-    let key =
-        KeyPair::from_pem_and_sign_algo(signer.key_pem, signer.algorithm).map_err(internal)?;
-    let mut authority = CertificateParams::default();
-    authority.distinguished_name = distinguished_name(signer.subject)?;
-    authority.key_usages = vec![KeyUsagePurpose::KeyCertSign];
-    let issuer = Issuer::new(authority, key);
-    let subject = Subject {
-        bits: &order.request.key.bits,
-        algorithm: public_algorithm(order.request.key.kind),
-    };
-    Ok(p.signed_by(&subject, &issuer).map_err(internal)?.pem())
+    let request = order.request;
+    mcle_engine_pki::issue(
+        p,
+        &request.subject,
+        &request.alternative_names,
+        &request.key,
+        signer,
+    )
+    .map_err(failed)
 }
 
 /// A signing request for an authority's key and name.
@@ -318,10 +222,12 @@ pub(crate) fn signing_request(
     key_pem: &str,
     algorithm: &'static SignatureAlgorithm,
 ) -> Result<String, CloudError> {
-    let key = KeyPair::from_pem_and_sign_algo(key_pem, algorithm).map_err(internal)?;
-    let mut p = CertificateParams::default();
-    p.distinguished_name = distinguished_name(subject)?;
-    p.serialize_request(&key)
-        .and_then(|r| r.pem())
-        .map_err(internal)
+    mcle_engine_pki::signing_request(
+        CertificateParams::default(),
+        subject,
+        &[],
+        key_pem,
+        algorithm,
+    )
+    .map_err(failed)
 }

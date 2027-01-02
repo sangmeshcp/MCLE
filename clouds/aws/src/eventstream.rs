@@ -52,6 +52,15 @@ pub fn event(out: &mut Vec<u8>, kind: &str, payload: &Value) {
     );
 }
 
+/// The event `kind` with a payload of its own type, or none.
+pub fn raw_event(out: &mut Vec<u8>, kind: &str, content_type: Option<&str>, payload: &[u8]) {
+    let mut headers = vec![(":message-type", "event"), (":event-type", kind)];
+    if let Some(t) = content_type {
+        headers.push((":content-type", t));
+    }
+    frame(out, &headers, payload);
+}
+
 /// A modeled exception, which ends the stream. `kind` is the member name, such as
 /// `throttlingException`.
 pub fn exception(out: &mut Vec<u8>, kind: &str, message: &str) {

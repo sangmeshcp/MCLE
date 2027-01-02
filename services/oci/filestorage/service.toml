@@ -1,0 +1,104 @@
+[service]
+cloud = "oci"
+name = "filestorage"
+display = "File Storage"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "No NFS server: file systems, mount targets, exports and snapshots are records; nothing can be mounted and no data is kept",
+  "Mount targets have no private IP, so `privateIpIds` is empty; network security groups are recorded and not applied",
+  "Cloning from a snapshot, KMS keys, snapshot policies, locks, quota rules, LDAP and Kerberos, requested throughput, chosen IP addresses and host names are refused",
+  "Replication, outbound connectors, quota rules and snapshot policies are not implemented",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI File Storage API 20171215)"
+format = "openapi"
+spec = "specs/oci/api/filestorage.json"
+version = "20171215"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateFileSystem]
+custom = true
+resource = "scope"
+
+[ops.ListFileSystems]
+custom = true
+
+[ops.GetFileSystem]
+custom = true
+
+[ops.UpdateFileSystem]
+custom = true
+
+[ops.DeleteFileSystem]
+custom = true
+
+[ops.ChangeFileSystemCompartment]
+custom = true
+
+[ops.CreateMountTarget]
+custom = true
+resource = "scope"
+
+[ops.ListMountTargets]
+custom = true
+
+[ops.GetMountTarget]
+custom = true
+
+[ops.UpdateMountTarget]
+custom = true
+
+[ops.DeleteMountTarget]
+custom = true
+
+[ops.ChangeMountTargetCompartment]
+custom = true
+
+[ops.ListExportSets]
+custom = true
+
+[ops.GetExportSet]
+custom = true
+
+[ops.UpdateExportSet]
+custom = true
+
+[ops.CreateExport]
+custom = true
+resource = "scope"
+
+[ops.ListExports]
+custom = true
+
+[ops.GetExport]
+custom = true
+
+[ops.UpdateExport]
+custom = true
+
+[ops.DeleteExport]
+custom = true
+
+[ops.CreateSnapshot]
+custom = true
+resource = "scope"
+
+[ops.ListSnapshots]
+custom = true
+
+[ops.GetSnapshot]
+custom = true
+
+[ops.UpdateSnapshot]
+custom = true
+
+[ops.DeleteSnapshot]
+custom = true

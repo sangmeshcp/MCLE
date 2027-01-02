@@ -21,7 +21,7 @@ fn camel(name: &str) -> String {
 
 /// `field:text` (contains) and `field=text` (equals) terms joined by `AND`. Anything else is
 /// refused rather than ignored.
-fn matches(item: &Value, filter: &str) -> Result<bool, CloudError> {
+pub fn matches(item: &Value, filter: &str) -> Result<bool, CloudError> {
     let unsupported = || {
         invalid(format!(
             "MCLE supports filters of `field:value` and `field=value` terms joined by AND, not {filter:?}."

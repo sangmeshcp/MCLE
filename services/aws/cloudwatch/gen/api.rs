@@ -302,7 +302,7 @@ pub trait Api: Send + Sync {
     async fn put_composite_alarm(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutCompositeAlarmInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -725,7 +725,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_COMPOSITE_ALARM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutCompositeAlarmInput = decode(&input.body)?;
             encode(
                 api.put_composite_alarm(ctx, Request { body, raw: input })
                     .await?,

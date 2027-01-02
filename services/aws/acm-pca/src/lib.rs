@@ -7,7 +7,6 @@ pub mod gen;
 mod authority;
 mod certificates;
 mod issue;
-mod x509;
 
 use mcle_engine_kms::KmsEngine;
 use mcle_sdk::{

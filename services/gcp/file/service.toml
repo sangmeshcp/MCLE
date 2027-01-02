@@ -1,0 +1,152 @@
+[service]
+cloud = "gcp"
+name = "file"
+display = "Filestore"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "No NFS server: instances, snapshots and backups are records; nothing can be mounted and no data is kept, so restore and revert change none",
+  "Networks are recorded and not checked against Compute Engine",
+  "Replication, directory services, customer-managed keys, custom performance, Private Service Connect, Backup and DR sources, shares and volume pools are refused or not implemented",
+  "Backups and snapshots report no size; list filters are `field=value` and `field:value` terms joined by AND; orderBy is refused",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (file/v1)"
+format = "discovery"
+spec = "specs/gcp/api/file.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.instances.create"]
+iam_action = "file.instances.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.get"]
+iam_action = "file.instances.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.list"]
+iam_action = "file.instances.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.patch"]
+iam_action = "file.instances.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.delete"]
+iam_action = "file.instances.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.restore"]
+iam_action = "file.instances.restore"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.revert"]
+iam_action = "file.instances.revert"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.snapshots.create"]
+iam_action = "file.snapshots.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.snapshots.get"]
+iam_action = "file.snapshots.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}/snapshots/{snapshotsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.snapshots.list"]
+iam_action = "file.snapshots.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.snapshots.patch"]
+iam_action = "file.snapshots.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}/snapshots/{snapshotsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.instances.snapshots.delete"]
+iam_action = "file.snapshots.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/instances/{instancesId}/snapshots/{snapshotsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.backups.create"]
+iam_action = "file.backups.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.backups.get"]
+iam_action = "file.backups.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/backups/{backupsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.backups.list"]
+iam_action = "file.backups.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.backups.patch"]
+iam_action = "file.backups.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/backups/{backupsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.backups.delete"]
+iam_action = "file.backups.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/backups/{backupsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "file.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "file.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "file.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "file.operations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"

@@ -1435,6 +1435,7 @@ impl ServiceFacade for Compute {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         self.handle(ctx, meta.name, &input).map(OpOutput::json)
     }
 }

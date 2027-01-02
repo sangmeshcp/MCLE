@@ -613,8 +613,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "CreateDynamicThingGroup",
         iam_action: IamAction("iot:CreateDynamicThingGroup"),
-        resource: ResourceExtractor::PathParam("thingGroupName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -649,8 +651,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "CreateJobTemplate",
         iam_action: IamAction("iot:CreateJobTemplate"),
-        resource: ResourceExtractor::PathParam("jobTemplateId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -781,8 +785,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "CreateRoleAlias",
         iam_action: IamAction("iot:CreateRoleAlias"),
-        resource: ResourceExtractor::PathParam("roleAlias"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:rolealias/{roleAlias}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1041,8 +1047,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "DeleteDynamicThingGroup",
         iam_action: IamAction("iot:DeleteDynamicThingGroup"),
-        resource: ResourceExtractor::PathParam("thingGroupName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1089,8 +1097,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "DeleteJobTemplate",
         iam_action: IamAction("iot:DeleteJobTemplate"),
-        resource: ResourceExtractor::PathParam("jobTemplateId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1209,8 +1219,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "DeleteRoleAlias",
         iam_action: IamAction("iot:DeleteRoleAlias"),
-        resource: ResourceExtractor::PathParam("roleAlias"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:rolealias/{roleAlias}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1615,8 +1627,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "DescribeJobTemplate",
         iam_action: IamAction("iot:DescribeJobTemplate"),
-        resource: ResourceExtractor::PathParam("jobTemplateId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:jobtemplate/{jobTemplateId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1675,8 +1689,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "DescribeRoleAlias",
         iam_action: IamAction("iot:DescribeRoleAlias"),
-        resource: ResourceExtractor::PathParam("roleAlias"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:rolealias/{roleAlias}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1932,7 +1948,7 @@ pub static OPS: [OpMeta; 272] = [
         name: "GetIndexingConfiguration",
         iam_action: IamAction("iot:GetIndexingConfiguration"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2412,7 +2428,7 @@ pub static OPS: [OpMeta; 272] = [
         name: "ListJobTemplates",
         iam_action: IamAction("iot:ListJobTemplates"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -2628,7 +2644,7 @@ pub static OPS: [OpMeta; 272] = [
         name: "ListRoleAliases",
         iam_action: IamAction("iot:ListRoleAliases"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -3020,7 +3036,7 @@ pub static OPS: [OpMeta; 272] = [
         name: "SearchIndex",
         iam_action: IamAction("iot:SearchIndex"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -3347,8 +3363,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "UpdateDynamicThingGroup",
         iam_action: IamAction("iot:UpdateDynamicThingGroup"),
-        resource: ResourceExtractor::PathParam("thingGroupName"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:thinggroup/{thingGroupName}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -3396,7 +3414,7 @@ pub static OPS: [OpMeta; 272] = [
         name: "UpdateIndexingConfiguration",
         iam_action: IamAction("iot:UpdateIndexingConfiguration"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -3479,8 +3497,10 @@ pub static OPS: [OpMeta; 272] = [
     OpMeta {
         name: "UpdateRoleAlias",
         iam_action: IamAction("iot:UpdateRoleAlias"),
-        resource: ResourceExtractor::PathParam("roleAlias"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:iot:{region}:{account}:rolealias/{roleAlias}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

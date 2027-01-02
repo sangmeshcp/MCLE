@@ -753,6 +753,47 @@ pub struct MetricStat {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutCompositeAlarmInput {
+    #[serde(
+        rename = "ActionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub action_configuration: Option<Box<ActionConfiguration>>,
+    #[serde(rename = "ActionsEnabled", skip_serializing_if = "Option::is_none")]
+    pub actions_enabled: Option<bool>,
+    #[serde(rename = "ActionsSuppressor", skip_serializing_if = "Option::is_none")]
+    pub actions_suppressor: Option<String>,
+    #[serde(
+        rename = "ActionsSuppressorExtensionPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub actions_suppressor_extension_period: Option<i64>,
+    #[serde(
+        rename = "ActionsSuppressorWaitPeriod",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub actions_suppressor_wait_period: Option<i64>,
+    #[serde(rename = "AlarmActions", skip_serializing_if = "Option::is_none")]
+    pub alarm_actions: Option<Vec<String>>,
+    #[serde(rename = "AlarmDescription", skip_serializing_if = "Option::is_none")]
+    pub alarm_description: Option<String>,
+    #[serde(rename = "AlarmName", skip_serializing_if = "Option::is_none")]
+    pub alarm_name: Option<String>,
+    #[serde(rename = "AlarmRule", skip_serializing_if = "Option::is_none")]
+    pub alarm_rule: Option<String>,
+    #[serde(
+        rename = "InsufficientDataActions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub insufficient_data_actions: Option<Vec<String>>,
+    #[serde(rename = "OKActions", skip_serializing_if = "Option::is_none")]
+    pub ok_actions: Option<Vec<String>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutDashboardInput {
     #[serde(rename = "DashboardBody", skip_serializing_if = "Option::is_none")]
     pub dashboard_body: Option<String>,

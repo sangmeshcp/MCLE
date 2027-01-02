@@ -1,6 +1,7 @@
 //! `IsAuthorized`: a request's entities and context, and the decision of a store's policies.
 
 use crate::cedar::{authorize, Entities, Entity, Request, Uid, Value as Cedar};
+use crate::identity::Bearer;
 use crate::stores::uid;
 use crate::{invalid, text, Avp, Place};
 use mcle_sdk::CloudError;
@@ -143,7 +144,8 @@ fn entities(v: &Value, schema: bool) -> Result<Entities, CloudError> {
     Ok(out)
 }
 
-fn request(b: &Value, schema: bool) -> Result<Request, CloudError> {
+/// `bearer` names the principal, and adds its token to the context, for requests with tokens.
+fn request(b: &Value, schema: bool, bearer: Option<&Bearer>) -> Result<Request, CloudError> {
     let context = &b["context"];
     let context = if let Some(source) = context["cedarJson"].as_str() {
         match serde_json::from_str::<Value>(source) {
@@ -156,13 +158,24 @@ fn request(b: &Value, schema: bool) -> Result<Request, CloudError> {
             None => Cedar::Record(BTreeMap::new()),
         }
     };
+    let mut context = context;
+    if let (Some(token), Cedar::Record(record)) =
+        (bearer.and_then(|b| b.token.as_ref()), &mut context)
+    {
+        if record.insert("token".into(), token.clone()).is_some() {
+            return Err(invalid("context.token is set from the access token"));
+        }
+    }
     let action = &b["action"];
     let (ty, id) = (text(&action["actionType"]), action["actionId"].as_str());
     let (false, Some(id)) = (ty.is_empty(), id) else {
         return Err(invalid("MCLE needs a principal, an action and a resource"));
     };
     Ok(Request {
-        principal: uid(&b["principal"])?,
+        principal: match bearer {
+            Some(b) => b.principal.clone(),
+            None => uid(&b["principal"])?,
+        },
         action: Uid {
             ty: ty.into(),
             id: id.into(),
@@ -174,17 +187,26 @@ fn request(b: &Value, schema: bool) -> Result<Request, CloudError> {
 
 impl Avp {
     /// The decision of each request of `all` over one store and one set of entities.
-    fn decide(&self, place: &Place, b: &Value, all: &[Value]) -> Result<Vec<Value>, CloudError> {
+    fn decide(
+        &self,
+        place: &Place,
+        b: &Value,
+        all: &[Value],
+        bearer: Option<&Bearer>,
+    ) -> Result<Vec<Value>, CloudError> {
         let (_, store) = self.store(place, &b["policyStoreId"])?;
         let schema = self.schema(&store)?;
         let mut entities = entities(&b["entities"], schema.is_some())?;
         if let Some(schema) = &schema {
             schema.add_actions(&mut entities);
         }
+        if let Some(bearer) = bearer {
+            bearer.add_to(&mut entities)?;
+        }
         let policies = self.evaluated(place, text(&store["policyStoreId"]))?;
         all.iter()
             .map(|r| {
-                let request = request(r, schema.is_some())?;
+                let request = request(r, schema.is_some(), bearer)?;
                 let (determining, allowed, errors) = authorize(&policies, &request, &entities);
                 Ok(json!({
                     "decision": if allowed { "ALLOW" } else { "DENY" },
@@ -198,7 +220,7 @@ impl Avp {
     }
 
     pub(crate) fn is_authorized(&self, place: &Place, b: &Value) -> Result<Value, CloudError> {
-        let mut out = self.decide(place, b, std::slice::from_ref(b))?;
+        let mut out = self.decide(place, b, std::slice::from_ref(b), None)?;
         out.pop().ok_or_else(|| CloudError::internal("no decision"))
     }
 
@@ -218,7 +240,7 @@ impl Avp {
             ));
         }
         let results: Vec<Value> = self
-            .decide(place, b, &all)?
+            .decide(place, b, &all, None)?
             .into_iter()
             .zip(all)
             .map(|(mut result, request)| {
@@ -228,4 +250,44 @@ impl Avp {
             .collect();
         Ok(json!({ "results": results }))
     }
+
+    pub(crate) fn is_authorized_with_token(
+        &self,
+        place: &Place,
+        b: &Value,
+    ) -> Result<Value, CloudError> {
+        let bearer = self.bearer(place, b)?;
+        let mut out = self
+            .decide(place, b, std::slice::from_ref(b), Some(&bearer))?
+            .pop()
+            .ok_or_else(|| CloudError::internal("no decision"))?;
+        out["principal"] = principal(&bearer);
+        Ok(out)
+    }
+
+    pub(crate) fn batch_is_authorized_with_token(
+        &self,
+        place: &Place,
+        b: &Value,
+    ) -> Result<Value, CloudError> {
+        let all = b["requests"].as_array().cloned().unwrap_or_default();
+        if all.is_empty() || all.len() > 30 {
+            return Err(invalid("requests holds 1 to 30 requests"));
+        }
+        let bearer = self.bearer(place, b)?;
+        let results: Vec<Value> = self
+            .decide(place, b, &all, Some(&bearer))?
+            .into_iter()
+            .zip(all)
+            .map(|(mut result, request)| {
+                result["request"] = request;
+                result
+            })
+            .collect();
+        Ok(json!({ "principal": principal(&bearer), "results": results }))
+    }
+}
+
+fn principal(bearer: &Bearer) -> Value {
+    json!({"entityType": bearer.principal.ty, "entityId": bearer.principal.id})
 }

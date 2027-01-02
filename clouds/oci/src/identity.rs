@@ -34,7 +34,11 @@ pub fn all(host: &Host, sb: &SandboxId, kind: &str) -> Vec<Value> {
 
 /// `(resource type, verb rank)` needed for a permission such as `BUCKET_UPDATE`.
 pub fn permission_needs(permission: &str) -> (String, u8) {
-    let (noun, op) = permission.rsplit_once('_').unwrap_or((permission, ""));
+    // `FILE_SYSTEM_CREATE_SNAPSHOT` and the export permissions are still about file systems.
+    let (noun, op) = match permission.strip_prefix("FILE_SYSTEM_") {
+        Some(op) if op.contains('_') => ("FILE_SYSTEM", op),
+        _ => permission.rsplit_once('_').unwrap_or((permission, "")),
+    };
     let rank = match op {
         // The verb tables of the policy reference give these to `use`.
         _ if matches!(
@@ -96,6 +100,7 @@ fn family_contains(family: &str, ty: &str) -> bool {
                     || ty == "cabundles"
             }
             "redis-family" => ty.starts_with("redis-") || ty.starts_with("oci-cache-"),
+            "file-family" => matches!(ty, "file-systems" | "mount-targets" | "export-sets"),
             "object-family" => matches!(
                 ty,
                 "buckets" | "objects" | "objectstorage-namespaces" | "objectstorage-work-requests"
@@ -166,6 +171,7 @@ fn deny_reaches(resource: &str, ty: &str) -> bool {
         "leaf-certificate-family" => has(&["leaf-certificate", "cabundle"]),
         "certificate-authority-family" => has(&["certificate", "cabundle"]),
         "redis-family" => has(&["redis", "oci-cache"]),
+        "file-family" => has(&["file-system", "mount-target", "export-set"]),
         "logging-family" => ty.starts_with("log"),
         family if family.ends_with("-family") => true,
         one => {
@@ -473,6 +479,12 @@ impl AuthzEvaluator for OciEvaluator {
         if policies.is_empty() {
             return Decision::Allow {
                 matched: vec!["no policies (IAM not modelled)".into()],
+            };
+        }
+        // Search needs no policy of its own: what it finds is what the caller may list.
+        if req.action == "RESOURCE_SEARCH" {
+            return Decision::Allow {
+                matched: vec!["OCI Search needs no permission".into()],
             };
         }
         let principal = req.principal.id.as_str();
