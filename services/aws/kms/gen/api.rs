@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn derive_shared_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeriveSharedSecretRequest>,
+    ) -> Result<DeriveSharedSecretResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_custom_key_stores(
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn replicate_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReplicateKeyRequest>,
+    ) -> Result<ReplicateKeyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn retire_grant(
@@ -386,7 +386,7 @@ pub trait Api: Send + Sync {
     async fn update_primary_region(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdatePrimaryRegionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -488,7 +488,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DERIVE_SHARED_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeriveSharedSecretRequest = decode(&input.body)?;
             encode(
                 api.derive_shared_secret(ctx, Request { body, raw: input })
                     .await?,
@@ -675,7 +675,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.re_encrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLICATE_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplicateKeyRequest = decode(&input.body)?;
             encode(api.replicate_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::RETIRE_GRANT => {
@@ -734,7 +734,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_PRIMARY_REGION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdatePrimaryRegionRequest = decode(&input.body)?;
             encode(
                 api.update_primary_region(ctx, Request { body, raw: input })
                     .await?,

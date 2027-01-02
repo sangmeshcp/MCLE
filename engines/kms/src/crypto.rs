@@ -484,6 +484,18 @@ pub fn public(spec: KeySpec, m: &[u8]) -> Result<PublicKey, KmsError> {
     }
 }
 
+/// The x coordinate of `peer` multiplied by the private scalar `m`.
+pub fn p256_shared_secret(m: &[u8], peer: &[u8]) -> Result<Vec<u8>, KmsError> {
+    use p256::pkcs8::DecodePublicKey as _;
+    let bad = || KmsError::InvalidInput("PublicKey is not a P-256 public key".into());
+    let peer = p256::PublicKey::from_public_key_der(peer).map_err(|_| bad())?;
+    let secret = p256::SecretKey::from_slice(m)
+        .map_err(|_| KmsError::InvalidInput("invalid P-256 key".into()))?;
+    let point = (peer.to_projective() * *secret.to_nonzero_scalar()).to_affine();
+    let point = p256::PublicKey::from_affine(point).map_err(|_| bad())?;
+    Ok(point.to_sec1_bytes()[1..33].to_vec())
+}
+
 /// A fresh key pair outside any key: PKCS#8 DER of the private key, and the public key.
 pub fn key_pair(spec: KeySpec) -> Result<(Vec<u8>, PublicKey), KmsError> {
     let m = generate(spec)?;
