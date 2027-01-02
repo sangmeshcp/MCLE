@@ -8,8 +8,11 @@ owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed, and DescribeEngineDefaultParameters and DescribeEngineDefaultClusterParameters are not implemented.",
-    "RDS Proxy, custom cluster endpoints and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.",
+    "RDS Proxy, custom cluster endpoints (Aurora and Neptune) and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.",
     "Global clusters do not replicate data between their members.",
+    "DocumentDB and Neptune are the docdb and neptune engines of this API. Their data plane is a stand-in that runs only with --sidecars: documentdb-local for DocumentDB, ArcadeDB for Neptune. Neither image was run while this was built.",
+    "A Neptune stand-in serves Gremlin over WebSocket on the cluster port and openCypher over Bolt and ArcadeDB's own HTTP API, as user root; it has no /openCypher, /gremlin, SPARQL, loader or IAM authentication, and no TLS.",
+    "DocumentDB servers take plain connections; cluster parameter groups (tls included) are stored and not applied, and a running server's password cannot be changed.",
     "Option groups accept only a short list of well-known options per engine, and an option changes nothing in a running database. Option settings are stored as given.",
     "EnableHttpEndpoint records the setting; the RDS Data API is not implemented.",
     "Event notifications are published for the events MCLE records (see DescribeEvents), to SNS only; the topic is not checked for existence or permission when the subscription is made.",

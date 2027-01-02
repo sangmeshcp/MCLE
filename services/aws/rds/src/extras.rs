@@ -239,6 +239,7 @@ impl Rds {
             e if e.starts_with("aurora") => AURORA_CLASSES,
             "sqlserver-ex" => &CLASSES[..3],
             "sqlserver-se" => &CLASSES[6..],
+            "docdb" | "neptune" => family::CLASSES,
             _ => CLASSES,
         };
         let versions = Self::engine_versions(&json!({
@@ -265,7 +266,11 @@ impl Rds {
                     "MultiAZCapable": engine != "sqlserver-ex",
                     "ReadReplicaCapable": !engine.starts_with("sqlserver"), "Vpc": true,
                     "SupportsStorageEncryption": true,
-                    "StorageType": if aurora { "aurora" } else { "gp2" },
+                    "StorageType": match engine {
+                        "docdb" | "neptune" => "standard",
+                        _ if aurora => "aurora",
+                        _ => "gp2",
+                    },
                     "SupportsIops": false, "SupportsEnhancedMonitoring": true,
                     "SupportsIAMDatabaseAuthentication": !engine.starts_with("sqlserver"),
                     "SupportsPerformanceInsights": true,
@@ -458,6 +463,10 @@ impl Rds {
                     .filter(|(_, v)| !v.is_null())
                     .map(|(k, v)| (k.clone(), v.clone())),
             );
+        }
+        // A Neptune snapshot names a user its clusters cannot be created with.
+        if engine == "neptune" {
+            input["MasterUsername"] = Value::Null;
         }
         if cluster {
             self.cluster(ctx, "CreateDBCluster", &input, None)
