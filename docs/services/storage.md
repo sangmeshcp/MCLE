@@ -39,6 +39,31 @@ rules apply. See [0023](../decisions/0023-object-engine.md).
 - `RenameObject` works on directory buckets with S3 Express session authentication off
   (`disable_s3_express_session_auth`). `SelectObjectContent` is not implemented.
 
+## S3 Select
+
+`SelectObjectContent` queries CSV and JSON objects, plain or GZIP, and answers with the event
+stream the SDKs read (`Records`, `Progress` when asked, `Stats`, `End`). The SQL subset is:
+
+```text
+SELECT * | expr [AS name], … FROM S3Object[*][.path] [[AS] alias] [WHERE condition] [LIMIT n]
+```
+
+- Columns: a name, a `"Quoted Name"` (case matters), `_1`, `_2`, … for CSV, and `a.b[0]` for JSON.
+- Conditions: `AND`, `OR`, `NOT`, `=`, `!=`, `<>`, `<`, `<=`, `>`, `>=`, `LIKE` with `ESCAPE`, `IN`,
+  `BETWEEN`, `IS [NOT] NULL`, `IS [NOT] MISSING`.
+- Arithmetic `+ - * / %`, `CAST(x AS INT | FLOAT | STRING | BOOL)`, `LOWER`, `UPPER`, `TRIM`,
+  `CHAR_LENGTH`, `COALESCE`, `NULLIF`.
+- Aggregates `COUNT`, `SUM`, `MIN`, `MAX`, `AVG`, not mixed with other columns.
+
+Values of different types are not compared: CSV values are strings, so write
+`CAST(s.age AS INT) > 30`. Parquet, BZIP2, `ScanRange`, and any other SQL are refused.
+
+## Other listings
+
+`ListDirectoryBuckets` returns the directory buckets and `ListBuckets` the others. The older
+`GetBucketLifecycle`, `PutBucketLifecycle`, `GetBucketNotification` and `PutBucketNotification`
+calls answer as their `…Configuration` forms do.
+
 ## Cloud Storage over gRPC
 
 `google.storage.v2.Storage` is served on the same port, over the same buckets, objects,

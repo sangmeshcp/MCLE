@@ -12,7 +12,8 @@ known_gaps = [
     "GetObjectAttributes returns no Checksum, and no part list for objects with checksums: object checksums are not stored.",
     "RestoreObject completes at once; select restores are refused.",
     "Directory buckets have no CreateSession: rename needs a client with S3 Express session authentication off.",
-    "SelectObjectContent is not implemented.",
+    "SelectObjectContent reads CSV and JSON (optionally GZIP) with the SQL subset in docs/services/s3.md; Parquet, BZIP2, ScanRange and other SQL are refused.",
+    "ListDirectoryBuckets is answered for requests signed for s3express and judged as s3:ListAllMyBuckets.",
     "ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.",
 ]
 
@@ -693,3 +694,10 @@ plane = "data"
 [ops.GetBucketPolicyStatus]
 custom = true
 level = "L2"
+
+[ops.SelectObjectContent]
+iam_action = "s3:GetObject"
+resource = "template:{Bucket}/{Key}"
+custom = true
+level = "L2"
+plane = "data"

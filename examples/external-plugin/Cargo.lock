@@ -2288,6 +2288,7 @@ dependencies = [
  "mcle-engine-queue",
  "mcle-s3",
  "mcle-sdk",
+ "mcle-wire-gzip",
  "serde",
  "serde_json",
  "time",
