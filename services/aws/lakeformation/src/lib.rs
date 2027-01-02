@@ -366,9 +366,12 @@ impl LakeFormation {
         if revoke {
             let held = |p: &String| have.contains(p);
             if !granted.iter().all(held) || !option.iter().all(|p| with.contains(p)) {
-                return Err(invalid(
-                    "The principal does not hold the permissions to revoke",
-                ));
+                // Terraform revokes until AWS answers with this prefix.
+                return Err(invalid(if old.is_none() {
+                    "No permissions revoked. Grantee has no permissions on the resource"
+                } else {
+                    "No permissions revoked. Grantee does not hold the permissions to revoke"
+                }));
             }
             have.retain(|p| !granted.contains(p));
             with.retain(|p| !option.contains(p) && !granted.contains(p));

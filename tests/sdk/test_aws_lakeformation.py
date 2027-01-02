@@ -67,3 +67,13 @@ def test_grants(mcle):
     assert lf.list_permissions()["PrincipalResourcePermissions"] == []
     assert code(lf.revoke_permissions, Principal=WHO, Resource=database,
                 Permissions=["ALTER"]) == "InvalidInputException"
+
+
+def test_revoking_twice_says_nothing_was_revoked(mcle):
+    lf = client(mcle, "lakeformation")
+    grant = {"Principal": {"DataLakePrincipalIdentifier": "arn:aws:iam::000000000000:role/twice"},
+             "Permissions": ["DESCRIBE"], "Resource": {"Database": {"Name": "twice"}}}
+    lf.grant_permissions(**grant)
+    lf.revoke_permissions(**grant)
+    with pytest.raises(ClientError, match="No permissions revoked. Grantee has no permissions"):
+        lf.revoke_permissions(**grant)
