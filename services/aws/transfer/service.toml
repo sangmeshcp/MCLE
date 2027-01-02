@@ -1,0 +1,142 @@
+[service]
+cloud = "aws"
+name = "transfer"
+display = "Transfer Family"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "No protocol endpoint listens: a server is ONLINE as a record only, and no file can be transferred.",
+    "Host keys, managed workflows, connectors, AS2 agreements, profiles, certificates, accesses and web apps are not served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/transfer.json"
+version = "2018-11-05"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.DescribeServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+
+[ops.UpdateServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+permissions = [
+  { action = "transfer:UpdateServer" },
+  { action = "iam:PassRole", resource = "{LoggingRole}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{IdentityProviderDetails.InvocationRole}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+]
+
+[ops.StartServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+
+[ops.StopServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+
+[ops.DeleteServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+
+[ops.ListUsers]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:server/{ServerId}"
+
+[ops.CreateUser]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+permissions = [
+  { action = "transfer:CreateUser" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+]
+
+[ops.DescribeUser]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+
+[ops.UpdateUser]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+permissions = [
+  { action = "transfer:UpdateUser" },
+  { action = "iam:PassRole", resource = "{Role}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+]
+
+[ops.DeleteUser]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+
+[ops.ImportSshPublicKey]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+
+[ops.DeleteSshPublicKey]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:transfer:{region}:{account}:user/{ServerId}/{UserName}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:Arn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:Arn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:Arn"
+
+[ops.CreateServer]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+permissions = [
+  { action = "transfer:CreateServer" },
+  { action = "iam:PassRole", resource = "{LoggingRole}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+  { action = "iam:PassRole", resource = "{IdentityProviderDetails.InvocationRole}", check = "if-sent", context = { "iam:PassedToService" = "transfer.amazonaws.com" } },
+]
+
+[ops.ListServers]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
