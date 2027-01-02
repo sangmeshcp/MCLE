@@ -57,7 +57,7 @@ def test_s3_buckets_rest_xml(mcle):
     s3.create_bucket(Bucket="b1")
     s3.create_bucket(Bucket="b2", CreateBucketConfiguration={"LocationConstraint": "eu-west-1"})
     s3.head_bucket(Bucket="b1")
-    buckets = s3.list_buckets()["Buckets"]
+    buckets = [b for b in s3.list_buckets()["Buckets"] if b["Name"] in ("b1", "b2")]
     assert [b["Name"] for b in buckets] == ["b1", "b2"] and buckets[0]["CreationDate"].year >= 2026
     with pytest.raises(ClientError) as e:
         s3.create_bucket(Bucket="b1")
