@@ -1243,8 +1243,12 @@ version = "0.3.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
+ "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-kms",
  "mcle-sdk",
+ "rcgen",
+ "ring",
  "serde",
  "serde_json",
  "tokio",

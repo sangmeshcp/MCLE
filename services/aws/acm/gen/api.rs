@@ -120,8 +120,8 @@ pub trait Api: Send + Sync {
     async fn export_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ExportCertificateRequest>,
+    ) -> Result<ExportCertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_account_configuration(
@@ -527,7 +527,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::EXPORT_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ExportCertificateRequest = decode(&input.body)?;
             encode(
                 api.export_certificate(ctx, Request { body, raw: input })
                     .await?,

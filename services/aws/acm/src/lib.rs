@@ -3,8 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod export;
+mod private;
+
 use base64::Engine as _;
+use mcle_cloud_aws::targets::response_json;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_kms::KmsEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest, Store,
@@ -18,6 +23,7 @@ use std::sync::Arc;
 pub struct Acm {
     generic: GenericCrudFacade,
     host: Host,
+    kms: KmsEngine,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -34,6 +40,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
+        kms: KmsEngine::new(host),
     })
 }
 
@@ -205,7 +212,41 @@ impl ServiceFacade for Acm {
             "ListTagsForResource" | "TagResource" | "UntagResource" => {
                 input.body["CertificateArn"] = input.body["ResourceArn"].clone();
             }
-            "RequestCertificate" => self.request(&mut input),
+            "RequestCertificate" => {
+                let private = !input.body["CertificateAuthorityArn"].is_null();
+                if private && !input.body["DomainValidationOptions"].is_null() {
+                    return Err(CloudError::invalid(
+                        "A private certificate has no domain validation",
+                    )
+                    .with_code("InvalidDomainValidationOptionsException"));
+                }
+                self.request(&mut input);
+                if private {
+                    let key = self.private(ctx, &mut input.body).await?;
+                    let out = self.generic.serve_now(ctx, meta, input)?;
+                    let arn = response_json(&out)["CertificateArn"].clone();
+                    if let (Some(key), Some(arn)) = (key, arn.as_str()) {
+                        self.private_keys().put(&ctx.sandbox, arn, &json!(key))?;
+                    }
+                    return Ok(out);
+                }
+            }
+            "ExportCertificate" => {
+                let read = gen::OPS
+                    .iter()
+                    .find(|o| o.name == "DescribeCertificate")
+                    .ok_or_else(|| CloudError::internal("unknown op"))?;
+                let described = self.generic.serve_now(ctx, read, input.clone())?;
+                let record = &response_json(&described)["Certificate"];
+                return Ok(OpOutput::json(self.export(ctx, &input.body, record)?));
+            }
+            "DeleteCertificate" => {
+                let arn = input.body["CertificateArn"].as_str().unwrap_or_default();
+                let arn = arn.to_string();
+                let out = self.generic.serve_now(ctx, meta, input)?;
+                self.private_keys().delete(&ctx.sandbox, &arn);
+                return Ok(out);
+            }
             "ImportCertificate" => self.import(&mut input),
             "RemoveTagsFromCertificate" => {
                 let keys: Vec<Value> = input.body["Tags"]

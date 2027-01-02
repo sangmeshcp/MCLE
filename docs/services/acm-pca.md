@@ -15,7 +15,16 @@ certificates, so a chain made here verifies with any TLS library.
   come from the request.
 - Revocation, disabling, deletion with a restore window, tags and ACM permissions.
 
+## Certificates through ACM
+
+`RequestCertificate` with `CertificateAuthorityArn` makes a `PRIVATE` certificate that the
+authority signs: ACM makes the key, `GetCertificate` returns the certificate and its chain,
+and `ExportCertificate` returns the key encrypted with your passphrase (PBES2, AES-256-CBC).
+ACM calls Private CA as the requester, who needs `acm-pca:DescribeCertificateAuthority`,
+`acm-pca:IssueCertificate` and `acm-pca:GetCertificate`. An authority that is missing or not
+`ACTIVE` leaves the certificate `FAILED`, with a `FailureReason`. There is no renewal.
+
 ## Not supported
 
 CRL distribution and OCSP (turning them on is refused), audit reports, resource policies,
-passthrough templates, `ApiPassthrough`, custom subject attributes, and issuing through ACM.
+passthrough templates, `ApiPassthrough`, custom subject attributes.
