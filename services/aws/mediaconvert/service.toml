@@ -1,0 +1,134 @@
+[service]
+cloud = "aws"
+name = "mediaconvert"
+display = "Elemental MediaConvert"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Nothing is transcoded: jobs and jobs queries are not implemented.",
+    "Preset and job template settings are stored and returned as sent, not validated; there are no system presets or job templates.",
+    "Queue reservation plans are refused, and the input policy is stored and has no jobs to govern.",
+    "Resource shares, certificates, versions and Probe are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/mediaconvert.json"
+version = "2017-08-29"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListQueues]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreatePreset]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetPreset]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListPresets]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdatePreset]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeletePreset]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateJobTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetJobTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListJobTemplates]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateJobTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteJobTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeletePolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeEndpoints]
+custom = true
+level = "L2"
+resource = "scope"
