@@ -4,6 +4,7 @@ mod crypto;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod grants;
+mod multiregion;
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
@@ -123,10 +124,6 @@ impl Kms {
         }
     }
 
-    pub(crate) fn engine_key(rec: &CrudRecord) -> String {
-        format!("aws/{}", rec.id)
-    }
-
     fn alias_target(&self, ctx: &RequestContext, name: &str) -> Option<String> {
         let (account, region) = Self::scope(ctx);
         self.generic
@@ -162,20 +159,35 @@ impl Kms {
         let missing = || not_found(format!("Key '{key_id}' does not exist"));
         let id = self.key_id(ctx, key_id).ok_or_else(missing)?;
         let (account, region) = Self::scope(ctx);
-        let rec = self
-            .generic
-            .engine()
-            .get(&ctx.sandbox, KEY, &format!("{account}/{region}/{id}"))
-            .ok_or_else(missing)?;
-        let now = self.host.clock.now();
-        let due = rec.body["DeletionDate"]
-            .as_f64()
-            .is_some_and(|t| t <= now.unix_timestamp() as f64)
-            && rec.body["KeyState"] == "PendingDeletion";
-        if due {
-            self.keys.delete(&ctx.sandbox, &Self::engine_key(&rec));
-            self.generic.engine().delete(&ctx.sandbox, KEY, &rec.id);
+        let load = || {
+            self.generic
+                .engine()
+                .get(&ctx.sandbox, KEY, &format!("{account}/{region}/{id}"))
+                .ok_or_else(missing)
+        };
+        let mut rec = load()?;
+        if multiregion::is_multi_region(&rec) {
+            // A replica elsewhere that is due changes what this Region sees.
+            for other in self.regions(ctx, &rec).replicas {
+                if let Some(other) = self.record_in(ctx, &rec, &other) {
+                    if self.deletion_due(&other) {
+                        self.reap(ctx, &other)?;
+                    }
+                }
+            }
+            rec = load()?;
+        }
+        if self.deletion_due(&rec) {
+            self.reap(ctx, &rec)?;
             return Err(missing());
+        }
+        if self.is_replica(ctx, &rec) {
+            // Rotation is the primary's.
+            let primary = self.regions(ctx, &rec).primary;
+            if let Some(primary) = self.record_in(ctx, &rec, &primary) {
+                self.rotate_due(ctx, primary);
+            }
+            return Ok(rec);
         }
         Ok(self.rotate_due(ctx, rec))
     }
@@ -280,6 +292,7 @@ impl Kms {
             (KeySpec::Symmetric, "ENCRYPT_DECRYPT")
                 | (KeySpec::Rsa(_), "ENCRYPT_DECRYPT" | "SIGN_VERIFY")
                 | (KeySpec::EcP256 | KeySpec::EcP384, "SIGN_VERIFY")
+                | (KeySpec::EcP256, "KEY_AGREEMENT")
                 | (KeySpec::Hmac(_), "GENERATE_VERIFY_MAC")
         );
         if !ok {
@@ -289,6 +302,17 @@ impl Kms {
             )));
         }
         let origin = input.body_str("Origin").unwrap_or("AWS_KMS");
+        let rec = if input.body["MultiRegion"] == true {
+            if origin != "AWS_KMS" {
+                self.generic.engine().delete(&ctx.sandbox, KEY, &rec.id);
+                return Err(unsupported(
+                    "This emulator does not support multi-Region keys with imported material",
+                ));
+            }
+            self.make_primary(ctx, rec)?
+        } else {
+            rec
+        };
         let key = Self::engine_key(&rec);
         let made = match origin {
             "AWS_KMS" => self.keys.create(&ctx.sandbox, &key, spec, None).map(|_| ()),
@@ -308,7 +332,12 @@ impl Kms {
         }
         let mut body = rec.body.clone();
         if let Some(o) = body.as_object_mut() {
-            for f in ["EncryptionAlgorithms", "SigningAlgorithms", "MacAlgorithms"] {
+            for f in [
+                "EncryptionAlgorithms",
+                "SigningAlgorithms",
+                "MacAlgorithms",
+                "KeyAgreementAlgorithms",
+            ] {
                 o.remove(f);
             }
         }
@@ -323,7 +352,11 @@ impl Kms {
             body["Enabled"] = json!(false);
         }
         let rec = self.save(ctx, rec, body)?;
-        Ok(json!({"KeyMetadata": rec.body}))
+        let mut metadata = rec.body.clone();
+        if multiregion::is_multi_region(&rec) {
+            metadata["MultiRegionConfiguration"] = self.configuration(ctx, &rec);
+        }
+        Ok(json!({"KeyMetadata": metadata}))
     }
 
     fn set_state(
@@ -350,7 +383,10 @@ impl Kms {
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let rec = self.find(ctx, input.body_str("KeyId").unwrap_or_default())?;
-        if rec.body["KeyState"] == "PendingDeletion" {
+        if matches!(
+            rec.body["KeyState"].as_str(),
+            Some("PendingDeletion" | "PendingReplicaDeletion")
+        ) {
             return Err(invalid_state(format!(
                 "{} is pending deletion.",
                 Self::arn(&rec)
@@ -361,11 +397,23 @@ impl Kms {
             return Err(validation("PendingWindowInDays must be between 7 and 30."));
         }
         let at = self.host.clock.now() + Duration::days(days);
+        let waits = multiregion::is_multi_region(&rec)
+            && !self.is_replica(ctx, &rec)
+            && !self.regions(ctx, &rec).replicas.is_empty();
         let mut body = rec.body.clone();
-        body["KeyState"] = json!("PendingDeletion");
         body["Enabled"] = json!(false);
-        body["DeletionDate"] = epoch(at);
         body["PendingDeletionWindowInDays"] = json!(days);
+        if waits {
+            body["KeyState"] = json!("PendingReplicaDeletion");
+            let rec = self.save(ctx, rec, body)?;
+            return Ok(json!({
+                "KeyId": Self::arn(&rec),
+                "KeyState": "PendingReplicaDeletion",
+                "PendingWindowInDays": days,
+            }));
+        }
+        body["KeyState"] = json!("PendingDeletion");
+        body["DeletionDate"] = epoch(at);
         let rec = self.save(ctx, rec, body)?;
         Ok(json!({
             "KeyId": Self::arn(&rec),
@@ -377,7 +425,10 @@ impl Kms {
 
     fn cancel_deletion(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
         let rec = self.find(ctx, input.body_str("KeyId").unwrap_or_default())?;
-        if rec.body["KeyState"] != "PendingDeletion" {
+        if !matches!(
+            rec.body["KeyState"].as_str(),
+            Some("PendingDeletion" | "PendingReplicaDeletion")
+        ) {
             return Err(invalid_state(format!(
                 "{} is not pending deletion.",
                 Self::arn(&rec)
@@ -403,6 +454,21 @@ impl Kms {
         let key = Self::engine_key(&rec);
         let symmetric = rec.body["KeySpec"] == "SYMMETRIC_DEFAULT";
         let imported = rec.body["Origin"] == "EXTERNAL";
+        let rec = if self.is_replica(ctx, &rec) {
+            if op.starts_with("Enable") || op.starts_with("Disable") || op.starts_with("Rotate") {
+                return Err(unsupported(format!(
+                    "{} is a replica key; rotate the primary key",
+                    Self::arn(&rec)
+                )));
+            }
+            let primary = self.regions(ctx, &rec).primary;
+            match self.record_in(ctx, &rec, &primary) {
+                Some(primary) if op == "GetKeyRotationStatus" => primary,
+                _ => rec,
+            }
+        } else {
+            rec
+        };
         match op {
             "EnableKeyRotation" | "RotateKeyOnDemand" if !symmetric || imported => Err(
                 unsupported(format!("{} does not support key rotation", Self::arn(&rec))),
@@ -483,6 +549,8 @@ impl Kms {
             "DisableKey" => self.set_state(ctx, key_id, false),
             "ScheduleKeyDeletion" => self.schedule_deletion(ctx, input),
             "CancelKeyDeletion" => self.cancel_deletion(ctx, input),
+            "ReplicateKey" => self.replicate(ctx, input),
+            "UpdatePrimaryRegion" => self.update_primary(ctx, input),
             "EnableKeyRotation"
             | "DisableKeyRotation"
             | "GetKeyRotationStatus"
@@ -731,6 +799,14 @@ impl ServiceFacade for Kms {
                 .to_string();
             let rec = self.find(ctx, &id)?;
             out.body = Body::Json(self.create_key(ctx, &keep, rec)?);
+        }
+        if meta.name == "DescribeKey" {
+            let rec = self.find(ctx, keep.body_str("KeyId").unwrap_or_default())?;
+            if multiregion::is_multi_region(&rec) {
+                if let Body::Json(v) = &mut out.body {
+                    v["KeyMetadata"]["MultiRegionConfiguration"] = self.configuration(ctx, &rec);
+                }
+            }
         }
         if meta.name == "ListAliases" {
             if let (Some(k), Body::Json(v)) = (keep.body_str("KeyId"), &mut out.body) {

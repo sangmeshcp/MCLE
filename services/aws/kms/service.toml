@@ -8,6 +8,8 @@ owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "Grants take effect at once; grant constraints are not supported, and a grant token is not needed to use a grant.",
+    "DeriveSharedSecret and KEY_AGREEMENT keys are P-256 only, and Recipient is not supported.",
+    "Multi-Region keys with imported material are not supported.",
 ]
 
 [service.api]
@@ -275,3 +277,19 @@ level = "L2"
 resource = "template:{KeyId}"
 custom = true
 level = "L2"
+
+[ops.ReplicateKey]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+
+[ops.UpdatePrimaryRegion]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+
+[ops.DeriveSharedSecret]
+resource = "template:{KeyId}"
+custom = true
+level = "L2"
+plane = "data"

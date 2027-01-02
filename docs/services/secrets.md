@@ -25,6 +25,10 @@ and perform real cryptography:
 Data keys, envelope encryption, wrapping and public-key export work as in each cloud. See
 [0028](../decisions/0028-kms-engine.md).
 
+AWS multi-Region keys replicate with `ReplicateKey` and move with `UpdatePrimaryRegion`: the
+replicas share the key material and rotation, so a ciphertext made in one Region decrypts in the
+others. `DeriveSharedSecret` does ECDH with `ECC_NIST_P256` keys of usage `KEY_AGREEMENT`.
+
 ## OCI Certificates
 
 Both APIs are served: certificate authorities, certificates and CA bundles

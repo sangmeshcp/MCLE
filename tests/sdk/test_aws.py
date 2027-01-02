@@ -51,7 +51,7 @@ def test_unimplemented_op_is_loud(mcle):
     kms = boto3.client("kms", endpoint_url=mcle, region_name="us-east-1",
                        aws_access_key_id="test", aws_secret_access_key="test")
     with pytest.raises(Exception) as e:
-        kms.replicate_key(KeyId="mrk-1", ReplicaRegion="eu-west-1")
+        kms.connect_custom_key_store(CustomKeyStoreId="cks-1234567890abcdef0")
     assert "NotImplemented" in str(e.value)
 
 
