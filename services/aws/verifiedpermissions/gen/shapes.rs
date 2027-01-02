@@ -117,6 +117,86 @@ pub struct BatchIsAuthorizedOutputItem {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchIsAuthorizedWithTokenInput {
+    #[serde(rename = "accessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "entities", skip_serializing_if = "Option::is_none")]
+    pub entities: Option<serde_json::Value>,
+    #[serde(rename = "identityToken", skip_serializing_if = "Option::is_none")]
+    pub identity_token: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(rename = "requests", skip_serializing_if = "Option::is_none")]
+    pub requests: Option<Vec<BatchIsAuthorizedWithTokenInputItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchIsAuthorizedWithTokenInputItem {
+    #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
+    pub action: Option<Box<ActionIdentifier>>,
+    #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
+    pub context: Option<serde_json::Value>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<EntityIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchIsAuthorizedWithTokenOutput {
+    #[serde(rename = "principal", skip_serializing_if = "Option::is_none")]
+    pub principal: Option<Box<EntityIdentifier>>,
+    #[serde(rename = "results", skip_serializing_if = "Option::is_none")]
+    pub results: Option<Vec<BatchIsAuthorizedWithTokenOutputItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchIsAuthorizedWithTokenOutputItem {
+    #[serde(rename = "decision", skip_serializing_if = "Option::is_none")]
+    pub decision: Option<String>,
+    #[serde(
+        rename = "determiningPolicies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub determining_policies: Option<Vec<DeterminingPolicyItem>>,
+    #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<EvaluationErrorItem>>,
+    #[serde(rename = "request", skip_serializing_if = "Option::is_none")]
+    pub request: Option<Box<BatchIsAuthorizedWithTokenInputItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateIdentitySourceInput {
+    #[serde(rename = "clientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "configuration", skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(
+        rename = "principalEntityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub principal_entity_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateIdentitySourceOutput {
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "lastUpdatedDate", skip_serializing_if = "Option::is_none")]
+    pub last_updated_date: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreatePolicyInput {
     #[serde(rename = "clientToken", skip_serializing_if = "Option::is_none")]
     pub client_token: Option<String>,
@@ -149,6 +229,28 @@ pub struct CreatePolicyOutput {
     pub principal: Option<Box<EntityIdentifier>>,
     #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
     pub resource: Option<Box<EntityIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePolicyStoreAliasInput {
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreatePolicyStoreAliasOutput {
+    #[serde(rename = "aliasArn", skip_serializing_if = "Option::is_none")]
+    pub alias_arn: Option<String>,
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -211,6 +313,19 @@ pub struct CreatePolicyTemplateOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteIdentitySourceInput {
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteIdentitySourceOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeletePolicyInput {
     #[serde(rename = "policyId", skip_serializing_if = "Option::is_none")]
     pub policy_id: Option<String>,
@@ -221,6 +336,19 @@ pub struct DeletePolicyInput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DeletePolicyOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeletePolicyStoreAliasInput {
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+    #[serde(rename = "deletionMode", skip_serializing_if = "Option::is_none")]
+    pub deletion_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeletePolicyStoreAliasOutput {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -271,6 +399,37 @@ pub struct EvaluationErrorItem {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetIdentitySourceInput {
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetIdentitySourceOutput {
+    #[serde(rename = "configuration", skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<serde_json::Value>,
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Box<IdentitySourceDetails>>,
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "lastUpdatedDate", skip_serializing_if = "Option::is_none")]
+    pub last_updated_date: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(
+        rename = "principalEntityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub principal_entity_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetPolicyInput {
     #[serde(rename = "policyId", skip_serializing_if = "Option::is_none")]
     pub policy_id: Option<String>,
@@ -303,6 +462,28 @@ pub struct GetPolicyOutput {
     pub principal: Option<Box<EntityIdentifier>>,
     #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
     pub resource: Option<Box<EntityIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPolicyStoreAliasInput {
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPolicyStoreAliasOutput {
+    #[serde(rename = "aliasArn", skip_serializing_if = "Option::is_none")]
+    pub alias_arn: Option<String>,
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -391,6 +572,64 @@ pub struct GetSchemaOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct IdentitySourceDetails {
+    #[serde(rename = "clientIds", skip_serializing_if = "Option::is_none")]
+    pub client_ids: Option<Vec<String>>,
+    #[serde(rename = "discoveryUrl", skip_serializing_if = "Option::is_none")]
+    pub discovery_url: Option<String>,
+    #[serde(rename = "openIdIssuer", skip_serializing_if = "Option::is_none")]
+    pub open_id_issuer: Option<String>,
+    #[serde(rename = "userPoolArn", skip_serializing_if = "Option::is_none")]
+    pub user_pool_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentitySourceFilter {
+    #[serde(
+        rename = "principalEntityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub principal_entity_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentitySourceItem {
+    #[serde(rename = "configuration", skip_serializing_if = "Option::is_none")]
+    pub configuration: Option<serde_json::Value>,
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Box<IdentitySourceItemDetails>>,
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "lastUpdatedDate", skip_serializing_if = "Option::is_none")]
+    pub last_updated_date: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(
+        rename = "principalEntityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub principal_entity_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IdentitySourceItemDetails {
+    #[serde(rename = "clientIds", skip_serializing_if = "Option::is_none")]
+    pub client_ids: Option<Vec<String>>,
+    #[serde(rename = "discoveryUrl", skip_serializing_if = "Option::is_none")]
+    pub discovery_url: Option<String>,
+    #[serde(rename = "openIdIssuer", skip_serializing_if = "Option::is_none")]
+    pub open_id_issuer: Option<String>,
+    #[serde(rename = "userPoolArn", skip_serializing_if = "Option::is_none")]
+    pub user_pool_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct IsAuthorizedInput {
     #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
     pub action: Option<Box<ActionIdentifier>>,
@@ -422,6 +661,63 @@ pub struct IsAuthorizedOutput {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct IsAuthorizedWithTokenInput {
+    #[serde(rename = "accessToken", skip_serializing_if = "Option::is_none")]
+    pub access_token: Option<String>,
+    #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
+    pub action: Option<Box<ActionIdentifier>>,
+    #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
+    pub context: Option<serde_json::Value>,
+    #[serde(rename = "entities", skip_serializing_if = "Option::is_none")]
+    pub entities: Option<serde_json::Value>,
+    #[serde(rename = "identityToken", skip_serializing_if = "Option::is_none")]
+    pub identity_token: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<EntityIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IsAuthorizedWithTokenOutput {
+    #[serde(rename = "decision", skip_serializing_if = "Option::is_none")]
+    pub decision: Option<String>,
+    #[serde(
+        rename = "determiningPolicies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub determining_policies: Option<Vec<DeterminingPolicyItem>>,
+    #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<EvaluationErrorItem>>,
+    #[serde(rename = "principal", skip_serializing_if = "Option::is_none")]
+    pub principal: Option<Box<EntityIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentitySourcesInput {
+    #[serde(rename = "filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<IdentitySourceFilter>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListIdentitySourcesOutput {
+    #[serde(rename = "identitySources", skip_serializing_if = "Option::is_none")]
+    pub identity_sources: Option<Vec<IdentitySourceItem>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListPoliciesInput {
     #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
     pub filter: Option<Box<PolicyFilter>>,
@@ -440,6 +736,26 @@ pub struct ListPoliciesOutput {
     pub next_token: Option<String>,
     #[serde(rename = "policies", skip_serializing_if = "Option::is_none")]
     pub policies: Option<Vec<PolicyItem>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListPolicyStoreAliasesInput {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<PolicyStoreAliasFilter>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListPolicyStoreAliasesOutput {
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "policyStoreAliases", skip_serializing_if = "Option::is_none")]
+    pub policy_store_aliases: Option<Vec<PolicyStoreAliasItem>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -536,6 +852,28 @@ pub struct PolicyItem {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PolicyStoreAliasFilter {
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PolicyStoreAliasItem {
+    #[serde(rename = "aliasArn", skip_serializing_if = "Option::is_none")]
+    pub alias_arn: Option<String>,
+    #[serde(rename = "aliasName", skip_serializing_if = "Option::is_none")]
+    pub alias_name: Option<String>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PolicyStoreItem {
     #[serde(rename = "arn", skip_serializing_if = "Option::is_none")]
     pub arn: Option<String>,
@@ -613,6 +951,38 @@ pub struct UntagResourceInput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UntagResourceOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateIdentitySourceInput {
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+    #[serde(
+        rename = "principalEntityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub principal_entity_type: Option<String>,
+    #[serde(
+        rename = "updateConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub update_configuration: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateIdentitySourceOutput {
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "identitySourceId", skip_serializing_if = "Option::is_none")]
+    pub identity_source_id: Option<String>,
+    #[serde(rename = "lastUpdatedDate", skip_serializing_if = "Option::is_none")]
+    pub last_updated_date: Option<serde_json::Value>,
+    #[serde(rename = "policyStoreId", skip_serializing_if = "Option::is_none")]
+    pub policy_store_id: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

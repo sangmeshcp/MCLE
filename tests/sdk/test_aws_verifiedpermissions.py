@@ -125,3 +125,80 @@ def test_policy_stores(mcle):
     with pytest.raises(ClientError) as e:
         avp.get_policy_store(policyStoreId=store)
     assert code(e) == "ResourceNotFoundException"
+
+
+# verifies(L2): aws/verifiedpermissions: CreateIdentitySource, GetIdentitySource, ListIdentitySources
+# verifies(L2): aws/verifiedpermissions: UpdateIdentitySource, DeleteIdentitySource, IsAuthorizedWithToken
+# verifies(L2): aws/verifiedpermissions: BatchIsAuthorizedWithToken
+def test_identity_source_and_tokens(mcle):
+    avp = client(mcle, "verifiedpermissions")
+    cognito = client(mcle, "cognito-idp")
+    pool = cognito.create_user_pool(PoolName="avp")["UserPool"]
+    app = cognito.create_user_pool_client(
+        UserPoolId=pool["Id"], ClientName="web",
+        ExplicitAuthFlows=["ALLOW_USER_PASSWORD_AUTH"])["UserPoolClient"]["ClientId"]
+    cognito.admin_create_user(UserPoolId=pool["Id"], Username="ana", MessageAction="SUPPRESS")
+    cognito.admin_set_user_password(UserPoolId=pool["Id"], Username="ana", Password="Passw0rd!x", Permanent=True)
+    cognito.create_group(UserPoolId=pool["Id"], GroupName="editors")
+    cognito.admin_add_user_to_group(UserPoolId=pool["Id"], Username="ana", GroupName="editors")
+    tokens = cognito.initiate_auth(ClientId=app, AuthFlow="USER_PASSWORD_AUTH",
+                                   AuthParameters={"USERNAME": "ana", "PASSWORD": "Passw0rd!x"})
+    tokens = tokens["AuthenticationResult"]
+
+    store = avp.create_policy_store(validationSettings={"mode": "OFF"})["policyStoreId"]
+    configuration = {"cognitoUserPoolConfiguration": {
+        "userPoolArn": pool["Arn"], "clientIds": [app],
+        "groupConfiguration": {"groupEntityType": "App::Group"}}}
+    source = avp.create_identity_source(policyStoreId=store, configuration=configuration,
+                                        principalEntityType="App::User")["identitySourceId"]
+    got = avp.get_identity_source(policyStoreId=store, identitySourceId=source)
+    assert got["configuration"]["cognitoUserPoolConfiguration"]["clientIds"] == [app]
+    assert [s["identitySourceId"] for s in avp.list_identity_sources(policyStoreId=store)["identitySources"]] == [source]
+    avp.create_policy(policyStoreId=store, definition=static(
+        f'permit(principal in App::Group::"{pool["Id"]}|editors", action, resource) '
+        'when { context has token };'))
+
+    def ask(**given):
+        return avp.is_authorized_with_token(policyStoreId=store, action=action("view"),
+                                            resource=uid("Photo", "p"), **given)
+
+    out = ask(accessToken=tokens["AccessToken"], identityToken=tokens["IdToken"])
+    assert out["decision"] == "ALLOW" and out["principal"]["entityType"] == "App::User"
+    assert out["principal"]["entityId"].startswith(pool["Id"] + "|")
+    # Without the access token there is no context.token.
+    assert ask(identityToken=tokens["IdToken"])["decision"] == "DENY"
+    with pytest.raises(ClientError) as e:
+        ask(identityToken=tokens["AccessToken"])
+    assert e.value.response["Error"]["Code"] == "ValidationException"
+    batch = avp.batch_is_authorized_with_token(
+        policyStoreId=store, accessToken=tokens["AccessToken"],
+        requests=[{"action": action("view"), "resource": uid("Photo", "p")}])
+    assert [r["decision"] for r in batch["results"]] == ["ALLOW"]
+
+    configuration["cognitoUserPoolConfiguration"]["clientIds"] = ["other"]
+    avp.update_identity_source(policyStoreId=store, identitySourceId=source, updateConfiguration=configuration)
+    with pytest.raises(ClientError):
+        ask(accessToken=tokens["AccessToken"])
+    avp.delete_identity_source(policyStoreId=store, identitySourceId=source)
+    assert avp.list_identity_sources(policyStoreId=store)["identitySources"] == []
+
+
+# verifies(L2): aws/verifiedpermissions: CreatePolicyStoreAlias, GetPolicyStoreAlias
+# verifies(L2): aws/verifiedpermissions: ListPolicyStoreAliases, DeletePolicyStoreAlias
+def test_policy_store_aliases(mcle):
+    avp = client(mcle, "verifiedpermissions")
+    store = avp.create_policy_store(validationSettings={"mode": "OFF"})["policyStoreId"]
+    name = f"policy-store-alias/{store}"
+    avp.create_policy_store_alias(aliasName=name, policyStoreId=store)
+    avp.create_policy_store_alias(aliasName=name, policyStoreId=store)
+    assert avp.get_policy_store(policyStoreId=name)["policyStoreId"] == store
+    assert avp.get_policy_store_alias(aliasName=name)["state"] == "Active"
+    listed = avp.list_policy_store_aliases(filter={"policyStoreId": store})["policyStoreAliases"]
+    assert [a["aliasName"] for a in listed] == [name]
+    avp.delete_policy_store_alias(aliasName=name)
+    assert avp.get_policy_store_alias(aliasName=name)["state"] == "PendingDeletion"
+    with pytest.raises(ClientError) as e:
+        avp.get_policy_store(policyStoreId=name)
+    assert e.value.response["Error"]["Code"] == "ResourceNotFoundException"
+    avp.delete_policy_store_alias(aliasName=name, deletionMode="HardDelete")
+    assert avp.list_policy_store_aliases(filter={"policyStoreId": store})["policyStoreAliases"] == []

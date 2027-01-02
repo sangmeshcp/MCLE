@@ -247,7 +247,12 @@ impl Avp {
             )
             .with_code("InvalidStateException"));
         }
-        for owned in [&self.policies, &self.templates] {
+        for (k, alias) in self.aliases.list(&place.sb, &place.key("")) {
+            if alias["policyStoreId"] == store["policyStoreId"] {
+                self.aliases.delete(&place.sb, &k);
+            }
+        }
+        for owned in [&self.policies, &self.templates, &self.sources] {
             for (k, _) in owned.list(&place.sb, &format!("{key}/")) {
                 owned.delete(&place.sb, &k);
             }

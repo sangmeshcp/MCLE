@@ -29,6 +29,15 @@ wins, and a policy whose evaluation errors takes no part and is listed in `error
 are in it. Conditions are not type checked, so MCLE can accept a policy that AWS would reject.
 Action groups come from the schema.
 
+## Tokens and aliases
+
+A policy store can take one Cognito user pool as its identity source.
+`IsAuthorizedWithToken` checks the ID or access token's signature, expiry and client, makes the
+principal `<pool id>|<sub>`, maps `cognito:groups` to parents of the group entity type, reads
+the ID token's claims as its attributes and the access token's as `context.token`.
+
+`policy-store-alias/<name>` can be used wherever a request takes a `policyStoreId`.
+
 ## Not supported
 
-Identity sources and the `...WithToken` operations, policy store aliases, and KMS encryption.
+KMS encryption, and OpenID Connect identity providers other than Cognito user pools.

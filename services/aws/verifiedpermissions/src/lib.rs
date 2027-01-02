@@ -7,6 +7,7 @@ pub mod gen;
 
 mod authz;
 mod cedar;
+mod identity;
 mod schema;
 mod stores;
 
@@ -25,6 +26,8 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         stores: store("avp-stores"),
         policies: store("avp-policies"),
         templates: store("avp-templates"),
+        sources: store("avp-identity-sources"),
+        aliases: store("avp-aliases"),
         lock: Mutex::new(()),
     })
 }
@@ -36,6 +39,8 @@ pub(crate) struct Avp {
     pub stores: Store<Value>,
     pub policies: Store<Value>,
     pub templates: Store<Value>,
+    pub sources: Store<Value>,
+    pub aliases: Store<Value>,
     lock: Mutex<()>,
 }
 
@@ -92,7 +97,13 @@ impl ServiceFacade for Avp {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let place = Place::of(ctx);
-        let b = &input.body;
+        let mut body = input.body.clone();
+        // An alias may stand for the store's id, except where the alias itself is managed.
+        let named = text(&body["policyStoreId"]).to_string();
+        if named.starts_with(identity::ALIAS_PREFIX) && meta.name != "CreatePolicyStoreAlias" {
+            body["policyStoreId"] = json!(self.aliased(&place, &named)?);
+        }
+        let b = &body;
         match meta.name {
             "CreatePolicyStore" => self.create_store(&place, b),
             "GetPolicyStore" => self.get_store(&place, b),
@@ -117,6 +128,17 @@ impl ServiceFacade for Avp {
             "DeletePolicyTemplate" => self.delete_template(&place, b),
             "IsAuthorized" => self.is_authorized(&place, b),
             "BatchIsAuthorized" => self.batch_is_authorized(&place, b),
+            "IsAuthorizedWithToken" => self.is_authorized_with_token(&place, b),
+            "BatchIsAuthorizedWithToken" => self.batch_is_authorized_with_token(&place, b),
+            "CreateIdentitySource" => self.create_source(&place, b),
+            "GetIdentitySource" => self.get_source(&place, b),
+            "ListIdentitySources" => self.list_sources(&place, b),
+            "UpdateIdentitySource" => self.update_source(&place, b),
+            "DeleteIdentitySource" => self.delete_source(&place, b),
+            "CreatePolicyStoreAlias" => self.create_alias(&place, b),
+            "GetPolicyStoreAlias" => self.get_alias(&place, b),
+            "ListPolicyStoreAliases" => self.list_aliases(&place, b),
+            "DeletePolicyStoreAlias" => self.delete_alias(&place, b),
             name => Err(CloudError::not_implemented("verifiedpermissions", name)),
         }
         .map(OpOutput::json)

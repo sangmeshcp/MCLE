@@ -29,15 +29,15 @@ pub trait Api: Send + Sync {
     async fn batch_is_authorized_with_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchIsAuthorizedWithTokenInput>,
+    ) -> Result<BatchIsAuthorizedWithTokenOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_identity_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateIdentitySourceInput>,
+    ) -> Result<CreateIdentitySourceOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_policy(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_policy_store_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePolicyStoreAliasInput>,
+    ) -> Result<CreatePolicyStoreAliasOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_policy_template(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn delete_identity_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteIdentitySourceInput>,
+    ) -> Result<DeleteIdentitySourceOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_policy(
@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn delete_policy_store_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeletePolicyStoreAliasInput>,
+    ) -> Result<DeletePolicyStoreAliasOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_policy_template(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn get_identity_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIdentitySourceInput>,
+    ) -> Result<GetIdentitySourceOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_policy(
@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn get_policy_store_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPolicyStoreAliasInput>,
+    ) -> Result<GetPolicyStoreAliasOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_policy_template(
@@ -155,15 +155,15 @@ pub trait Api: Send + Sync {
     async fn is_authorized_with_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<IsAuthorizedWithTokenInput>,
+    ) -> Result<IsAuthorizedWithTokenOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_identity_sources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListIdentitySourcesInput>,
+    ) -> Result<ListIdentitySourcesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_policies(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn list_policy_store_aliases(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPolicyStoreAliasesInput>,
+    ) -> Result<ListPolicyStoreAliasesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_policy_stores(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn update_identity_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateIdentitySourceInput>,
+    ) -> Result<UpdateIdentitySourceOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_policy(
@@ -289,14 +289,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_IS_AUTHORIZED_WITH_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchIsAuthorizedWithTokenInput = decode(&input.body)?;
             encode(
                 api.batch_is_authorized_with_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_IDENTITY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateIdentitySourceInput = decode(&input.body)?;
             encode(
                 api.create_identity_source(ctx, Request { body, raw: input })
                     .await?,
@@ -314,7 +314,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_POLICY_STORE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePolicyStoreAliasInput = decode(&input.body)?;
             encode(
                 api.create_policy_store_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -328,7 +328,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_IDENTITY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteIdentitySourceInput = decode(&input.body)?;
             encode(
                 api.delete_identity_source(ctx, Request { body, raw: input })
                     .await?,
@@ -346,7 +346,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_POLICY_STORE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePolicyStoreAliasInput = decode(&input.body)?;
             encode(
                 api.delete_policy_store_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -360,7 +360,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_IDENTITY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIdentitySourceInput = decode(&input.body)?;
             encode(
                 api.get_identity_source(ctx, Request { body, raw: input })
                     .await?,
@@ -378,7 +378,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_POLICY_STORE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPolicyStoreAliasInput = decode(&input.body)?;
             encode(
                 api.get_policy_store_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -400,14 +400,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.is_authorized(ctx, Request { body, raw: input }).await?)
         }
         super::op::IS_AUTHORIZED_WITH_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: IsAuthorizedWithTokenInput = decode(&input.body)?;
             encode(
                 api.is_authorized_with_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_IDENTITY_SOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListIdentitySourcesInput = decode(&input.body)?;
             encode(
                 api.list_identity_sources(ctx, Request { body, raw: input })
                     .await?,
@@ -418,7 +418,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_policies(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_POLICY_STORE_ALIASES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPolicyStoreAliasesInput = decode(&input.body)?;
             encode(
                 api.list_policy_store_aliases(ctx, Request { body, raw: input })
                     .await?,
@@ -461,7 +461,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_IDENTITY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateIdentitySourceInput = decode(&input.body)?;
             encode(
                 api.update_identity_source(ctx, Request { body, raw: input })
                     .await?,
