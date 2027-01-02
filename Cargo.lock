@@ -3012,6 +3012,7 @@ dependencies = [
  "bytes",
  "mcle-cloud-aws",
  "mcle-engine-kms",
+ "mcle-engine-pki",
  "mcle-sdk",
  "mcle-testkit",
  "rcgen",

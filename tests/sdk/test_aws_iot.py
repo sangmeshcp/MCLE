@@ -5,6 +5,8 @@
 # verifies(L2): aws/iot: CreateBillingGroup, DescribeBillingGroup, UpdateBillingGroup, DeleteBillingGroup, ListBillingGroups
 # verifies(L2): aws/iot: AddThingToBillingGroup, RemoveThingFromBillingGroup, ListThingsInBillingGroup
 # verifies(L2): aws/iot: CreateKeysAndCertificate, CreateCertificateFromCsr, RegisterCertificate, RegisterCertificateWithoutCA
+# verifies(L2): aws/iot: GetRegistrationCode, DeleteRegistrationCode, RegisterCACertificate, DescribeCACertificate
+# verifies(L2): aws/iot: ListCACertificates, UpdateCACertificate, DeleteCACertificate, ListCertificatesByCA
 # verifies(L2): aws/iot: DescribeCertificate, ListCertificates, UpdateCertificate, DeleteCertificate
 # verifies(L2): aws/iot: CreatePolicy, GetPolicy, DeletePolicy, ListPolicies, CreatePolicyVersion, GetPolicyVersion, ListPolicyVersions
 # verifies(L2): aws/iot: DeletePolicyVersion, SetDefaultPolicyVersion, AttachPolicy, DetachPolicy, ListAttachedPolicies, ListTargetsForPolicy
@@ -144,7 +146,8 @@ def test_certificates_policies_and_principals(sandbox):
     other = iot.register_certificate_without_ca(certificatePem=signed["certificatePem"], status="INACTIVE")
     assert other["certificateId"] == signed["certificateId"]
     iot.delete_certificate(certificateId=other["certificateId"])
-    iot.register_certificate(certificatePem=signed["certificatePem"], setAsActive=False)
+    assert code(iot.register_certificate, certificatePem=signed["certificatePem"]) == "CertificateValidationException"
+    iot.register_certificate_without_ca(certificatePem=signed["certificatePem"], status="INACTIVE")
     assert iot.describe_certificate(certificateId=cert)["certificateDescription"]["status"] == "ACTIVE"
     assert len(iot.list_certificates(pageSize=10)["certificates"]) == 2
 
@@ -411,3 +414,73 @@ def test_role_aliases_and_job_templates(sandbox):
                 document="{}") == "ConflictException"
     iot.delete_job_template(jobTemplateId="reboot")
     assert code(iot.describe_job_template, jobTemplateId="reboot") == "ResourceNotFoundException"
+
+
+def authority(common_name, issuer=None, ca=False):
+    """A certificate and its key, self-signed or signed by `issuer`."""
+    import datetime
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(x509.oid.NameOID.COMMON_NAME, common_name)])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    builder = (x509.CertificateBuilder().subject_name(name).public_key(key.public_key())
+               .serial_number(x509.random_serial_number())
+               .issuer_name(issuer[0].subject if issuer else name)
+               .not_valid_before(now - datetime.timedelta(days=1))
+               .not_valid_after(now + datetime.timedelta(days=30)))
+    if ca:
+        builder = builder.add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+    certificate = builder.sign(issuer[1] if issuer else key, hashes.SHA256())
+    return certificate, key
+
+
+def pem(pair):
+    from cryptography.hazmat.primitives import serialization
+    return pair[0].public_bytes(serialization.Encoding.PEM).decode()
+
+
+def test_ca_certificates(sandbox):
+    iot = client(sandbox, "iot")
+    registration = iot.get_registration_code()["registrationCode"]
+    assert len(registration) == 64 and iot.get_registration_code()["registrationCode"] == registration
+    root = authority("root", ca=True)
+    proof = authority(registration, issuer=root)
+    wrong = authority("not-the-code", issuer=root)
+    leaf = authority("not-a-ca")
+    assert code(iot.register_ca_certificate, caCertificate=pem(leaf),
+                verificationCertificate=pem(proof)) == "CertificateValidationException"
+    assert code(iot.register_ca_certificate, caCertificate=pem(root),
+                verificationCertificate=pem(wrong)) == "RegistrationCodeValidationException"
+    assert code(iot.register_ca_certificate, caCertificate=pem(root),
+                verificationCertificate=pem(leaf)) == "CertificateValidationException"
+    made = iot.register_ca_certificate(caCertificate=pem(root), verificationCertificate=pem(proof),
+                                       setAsActive=True, tags=[{"Key": "a", "Value": "1"}])
+    ca = made["certificateId"]
+    assert code(iot.register_ca_certificate, caCertificate=pem(root),
+                verificationCertificate=pem(proof)) == "ResourceAlreadyExistsException"
+    assert iot.list_tags_for_resource(resourceArn=made["certificateArn"])["tags"][0]["Key"] == "a"
+    described = iot.describe_ca_certificate(certificateId=ca)["certificateDescription"]
+    assert described["status"] == "ACTIVE" and described["autoRegistrationStatus"] == "DISABLE"
+    assert described["certificatePem"] == pem(root)
+    assert [c["certificateId"] for c in iot.list_ca_certificates()["certificates"]] == [ca]
+
+    device = authority("device", issuer=root)
+    registered = iot.register_certificate(certificatePem=pem(device), caCertificatePem=pem(root),
+                                          status="ACTIVE")["certificateId"]
+    assert iot.describe_certificate(certificateId=registered)["certificateDescription"]["caCertificateId"] == ca
+    assert [c["certificateId"] for c in iot.list_certificates_by_ca(caCertificateId=ca)["certificates"]] == [registered]
+    stranger = authority("stranger", issuer=authority("other", ca=True))
+    assert code(iot.register_certificate, certificatePem=pem(stranger)) == "CertificateValidationException"
+
+    assert code(iot.delete_ca_certificate, certificateId=ca) == "CertificateStateException"
+    iot.update_ca_certificate(certificateId=ca, newStatus="INACTIVE", newAutoRegistrationStatus="ENABLE")
+    described = iot.describe_ca_certificate(certificateId=ca)["certificateDescription"]
+    assert described["status"] == "INACTIVE" and described["customerVersion"] == 2
+    iot.delete_ca_certificate(certificateId=ca)
+    assert code(iot.describe_ca_certificate, certificateId=ca) == "ResourceNotFoundException"
+    iot.delete_registration_code()
+    assert code(iot.delete_registration_code) == "ResourceNotFoundException"
