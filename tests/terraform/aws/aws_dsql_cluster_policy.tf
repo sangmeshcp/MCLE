@@ -1,4 +1,5 @@
 # verifies(L1): aws/dsql: PutClusterPolicy, GetClusterPolicy, DeleteClusterPolicy
+# needs: hashicorp/aws >= 6.61.0
 data "aws_caller_identity" "current" {}
 
 resource "aws_dsql_cluster" "test" {

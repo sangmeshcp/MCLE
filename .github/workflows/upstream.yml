@@ -147,7 +147,7 @@ jobs:
             TF_PROVIDER_VERSION="$v" TF_XFAIL="$x" TF_RESULTS="$RUNNER_TEMP/tf-$1.json" \
               python3 tests/terraform/run.py "$1" || { echo "::error::terraform $1 failed"; status=1; }
           }
-          provider aws "~> 5.0" aws_batch_compute_environment,aws_batch_job_queue,aws_config_configuration_aggregator,aws_s3tables_namespace,aws_s3tables_table,aws_s3tables_table_bucket
+          provider aws "~> 5.0" aws_batch_compute_environment,aws_batch_job_queue,aws_config_configuration_aggregator,aws_mq_broker,aws_s3tables_namespace,aws_s3tables_table,aws_s3tables_table_bucket
           provider azure "~> 4.0" azurerm_cdn_frontdoor_route,azurerm_private_dns_zone_virtual_network_link
           provider gcp "~> 7.0" ""
           provider oci "~> 8.0" ""
