@@ -29,6 +29,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "batch", "aws-batch"),
     ("aws", "bedrock", "aws-bedrock"),
     ("aws", "bedrockruntime", "aws-bedrockruntime"),
+    ("aws", "cloudcontrol", "aws-cloudcontrol"),
     ("aws", "cloudformation", "aws-cloudformation"),
     ("aws", "cloudfront", "aws-cloudfront"),
     (
@@ -317,6 +318,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-bedrockruntime")]
         p.services
             .push(mcle_svc_aws_bedrockruntime::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudcontrol")]
+        p.services
+            .push(mcle_svc_aws_cloudcontrol::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudformation")]
         p.services
             .push(mcle_svc_aws_cloudformation::facade(host, &*adapter));

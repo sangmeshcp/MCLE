@@ -1,0 +1,74 @@
+[service]
+cloud = "aws"
+name = "cloudcontrol"
+display = "Cloud Control API"
+tier = "T2"
+engines = ["stack"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "cloudcontrolapi"
+known_gaps = [
+    "only S3 buckets, SQS queues, SNS topics, DynamoDB tables, Lambda functions, IAM roles and managed policies, log groups, SSM String and StringList parameters, secrets, KMS keys, EventBridge rules and ECR repositories; other types answer UnsupportedActionException",
+    "properties are those the CloudFormation handlers of MCLE take; settings they cannot express are left out of GetResource",
+    "RoleArn, TypeVersionId and the ResourceModel filter of ListResources are refused",
+    "permissions are checked for the cloudformation action of the operation and then by each service call made as the requester",
+    "no hooks; a request interrupted by a restart is reported FAILED",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/cloudcontrol.json"
+version = "2021-09-30"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateResource]
+resource = "scope"
+iam_action = "cloudformation:CreateResource"
+custom = true
+level = "L2"
+
+[ops.UpdateResource]
+resource = "scope"
+iam_action = "cloudformation:UpdateResource"
+custom = true
+level = "L2"
+
+[ops.DeleteResource]
+resource = "scope"
+iam_action = "cloudformation:DeleteResource"
+custom = true
+level = "L2"
+
+[ops.GetResource]
+resource = "scope"
+iam_action = "cloudformation:GetResource"
+custom = true
+level = "L2"
+
+[ops.ListResources]
+resource = "scope"
+iam_action = "cloudformation:ListResources"
+custom = true
+level = "L2"
+
+[ops.GetResourceRequestStatus]
+resource = "scope"
+iam_action = "cloudformation:GetResourceRequestStatus"
+custom = true
+level = "L2"
+
+[ops.ListResourceRequests]
+resource = "scope"
+iam_action = "cloudformation:ListResourceRequests"
+custom = true
+level = "L2"
+
+[ops.CancelResourceRequest]
+resource = "scope"
+iam_action = "cloudformation:CancelResourceRequest"
+custom = true
+level = "L2"

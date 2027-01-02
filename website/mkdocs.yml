@@ -95,6 +95,7 @@ nav:
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
+      - Cloud Control API: services/cloudcontrol.md
       - Private CA: services/acm-pca.md
       - S3 Tables: services/s3tables.md
       - Verified Permissions: services/verifiedpermissions.md

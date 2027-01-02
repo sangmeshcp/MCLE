@@ -5,6 +5,15 @@
 # Upstream licence texts: specs/LICENSES/.
 
 [[spec]]
+path = "specs/aws/api/cloudcontrol.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/aws/api/secretsmanager.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/secrets-manager/service/2017-10-17/secrets-manager-2017-10-17.json"
 format = "smithy"

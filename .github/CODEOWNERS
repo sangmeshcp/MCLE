@@ -21,6 +21,7 @@
 /services/aws/batch/ @mcle/aws
 /services/aws/bedrock/ @mcle/aws
 /services/aws/bedrockruntime/ @mcle/aws
+/services/aws/cloudcontrol/ @mcle/aws
 /services/aws/cloudformation/ @mcle/aws
 /services/aws/cloudfront/ @mcle/aws
 /services/aws/cloudfrontkeyvaluestore/ @mcle/aws
