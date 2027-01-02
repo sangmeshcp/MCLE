@@ -1,0 +1,151 @@
+[service]
+cloud = "aws"
+name = "batch"
+display = "Batch"
+tier = "T2"
+engines = ["compute", "crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "only container job definitions run; multi-node, EKS and ecsProperties jobs are refused",
+    "secrets, volumes, mount points, privileged containers, ulimits, linuxParameters and GPUs are refused",
+    "compute environments only describe capacity: no instances or ECS cluster are made, and jobs queued on an UNMANAGED environment stay RUNNABLE",
+    "shareDecaySeconds is stored but past usage is not weighed: fair share looks at the vCPUs running now",
+    "array jobs have at most 1000 children",
+    "service environments, service jobs, consumable resources, quota shares, CancelJobs, TerminateJobs and GetJobQueueSnapshot are not implemented",
+]
+
+[service.api]
+source = "https://github.com/aws/api-models-aws"
+format = "smithy"
+spec = "specs/aws/api/batch.json"
+version = "2016-08-10"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateComputeEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeComputeEnvironments]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateComputeEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteComputeEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateJobQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeJobQueues]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateJobQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteJobQueue]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateSchedulingPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeSchedulingPolicies]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListSchedulingPolicies]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateSchedulingPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteSchedulingPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeJobDefinitions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeregisterJobDefinition]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SubmitJob]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CancelJob]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TerminateJob]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.RegisterJobDefinition]
+custom = true
+level = "L2"
+resource = "scope"
+permissions = [
+    { action = "batch:RegisterJobDefinition", resource = "scope" },
+    { action = "iam:PassRole", resource = "{containerProperties.jobRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+    { action = "iam:PassRole", resource = "{containerProperties.executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
+]
