@@ -1,0 +1,318 @@
+[service]
+cloud = "aws"
+name = "codecommit"
+display = "CodeCommit"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "There is no git protocol: repositories are read and written through the API only, and the clone URLs in the metadata do not resolve here.",
+    "Merges work on whole files: LINE_LEVEL detail, AUTOMERGE, conflictResolution, keepEmptyFolders and customer KMS keys are refused.",
+    "Approval rules and rule templates, pull request events, comment reactions and file history are not served.",
+    "Operations that name only a pull request or a comment are authorized on all resources, not on its repository.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codecommit.json"
+version = "2015-04-13"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.ListRepositories]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetPullRequest]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdatePullRequestTitle]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdatePullRequestDescription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdatePullRequestStatus]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.PostCommentReply]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetComment]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateComment]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteCommentContent]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.UpdateRepositoryDescription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.UpdateDefaultBranch]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.DeleteRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.CreateBranch]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetBranch]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.ListBranches]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.DeleteBranch]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.CreateCommit]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.PutFile]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.DeleteFile]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetCommit]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.BatchGetCommits]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetFile]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetBlob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetFolder]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetDifferences]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetMergeOptions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetMergeConflicts]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergeBranchesByFastForward]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergeBranchesBySquash]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergeBranchesByThreeWay]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.ListPullRequests]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergePullRequestByFastForward]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergePullRequestBySquash]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.MergePullRequestByThreeWay]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.PostCommentForPullRequest]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.PostCommentForComparedCommit]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetCommentsForPullRequest]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetCommentsForComparedCommit]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.GetRepositoryTriggers]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.PutRepositoryTriggers]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.TestRepositoryTriggers]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{repositoryName}"
+
+[ops.BatchGetRepositories]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateRepositoryName]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codecommit:{region}:{account}:{oldName}"
+
+[ops.CreatePullRequest]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"

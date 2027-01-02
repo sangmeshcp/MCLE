@@ -27,6 +27,7 @@
 /services/aws/cloudfrontkeyvaluestore/ @mcle/aws
 /services/aws/cloudtrail/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
+/services/aws/codecommit/ @mcle/aws
 /services/aws/cognitoidentity/ @mcle/aws
 /services/aws/cognitoidp/ @mcle/aws
 /services/aws/config/ @mcle/aws

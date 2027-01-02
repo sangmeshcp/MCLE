@@ -93,6 +93,7 @@ nav:
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
       - IoT Core: services/iot.md
+      - CodeCommit: services/codecommit.md
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
