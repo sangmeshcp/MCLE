@@ -3,7 +3,8 @@
 # verifies(L2): aws/mq: CreateConfiguration, DescribeConfiguration, UpdateConfiguration, DeleteConfiguration
 # verifies(L2): aws/mq: ListConfigurations, DescribeConfigurationRevision, ListConfigurationRevisions
 # verifies(L2): aws/mq: DescribeBrokerEngineTypes, DescribeBrokerInstanceOptions, DescribeSharedResources
-"""Amazon MQ with boto3. The server tests use a stand-in container CLI: no broker image runs."""
+"""Amazon MQ with boto3. The server tests use a stand-in container CLI; `real_` tests need a
+container engine and run only where MCLE_TEST_SIDECARS names its CLI (the `sidecars` CI job)."""
 
 import base64
 import socket
@@ -12,10 +13,12 @@ from urllib.parse import urlsplit
 
 import boto3
 import pytest
+import requests
 from botocore.config import Config
 from botocore.exceptions import ClientError
 from conftest import start
 from engine_fake import Cli
+from engine_real import REAL, eventually, server as real_server
 
 PASSWORD, SECOND = "a-long-password-1", "another-password-2"
 
@@ -181,3 +184,77 @@ def test_brokers_run_in_containers_with_sidecars(tmp_path):
         assert cli.removed() >= {e["id"] for e in cli.entries("run")}
     finally:
         next(server, None)
+
+
+def stomp(endpoint, user, password):
+    """A STOMP connection: returns the socket and a function that reads one frame."""
+    url = urlsplit(endpoint)
+    s = socket.create_connection((url.hostname, url.port), timeout=15)
+    buffered = bytearray()
+
+    def frame():
+        while b"\0" not in buffered:
+            got = s.recv(4096)
+            assert got, f"the broker closed the connection: {bytes(buffered)!r}"
+            buffered.extend(got)
+        end = buffered.index(0)
+        text = bytes(buffered[:end]).lstrip(b"\r\n").decode()
+        del buffered[: end + 1]
+        return text
+
+    s.sendall(f"CONNECT\naccept-version:1.2\nhost:/\nlogin:{user}\npasscode:{password}\n\n\0".encode())
+    return s, frame
+
+
+def round_trip(endpoint, user, password, body):
+    s, frame = stomp(endpoint, user, password)
+    with s:
+        assert frame().startswith("CONNECTED")
+        s.sendall(b"SUBSCRIBE\nid:0\ndestination:/queue/orders\n\n\0")
+        s.sendall(f"SEND\ndestination:/queue/orders\n\n{body}\0".encode())
+        got = frame()
+        assert got.startswith("MESSAGE") and got.endswith(body), got
+
+
+def refused(endpoint, user, password):
+    s, frame = stomp(endpoint, user, password)
+    with s:
+        assert frame().startswith("ERROR")
+
+
+@pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS to run containers")
+def test_real_activemq_broker():
+    for url in real_server():
+        mq = client(url)
+        bid = broker(mq, "real-active")["BrokerId"]
+        endpoints = mq.describe_broker(BrokerId=bid)["BrokerInstances"][0]["Endpoints"]
+        at = next(e for e in endpoints if e.startswith("stomp://"))
+        eventually(lambda: round_trip(at, "admin", PASSWORD, "first"))
+        refused(at, "admin", "not-the-password")
+
+        mq.create_user(BrokerId=bid, Username="late", Password=SECOND)
+        mq.reboot_broker(BrokerId=bid)
+        eventually(lambda: round_trip(at, "late", SECOND, "second"))
+        mq.delete_broker(BrokerId=bid)
+
+
+@pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS to run containers")
+def test_real_rabbitmq_broker():
+    for url in real_server():
+        mq = client(url)
+        bid = broker(mq, "real-rabbit", "RABBITMQ", EngineVersion="4.2")["BrokerId"]
+        api = mq.describe_broker(BrokerId=bid)["BrokerInstances"][0]["ConsoleURL"].rstrip("/") + "/api"
+
+        def post(method, path, body):
+            response = requests.request(method, api + path, json=body, auth=("admin", PASSWORD), timeout=15)
+            response.raise_for_status()
+            return response
+
+        eventually(lambda: post("PUT", "/queues/%2F/orders", {"durable": True}))
+        sent = post("POST", "/exchanges/%2F/amq.default/publish", {
+            "routing_key": "orders", "payload": "hello", "payload_encoding": "string", "properties": {}})
+        assert sent.json()["routed"] is True
+        got = post("POST", "/queues/%2F/orders/get",
+                   {"count": 1, "ackmode": "ack_requeue_false", "encoding": "auto"})
+        assert got.json()[0]["payload"] == "hello"
+        mq.delete_broker(BrokerId=bid)

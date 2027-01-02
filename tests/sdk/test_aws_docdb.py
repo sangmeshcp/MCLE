@@ -2,17 +2,20 @@
 # verifies(L2): aws/rds: DeleteDBInstance, DeleteDBCluster, CreateDBClusterParameterGroup, CreateDBSubnetGroup
 # verifies(L2): aws/rds: DescribeDBEngineVersions, DescribeOrderableDBInstanceOptions, CreateDBClusterEndpoint
 """Amazon DocumentDB and Neptune with their boto3 clients, which call the RDS API. The server
-tests use a stand-in container CLI: neither image runs."""
+tests use a stand-in container CLI; `real_` tests need a container engine and run only where
+MCLE_TEST_SIDECARS names its CLI (the `sidecars` CI job)."""
 
 import socket
 import sys
 
 import boto3
 import pytest
+import requests
 from botocore.config import Config
 from botocore.exceptions import ClientError
 from conftest import start
 from engine_fake import Cli
+from engine_real import REAL, cli as engine, eventually, published, server as real_server
 
 PASSWORD = "docdb-password-1"
 
@@ -141,3 +144,52 @@ def test_clusters_run_in_containers_with_sidecars(tmp_path):
         assert cli.removed() >= {e["id"] for e in cli.entries("run")}
     finally:
         next(server, None)
+
+
+def mongo_hello(host, port):
+    """A MongoDB `hello` as one OP_MSG. No MongoDB client is among the test requirements, so
+    this checks that the server speaks the protocol; it inserts and finds nothing."""
+    fields = b"\x10hello\0" + (1).to_bytes(4, "little") + b"\x02$db\0" + (6).to_bytes(4, "little") + b"admin\0"
+    document = (len(fields) + 5).to_bytes(4, "little") + fields + b"\0"
+    body = bytes(5) + document
+    header = b"".join(n.to_bytes(4, "little") for n in (16 + len(body), 1, 0, 2013))
+    with socket.create_connection((host, port), timeout=15) as s:
+        s.sendall(header + body)
+        reply = b""
+        while len(reply) < 4 or len(reply) < int.from_bytes(reply[:4], "little"):
+            got = s.recv(4096)
+            assert got, f"the server closed the connection: {reply!r}"
+            reply += got
+    return reply
+
+
+@pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS to run containers")
+def test_real_documentdb_cluster():
+    for url in real_server():
+        docdb = client("docdb", url)
+        cluster = docdb_cluster(docdb)
+        reply = eventually(lambda: mongo_hello(cluster["Endpoint"], cluster["Port"]))
+        assert b"maxWireVersion" in reply, reply
+        container, _ = published(cluster["Port"], 10260)
+        assert "DOCUMENTDB_USAGE_TELEMETRY=false" in engine("inspect", "-f", "{{json .Config.Env}}", container)
+        delete(docdb, "docs")
+
+
+@pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS to run containers")
+def test_real_neptune_cluster():
+    for url in real_server():
+        neptune = client("neptune", url)
+        graph = neptune.create_db_cluster(DBClusterIdentifier="graph", Engine="neptune")["DBCluster"]
+        _, http = published(graph["Port"], 2480)
+
+        def run(language, command):
+            response = requests.post(f"http://127.0.0.1:{http}/api/v1/command/graph",
+                                     json={"language": language, "command": command},
+                                     auth=("root", "mcle-neptune-local"), timeout=30)
+            assert response.status_code == 200, response.text
+            return response.json()["result"]
+
+        eventually(lambda: run("opencypher", "CREATE (n:Person {name: 'ada'}) RETURN n"))
+        assert run("opencypher", "MATCH (n:Person) RETURN n.name AS name") == [{"name": "ada"}]
+        assert run("gremlin", "g.V().hasLabel('Person').count()")
+        neptune.delete_db_cluster(DBClusterIdentifier="graph", SkipFinalSnapshot=True)

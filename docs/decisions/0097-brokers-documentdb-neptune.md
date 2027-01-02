@@ -6,8 +6,10 @@ Date: 2027-01-02 · Status: accepted
 
 Amazon MQ, DocumentDB and Neptune need data servers. The images below are among those approved
 as optional images that the user's container tool pulls, only with `--sidecars`. No container
-engine was available while this was built: **no image was run**. Tests use a stand-in container
-CLI, so they show what MCLE asks of a container tool, not what an image does.
+engine was available while this was built: **no image was run**. The local tests use a stand-in
+container CLI, so they show what MCLE asks of a container tool, not what an image does. Tests
+against the real images are in the `sidecars` CI job and had not run when this was written. No
+MongoDB client is among the test requirements, so DocumentDB is only checked with a `hello`.
 
 ## DocumentDB and Neptune live in the RDS service
 
