@@ -1252,6 +1252,7 @@ dependencies = [
  "mcle-svc-aws-cloudtrail",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-codecommit",
+ "mcle-svc-aws-codeconnections",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
  "mcle-svc-aws-config",
@@ -2443,6 +2444,19 @@ dependencies = [
  "mcle-sdk",
  "mcle-testkit",
  "ring",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codeconnections"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
  "serde",
  "serde_json",
  "tokio",

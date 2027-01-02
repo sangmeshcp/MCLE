@@ -94,6 +94,7 @@ nav:
       - Event connectors: services/connectors.md
       - IoT Core: services/iot.md
       - CodeCommit: services/codecommit.md
+      - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
