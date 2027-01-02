@@ -1,5 +1,6 @@
 //! Certificates. The emulator signs them with its own authority; no server checks them.
 
+use crate::ca;
 use crate::common::{all, conflict, exists, invalid, load, page, save, Req, R};
 use crate::Iot;
 use base64::engine::general_purpose::STANDARD as B64;
@@ -12,7 +13,7 @@ use rcgen::{
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
-const STATUSES: [&str; 3] = ["ACTIVE", "INACTIVE", "REVOKED"];
+pub(crate) const STATUSES: [&str; 3] = ["ACTIVE", "INACTIVE", "REVOKED"];
 
 fn crypto(e: impl std::fmt::Display) -> CloudError {
     CloudError::internal(e.to_string())
@@ -101,7 +102,7 @@ fn request_key(csr: &str) -> R<RequestKey> {
     })
 }
 
-fn id_of(der: &[u8]) -> String {
+pub(crate) fn id_of(der: &[u8]) -> String {
     Sha256::digest(der)
         .iter()
         .map(|b| format!("{b:02x}"))
@@ -196,28 +197,29 @@ impl Iot {
 
     fn register_cert(&self, req: &Req) -> R<Value> {
         let pem = req.required("certificatePem")?;
-        if !req.body()["caCertificatePem"].is_null() {
-            return Err(invalid(
-                "MCLE does not register CA certificates; use RegisterCertificateWithoutCA",
-            ));
-        }
-        let der = pem_der(&pem, &["CERTIFICATE"])
-            .filter(|d| matches!(der_value(d), Some((0x30, ..))))
-            .ok_or_else(|| {
-                CloudError::invalid("the certificate cannot be read")
-                    .with_code("CertificateValidationException")
-            })?;
+        let (der, certificate) = ca::parse(&pem)?;
         let status = match req.body()["status"].as_str() {
             Some(s) if STATUSES.contains(&s) => s.to_string(),
             Some(s) => return Err(invalid(format!("MCLE does not register status {s}"))),
             None => Self::new_status(req).to_string(),
         };
+        let signer = match req.ctx.op.as_str() {
+            "RegisterCertificate" => {
+                Some(self.signing_ca(req, &certificate, req.body()["caCertificatePem"].as_str())?)
+            }
+            _ => None,
+        };
         let id = id_of(&der);
         let arn = self.keep(req, &id, &pem, &status)?;
+        if let Some(signer) = signer {
+            let mut record = load(&self.certs, req, &id, "Certificate")?;
+            record["ca"] = json!(signer);
+            save(&self.certs, req, &id, &record)?;
+        }
         Ok(json!({ "certificateArn": arn, "certificateId": id }))
     }
 
-    fn cert_view(req: &Req, id: &str, c: &Value) -> Value {
+    pub(crate) fn cert_view(req: &Req, id: &str, c: &Value) -> Value {
         json!({
             "certificateArn": req.arn(&format!("cert/{id}")),
             "certificateId": id,
@@ -234,6 +236,9 @@ impl Iot {
         out["certificatePem"] = c["pem"].clone();
         out["lastModifiedDate"] = c["modified"].clone();
         out["ownedBy"] = json!(req.account);
+        if !c["ca"].is_null() {
+            out["caCertificateId"] = c["ca"].clone();
+        }
         Ok(json!({ "certificateDescription": out }))
     }
 

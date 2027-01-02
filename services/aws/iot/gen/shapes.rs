@@ -214,6 +214,51 @@ pub struct BillingGroupProperties {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CACertificate {
+    #[serde(rename = "certificateArn", skip_serializing_if = "Option::is_none")]
+    pub certificate_arn: Option<String>,
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+    #[serde(rename = "creationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CACertificateDescription {
+    #[serde(
+        rename = "autoRegistrationStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_registration_status: Option<String>,
+    #[serde(rename = "certificateArn", skip_serializing_if = "Option::is_none")]
+    pub certificate_arn: Option<String>,
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+    #[serde(rename = "certificateMode", skip_serializing_if = "Option::is_none")]
+    pub certificate_mode: Option<String>,
+    #[serde(rename = "certificatePem", skip_serializing_if = "Option::is_none")]
+    pub certificate_pem: Option<String>,
+    #[serde(rename = "creationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "customerVersion", skip_serializing_if = "Option::is_none")]
+    pub customer_version: Option<i64>,
+    #[serde(rename = "generationId", skip_serializing_if = "Option::is_none")]
+    pub generation_id: Option<String>,
+    #[serde(rename = "lastModifiedDate", skip_serializing_if = "Option::is_none")]
+    pub last_modified_date: Option<serde_json::Value>,
+    #[serde(rename = "ownedBy", skip_serializing_if = "Option::is_none")]
+    pub owned_by: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "validity", skip_serializing_if = "Option::is_none")]
+    pub validity: Option<Box<CertificateValidity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CancelJobExecutionRequest {
     #[serde(rename = "expectedVersion", skip_serializing_if = "Option::is_none")]
     pub expected_version: Option<i64>,
@@ -747,6 +792,17 @@ pub struct DeleteBillingGroupResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteCACertificateRequest {
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteCACertificateResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteCertificateRequest {
     #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
     pub certificate_id: Option<String>,
@@ -815,6 +871,14 @@ pub struct DeletePolicyVersionRequest {
     #[serde(rename = "policyVersionId", skip_serializing_if = "Option::is_none")]
     pub policy_version_id: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteRegistrationCodeRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteRegistrationCodeResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -912,6 +976,25 @@ pub struct DescribeBillingGroupResponse {
     pub billing_group_properties: Option<Box<BillingGroupProperties>>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeCACertificateRequest {
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeCACertificateResponse {
+    #[serde(
+        rename = "certificateDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub certificate_description: Option<Box<CACertificateDescription>>,
+    #[serde(rename = "registrationConfig", skip_serializing_if = "Option::is_none")]
+    pub registration_config: Option<Box<RegistrationConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1361,6 +1444,17 @@ pub struct GetPolicyVersionResponse {
     pub policy_name: Option<String>,
     #[serde(rename = "policyVersionId", skip_serializing_if = "Option::is_none")]
     pub policy_version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRegistrationCodeRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRegistrationCodeResponse {
+    #[serde(rename = "registrationCode", skip_serializing_if = "Option::is_none")]
+    pub registration_code: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1841,6 +1935,50 @@ pub struct ListBillingGroupsResponse {
     pub billing_groups: Option<Vec<GroupNameAndArn>>,
     #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCACertificatesRequest {
+    #[serde(rename = "ascendingOrder", skip_serializing_if = "Option::is_none")]
+    pub ascending_order: Option<bool>,
+    #[serde(rename = "marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "pageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+    #[serde(rename = "templateName", skip_serializing_if = "Option::is_none")]
+    pub template_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCACertificatesResponse {
+    #[serde(rename = "certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<CACertificate>>,
+    #[serde(rename = "nextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCertificatesByCARequest {
+    #[serde(rename = "ascendingOrder", skip_serializing_if = "Option::is_none")]
+    pub ascending_order: Option<bool>,
+    #[serde(rename = "caCertificateId", skip_serializing_if = "Option::is_none")]
+    pub ca_certificate_id: Option<String>,
+    #[serde(rename = "marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "pageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListCertificatesByCAResponse {
+    #[serde(rename = "certificates", skip_serializing_if = "Option::is_none")]
+    pub certificates: Option<Vec<Certificate>>,
+    #[serde(rename = "nextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2477,6 +2615,40 @@ pub struct RateIncreaseCriteria {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RegisterCACertificateRequest {
+    #[serde(
+        rename = "allowAutoRegistration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_auto_registration: Option<bool>,
+    #[serde(rename = "caCertificate", skip_serializing_if = "Option::is_none")]
+    pub ca_certificate: Option<String>,
+    #[serde(rename = "certificateMode", skip_serializing_if = "Option::is_none")]
+    pub certificate_mode: Option<String>,
+    #[serde(rename = "registrationConfig", skip_serializing_if = "Option::is_none")]
+    pub registration_config: Option<Box<RegistrationConfig>>,
+    #[serde(rename = "setAsActive", skip_serializing_if = "Option::is_none")]
+    pub set_as_active: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(
+        rename = "verificationCertificate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verification_certificate: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegisterCACertificateResponse {
+    #[serde(rename = "certificateArn", skip_serializing_if = "Option::is_none")]
+    pub certificate_arn: Option<String>,
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RegisterCertificateRequest {
     #[serde(rename = "caCertificatePem", skip_serializing_if = "Option::is_none")]
     pub ca_certificate_pem: Option<String>,
@@ -2513,6 +2685,17 @@ pub struct RegisterCertificateWithoutCAResponse {
     pub certificate_arn: Option<String>,
     #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
     pub certificate_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegistrationConfig {
+    #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
+    pub role_arn: Option<String>,
+    #[serde(rename = "templateBody", skip_serializing_if = "Option::is_none")]
+    pub template_body: Option<String>,
+    #[serde(rename = "templateName", skip_serializing_if = "Option::is_none")]
+    pub template_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3085,6 +3268,27 @@ pub struct UpdateBillingGroupRequest {
 pub struct UpdateBillingGroupResponse {
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateCACertificateRequest {
+    #[serde(rename = "certificateId", skip_serializing_if = "Option::is_none")]
+    pub certificate_id: Option<String>,
+    #[serde(
+        rename = "newAutoRegistrationStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub new_auto_registration_status: Option<String>,
+    #[serde(rename = "newStatus", skip_serializing_if = "Option::is_none")]
+    pub new_status: Option<String>,
+    #[serde(rename = "registrationConfig", skip_serializing_if = "Option::is_none")]
+    pub registration_config: Option<Box<RegistrationConfig>>,
+    #[serde(
+        rename = "removeAutoRegistration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub remove_auto_registration: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

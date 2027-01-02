@@ -386,8 +386,8 @@ pub trait Api: Send + Sync {
     async fn delete_ca_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCACertificateRequest>,
+    ) -> Result<DeleteCACertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_certificate(
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn delete_registration_code(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRegistrationCodeRequest>,
+    ) -> Result<DeleteRegistrationCodeResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_role_alias(
@@ -666,8 +666,8 @@ pub trait Api: Send + Sync {
     async fn describe_ca_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCACertificateRequest>,
+    ) -> Result<DescribeCACertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_certificate(
@@ -1023,8 +1023,8 @@ pub trait Api: Send + Sync {
     async fn get_registration_code(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRegistrationCodeRequest>,
+    ) -> Result<GetRegistrationCodeResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_statistics(
@@ -1128,8 +1128,8 @@ pub trait Api: Send + Sync {
     async fn list_ca_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCACertificatesRequest>,
+    ) -> Result<ListCACertificatesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_certificate_providers(
@@ -1149,8 +1149,8 @@ pub trait Api: Send + Sync {
     async fn list_certificates_by_ca(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCertificatesByCARequest>,
+    ) -> Result<ListCertificatesByCAResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_command_executions(
@@ -1527,8 +1527,8 @@ pub trait Api: Send + Sync {
     async fn register_ca_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterCACertificateRequest>,
+    ) -> Result<RegisterCACertificateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_certificate(
@@ -1723,7 +1723,7 @@ pub trait Api: Send + Sync {
     async fn update_ca_certificate(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateCACertificateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2294,7 +2294,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CA_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCACertificateRequest = decode(&input.body)?;
             encode(
                 api.delete_ca_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2435,7 +2435,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REGISTRATION_CODE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRegistrationCodeRequest = decode(&input.body)?;
             encode(
                 api.delete_registration_code(ctx, Request { body, raw: input })
                     .await?,
@@ -2562,7 +2562,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CA_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCACertificateRequest = decode(&input.body)?;
             encode(
                 api.describe_ca_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -2904,7 +2904,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_REGISTRATION_CODE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRegistrationCodeRequest = decode(&input.body)?;
             encode(
                 api.get_registration_code(ctx, Request { body, raw: input })
                     .await?,
@@ -3009,7 +3009,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CA_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCACertificatesRequest = decode(&input.body)?;
             encode(
                 api.list_ca_certificates(ctx, Request { body, raw: input })
                     .await?,
@@ -3030,7 +3030,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CERTIFICATES_BY_CA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCertificatesByCARequest = decode(&input.body)?;
             encode(
                 api.list_certificates_by_ca(ctx, Request { body, raw: input })
                     .await?,
@@ -3387,7 +3387,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_CA_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterCACertificateRequest = decode(&input.body)?;
             encode(
                 api.register_ca_certificate(ctx, Request { body, raw: input })
                     .await?,
@@ -3577,7 +3577,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CA_CERTIFICATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCACertificateRequest = decode(&input.body)?;
             encode(
                 api.update_ca_certificate(ctx, Request { body, raw: input })
                     .await?,
