@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 96 | 6867 | 3467 | 61 |
+| AWS | 100 | 7088 | 3599 | 62 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 55 | 3793 | 2250 | 56 |
 | Oracle Cloud | 37 | 874 | 0 | 12 |
@@ -49,6 +49,18 @@ This page cannot list everything that is missing:
 - only the V1 root, subordinate, end-entity, code-signing and OCSP-signing templates; passthrough templates, ApiPassthrough and CsrExtensions are refused
 - CustomAttributes in a subject, repeated subject attributes and SM2 and ML-DSA keys are refused
 - audit reports and resource policies are not implemented
+
+### Amplify Hosting (`aws/amplify`)
+
+**L1** (1): `TriggerWebhook`
+
+**L0** (15): `CreateDeployment`, `CreateDomainAssociation`, `DeleteDomainAssociation`, `DeleteJob`, `GenerateAccessLogs`, `GetArtifactUrl`, `GetDomainAssociation`, `GetJob`, `ListArtifacts`, `ListDomainAssociations`, `ListJobs`, `StartDeployment`, `StartJob`, `StopJob`, `UpdateDomainAssociation`
+
+**Known differences**
+
+- Nothing is built or hosted: repositories are not read, defaultDomain serves nothing, jobs and deployments are not implemented, and a webhook call is refused.
+- Basic auth is refused, as nothing is served. Access and OAuth tokens are accepted and not kept.
+- Domain associations are not implemented.
 
 ### API Gateway REST APIs (`aws/apigateway`)
 
@@ -340,6 +352,16 @@ This page cannot list everything that is missing:
 - Cost categories and anomaly monitors are definitions only; no anomaly alert is ever sent.
 - Cost allocation tag status, reservations, savings plans and rightsizing are not served.
 
+### Database Migration Service (`aws/dms`)
+
+**L0** (92): `ApplyPendingMaintenanceAction`, `BatchStartRecommendations`, `CancelMetadataModelConversion`, `CancelMetadataModelCreation`, `CancelReplicationTaskAssessmentRun`, `CreateDataMigration`, `CreateDataProvider`, `CreateEventSubscription`, `CreateFleetAdvisorCollector`, `CreateInstanceProfile`, `CreateMigrationProject`, `DeleteCertificate`, `DeleteConnection`, `DeleteDataMigration`, `DeleteDataProvider`, `DeleteEventSubscription`, `DeleteFleetAdvisorCollector`, `DeleteFleetAdvisorDatabases`, `DeleteInstanceProfile`, `DeleteMigrationProject`, `DeleteReplicationTaskAssessmentRun`, `DescribeAccountAttributes`, `DescribeApplicableIndividualAssessments`, `DescribeCertificates`, `DescribeConversionConfiguration`, `DescribeDataMigrations`, `DescribeDataProviders`, `DescribeEndpointSettings`, `DescribeEndpointTypes`, `DescribeEngineVersions`, `DescribeEventCategories`, `DescribeEventSubscriptions`, `DescribeEvents`, `DescribeExtensionPackAssociations`, `DescribeFleetAdvisorCollectors`, `DescribeFleetAdvisorDatabases`, `DescribeFleetAdvisorLsaAnalysis`, `DescribeFleetAdvisorSchemaObjectSummary`, `DescribeFleetAdvisorSchemas`, `DescribeInstanceProfiles`, `DescribeMetadataModel`, `DescribeMetadataModelAssessments`, `DescribeMetadataModelChildren`, `DescribeMetadataModelConversions`, `DescribeMetadataModelCreations`, `DescribeMetadataModelExportsAsScript`, `DescribeMetadataModelExportsToTarget`, `DescribeMetadataModelImports`, `DescribeMigrationProjects`, `DescribeOrderableReplicationInstances`, `DescribePendingMaintenanceActions`, `DescribeRecommendationLimitations`, `DescribeRecommendations`, `DescribeRefreshSchemasStatus`, `DescribeReplicationInstanceTaskLogs`, `DescribeReplicationTaskAssessmentResults`, `DescribeReplicationTaskAssessmentRuns`, `DescribeReplicationTaskIndividualAssessments`, `DescribeSchemas`, `ExportMetadataModelAssessment`, `GetTargetSelectionRules`, `ImportCertificate`, `ModifyConversionConfiguration`, `ModifyDataMigration`, `ModifyDataProvider`, `ModifyEventSubscription`, `ModifyInstanceProfile`, `ModifyMigrationProject`, `MoveReplicationTask`, `RebootReplicationInstance`, `RefreshSchemas`, `ReloadReplicationTables`, `ReloadTables`, `RunFleetAdvisorLsaAnalysis`, `StartDataMigration`, `StartExtensionPackAssociation`, `StartMetadataModelAssessment`, `StartMetadataModelConversion`, `StartMetadataModelCreation`, `StartMetadataModelExportAsScript`, `StartMetadataModelExportToTarget`, `StartMetadataModelImport`, `StartRecommendations`, `StartReplication`, `StartReplicationTask`, `StartReplicationTaskAssessment`, `StartReplicationTaskAssessmentRun`, `StopDataMigration`, `StopReplication`, `StopReplicationTask`, `TestConnection`, `UpdateSubscriptionsToEventBridge`
+
+**Known differences**
+
+- No data is moved: endpoints are not contacted, TestConnection and starting or stopping a task or replication are not implemented, and table statistics are always empty.
+- Endpoint passwords are kept hashed and never returned; passwords inside engine settings are dropped.
+- Endpoint types and settings listings, certificates, event subscriptions, assessments, data providers and migration projects are not implemented.
+
 ### DynamoDB (`aws/dynamodb`)
 
 **L1** (3): `DescribeContributorInsights`, `ListContributorInsights`, `UpdateContributorInsights`
@@ -419,6 +441,16 @@ This page cannot list everything that is missing:
 ### ElastiCache (`aws/elasticache`)
 
 **L0** (41): `AuthorizeCacheSecurityGroupIngress`, `BatchApplyUpdateAction`, `BatchStopUpdateAction`, `CompleteMigration`, `CopyServerlessCacheSnapshot`, `CopySnapshot`, `CreateCacheSecurityGroup`, `CreateGlobalReplicationGroup`, `CreateServerlessCacheSnapshot`, `CreateSnapshot`, `DecreaseNodeGroupsInGlobalReplicationGroup`, `DeleteCacheSecurityGroup`, `DeleteGlobalReplicationGroup`, `DeleteServerlessCacheSnapshot`, `DeleteSnapshot`, `DescribeCacheSecurityGroups`, `DescribeEngineDefaultParameters`, `DescribeEvents`, `DescribeGlobalReplicationGroups`, `DescribeReservedCacheNodes`, `DescribeReservedCacheNodesOfferings`, `DescribeServerlessCacheSnapshots`, `DescribeServiceUpdates`, `DescribeSnapshots`, `DescribeUpdateActions`, `DisassociateGlobalReplicationGroup`, `ExportServerlessCacheSnapshot`, `FailoverGlobalReplicationGroup`, `IncreaseNodeGroupsInGlobalReplicationGroup`, `ListAllowedNodeTypeModifications`, `ModifyGlobalReplicationGroup`, `ModifyReplicationGroupShardConfiguration`, `PrepareMigration`, `PurchaseReservedCacheNodesOffering`, `RebalanceSlotsInGlobalReplicationGroup`, `RebootCacheCluster`, `RevokeCacheSecurityGroupIngress`, `StartMigration`, `StopMigration`, `TestFailover`, `TestMigration`
+
+### Elastic Beanstalk (`aws/elasticbeanstalk`)
+
+**L0** (26): `AbortEnvironmentUpdate`, `ApplyEnvironmentManagedAction`, `AssociateEnvironmentOperationsRole`, `CheckDNSAvailability`, `ComposeEnvironments`, `CreatePlatformVersion`, `CreateStorageLocation`, `DeletePlatformVersion`, `DescribeAccountAttributes`, `DescribeConfigurationOptions`, `DescribeEnvironmentHealth`, `DescribeEnvironmentManagedActionHistory`, `DescribeEnvironmentManagedActions`, `DescribeInstancesHealth`, `DescribePlatformVersion`, `DisassociateEnvironmentOperationsRole`, `ListAvailableSolutionStacks`, `ListPlatformBranches`, `ListPlatformVersions`, `RebuildEnvironment`, `RequestEnvironmentInfo`, `RestartAppServer`, `RetrieveEnvironmentInfo`, `SwapEnvironmentCNAMEs`, `UpdateApplicationResourceLifecycle`, `ValidateConfigurationSettings`
+
+**Known differences**
+
+- Environments are records: nothing is launched, their health stays Grey, they have no CNAME or endpoint, no resources and no events.
+- DescribeConfigurationSettings lists only the options that were set; option names and values are not checked.
+- Source builds, image builds, processing, lifecycle rules, DeleteSourceBundle, solution stack and platform listings, and environment links are not implemented; a source bundle is not checked to exist.
 
 ### Elastic Load Balancing (Classic) (`aws/elb`)
 
@@ -504,7 +536,7 @@ This page cannot list everything that is missing:
 
 ### IAM (`aws/iam`)
 
-**L0** (59): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `CreateDelegationRequest`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableOutboundWebIdentityFederation`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableOutboundWebIdentityFederation`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetOrganizationsAccessReport`, `GetOutboundWebIdentityFederationInfo`, `GetRoleTemplateVersion`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `SendDelegationToken`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateWorkloadIdentityProviderOutboundSigner`
+**L0** (56): `AcceptDelegationRequest`, `AcquireRole`, `AssociateDelegationRequest`, `CreateDelegationRequest`, `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `DeleteWorkloadIdentityProviderResourcePolicy`, `DeleteWorkloadIdentityTemplate`, `DeleteWorkloadIdentityTemplateAttestationPolicy`, `DisableOrganizationLevelResources`, `DisableOrganizationsRootCredentialsManagement`, `DisableOrganizationsRootSessions`, `DisableWorkloadIdentityProviderOutboundSigner`, `EnableOrganizationLevelResources`, `EnableOrganizationsRootCredentialsManagement`, `EnableOrganizationsRootSessions`, `EnableWorkloadIdentityProviderOutboundSigner`, `GenerateOrganizationsAccessReport`, `GenerateServiceLastAccessedDetails`, `GetAccountProperties`, `GetContextKeysForCustomPolicy`, `GetContextKeysForPrincipalPolicy`, `GetDelegationRequest`, `GetHumanReadableSummary`, `GetOrganizationsAccessReport`, `GetRoleTemplateVersion`, `GetServiceLastAccessedDetails`, `GetServiceLastAccessedDetailsWithEntities`, `GetWorkloadIdentityProvider`, `GetWorkloadIdentityProviderDeletionStatus`, `GetWorkloadIdentityProviderResourcePolicy`, `GetWorkloadIdentityTemplate`, `GetWorkloadIdentityTemplateAttestationPolicy`, `ListDelegationRequests`, `ListOrganizationsFeatures`, `ListPoliciesGrantingServiceAccess`, `ListWorkloadIdentityProviderOutboundSigners`, `ListWorkloadIdentityProviderTags`, `ListWorkloadIdentityProviders`, `ListWorkloadIdentityTemplateTags`, `ListWorkloadIdentityTemplates`, `PutAccountProperties`, `PutWorkloadIdentityProviderResourcePolicy`, `PutWorkloadIdentityTemplateAttestationPolicy`, `RejectDelegationRequest`, `SendDelegationToken`, `TagWorkloadIdentityProvider`, `TagWorkloadIdentityTemplate`, `UntagWorkloadIdentityProvider`, `UntagWorkloadIdentityTemplate`, `UpdateDelegationRequest`, `UpdateOpenIDConnectProvider`, `UpdateWorkloadIdentityProviderOutboundSigner`
 
 **Known differences**
 
@@ -513,7 +545,7 @@ This page cannot list everything that is missing:
 - UploadServerCertificate and UploadSigningCertificate do not check signatures, chains or that the private key matches (no KeyPairMismatch).
 - Deleting a server certificate that a load balancer uses is not refused.
 - SAML providers are stored; there is no AssumeRoleWithSAML.
-- Service-specific credentials do not expire, and no service accepts them; outbound web identity federation is not implemented.
+- Service-specific credentials do not expire, and no service accepts them.
 
 ### IAM Identity Center identity store (`aws/identitystore`)
 
@@ -723,7 +755,7 @@ This page cannot list everything that is missing:
 
 **L1** (6): `CreateBucketMetadataConfiguration`, `DeleteBucketMetadataConfiguration`, `GetBucketMetadataConfiguration`, `UpdateBucketMetadataAnnotationTableConfiguration`, `UpdateBucketMetadataInventoryTableConfiguration`, `UpdateBucketMetadataJournalTableConfiguration`
 
-**L0** (16): `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketDefaultStorageClass`, `GetBucketMetadataTableConfiguration`, `GetObjectAnnotation`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketDefaultStorageClass`, `PutObjectAnnotation`, `SelectObjectContent`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
+**L0** (15): `CreateBucketMetadataTableConfiguration`, `CreateSession`, `DeleteBucketMetadataTableConfiguration`, `DeleteObjectAnnotation`, `GetBucketDefaultStorageClass`, `GetBucketMetadataTableConfiguration`, `GetObjectAnnotation`, `GetObjectTorrent`, `GetPart`, `ListDirectoryBuckets`, `ListObjectAnnotations`, `PutBucketDefaultStorageClass`, `PutObjectAnnotation`, `UpdateObjectEncryption`, `WriteGetObjectResponse`
 
 **Known differences**
 
@@ -732,7 +764,8 @@ This page cannot list everything that is missing:
 - GetObjectAttributes returns no Checksum, and no part list for objects with checksums: object checksums are not stored.
 - RestoreObject completes at once; select restores are refused.
 - Directory buckets have no CreateSession: rename needs a client with S3 Express session authentication off.
-- SelectObjectContent is not implemented.
+- SelectObjectContent reads CSV and JSON (optionally GZIP) with the SQL subset in docs/services/s3.md; Parquet, BZIP2, ScanRange and other SQL are refused.
+- ListDirectoryBuckets is answered for requests signed for s3express and judged as s3:ListAllMyBuckets.
 - ABAC judges aws:ResourceTag and s3:BucketTag from the bucket's tags; object tags are not judged.
 
 ### S3 Control (`aws/s3control`)
@@ -775,6 +808,16 @@ This page cannot list everything that is missing:
 - A rotation runs once: a step that fails is not retried, and the rotation function's resource policy is not checked.
 - Scheduled rotations run when the secret is next read, not at a set time; cron() schedules are refused.
 - A replica's values are the primary's own; replication never lags or fails for reasons of KMS.
+
+### Serverless Application Repository (`aws/serverlessrepo`)
+
+**L0** (4): `GetApplicationPolicy`, `ListApplicationDependencies`, `PutApplicationPolicy`, `UnshareApplication`
+
+**Known differences**
+
+- Only the account's own applications exist: there is no public repository, sharing, application policy or dependency listing.
+- Templates are given as TemplateBody; TemplateUrl is refused. Templates expire after an hour.
+- SAM transforms are as CloudFormation handles them.
 
 ### Cloud Map (`aws/servicediscovery`)
 
@@ -873,11 +916,12 @@ This page cannot list everything that is missing:
 
 ### Security Token Service (`aws/sts`)
 
-**L0** (9): `AssumeRoleWithSAML`, `AssumeRoot`, `DecodeAuthorizationMessage`, `GetCertificate`, `GetDelegatedAccessToken`, `GetScopedCredentials`, `GetTrustBundles`, `GetWebIdentityToken`, `IssueWorkloadIdentityContext`
+**L0** (8): `AssumeRoleWithSAML`, `AssumeRoot`, `DecodeAuthorizationMessage`, `GetCertificate`, `GetDelegatedAccessToken`, `GetScopedCredentials`, `GetTrustBundles`, `IssueWorkloadIdentityContext`
 
 **Known differences**
 
-- AssumeRoleWithSAML is not implemented, as assertion signatures are not checked; nor is GetWebIdentityToken.
+- AssumeRoleWithSAML is not implemented, as assertion signatures are not checked.
+- GetWebIdentityToken signs with RS256 only, and refuses Scope, JWT_SVID and OriginIdentity; signing keys do not survive a restart.
 - Credentials from GetSessionToken without an MFA code can still call IAM and STS operations.
 - Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.
 - AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.

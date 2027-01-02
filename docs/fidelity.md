@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 96 | 6867 | 3339 | 48% | 3339 | 0 | 261 |
+| AWS | 100 | 7088 | 3427 | 48% | 3427 | 0 | 282 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
 | Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
@@ -39,6 +39,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Account Management | 18 | 7 | 38% | 7 | 2 |
 | Certificate Manager | 55 | 16 | 29% | 16 | 1 |
 | Private CA | 23 | 18 | 78% | 18 | 4 |
+| Amplify Hosting | 38 | 22 | 57% | 22 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
 | API Gateway HTTP and WebSocket APIs | 103 | 62 | 60% | 62 | 6 |
@@ -59,7 +60,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | CloudFront | 181 | 89 | 49% | 89 | 9 |
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
 | CloudTrail | 60 | 24 | 40% | 24 | 2 |
-| CloudWatch | 59 | 20 | 33% | 20 | 1 |
+| CloudWatch | 59 | 20 | 33% | 20 | 2 |
 | CodeArtifact | 48 | 22 | 45% | 22 | 2 |
 | CodeBuild | 59 | 12 | 20% | 12 | 2 |
 | CodeCommit | 80 | 49 | 61% | 49 | 2 |
@@ -71,6 +72,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Config | 102 | 33 | 32% | 33 | 3 |
 | Cost Explorer | 47 | 17 | 36% | 17 | 2 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
+| Database Migration Service | 119 | 27 | 22% | 27 | 5 |
 | DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 247 | 28% | 247 | 35 |
@@ -79,24 +81,25 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Elastic File System | 31 | 26 | 83% | 26 | 3 |
 | Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
+| Elastic Beanstalk | 47 | 21 | 44% | 21 | 4 |
 | Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
 | Elastic Load Balancing v2 | 51 | 43 | 84% | 43 | 4 |
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
-| Fault Injection Service | 26 | 12 | 46% | 12 | 0 |
+| Fault Injection Service | 26 | 12 | 46% | 12 | 1 |
 | S3 Glacier | 33 | 25 | 75% | 25 | 1 |
 | Glue | 318 | 98 | 30% | 98 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
-| IAM | 211 | 152 | 72% | 152 | 24 |
+| IAM | 211 | 155 | 73% | 155 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
-| IoT Core | 272 | 97 | 35% | 97 | 5 |
+| IoT Core | 272 | 97 | 35% | 97 | 7 |
 | IoT Data Plane | 11 | 7 | 63% | 7 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
 | Key Management Service | 56 | 44 | 78% | 44 | 2 |
-| Lake Formation | 71 | 12 | 16% | 12 | 0 |
+| Lake Formation | 71 | 12 | 16% | 12 | 3 |
 | Lambda | 99 | 70 | 70% | 70 | 3 |
 | CloudWatch Logs | 118 | 57 | 48% | 57 | 4 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
@@ -110,11 +113,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Resource Groups | 23 | 14 | 60% | 14 | 1 |
 | Route 53 | 83 | 32 | 38% | 32 | 3 |
 | Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
-| S3 | 118 | 96 | 81% | 96 | 17 |
+| S3 | 118 | 97 | 82% | 97 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
 | S3 Tables | 58 | 26 | 44% | 26 | 3 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |
+| Serverless Application Repository | 15 | 11 | 73% | 11 | 0 |
 | Cloud Map | 30 | 27 | 90% | 27 | 2 |
 | Simple Email Service | 71 | 59 | 83% | 59 | 4 |
 | Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
@@ -124,12 +128,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
 | Systems Manager (Parameter Store) | 154 | 48 | 31% | 48 | 1 |
 | IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
-| Security Token Service | 15 | 6 | 40% | 6 | 0 |
+| Security Token Service | 17 | 9 | 52% | 9 | 0 |
 | AWS Support | 20 | 8 | 40% | 8 | 0 |
 | Simple Workflow | 39 | 39 | 100% | 39 | 1 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
 | Transfer Family | 71 | 17 | 23% | 17 | 1 |
-| Verified Permissions | 34 | 34 | 100% | 34 | 4 |
+| Verified Permissions | 34 | 34 | 100% | 34 | 5 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |
 

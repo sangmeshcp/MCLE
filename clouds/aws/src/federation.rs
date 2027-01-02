@@ -4,7 +4,7 @@
 use mcle_sdk::{CloudError, Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
 
-/// Issuers are kept in one place, so a verifier that sends no credentials finds them.
+/// An account's setting is its sandbox's. Issuers are kept in one place, so a verifier that sends no credentials finds them.
 fn store(host: &Host) -> Store<Issuer> {
     Store::new(host.state.clone(), "aws-sts-federation")
 }
@@ -15,12 +15,8 @@ pub struct Issuer {
     pub enabled: bool,
 }
 
-fn account_key(sb: &SandboxId, account: &str) -> String {
-    format!("account/{sb}/{account}")
-}
-
 pub fn of(host: &Host, sb: &SandboxId, account: &str) -> Option<Issuer> {
-    store(host).get(&SandboxId::default(), &account_key(sb, account))
+    store(host).get(sb, account)
 }
 
 /// Turns the feature on or off, keeping the account's issuer.
@@ -35,9 +31,12 @@ pub fn set(
         enabled,
     };
     let s = store(host);
-    let global = SandboxId::default();
-    s.put(&global, &account_key(sb, account), &issuer)?;
-    s.put(&global, &format!("issuer/{}", issuer.id), &issuer)?;
+    s.put(sb, account, &issuer)?;
+    s.put(
+        &SandboxId::default(),
+        &format!("issuer/{}", issuer.id),
+        &issuer,
+    )?;
     Ok(issuer)
 }
 

@@ -38,6 +38,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - S3 Glacier vaults, archives, multipart uploads and retrieval jobs.
 - Transfer Family, Account, Shield, Support and Cost Explorer: the control plane, kept as records. Cost
   reports are refused.
+- Serverless Application Repository applications, versions and change sets; Amplify Hosting, Elastic
+  Beanstalk and Database Migration Service as records: nothing is built, launched or moved.
+- S3 `SelectObjectContent` over CSV and JSON, and `ListDirectoryBuckets`. `ListBuckets` no longer lists
+  directory buckets.
+- Outbound web identity federation in IAM, and STS `GetWebIdentityToken`.
 - Lake Formation settings, registered locations and permission grants, which are recorded and not
   enforced.
 - Fault Injection Service experiments that stop, reboot or terminate EC2 instances and stop ECS tasks,

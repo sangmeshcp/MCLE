@@ -47,3 +47,13 @@ def test_tokens_are_vended_and_verifiable(mcle):
     iam.disable_outbound_web_identity_federation()
     fails("OutboundWebIdentityFederationDisabledException", sts.get_web_identity_token, **ask)
     assert iam.get_outbound_web_identity_federation_info()["JwtVendingEnabled"] is False
+
+
+def test_reset_turns_the_feature_off(mcle):
+    iam = client(mcle, "iam")
+    sandbox = lambda request, **_: request.headers.add_header("x-mcle-sandbox", "federation-reset")
+    iam.meta.events.register("before-sign.iam", sandbox)
+    iam.enable_outbound_web_identity_federation()
+    urllib.request.urlopen(urllib.request.Request(f"{mcle}/_mcle/reset", method="POST",
+                                                  headers={"x-mcle-sandbox": "federation-reset"}))
+    fails("FeatureDisabled", iam.disable_outbound_web_identity_federation)
