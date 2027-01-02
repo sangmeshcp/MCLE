@@ -9,3 +9,9 @@ and no operation reports that one ran. [CodeCommit](codecommit.md) has its own p
 Connections and hosts are made and stay `PENDING`, because no provider handshake can be completed
 here. A connection made through the API in AWS is `PENDING` too until it is finished in the
 console.
+
+## CodeBuild
+
+Build projects and source credentials are kept and validated. `StartBuild`, `StartBuildBatch` and
+the retry operations are refused, so the build lists are always empty. Fleets, webhooks, report
+groups, build badges and resource policies are not served.
