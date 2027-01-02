@@ -87,6 +87,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "managedblockchain", "aws-managedblockchain"),
     ("aws", "mediaconvert", "aws-mediaconvert"),
     ("aws", "memorydb", "aws-memorydb"),
+    ("aws", "mq", "aws-mq"),
     ("aws", "opensearch", "aws-opensearch"),
     ("aws", "opensearchdata", "aws-opensearchdata"),
     ("aws", "organizations", "aws-organizations"),
@@ -504,6 +505,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-memorydb")]
         p.services
             .push(mcle_svc_aws_memorydb::facade(host, &*adapter));
+        #[cfg(feature = "aws-mq")]
+        p.services.push(mcle_svc_aws_mq::facade(host, &*adapter));
         #[cfg(feature = "aws-opensearch")]
         p.services
             .push(mcle_svc_aws_opensearch::facade(host, &*adapter));

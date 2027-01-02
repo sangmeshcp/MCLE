@@ -102,6 +102,7 @@ nav:
       - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
+      - Amazon MQ: services/amazon-mq.md
       - Batch: services/batch.md
       - Cloud Control API: services/cloudcontrol.md
       - Private CA: services/acm-pca.md
