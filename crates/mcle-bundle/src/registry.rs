@@ -198,6 +198,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "monitoringv1", "gcp-monitoringv1"),
     ("gcp", "oauth2", "gcp-oauth2"),
     ("gcp", "parametermanager", "gcp-parametermanager"),
+    ("gcp", "privateca", "gcp-privateca"),
     ("gcp", "pubsub", "gcp-pubsub"),
     ("gcp", "redis", "gcp-redis"),
     ("gcp", "run", "gcp-run"),
@@ -810,6 +811,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-parametermanager")]
         p.services
             .push(mcle_svc_gcp_parametermanager::facade(host, &*adapter));
+        #[cfg(feature = "gcp-privateca")]
+        p.services
+            .push(mcle_svc_gcp_privateca::facade(host, &*adapter));
         #[cfg(feature = "gcp-pubsub")]
         p.services
             .push(mcle_svc_gcp_pubsub::facade(host, &*adapter));

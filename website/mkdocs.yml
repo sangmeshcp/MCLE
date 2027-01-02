@@ -105,6 +105,7 @@ nav:
       - Batch: services/batch.md
       - Cloud Control API: services/cloudcontrol.md
       - Private CA: services/acm-pca.md
+      - Certificate Authority Service: services/certificate-authority.md
       - S3 Tables: services/s3tables.md
       - Verified Permissions: services/verifiedpermissions.md
       - Analytics: services/analytics.md

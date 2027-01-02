@@ -211,6 +211,14 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/certificatemanager.viewer" => {
             &["certificatemanager.*.get", "certificatemanager.*.list"]
         }
+        "roles/privateca.admin" => &["privateca.*"],
+        "roles/privateca.auditor" => &["privateca.*.get", "privateca.*.list"],
+        "roles/privateca.certificateRequester" => &["privateca.certificates.create"],
+        "roles/privateca.certificateManager" => &[
+            "privateca.certificates.create",
+            "privateca.*.get",
+            "privateca.*.list",
+        ],
         "roles/alloydb.admin" => &["alloydb.*"],
         "roles/alloydb.client" => &["alloydb.instances.connect", "alloydb.instances.get"],
         "roles/alloydb.viewer" => &["alloydb.*.get", "alloydb.*.list"],

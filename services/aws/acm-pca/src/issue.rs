@@ -222,5 +222,12 @@ pub(crate) fn signing_request(
     key_pem: &str,
     algorithm: &'static SignatureAlgorithm,
 ) -> Result<String, CloudError> {
-    mcle_engine_pki::signing_request(subject, &[], key_pem, algorithm).map_err(failed)
+    mcle_engine_pki::signing_request(
+        CertificateParams::default(),
+        subject,
+        &[],
+        key_pem,
+        algorithm,
+    )
+    .map_err(failed)
 }

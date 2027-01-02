@@ -186,6 +186,7 @@
 /services/gcp/monitoringv1/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp
 /services/gcp/parametermanager/ @mcle/gcp
+/services/gcp/privateca/ @mcle/gcp
 /services/gcp/pubsub/ @mcle/gcp
 /services/gcp/redis/ @mcle/gcp
 /services/gcp/run/ @mcle/gcp

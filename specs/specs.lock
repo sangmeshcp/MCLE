@@ -3761,3 +3761,12 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/privateca.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/privateca/v1/privateca-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"

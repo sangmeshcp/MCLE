@@ -15,6 +15,8 @@ const SUBJECT_ALT_NAME: &[u8] = &[0x55, 0x1d, 0x11];
 const BASIC_CONSTRAINTS: &[u8] = &[0x55, 0x1d, 0x13];
 const SUBJECT_KEY_ID: &[u8] = &[0x55, 0x1d, 0x0e];
 const AUTHORITY_KEY_ID: &[u8] = &[0x55, 0x1d, 0x23];
+const KEY_USAGE: &[u8] = &[0x55, 0x1d, 0x0f];
+const EXTENDED_KEY_USAGE: &[u8] = &[0x55, 0x1d, 0x25];
 
 const RSA_SHA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01];
 const ECDSA_SHA: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03];
@@ -83,8 +85,13 @@ pub struct Request {
     pub subject: Vec<Attribute>,
     pub key: PublicKey,
     pub alternative_names: Vec<AltName>,
-    /// The identifiers (DER content) of the other extensions the request asks for, except
-    /// basic constraints that say it is not an authority.
+    /// The basic constraints asked for: whether it is an authority, and its path length.
+    pub basic_constraints: Option<(bool, Option<u8>)>,
+    /// The key usage bits asked for, numbered as RFC 5280 numbers them.
+    pub key_usage: Vec<usize>,
+    /// The identifiers (DER content) of the extended key usages asked for.
+    pub extended_key_usage: Vec<Vec<u8>>,
+    /// The identifiers (DER content) of the other extensions the request asks for.
     pub other_extensions: Vec<Vec<u8>>,
 }
 
@@ -292,6 +299,17 @@ fn extensions<'a>(e: &Element<'a>) -> Option<Vec<(&'a [u8], &'a [u8])>> {
         .collect()
 }
 
+/// The positions set in a `BIT STRING`, the first bit being 0.
+fn set_bits(value: &[u8]) -> Option<Vec<usize>> {
+    let (element, _) = read(value)?;
+    let bytes = (element.tag == BIT_STRING).then(|| element.content.get(1..))??;
+    Some(
+        (0..bytes.len() * 8)
+            .filter(|i| bytes[i / 8] & (0x80 >> (i % 8)) != 0)
+            .collect(),
+    )
+}
+
 /// Whether a basic constraints value names an authority, and its path length.
 fn is_authority(value: &[u8]) -> Option<(bool, Option<u8>)> {
     let (list, _) = read(value)?;
@@ -319,6 +337,9 @@ pub fn request(der: &[u8]) -> Option<Request> {
     }
     let mut names = Vec::new();
     let mut other = Vec::new();
+    let mut basic_constraints = None;
+    let mut key_usage = Vec::new();
+    let mut extended_key_usage = Vec::new();
     if let Some(attributes) = rest.first().filter(|a| a.tag == 0xa0) {
         for attribute in children(attributes.content)? {
             let parts = members(&attribute, SEQUENCE)?;
@@ -331,7 +352,17 @@ pub fn request(der: &[u8]) -> Option<Request> {
             for (id, value) in extensions(members(values, SET)?.first()?)? {
                 if id == SUBJECT_ALT_NAME {
                     names = alternative_names(value)?;
-                } else if !(id == BASIC_CONSTRAINTS && !is_authority(value)?.0) {
+                } else if id == BASIC_CONSTRAINTS {
+                    basic_constraints = Some(is_authority(value)?);
+                } else if id == KEY_USAGE {
+                    key_usage = set_bits(value)?;
+                } else if id == EXTENDED_KEY_USAGE {
+                    let (list, _) = read(value)?;
+                    extended_key_usage = members(&list, SEQUENCE)?
+                        .iter()
+                        .map(|u| u.content.to_vec())
+                        .collect();
+                } else {
                     other.push(id.to_vec());
                 }
             }
@@ -341,6 +372,9 @@ pub fn request(der: &[u8]) -> Option<Request> {
         subject: name(subject)?,
         key,
         alternative_names: names,
+        basic_constraints,
+        key_usage,
+        extended_key_usage,
         other_extensions: other,
     })
 }

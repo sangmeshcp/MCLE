@@ -274,6 +274,7 @@ impl Pca {
                 subject: named.as_ref().map_or(&subject, |c| &c.subject),
                 key_pem: text(&a["_key"]),
                 algorithm: signing,
+                key_id: named.as_ref().and_then(|c| c.subject_key_id.as_deref()),
             },
         )?;
         let serial = hex(&serial, "");
