@@ -48,6 +48,7 @@
 /services/aws/efs/ @mcle/aws
 /services/aws/eks/ @mcle/aws
 /services/aws/elasticache/ @mcle/aws
+/services/aws/elasticbeanstalk/ @mcle/aws
 /services/aws/elb/ @mcle/aws
 /services/aws/elbv2/ @mcle/aws
 /services/aws/events/ @mcle/aws

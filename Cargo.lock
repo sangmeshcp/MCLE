@@ -1272,6 +1272,7 @@ dependencies = [
  "mcle-svc-aws-efs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
+ "mcle-svc-aws-elasticbeanstalk",
  "mcle-svc-aws-elb",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
@@ -2774,6 +2775,20 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-elasticbeanstalk"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

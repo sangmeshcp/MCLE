@@ -1,0 +1,128 @@
+[service]
+cloud = "aws"
+name = "elasticbeanstalk"
+display = "Elastic Beanstalk"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Environments are records: nothing is launched, their health stays Grey, they have no CNAME or endpoint, no resources and no events.",
+    "DescribeConfigurationSettings lists only the options that were set; option names and values are not checked.",
+    "Source builds, image builds, processing, lifecycle rules, DeleteSourceBundle, solution stack and platform listings, and environment links are not implemented; a source bundle is not checked to exist.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/elasticbeanstalk.json"
+version = "2010-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeApplications]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateApplication]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteApplication]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateApplicationVersion]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeApplicationVersions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateApplicationVersion]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteApplicationVersion]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateConfigurationTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateConfigurationTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteConfigurationTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConfigurationSettings]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteEnvironmentConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeEnvironments]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TerminateEnvironment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeEnvironmentResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeEvents]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
