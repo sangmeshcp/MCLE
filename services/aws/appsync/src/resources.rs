@@ -156,9 +156,11 @@ impl AppSync {
             "NONE" => (None, None),
             "AWS_LAMBDA" => (Some("lambdaConfig"), Some("lambdaFunctionArn")),
             "AMAZON_DYNAMODB" => (Some("dynamodbConfig"), Some("tableName")),
-            _ => return Err(bad(format!(
+            _ => {
+                return Err(bad(format!(
                 "MCLE resolves only NONE, AWS_LAMBDA and AMAZON_DYNAMODB data sources, not {kind}."
-            ))),
+            )))
+            }
         };
         if b["metricsConfig"] == "ENABLED" {
             return Err(bad(
