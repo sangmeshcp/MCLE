@@ -815,6 +815,7 @@ dependencies = [
  "mcle-svc-aws-ssoadmin",
  "mcle-svc-aws-sts",
  "mcle-svc-aws-tagging",
+ "mcle-svc-aws-verifiedpermissions",
  "mcle-svc-aws-wafv2",
  "mcle-svc-aws-xray",
 ]
@@ -2206,6 +2207,17 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-verifiedpermissions"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

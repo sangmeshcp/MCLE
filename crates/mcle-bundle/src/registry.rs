@@ -88,6 +88,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ssoadmin", "aws-ssoadmin"),
     ("aws", "sts", "aws-sts"),
     ("aws", "tagging", "aws-tagging"),
+    ("aws", "verifiedpermissions", "aws-verifiedpermissions"),
     ("aws", "wafv2", "aws-wafv2"),
     ("aws", "xray", "aws-xray"),
     ("azure", "apimanagement", "azure-apimanagement"),
@@ -456,6 +457,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-tagging")]
         p.services
             .push(mcle_svc_aws_tagging::facade(host, &*adapter));
+        #[cfg(feature = "aws-verifiedpermissions")]
+        p.services
+            .push(mcle_svc_aws_verifiedpermissions::facade(host, &*adapter));
         #[cfg(feature = "aws-wafv2")]
         p.services.push(mcle_svc_aws_wafv2::facade(host, &*adapter));
         #[cfg(feature = "aws-xray")]

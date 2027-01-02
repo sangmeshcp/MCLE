@@ -95,6 +95,7 @@ nav:
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
+      - Verified Permissions: services/verifiedpermissions.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
