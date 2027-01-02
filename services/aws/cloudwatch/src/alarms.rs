@@ -52,7 +52,7 @@ pub(crate) fn metric_of(ctx: &RequestContext, a: &Value) -> Option<MetricId> {
 }
 
 impl CloudWatch {
-    fn alarms(&self, ctx: &RequestContext) -> Vec<CrudRecord> {
+    pub(crate) fn alarms(&self, ctx: &RequestContext) -> Vec<CrudRecord> {
         self.generic
             .engine()
             .list(&ctx.sandbox, ALARM, &parent(ctx))
@@ -86,11 +86,11 @@ impl CloudWatch {
             });
             self.transition(ctx, rec.clone(), state_name(state), &ev.reason, Some(data))?;
         }
-        Ok(())
+        self.evaluate_composites(ctx)
     }
 
     /// Moves an alarm to `state`, recording history and running its actions.
-    fn transition(
+    pub(crate) fn transition(
         &self,
         ctx: &RequestContext,
         rec: CrudRecord,
@@ -212,10 +212,20 @@ impl CloudWatch {
         data: Value,
     ) -> Result<(), CloudError> {
         let key = format!("{}/{alarm}", parent(ctx));
+        let composite = self
+            .generic
+            .engine()
+            .get(&ctx.sandbox, ALARM, &key)
+            .is_some_and(|r| !r.body["AlarmRule"].is_null());
+        let alarm_type = if composite {
+            "CompositeAlarm"
+        } else {
+            "MetricAlarm"
+        };
         let mut items: Vec<Value> = self.history.get(&ctx.sandbox, &key).unwrap_or_default();
         items.push(json!({
             "AlarmName": alarm,
-            "AlarmType": "MetricAlarm",
+            "AlarmType": alarm_type,
             "Timestamp": iso(self.telemetry.now_ms()),
             "HistoryItemType": ty,
             "HistorySummary": summary,
@@ -275,6 +285,7 @@ impl CloudWatch {
                     b["StateReason"].as_str().unwrap_or_default(),
                     data,
                 )?;
+                self.evaluate_composites(ctx)?;
                 Ok(None)
             }
             "EnableAlarmActions" | "DisableAlarmActions" => {

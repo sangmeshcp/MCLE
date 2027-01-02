@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod alarms;
+mod composite;
 mod dashboards;
 mod metrics;
 
@@ -173,7 +174,31 @@ impl ServiceFacade for CloudWatch {
                     .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs)),
                 None => Ok(respond(ctx, json!({}))),
             },
+            "PutCompositeAlarm" => {
+                self.put_composite(ctx, b)?;
+                Ok(respond(ctx, json!({})))
+            }
             "PutMetricAlarm" => {
+                if self
+                    .generic
+                    .engine()
+                    .get(
+                        &ctx.sandbox,
+                        ALARM,
+                        &format!(
+                            "{}/{}",
+                            parent(ctx),
+                            b["AlarmName"].as_str().unwrap_or_default()
+                        ),
+                    )
+                    .is_some_and(|r| !r.body["AlarmRule"].is_null())
+                {
+                    return Err(err(
+                        ErrorKind::InvalidArgument,
+                        "ValidationError",
+                        "A composite alarm has this name.",
+                    ));
+                }
                 let name = b["AlarmName"].as_str().unwrap_or_default().to_string();
                 let out = self.generic.serve_now(ctx, meta, input)?;
                 if let Some(id) = self
@@ -188,6 +213,17 @@ impl ServiceFacade for CloudWatch {
             }
             "DescribeAlarms" => {
                 self.evaluate_alarms(ctx, &|_| true)?;
+                let composites = b["AlarmTypes"]
+                    .as_array()
+                    .is_some_and(|t| t.contains(&json!("CompositeAlarm")));
+                if composites
+                    || !b["ChildrenOfAlarmName"].is_null()
+                    || !b["ParentsOfAlarmName"].is_null()
+                {
+                    return self
+                        .describe_with_composites(ctx, b)
+                        .map(|v| respond(ctx, v));
+                }
                 let state = b.get("StateValue").and_then(Value::as_str);
                 let prefix = b
                     .get("AlarmNamePrefix")
@@ -207,6 +243,7 @@ impl ServiceFacade for CloudWatch {
                 };
                 let fields = input.body.as_object().cloned().unwrap_or_default();
                 let mut recs = filter_list(res, meta.name, &fields, recs)?;
+                recs.retain(|r| r.body["AlarmRule"].is_null());
                 recs.retain(|r| {
                     let actions = ["AlarmActions", "OKActions", "InsufficientDataActions"];
                     r.name.starts_with(prefix)

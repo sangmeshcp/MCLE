@@ -591,9 +591,9 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "PutCompositeAlarm",
-        iam_action: IamAction("monitoring:PutCompositeAlarm"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("cloudwatch:PutCompositeAlarm"),
+        resource: ResourceExtractor::Template("alarm:{AlarmName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

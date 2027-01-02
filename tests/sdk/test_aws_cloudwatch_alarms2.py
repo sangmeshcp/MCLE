@@ -84,3 +84,34 @@ def test_alarm_tags(cw):
     assert code(cw.tag_resource, ResourceARN=arn("nope"), Tags=[{"Key": "a", "Value": "b"}]) == "ResourceNotFound"
     assert code(cw.untag_resource, ResourceARN=arn("nope"), TagKeys=["a"]) == "ResourceNotFound"
     assert code(cw.list_tags_for_resource, ResourceARN=arn("nope")) == "ResourceNotFound"
+
+
+# verifies(L2): aws/cloudwatch: PutCompositeAlarm
+def test_composite_alarm(cw):
+    alarm(cw, "cpu")
+    alarm(cw, "disk", metric="Disk")
+    assert code(cw.put_composite_alarm, AlarmName="c", AlarmRule="ALARM(missing)") == "ValidationError"
+    cw.put_composite_alarm(AlarmName="c", AlarmRule='ALARM("cpu") AND NOT OK(disk)',
+                           Tags=[{"Key": "a", "Value": "1"}])
+    cw.put_composite_alarm(AlarmName="top", AlarmRule=f"ALARM({arn('c')})")
+
+    def state(name):
+        return cw.describe_alarms(AlarmNames=[name], AlarmTypes=["CompositeAlarm"])["CompositeAlarms"][0]
+
+    assert state("c")["StateValue"] == "OK" and state("c")["AlarmArn"] == arn("c")
+    assert cw.list_tags_for_resource(ResourceARN=arn("c"))["Tags"] == [{"Key": "a", "Value": "1"}]
+    cw.set_alarm_state(AlarmName="cpu", StateValue="ALARM", StateReason="t")
+    assert state("c")["StateValue"] == "ALARM" and state("top")["StateValue"] == "ALARM"
+    cw.set_alarm_state(AlarmName="top", StateValue="OK", StateReason="t")
+    assert state("top")["StateValue"] == "OK"
+
+    assert [a["AlarmName"] for a in cw.describe_alarms()["MetricAlarms"]] == ["cpu", "disk"]
+    assert "CompositeAlarms" not in cw.describe_alarms() or not cw.describe_alarms()["CompositeAlarms"]
+    children = cw.describe_alarms(ChildrenOfAlarmName="c")["MetricAlarms"]
+    assert [a["AlarmName"] for a in children] == ["cpu", "disk"]
+    assert [a["AlarmName"] for a in cw.describe_alarms(ParentsOfAlarmName="c")["CompositeAlarms"]] == ["top"]
+    history = cw.describe_alarm_history(AlarmName="c")["AlarmHistoryItems"]
+    assert history[0]["AlarmType"] == "CompositeAlarm"
+    assert code(alarm, cw=cw, name="c") == "ValidationError"
+    cw.delete_alarms(AlarmNames=["top", "c"])
+    assert not cw.describe_alarms(AlarmTypes=["CompositeAlarm"])["CompositeAlarms"]
