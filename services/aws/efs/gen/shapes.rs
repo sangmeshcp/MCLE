@@ -490,6 +490,8 @@ pub struct MountTargetDescription {
     pub network_interface_id: Option<String>,
     #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<String>,
+    #[serde(rename = "StatusMessage", skip_serializing_if = "Option::is_none")]
+    pub status_message: Option<String>,
     #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
     pub subnet_id: Option<String>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]

@@ -68,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_local_backup_vault(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_logically_air_gapped_backup_vault(
         &self,
         ctx: &RequestContext,
@@ -894,6 +901,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_legal_hold(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_LOCAL_BACKUP_VAULT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_local_backup_vault(ctx, Request { body, raw: input })
                     .await?,
             )
         }

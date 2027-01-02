@@ -170,6 +170,11 @@ pub struct BackupRule {
     pub index_actions: Option<Vec<IndexAction>>,
     #[serde(rename = "Lifecycle", skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<Box<Lifecycle>>,
+    #[serde(
+        rename = "LocalBackupConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_backup_configuration: Option<Box<LocalBackupConfiguration>>,
     #[serde(rename = "RecoveryPointTags", skip_serializing_if = "Option::is_none")]
     pub recovery_point_tags: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "RuleId", skip_serializing_if = "Option::is_none")]
@@ -218,6 +223,11 @@ pub struct BackupRuleInput {
     pub index_actions: Option<Vec<IndexAction>>,
     #[serde(rename = "Lifecycle", skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<Box<Lifecycle>>,
+    #[serde(
+        rename = "LocalBackupConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_backup_configuration: Option<Box<LocalBackupConfiguration>>,
     #[serde(rename = "RecoveryPointTags", skip_serializing_if = "Option::is_none")]
     pub recovery_point_tags: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "RuleName", skip_serializing_if = "Option::is_none")]
@@ -282,6 +292,8 @@ pub struct BackupSelectionsListMember {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct BackupVaultListMember {
+    #[serde(rename = "ApplianceArn", skip_serializing_if = "Option::is_none")]
+    pub appliance_arn: Option<String>,
     #[serde(rename = "BackupVaultArn", skip_serializing_if = "Option::is_none")]
     pub backup_vault_arn: Option<String>,
     #[serde(rename = "BackupVaultName", skip_serializing_if = "Option::is_none")]
@@ -546,6 +558,8 @@ pub struct DescribeBackupJobOutput {
     pub is_encrypted: Option<bool>,
     #[serde(rename = "IsParent", skip_serializing_if = "Option::is_none")]
     pub is_parent: Option<bool>,
+    #[serde(rename = "JobStatusCode", skip_serializing_if = "Option::is_none")]
+    pub job_status_code: Option<String>,
     #[serde(rename = "MessageCategory", skip_serializing_if = "Option::is_none")]
     pub message_category: Option<String>,
     #[serde(rename = "NumberOfChildJobs", skip_serializing_if = "Option::is_none")]
@@ -594,6 +608,8 @@ pub struct DescribeBackupVaultInput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DescribeBackupVaultOutput {
+    #[serde(rename = "ApplianceArn", skip_serializing_if = "Option::is_none")]
+    pub appliance_arn: Option<String>,
     #[serde(rename = "BackupVaultArn", skip_serializing_if = "Option::is_none")]
     pub backup_vault_arn: Option<String>,
     #[serde(rename = "BackupVaultName", skip_serializing_if = "Option::is_none")]
@@ -1153,6 +1169,23 @@ pub struct ListTagsOutput {
     pub next_token: Option<String>,
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LocalBackupConfiguration {
+    #[serde(
+        rename = "BackupToLocalVaultOnly",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backup_to_local_vault_only: Option<bool>,
+    #[serde(rename = "DeleteAfterDays", skip_serializing_if = "Option::is_none")]
+    pub delete_after_days: Option<i64>,
+    #[serde(
+        rename = "DeleteAfterNextBackup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_after_next_backup: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

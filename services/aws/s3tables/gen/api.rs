@@ -47,6 +47,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_storage_lens_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_table(
         &self,
         ctx: &RequestContext,
@@ -110,11 +117,25 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_channel(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_namespace(
         &self,
         ctx: &RequestContext,
         req: Request<GetNamespaceRequest>,
     ) -> Result<GetNamespaceResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_storage_lens_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_table(
@@ -264,6 +285,13 @@ pub trait Api: Send + Sync {
     ) -> Result<ListNamespacesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_storage_lens_configurations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_table_buckets(
         &self,
         ctx: &RequestContext,
@@ -290,6 +318,20 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<ListTagsForResourceRequest>,
     ) -> Result<ListTagsForResourceResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_rows(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_storage_lens_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_table_bucket_encryption(
@@ -474,6 +516,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_STORAGE_LENS_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_storage_lens_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_TABLE => {
             let body: DeleteTableRequest = decode(&input.body)?;
             encode(api.delete_table(ctx, Request { body, raw: input }).await?)
@@ -534,9 +583,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_CHANNEL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_channel(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_NAMESPACE => {
             let body: GetNamespaceRequest = decode(&input.body)?;
             encode(api.get_namespace(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_STORAGE_LENS_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_storage_lens_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_TABLE => {
             let body: GetTableRequest = decode(&input.body)?;
@@ -682,6 +742,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_STORAGE_LENS_CONFIGURATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_storage_lens_configurations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_TABLE_BUCKETS => {
             let body: ListTableBucketsRequest = decode(&input.body)?;
             encode(
@@ -704,6 +771,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_ROWS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.put_rows(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_STORAGE_LENS_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_storage_lens_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }

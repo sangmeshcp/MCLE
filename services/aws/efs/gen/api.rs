@@ -26,6 +26,13 @@ pub trait Api: Send + Sync {
     ) -> Result<FileSystemDescription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_mount_session(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_mount_target(
         &self,
         ctx: &RequestContext,
@@ -264,6 +271,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: CreateFileSystemRequest = decode(&input.body)?;
             encode(
                 api.create_file_system(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_MOUNT_SESSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_mount_session(ctx, Request { body, raw: input })
                     .await?,
             )
         }
