@@ -193,6 +193,8 @@ pub struct CreateDeploymentGroupInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_group_name: Option<String>,
+    #[serde(rename = "deploymentQueue", skip_serializing_if = "Option::is_none")]
+    pub deployment_queue: Option<Box<DeploymentQueue>>,
     #[serde(rename = "deploymentStyle", skip_serializing_if = "Option::is_none")]
     pub deployment_style: Option<Box<DeploymentStyle>>,
     #[serde(
@@ -284,6 +286,8 @@ pub struct CreateDeploymentInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub override_alarm_configuration: Option<Box<AlarmConfiguration>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<String>,
     #[serde(rename = "revision", skip_serializing_if = "Option::is_none")]
     pub revision: Option<Box<RevisionLocation>>,
     #[serde(rename = "targetInstances", skip_serializing_if = "Option::is_none")]
@@ -399,6 +403,8 @@ pub struct DeploymentGroupInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_group_name: Option<String>,
+    #[serde(rename = "deploymentQueue", skip_serializing_if = "Option::is_none")]
+    pub deployment_queue: Option<Box<DeploymentQueue>>,
     #[serde(rename = "deploymentStyle", skip_serializing_if = "Option::is_none")]
     pub deployment_style: Option<Box<DeploymentStyle>>,
     #[serde(
@@ -450,6 +456,13 @@ pub struct DeploymentGroupInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub trigger_configurations: Option<Vec<TriggerConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeploymentQueue {
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -957,6 +970,8 @@ pub struct UpdateDeploymentGroupInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_config_name: Option<String>,
+    #[serde(rename = "deploymentQueue", skip_serializing_if = "Option::is_none")]
+    pub deployment_queue: Option<Box<DeploymentQueue>>,
     #[serde(rename = "deploymentStyle", skip_serializing_if = "Option::is_none")]
     pub deployment_style: Option<Box<DeploymentStyle>>,
     #[serde(

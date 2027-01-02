@@ -25,116 +25,117 @@ pub mod op {
     pub const CREATE_BACKUP_VAULT: OpId = OpId(5);
     pub const CREATE_FRAMEWORK: OpId = OpId(6);
     pub const CREATE_LEGAL_HOLD: OpId = OpId(7);
-    pub const CREATE_LOGICALLY_AIR_GAPPED_BACKUP_VAULT: OpId = OpId(8);
-    pub const CREATE_REPORT_PLAN: OpId = OpId(9);
-    pub const CREATE_RESTORE_ACCESS_BACKUP_VAULT: OpId = OpId(10);
-    pub const CREATE_RESTORE_TESTING_PLAN: OpId = OpId(11);
-    pub const CREATE_RESTORE_TESTING_SELECTION: OpId = OpId(12);
-    pub const CREATE_TIERING_CONFIGURATION: OpId = OpId(13);
-    pub const DELETE_BACKUP_ACCESS_POINT: OpId = OpId(14);
-    pub const DELETE_BACKUP_PLAN: OpId = OpId(15);
-    pub const DELETE_BACKUP_SELECTION: OpId = OpId(16);
-    pub const DELETE_BACKUP_VAULT: OpId = OpId(17);
-    pub const DELETE_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(18);
-    pub const DELETE_BACKUP_VAULT_LOCK_CONFIGURATION: OpId = OpId(19);
-    pub const DELETE_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(20);
-    pub const DELETE_FRAMEWORK: OpId = OpId(21);
-    pub const DELETE_RECOVERY_POINT: OpId = OpId(22);
-    pub const DELETE_REPORT_PLAN: OpId = OpId(23);
-    pub const DELETE_RESTORE_TESTING_PLAN: OpId = OpId(24);
-    pub const DELETE_RESTORE_TESTING_SELECTION: OpId = OpId(25);
-    pub const DELETE_TIERING_CONFIGURATION: OpId = OpId(26);
-    pub const DESCRIBE_BACKUP_ACCESS_POINT: OpId = OpId(27);
-    pub const DESCRIBE_BACKUP_JOB: OpId = OpId(28);
-    pub const DESCRIBE_BACKUP_VAULT: OpId = OpId(29);
-    pub const DESCRIBE_COPY_JOB: OpId = OpId(30);
-    pub const DESCRIBE_FRAMEWORK: OpId = OpId(31);
-    pub const DESCRIBE_GLOBAL_SETTINGS: OpId = OpId(32);
-    pub const DESCRIBE_PROTECTED_RESOURCE: OpId = OpId(33);
-    pub const DESCRIBE_RECOVERY_POINT: OpId = OpId(34);
-    pub const DESCRIBE_REGION_SETTINGS: OpId = OpId(35);
-    pub const DESCRIBE_REPORT_JOB: OpId = OpId(36);
-    pub const DESCRIBE_REPORT_PLAN: OpId = OpId(37);
-    pub const DESCRIBE_RESTORE_JOB: OpId = OpId(38);
-    pub const DESCRIBE_SCAN_JOB: OpId = OpId(39);
-    pub const DISASSOCIATE_BACKUP_VAULT_MPA_APPROVAL_TEAM: OpId = OpId(40);
-    pub const DISASSOCIATE_RECOVERY_POINT: OpId = OpId(41);
-    pub const DISASSOCIATE_RECOVERY_POINT_FROM_PARENT: OpId = OpId(42);
-    pub const EXPORT_BACKUP_PLAN_TEMPLATE: OpId = OpId(43);
-    pub const GET_BACKUP_PLAN: OpId = OpId(44);
-    pub const GET_BACKUP_PLAN_FROM_JSON: OpId = OpId(45);
-    pub const GET_BACKUP_PLAN_FROM_TEMPLATE: OpId = OpId(46);
-    pub const GET_BACKUP_SELECTION: OpId = OpId(47);
-    pub const GET_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(48);
-    pub const GET_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(49);
-    pub const GET_LEGAL_HOLD: OpId = OpId(50);
-    pub const GET_PITR_MALWARE_SCAN_RESULTS: OpId = OpId(51);
-    pub const GET_RECOVERY_POINT_INDEX_DETAILS: OpId = OpId(52);
-    pub const GET_RECOVERY_POINT_RESTORE_METADATA: OpId = OpId(53);
-    pub const GET_RESTORE_JOB_METADATA: OpId = OpId(54);
-    pub const GET_RESTORE_TESTING_INFERRED_METADATA: OpId = OpId(55);
-    pub const GET_RESTORE_TESTING_PLAN: OpId = OpId(56);
-    pub const GET_RESTORE_TESTING_SELECTION: OpId = OpId(57);
-    pub const GET_SUPPORTED_RESOURCE_TYPES: OpId = OpId(58);
-    pub const GET_TIERING_CONFIGURATION: OpId = OpId(59);
-    pub const LIST_BACKUP_ACCESS_POINTS: OpId = OpId(60);
-    pub const LIST_BACKUP_ACCESS_POINTS_BY_RECOVERY_POINT: OpId = OpId(61);
-    pub const LIST_BACKUP_ACCESS_POINTS_BY_RESOURCE: OpId = OpId(62);
-    pub const LIST_BACKUP_JOB_SUMMARIES: OpId = OpId(63);
-    pub const LIST_BACKUP_JOBS: OpId = OpId(64);
-    pub const LIST_BACKUP_PLAN_TEMPLATES: OpId = OpId(65);
-    pub const LIST_BACKUP_PLAN_VERSIONS: OpId = OpId(66);
-    pub const LIST_BACKUP_PLANS: OpId = OpId(67);
-    pub const LIST_BACKUP_SELECTIONS: OpId = OpId(68);
-    pub const LIST_BACKUP_VAULTS: OpId = OpId(69);
-    pub const LIST_COPY_JOB_SUMMARIES: OpId = OpId(70);
-    pub const LIST_COPY_JOBS: OpId = OpId(71);
-    pub const LIST_FRAMEWORKS: OpId = OpId(72);
-    pub const LIST_INDEXED_RECOVERY_POINTS: OpId = OpId(73);
-    pub const LIST_LEGAL_HOLDS: OpId = OpId(74);
-    pub const LIST_PROTECTED_RESOURCES: OpId = OpId(75);
-    pub const LIST_PROTECTED_RESOURCES_BY_BACKUP_VAULT: OpId = OpId(76);
-    pub const LIST_RECOVERY_POINTS_BY_BACKUP_VAULT: OpId = OpId(77);
-    pub const LIST_RECOVERY_POINTS_BY_LEGAL_HOLD: OpId = OpId(78);
-    pub const LIST_RECOVERY_POINTS_BY_RESOURCE: OpId = OpId(79);
-    pub const LIST_REPORT_JOBS: OpId = OpId(80);
-    pub const LIST_REPORT_PLANS: OpId = OpId(81);
-    pub const LIST_RESTORE_ACCESS_BACKUP_VAULTS: OpId = OpId(82);
-    pub const LIST_RESTORE_JOB_SUMMARIES: OpId = OpId(83);
-    pub const LIST_RESTORE_JOBS: OpId = OpId(84);
-    pub const LIST_RESTORE_JOBS_BY_PROTECTED_RESOURCE: OpId = OpId(85);
-    pub const LIST_RESTORE_TESTING_PLANS: OpId = OpId(86);
-    pub const LIST_RESTORE_TESTING_SELECTIONS: OpId = OpId(87);
-    pub const LIST_SCAN_JOB_SUMMARIES: OpId = OpId(88);
-    pub const LIST_SCAN_JOBS: OpId = OpId(89);
-    pub const LIST_TAGS: OpId = OpId(90);
-    pub const LIST_TIERING_CONFIGURATIONS: OpId = OpId(91);
-    pub const PUT_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(92);
-    pub const PUT_BACKUP_VAULT_LOCK_CONFIGURATION: OpId = OpId(93);
-    pub const PUT_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(94);
-    pub const PUT_RESTORE_VALIDATION_RESULT: OpId = OpId(95);
-    pub const REVOKE_RESTORE_ACCESS_BACKUP_VAULT: OpId = OpId(96);
-    pub const START_BACKUP_JOB: OpId = OpId(97);
-    pub const START_COPY_JOB: OpId = OpId(98);
-    pub const START_REPORT_JOB: OpId = OpId(99);
-    pub const START_RESTORE_JOB: OpId = OpId(100);
-    pub const START_SCAN_JOB: OpId = OpId(101);
-    pub const STOP_BACKUP_JOB: OpId = OpId(102);
-    pub const TAG_RESOURCE: OpId = OpId(103);
-    pub const UNTAG_RESOURCE: OpId = OpId(104);
-    pub const UPDATE_BACKUP_PLAN: OpId = OpId(105);
-    pub const UPDATE_FRAMEWORK: OpId = OpId(106);
-    pub const UPDATE_GLOBAL_SETTINGS: OpId = OpId(107);
-    pub const UPDATE_RECOVERY_POINT_INDEX_SETTINGS: OpId = OpId(108);
-    pub const UPDATE_RECOVERY_POINT_LIFECYCLE: OpId = OpId(109);
-    pub const UPDATE_REGION_SETTINGS: OpId = OpId(110);
-    pub const UPDATE_REPORT_PLAN: OpId = OpId(111);
-    pub const UPDATE_RESTORE_TESTING_PLAN: OpId = OpId(112);
-    pub const UPDATE_RESTORE_TESTING_SELECTION: OpId = OpId(113);
-    pub const UPDATE_TIERING_CONFIGURATION: OpId = OpId(114);
+    pub const CREATE_LOCAL_BACKUP_VAULT: OpId = OpId(8);
+    pub const CREATE_LOGICALLY_AIR_GAPPED_BACKUP_VAULT: OpId = OpId(9);
+    pub const CREATE_REPORT_PLAN: OpId = OpId(10);
+    pub const CREATE_RESTORE_ACCESS_BACKUP_VAULT: OpId = OpId(11);
+    pub const CREATE_RESTORE_TESTING_PLAN: OpId = OpId(12);
+    pub const CREATE_RESTORE_TESTING_SELECTION: OpId = OpId(13);
+    pub const CREATE_TIERING_CONFIGURATION: OpId = OpId(14);
+    pub const DELETE_BACKUP_ACCESS_POINT: OpId = OpId(15);
+    pub const DELETE_BACKUP_PLAN: OpId = OpId(16);
+    pub const DELETE_BACKUP_SELECTION: OpId = OpId(17);
+    pub const DELETE_BACKUP_VAULT: OpId = OpId(18);
+    pub const DELETE_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(19);
+    pub const DELETE_BACKUP_VAULT_LOCK_CONFIGURATION: OpId = OpId(20);
+    pub const DELETE_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(21);
+    pub const DELETE_FRAMEWORK: OpId = OpId(22);
+    pub const DELETE_RECOVERY_POINT: OpId = OpId(23);
+    pub const DELETE_REPORT_PLAN: OpId = OpId(24);
+    pub const DELETE_RESTORE_TESTING_PLAN: OpId = OpId(25);
+    pub const DELETE_RESTORE_TESTING_SELECTION: OpId = OpId(26);
+    pub const DELETE_TIERING_CONFIGURATION: OpId = OpId(27);
+    pub const DESCRIBE_BACKUP_ACCESS_POINT: OpId = OpId(28);
+    pub const DESCRIBE_BACKUP_JOB: OpId = OpId(29);
+    pub const DESCRIBE_BACKUP_VAULT: OpId = OpId(30);
+    pub const DESCRIBE_COPY_JOB: OpId = OpId(31);
+    pub const DESCRIBE_FRAMEWORK: OpId = OpId(32);
+    pub const DESCRIBE_GLOBAL_SETTINGS: OpId = OpId(33);
+    pub const DESCRIBE_PROTECTED_RESOURCE: OpId = OpId(34);
+    pub const DESCRIBE_RECOVERY_POINT: OpId = OpId(35);
+    pub const DESCRIBE_REGION_SETTINGS: OpId = OpId(36);
+    pub const DESCRIBE_REPORT_JOB: OpId = OpId(37);
+    pub const DESCRIBE_REPORT_PLAN: OpId = OpId(38);
+    pub const DESCRIBE_RESTORE_JOB: OpId = OpId(39);
+    pub const DESCRIBE_SCAN_JOB: OpId = OpId(40);
+    pub const DISASSOCIATE_BACKUP_VAULT_MPA_APPROVAL_TEAM: OpId = OpId(41);
+    pub const DISASSOCIATE_RECOVERY_POINT: OpId = OpId(42);
+    pub const DISASSOCIATE_RECOVERY_POINT_FROM_PARENT: OpId = OpId(43);
+    pub const EXPORT_BACKUP_PLAN_TEMPLATE: OpId = OpId(44);
+    pub const GET_BACKUP_PLAN: OpId = OpId(45);
+    pub const GET_BACKUP_PLAN_FROM_JSON: OpId = OpId(46);
+    pub const GET_BACKUP_PLAN_FROM_TEMPLATE: OpId = OpId(47);
+    pub const GET_BACKUP_SELECTION: OpId = OpId(48);
+    pub const GET_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(49);
+    pub const GET_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(50);
+    pub const GET_LEGAL_HOLD: OpId = OpId(51);
+    pub const GET_PITR_MALWARE_SCAN_RESULTS: OpId = OpId(52);
+    pub const GET_RECOVERY_POINT_INDEX_DETAILS: OpId = OpId(53);
+    pub const GET_RECOVERY_POINT_RESTORE_METADATA: OpId = OpId(54);
+    pub const GET_RESTORE_JOB_METADATA: OpId = OpId(55);
+    pub const GET_RESTORE_TESTING_INFERRED_METADATA: OpId = OpId(56);
+    pub const GET_RESTORE_TESTING_PLAN: OpId = OpId(57);
+    pub const GET_RESTORE_TESTING_SELECTION: OpId = OpId(58);
+    pub const GET_SUPPORTED_RESOURCE_TYPES: OpId = OpId(59);
+    pub const GET_TIERING_CONFIGURATION: OpId = OpId(60);
+    pub const LIST_BACKUP_ACCESS_POINTS: OpId = OpId(61);
+    pub const LIST_BACKUP_ACCESS_POINTS_BY_RECOVERY_POINT: OpId = OpId(62);
+    pub const LIST_BACKUP_ACCESS_POINTS_BY_RESOURCE: OpId = OpId(63);
+    pub const LIST_BACKUP_JOB_SUMMARIES: OpId = OpId(64);
+    pub const LIST_BACKUP_JOBS: OpId = OpId(65);
+    pub const LIST_BACKUP_PLAN_TEMPLATES: OpId = OpId(66);
+    pub const LIST_BACKUP_PLAN_VERSIONS: OpId = OpId(67);
+    pub const LIST_BACKUP_PLANS: OpId = OpId(68);
+    pub const LIST_BACKUP_SELECTIONS: OpId = OpId(69);
+    pub const LIST_BACKUP_VAULTS: OpId = OpId(70);
+    pub const LIST_COPY_JOB_SUMMARIES: OpId = OpId(71);
+    pub const LIST_COPY_JOBS: OpId = OpId(72);
+    pub const LIST_FRAMEWORKS: OpId = OpId(73);
+    pub const LIST_INDEXED_RECOVERY_POINTS: OpId = OpId(74);
+    pub const LIST_LEGAL_HOLDS: OpId = OpId(75);
+    pub const LIST_PROTECTED_RESOURCES: OpId = OpId(76);
+    pub const LIST_PROTECTED_RESOURCES_BY_BACKUP_VAULT: OpId = OpId(77);
+    pub const LIST_RECOVERY_POINTS_BY_BACKUP_VAULT: OpId = OpId(78);
+    pub const LIST_RECOVERY_POINTS_BY_LEGAL_HOLD: OpId = OpId(79);
+    pub const LIST_RECOVERY_POINTS_BY_RESOURCE: OpId = OpId(80);
+    pub const LIST_REPORT_JOBS: OpId = OpId(81);
+    pub const LIST_REPORT_PLANS: OpId = OpId(82);
+    pub const LIST_RESTORE_ACCESS_BACKUP_VAULTS: OpId = OpId(83);
+    pub const LIST_RESTORE_JOB_SUMMARIES: OpId = OpId(84);
+    pub const LIST_RESTORE_JOBS: OpId = OpId(85);
+    pub const LIST_RESTORE_JOBS_BY_PROTECTED_RESOURCE: OpId = OpId(86);
+    pub const LIST_RESTORE_TESTING_PLANS: OpId = OpId(87);
+    pub const LIST_RESTORE_TESTING_SELECTIONS: OpId = OpId(88);
+    pub const LIST_SCAN_JOB_SUMMARIES: OpId = OpId(89);
+    pub const LIST_SCAN_JOBS: OpId = OpId(90);
+    pub const LIST_TAGS: OpId = OpId(91);
+    pub const LIST_TIERING_CONFIGURATIONS: OpId = OpId(92);
+    pub const PUT_BACKUP_VAULT_ACCESS_POLICY: OpId = OpId(93);
+    pub const PUT_BACKUP_VAULT_LOCK_CONFIGURATION: OpId = OpId(94);
+    pub const PUT_BACKUP_VAULT_NOTIFICATIONS: OpId = OpId(95);
+    pub const PUT_RESTORE_VALIDATION_RESULT: OpId = OpId(96);
+    pub const REVOKE_RESTORE_ACCESS_BACKUP_VAULT: OpId = OpId(97);
+    pub const START_BACKUP_JOB: OpId = OpId(98);
+    pub const START_COPY_JOB: OpId = OpId(99);
+    pub const START_REPORT_JOB: OpId = OpId(100);
+    pub const START_RESTORE_JOB: OpId = OpId(101);
+    pub const START_SCAN_JOB: OpId = OpId(102);
+    pub const STOP_BACKUP_JOB: OpId = OpId(103);
+    pub const TAG_RESOURCE: OpId = OpId(104);
+    pub const UNTAG_RESOURCE: OpId = OpId(105);
+    pub const UPDATE_BACKUP_PLAN: OpId = OpId(106);
+    pub const UPDATE_FRAMEWORK: OpId = OpId(107);
+    pub const UPDATE_GLOBAL_SETTINGS: OpId = OpId(108);
+    pub const UPDATE_RECOVERY_POINT_INDEX_SETTINGS: OpId = OpId(109);
+    pub const UPDATE_RECOVERY_POINT_LIFECYCLE: OpId = OpId(110);
+    pub const UPDATE_REGION_SETTINGS: OpId = OpId(111);
+    pub const UPDATE_REPORT_PLAN: OpId = OpId(112);
+    pub const UPDATE_RESTORE_TESTING_PLAN: OpId = OpId(113);
+    pub const UPDATE_RESTORE_TESTING_SELECTION: OpId = OpId(114);
+    pub const UPDATE_TIERING_CONFIGURATION: OpId = OpId(115);
 }
 
-pub static OPS: [OpMeta; 115] = [
+pub static OPS: [OpMeta; 116] = [
     OpMeta {
         name: "AssociateBackupVaultMpaApprovalTeam",
         iam_action: IamAction("backup:AssociateBackupVaultMpaApprovalTeam"),
@@ -227,6 +228,18 @@ pub static OPS: [OpMeta; 115] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("IdempotencyToken"),
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateLocalBackupVault",
+        iam_action: IamAction("backup:CreateLocalBackupVault"),
+        resource: ResourceExtractor::PathParam("BackupVaultName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Token("CreatorRequestId"),
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -1526,113 +1539,114 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(5), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}", query: &[] } },
     Route { op: OpId(6), matcher: RouteMatch::Rest { method: "POST", path: "/audit/frameworks", query: &[] } },
     Route { op: OpId(7), matcher: RouteMatch::Rest { method: "POST", path: "/legal-holds", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PUT", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "POST", path: "/audit/report-plans", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-access-backup-vaults", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/tiering-configurations", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-access-point/delete/{AccessPointArn}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup/plans/{BackupPlanId}", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup/plans/{BackupPlanId}/selections/{SelectionId}", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/vault-lock", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/backup-access-point/{AccessPointArn}", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/backup-jobs/{BackupJobId}", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/copy-jobs/{CopyJobId}", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/global-settings", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/account-settings", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-jobs/{ReportJobId}", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs/{RestoreJobId}", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/scan/jobs/{ScanJobId}", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/mpaApprovalTeam", query: &["delete"] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/disassociate", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/parentAssociation", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/toTemplate", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/backup/template/json/toPlan", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/backup/template/plans/{BackupPlanTemplateId}/toPlan", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/selections/{SelectionId}", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds/{LegalHoldId}", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/scan/pitr-malware-scan-results", query: &["BackupVaultName", "MalwareScanner", "RecoveryPointArn", "ScanEndTime"] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs/{RestoreJobId}/metadata", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/inferred-metadata", query: &["BackupVaultName", "RecoveryPointArn"] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/supported-resource-types", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/backup-access-point", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/backup-access-point/recovery-point/{RecoveryPointArn}", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/backup-access-point/resource/{ResourceArn}", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/audit/backup-job-summaries", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/backup-jobs", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/backup/template/plans", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/versions", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/selections", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/audit/copy-job-summaries", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/copy-jobs", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/audit/frameworks", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/indexes/recovery-point", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/resources", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/resources", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds/{LegalHoldId}/recovery-points", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}/recovery-points", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-jobs", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-plans", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/audit/restore-job-summaries", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}/restore-jobs", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans", query: &[] } },
-    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections", query: &[] } },
-    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/audit/scan-job-summaries", query: &[] } },
-    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "GET", path: "/scan/jobs", query: &[] } },
-    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "GET", path: "/tags/{ResourceArn}", query: &[] } },
-    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "GET", path: "/tiering-configurations", query: &[] } },
-    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
-    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/vault-lock", query: &[] } },
-    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
-    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-jobs/{RestoreJobId}/validations", query: &[] } },
-    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "DELETE", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults/{RestoreAccessBackupVaultArn}", query: &[] } },
-    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-jobs", query: &[] } },
-    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "PUT", path: "/copy-jobs", query: &[] } },
-    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "POST", path: "/audit/report-jobs/{ReportPlanName}", query: &[] } },
-    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-jobs", query: &[] } },
-    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "PUT", path: "/scan/job", query: &[] } },
-    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "POST", path: "/backup-jobs/{BackupJobId}", query: &[] } },
-    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "POST", path: "/tags/{ResourceArn}", query: &[] } },
-    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "POST", path: "/untag/{ResourceArn}", query: &[] } },
-    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "POST", path: "/backup/plans/{BackupPlanId}", query: &[] } },
-    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "PUT", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
-    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "PUT", path: "/global-settings", query: &[] } },
-    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index", query: &[] } },
-    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
-    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "PUT", path: "/account-settings", query: &[] } },
-    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
-    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
-    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
-    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "PUT", path: "/local-backup-vaults/{BackupVaultName}", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PUT", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/audit/report-plans", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-access-backup-vaults", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "PUT", path: "/tiering-configurations", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-access-point/delete/{AccessPointArn}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup/plans/{BackupPlanId}", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup/plans/{BackupPlanId}/selections/{SelectionId}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/vault-lock", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "DELETE", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "DELETE", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "DELETE", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "DELETE", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "DELETE", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/backup-access-point/{AccessPointArn}", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "GET", path: "/backup-jobs/{BackupJobId}", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "GET", path: "/copy-jobs/{CopyJobId}", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/global-settings", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "GET", path: "/account-settings", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-jobs/{ReportJobId}", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs/{RestoreJobId}", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "GET", path: "/scan/jobs/{ScanJobId}", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/mpaApprovalTeam", query: &["delete"] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/disassociate", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "DELETE", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/parentAssociation", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/toTemplate", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "POST", path: "/backup/template/json/toPlan", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/backup/template/plans/{BackupPlanTemplateId}/toPlan", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/selections/{SelectionId}", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds/{LegalHoldId}", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "GET", path: "/scan/pitr-malware-scan-results", query: &["BackupVaultName", "MalwareScanner", "RecoveryPointArn", "ScanEndTime"] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs/{RestoreJobId}/metadata", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/inferred-metadata", query: &["BackupVaultName", "RecoveryPointArn"] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/supported-resource-types", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/backup-access-point", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/backup-access-point/recovery-point/{RecoveryPointArn}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "POST", path: "/backup-access-point/resource/{ResourceArn}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/audit/backup-job-summaries", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/backup-jobs", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/backup/template/plans", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/versions", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/backup/plans/{BackupPlanId}/selections", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/audit/copy-job-summaries", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "GET", path: "/copy-jobs", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/audit/frameworks", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/indexes/recovery-point", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/resources", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/resources", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/backup-vaults/{BackupVaultName}/recovery-points", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/legal-holds/{LegalHoldId}/recovery-points", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}/recovery-points", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-jobs", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "GET", path: "/audit/report-plans", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "GET", path: "/audit/restore-job-summaries", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/restore-jobs", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "GET", path: "/resources/{ResourceArn}/restore-jobs", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "GET", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "GET", path: "/audit/scan-job-summaries", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "GET", path: "/scan/jobs", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "GET", path: "/tags/{ResourceArn}", query: &[] } },
+    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "GET", path: "/tiering-configurations", query: &[] } },
+    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/access-policy", query: &[] } },
+    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/vault-lock", query: &[] } },
+    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-vaults/{BackupVaultName}/notification-configuration", query: &[] } },
+    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-jobs/{RestoreJobId}/validations", query: &[] } },
+    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "DELETE", path: "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults/{RestoreAccessBackupVaultArn}", query: &[] } },
+    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "PUT", path: "/backup-jobs", query: &[] } },
+    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "PUT", path: "/copy-jobs", query: &[] } },
+    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "POST", path: "/audit/report-jobs/{ReportPlanName}", query: &[] } },
+    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-jobs", query: &[] } },
+    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "PUT", path: "/scan/job", query: &[] } },
+    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "POST", path: "/backup-jobs/{BackupJobId}", query: &[] } },
+    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "POST", path: "/tags/{ResourceArn}", query: &[] } },
+    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "POST", path: "/untag/{ResourceArn}", query: &[] } },
+    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "POST", path: "/backup/plans/{BackupPlanId}", query: &[] } },
+    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "PUT", path: "/audit/frameworks/{FrameworkName}", query: &[] } },
+    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "PUT", path: "/global-settings", query: &[] } },
+    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index", query: &[] } },
+    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "POST", path: "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}", query: &[] } },
+    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/account-settings", query: &[] } },
+    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/audit/report-plans/{ReportPlanName}", query: &[] } },
+    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}", query: &[] } },
+    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}", query: &[] } },
+    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "PUT", path: "/tiering-configurations/{TieringConfigurationName}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

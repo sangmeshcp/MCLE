@@ -17,37 +17,67 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_CERTIFICATE_AUTHORITY: OpId = OpId(0);
-    pub const CREATE_CERTIFICATE_AUTHORITY_AUDIT_REPORT: OpId = OpId(1);
-    pub const CREATE_PERMISSION: OpId = OpId(2);
-    pub const DELETE_CERTIFICATE_AUTHORITY: OpId = OpId(3);
-    pub const DELETE_PERMISSION: OpId = OpId(4);
-    pub const DELETE_POLICY: OpId = OpId(5);
-    pub const DESCRIBE_CERTIFICATE_AUTHORITY: OpId = OpId(6);
-    pub const DESCRIBE_CERTIFICATE_AUTHORITY_AUDIT_REPORT: OpId = OpId(7);
-    pub const GET_CERTIFICATE: OpId = OpId(8);
-    pub const GET_CERTIFICATE_AUTHORITY_CERTIFICATE: OpId = OpId(9);
-    pub const GET_CERTIFICATE_AUTHORITY_CSR: OpId = OpId(10);
-    pub const GET_POLICY: OpId = OpId(11);
-    pub const IMPORT_CERTIFICATE_AUTHORITY_CERTIFICATE: OpId = OpId(12);
-    pub const ISSUE_CERTIFICATE: OpId = OpId(13);
-    pub const LIST_CERTIFICATE_AUTHORITIES: OpId = OpId(14);
-    pub const LIST_PERMISSIONS: OpId = OpId(15);
-    pub const LIST_TAGS: OpId = OpId(16);
-    pub const PUT_POLICY: OpId = OpId(17);
-    pub const RESTORE_CERTIFICATE_AUTHORITY: OpId = OpId(18);
-    pub const REVOKE_CERTIFICATE: OpId = OpId(19);
-    pub const TAG_CERTIFICATE_AUTHORITY: OpId = OpId(20);
-    pub const UNTAG_CERTIFICATE_AUTHORITY: OpId = OpId(21);
-    pub const UPDATE_CERTIFICATE_AUTHORITY: OpId = OpId(22);
+    pub const BATCH_CREATE_CERTIFICATE_AUTHORITY_REPLICA: OpId = OpId(0);
+    pub const CREATE_CERTIFICATE_AUTHORITY: OpId = OpId(1);
+    pub const CREATE_CERTIFICATE_AUTHORITY_ASSOCIATION: OpId = OpId(2);
+    pub const CREATE_CERTIFICATE_AUTHORITY_AUDIT_REPORT: OpId = OpId(3);
+    pub const CREATE_CERTIFICATE_AUTHORITY_REPLICA: OpId = OpId(4);
+    pub const CREATE_PERMISSION: OpId = OpId(5);
+    pub const DELETE_CERTIFICATE_AUTHORITY: OpId = OpId(6);
+    pub const DELETE_CERTIFICATE_AUTHORITY_ASSOCIATION: OpId = OpId(7);
+    pub const DELETE_PERMISSION: OpId = OpId(8);
+    pub const DELETE_POLICY: OpId = OpId(9);
+    pub const DESCRIBE_CERTIFICATE_AUTHORITY: OpId = OpId(10);
+    pub const DESCRIBE_CERTIFICATE_AUTHORITY_AUDIT_REPORT: OpId = OpId(11);
+    pub const GET_CERTIFICATE: OpId = OpId(12);
+    pub const GET_CERTIFICATE_AUTHORITY_CERTIFICATE: OpId = OpId(13);
+    pub const GET_CERTIFICATE_AUTHORITY_CSR: OpId = OpId(14);
+    pub const GET_POLICY: OpId = OpId(15);
+    pub const IMPORT_CERTIFICATE_AUTHORITY_CERTIFICATE: OpId = OpId(16);
+    pub const ISSUE_CERTIFICATE: OpId = OpId(17);
+    pub const LIST_CERTIFICATE_AUTHORITIES: OpId = OpId(18);
+    pub const LIST_CERTIFICATE_AUTHORITY_ASSOCIATIONS: OpId = OpId(19);
+    pub const LIST_CERTIFICATE_AUTHORITY_REPLICAS: OpId = OpId(20);
+    pub const LIST_PERMISSIONS: OpId = OpId(21);
+    pub const LIST_TAGS: OpId = OpId(22);
+    pub const PUT_POLICY: OpId = OpId(23);
+    pub const RESTORE_CERTIFICATE_AUTHORITY: OpId = OpId(24);
+    pub const REVOKE_CERTIFICATE: OpId = OpId(25);
+    pub const TAG_CERTIFICATE_AUTHORITY: OpId = OpId(26);
+    pub const UNTAG_CERTIFICATE_AUTHORITY: OpId = OpId(27);
+    pub const UPDATE_CERTIFICATE_AUTHORITY: OpId = OpId(28);
 }
 
-pub static OPS: [OpMeta; 23] = [
+pub static OPS: [OpMeta; 29] = [
+    OpMeta {
+        name: "BatchCreateCertificateAuthorityReplica",
+        iam_action: IamAction("acm-pca:BatchCreateCertificateAuthorityReplica"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
     OpMeta {
         name: "CreateCertificateAuthority",
         iam_action: IamAction("acm-pca:CreateCertificateAuthority"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateCertificateAuthorityAssociation",
+        iam_action: IamAction("acm-pca:CreateCertificateAuthorityAssociation"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -63,6 +93,18 @@ pub static OPS: [OpMeta; 23] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateCertificateAuthorityReplica",
+        iam_action: IamAction("acm-pca:CreateCertificateAuthorityReplica"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Token("IdempotencyToken"),
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -87,6 +129,18 @@ pub static OPS: [OpMeta; 23] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteCertificateAuthorityAssociation",
+        iam_action: IamAction("acm-pca:DeleteCertificateAuthorityAssociation"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -224,6 +278,30 @@ pub static OPS: [OpMeta; 23] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListCertificateAuthorityAssociations",
+        iam_action: IamAction("acm-pca:ListCertificateAuthorityAssociations"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "ListCertificateAuthorityReplicas",
+        iam_action: IamAction("acm-pca:ListCertificateAuthorityReplicas"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListPermissions",
         iam_action: IamAction("acm-pca:ListPermissions"),
         resource: ResourceExtractor::Template("{CertificateAuthorityArn}"),
@@ -328,16 +406,40 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/service/ACMPrivateCA/operation/CreateCertificateAuthority",
+                path: "/service/ACMPrivateCA/operation/BatchCreateCertificateAuthorityReplica",
                 query: &[],
             },
         },
         Route {
             op: OpId(0),
-            matcher: RouteMatch::Target("ACMPrivateCA.CreateCertificateAuthority"),
+            matcher: RouteMatch::Target("ACMPrivateCA.BatchCreateCertificateAuthorityReplica"),
         },
         Route {
             op: OpId(1),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/CreateCertificateAuthority",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Target("ACMPrivateCA.CreateCertificateAuthority"),
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/CreateCertificateAuthorityAssociation",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Target("ACMPrivateCA.CreateCertificateAuthorityAssociation"),
+        },
+        Route {
+            op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/CreateCertificateAuthorityAuditReport",
@@ -345,11 +447,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(1),
+            op: OpId(3),
             matcher: RouteMatch::Target("ACMPrivateCA.CreateCertificateAuthorityAuditReport"),
         },
         Route {
-            op: OpId(2),
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/CreateCertificateAuthorityReplica",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Target("ACMPrivateCA.CreateCertificateAuthorityReplica"),
+        },
+        Route {
+            op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/CreatePermission",
@@ -357,11 +471,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
+            op: OpId(5),
             matcher: RouteMatch::Target("ACMPrivateCA.CreatePermission"),
         },
         Route {
-            op: OpId(3),
+            op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/DeleteCertificateAuthority",
@@ -369,11 +483,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(3),
+            op: OpId(6),
             matcher: RouteMatch::Target("ACMPrivateCA.DeleteCertificateAuthority"),
         },
         Route {
-            op: OpId(4),
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/DeleteCertificateAuthorityAssociation",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Target("ACMPrivateCA.DeleteCertificateAuthorityAssociation"),
+        },
+        Route {
+            op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/DeletePermission",
@@ -381,11 +507,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(8),
             matcher: RouteMatch::Target("ACMPrivateCA.DeletePermission"),
         },
         Route {
-            op: OpId(5),
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/DeletePolicy",
@@ -393,11 +519,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(9),
             matcher: RouteMatch::Target("ACMPrivateCA.DeletePolicy"),
         },
         Route {
-            op: OpId(6),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/DescribeCertificateAuthority",
@@ -405,11 +531,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(10),
             matcher: RouteMatch::Target("ACMPrivateCA.DescribeCertificateAuthority"),
         },
         Route {
-            op: OpId(7),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/DescribeCertificateAuthorityAuditReport",
@@ -417,11 +543,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(11),
             matcher: RouteMatch::Target("ACMPrivateCA.DescribeCertificateAuthorityAuditReport"),
         },
         Route {
-            op: OpId(8),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/GetCertificate",
@@ -429,11 +555,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(12),
             matcher: RouteMatch::Target("ACMPrivateCA.GetCertificate"),
         },
         Route {
-            op: OpId(9),
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/GetCertificateAuthorityCertificate",
@@ -441,11 +567,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(13),
             matcher: RouteMatch::Target("ACMPrivateCA.GetCertificateAuthorityCertificate"),
         },
         Route {
-            op: OpId(10),
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/GetCertificateAuthorityCsr",
@@ -453,11 +579,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(14),
             matcher: RouteMatch::Target("ACMPrivateCA.GetCertificateAuthorityCsr"),
         },
         Route {
-            op: OpId(11),
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/GetPolicy",
@@ -465,11 +591,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(15),
             matcher: RouteMatch::Target("ACMPrivateCA.GetPolicy"),
         },
         Route {
-            op: OpId(12),
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/ImportCertificateAuthorityCertificate",
@@ -477,11 +603,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(16),
             matcher: RouteMatch::Target("ACMPrivateCA.ImportCertificateAuthorityCertificate"),
         },
         Route {
-            op: OpId(13),
+            op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/IssueCertificate",
@@ -489,11 +615,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(13),
+            op: OpId(17),
             matcher: RouteMatch::Target("ACMPrivateCA.IssueCertificate"),
         },
         Route {
-            op: OpId(14),
+            op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/ListCertificateAuthorities",
@@ -501,11 +627,35 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(18),
             matcher: RouteMatch::Target("ACMPrivateCA.ListCertificateAuthorities"),
         },
         Route {
-            op: OpId(15),
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/ListCertificateAuthorityAssociations",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Target("ACMPrivateCA.ListCertificateAuthorityAssociations"),
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/service/ACMPrivateCA/operation/ListCertificateAuthorityReplicas",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Target("ACMPrivateCA.ListCertificateAuthorityReplicas"),
+        },
+        Route {
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/ListPermissions",
@@ -513,11 +663,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(21),
             matcher: RouteMatch::Target("ACMPrivateCA.ListPermissions"),
         },
         Route {
-            op: OpId(16),
+            op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/ListTags",
@@ -525,11 +675,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(22),
             matcher: RouteMatch::Target("ACMPrivateCA.ListTags"),
         },
         Route {
-            op: OpId(17),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/PutPolicy",
@@ -537,11 +687,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(17),
+            op: OpId(23),
             matcher: RouteMatch::Target("ACMPrivateCA.PutPolicy"),
         },
         Route {
-            op: OpId(18),
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/RestoreCertificateAuthority",
@@ -549,11 +699,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(18),
+            op: OpId(24),
             matcher: RouteMatch::Target("ACMPrivateCA.RestoreCertificateAuthority"),
         },
         Route {
-            op: OpId(19),
+            op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/RevokeCertificate",
@@ -561,11 +711,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(19),
+            op: OpId(25),
             matcher: RouteMatch::Target("ACMPrivateCA.RevokeCertificate"),
         },
         Route {
-            op: OpId(20),
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/TagCertificateAuthority",
@@ -573,11 +723,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(20),
+            op: OpId(26),
             matcher: RouteMatch::Target("ACMPrivateCA.TagCertificateAuthority"),
         },
         Route {
-            op: OpId(21),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/UntagCertificateAuthority",
@@ -585,11 +735,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(21),
+            op: OpId(27),
             matcher: RouteMatch::Target("ACMPrivateCA.UntagCertificateAuthority"),
         },
         Route {
-            op: OpId(22),
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/service/ACMPrivateCA/operation/UpdateCertificateAuthority",
@@ -597,7 +747,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(22),
+            op: OpId(28),
             matcher: RouteMatch::Target("ACMPrivateCA.UpdateCertificateAuthority"),
         },
     ],

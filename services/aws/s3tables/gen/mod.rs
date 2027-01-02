@@ -22,62 +22,68 @@ pub mod op {
     pub const CREATE_TABLE: OpId = OpId(2);
     pub const CREATE_TABLE_BUCKET: OpId = OpId(3);
     pub const DELETE_NAMESPACE: OpId = OpId(4);
-    pub const DELETE_TABLE: OpId = OpId(5);
-    pub const DELETE_TABLE_BUCKET: OpId = OpId(6);
-    pub const DELETE_TABLE_BUCKET_ENCRYPTION: OpId = OpId(7);
-    pub const DELETE_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(8);
-    pub const DELETE_TABLE_BUCKET_POLICY: OpId = OpId(9);
-    pub const DELETE_TABLE_BUCKET_REPLICATION: OpId = OpId(10);
-    pub const DELETE_TABLE_POLICY: OpId = OpId(11);
-    pub const DELETE_TABLE_REPLICATION: OpId = OpId(12);
-    pub const DISASSOCIATE_TABLE_REPLICATION: OpId = OpId(13);
-    pub const GET_NAMESPACE: OpId = OpId(14);
-    pub const GET_TABLE: OpId = OpId(15);
-    pub const GET_TABLE_BUCKET: OpId = OpId(16);
-    pub const GET_TABLE_BUCKET_ENCRYPTION: OpId = OpId(17);
-    pub const GET_TABLE_BUCKET_LOGGING: OpId = OpId(18);
-    pub const GET_TABLE_BUCKET_MAINTENANCE_CONFIGURATION: OpId = OpId(19);
-    pub const GET_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(20);
-    pub const GET_TABLE_BUCKET_POLICY: OpId = OpId(21);
-    pub const GET_TABLE_BUCKET_REPLICATION: OpId = OpId(22);
-    pub const GET_TABLE_BUCKET_STORAGE_CLASS: OpId = OpId(23);
-    pub const GET_TABLE_ENCRYPTION: OpId = OpId(24);
-    pub const GET_TABLE_MAINTENANCE_CONFIGURATION: OpId = OpId(25);
-    pub const GET_TABLE_MAINTENANCE_JOB_STATUS: OpId = OpId(26);
-    pub const GET_TABLE_METADATA_LOCATION: OpId = OpId(27);
-    pub const GET_TABLE_MIGRATION: OpId = OpId(28);
-    pub const GET_TABLE_POLICY: OpId = OpId(29);
-    pub const GET_TABLE_RECORD_EXPIRATION_CONFIGURATION: OpId = OpId(30);
-    pub const GET_TABLE_RECORD_EXPIRATION_JOB_STATUS: OpId = OpId(31);
-    pub const GET_TABLE_REPLICATION: OpId = OpId(32);
-    pub const GET_TABLE_REPLICATION_STATUS: OpId = OpId(33);
-    pub const GET_TABLE_STORAGE_CLASS: OpId = OpId(34);
-    pub const LIST_NAMESPACES: OpId = OpId(35);
-    pub const LIST_TABLE_BUCKETS: OpId = OpId(36);
-    pub const LIST_TABLE_MIGRATIONS: OpId = OpId(37);
-    pub const LIST_TABLES: OpId = OpId(38);
-    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(39);
-    pub const PUT_TABLE_BUCKET_ENCRYPTION: OpId = OpId(40);
-    pub const PUT_TABLE_BUCKET_LOGGING: OpId = OpId(41);
-    pub const PUT_TABLE_BUCKET_MAINTENANCE_CONFIGURATION: OpId = OpId(42);
-    pub const PUT_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(43);
-    pub const PUT_TABLE_BUCKET_POLICY: OpId = OpId(44);
-    pub const PUT_TABLE_BUCKET_REPLICATION: OpId = OpId(45);
-    pub const PUT_TABLE_BUCKET_STORAGE_CLASS: OpId = OpId(46);
-    pub const PUT_TABLE_MAINTENANCE_CONFIGURATION: OpId = OpId(47);
-    pub const PUT_TABLE_POLICY: OpId = OpId(48);
-    pub const PUT_TABLE_RECORD_EXPIRATION_CONFIGURATION: OpId = OpId(49);
-    pub const PUT_TABLE_REPLICATION: OpId = OpId(50);
-    pub const RENAME_TABLE: OpId = OpId(51);
-    pub const START_TABLE_MIGRATION: OpId = OpId(52);
-    pub const SYNC_TABLE_MIGRATION: OpId = OpId(53);
-    pub const TAG_RESOURCE: OpId = OpId(54);
-    pub const UNTAG_RESOURCE: OpId = OpId(55);
-    pub const UPDATE_TABLE_METADATA_LOCATION: OpId = OpId(56);
-    pub const UPDATE_TABLE_MIGRATION: OpId = OpId(57);
+    pub const DELETE_STORAGE_LENS_CONFIGURATION: OpId = OpId(5);
+    pub const DELETE_TABLE: OpId = OpId(6);
+    pub const DELETE_TABLE_BUCKET: OpId = OpId(7);
+    pub const DELETE_TABLE_BUCKET_ENCRYPTION: OpId = OpId(8);
+    pub const DELETE_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(9);
+    pub const DELETE_TABLE_BUCKET_POLICY: OpId = OpId(10);
+    pub const DELETE_TABLE_BUCKET_REPLICATION: OpId = OpId(11);
+    pub const DELETE_TABLE_POLICY: OpId = OpId(12);
+    pub const DELETE_TABLE_REPLICATION: OpId = OpId(13);
+    pub const DISASSOCIATE_TABLE_REPLICATION: OpId = OpId(14);
+    pub const GET_CHANNEL: OpId = OpId(15);
+    pub const GET_NAMESPACE: OpId = OpId(16);
+    pub const GET_STORAGE_LENS_CONFIGURATION: OpId = OpId(17);
+    pub const GET_TABLE: OpId = OpId(18);
+    pub const GET_TABLE_BUCKET: OpId = OpId(19);
+    pub const GET_TABLE_BUCKET_ENCRYPTION: OpId = OpId(20);
+    pub const GET_TABLE_BUCKET_LOGGING: OpId = OpId(21);
+    pub const GET_TABLE_BUCKET_MAINTENANCE_CONFIGURATION: OpId = OpId(22);
+    pub const GET_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(23);
+    pub const GET_TABLE_BUCKET_POLICY: OpId = OpId(24);
+    pub const GET_TABLE_BUCKET_REPLICATION: OpId = OpId(25);
+    pub const GET_TABLE_BUCKET_STORAGE_CLASS: OpId = OpId(26);
+    pub const GET_TABLE_ENCRYPTION: OpId = OpId(27);
+    pub const GET_TABLE_MAINTENANCE_CONFIGURATION: OpId = OpId(28);
+    pub const GET_TABLE_MAINTENANCE_JOB_STATUS: OpId = OpId(29);
+    pub const GET_TABLE_METADATA_LOCATION: OpId = OpId(30);
+    pub const GET_TABLE_MIGRATION: OpId = OpId(31);
+    pub const GET_TABLE_POLICY: OpId = OpId(32);
+    pub const GET_TABLE_RECORD_EXPIRATION_CONFIGURATION: OpId = OpId(33);
+    pub const GET_TABLE_RECORD_EXPIRATION_JOB_STATUS: OpId = OpId(34);
+    pub const GET_TABLE_REPLICATION: OpId = OpId(35);
+    pub const GET_TABLE_REPLICATION_STATUS: OpId = OpId(36);
+    pub const GET_TABLE_STORAGE_CLASS: OpId = OpId(37);
+    pub const LIST_NAMESPACES: OpId = OpId(38);
+    pub const LIST_STORAGE_LENS_CONFIGURATIONS: OpId = OpId(39);
+    pub const LIST_TABLE_BUCKETS: OpId = OpId(40);
+    pub const LIST_TABLE_MIGRATIONS: OpId = OpId(41);
+    pub const LIST_TABLES: OpId = OpId(42);
+    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(43);
+    pub const PUT_ROWS: OpId = OpId(44);
+    pub const PUT_STORAGE_LENS_CONFIGURATION: OpId = OpId(45);
+    pub const PUT_TABLE_BUCKET_ENCRYPTION: OpId = OpId(46);
+    pub const PUT_TABLE_BUCKET_LOGGING: OpId = OpId(47);
+    pub const PUT_TABLE_BUCKET_MAINTENANCE_CONFIGURATION: OpId = OpId(48);
+    pub const PUT_TABLE_BUCKET_METRICS_CONFIGURATION: OpId = OpId(49);
+    pub const PUT_TABLE_BUCKET_POLICY: OpId = OpId(50);
+    pub const PUT_TABLE_BUCKET_REPLICATION: OpId = OpId(51);
+    pub const PUT_TABLE_BUCKET_STORAGE_CLASS: OpId = OpId(52);
+    pub const PUT_TABLE_MAINTENANCE_CONFIGURATION: OpId = OpId(53);
+    pub const PUT_TABLE_POLICY: OpId = OpId(54);
+    pub const PUT_TABLE_RECORD_EXPIRATION_CONFIGURATION: OpId = OpId(55);
+    pub const PUT_TABLE_REPLICATION: OpId = OpId(56);
+    pub const RENAME_TABLE: OpId = OpId(57);
+    pub const START_TABLE_MIGRATION: OpId = OpId(58);
+    pub const SYNC_TABLE_MIGRATION: OpId = OpId(59);
+    pub const TAG_RESOURCE: OpId = OpId(60);
+    pub const UNTAG_RESOURCE: OpId = OpId(61);
+    pub const UPDATE_TABLE_METADATA_LOCATION: OpId = OpId(62);
+    pub const UPDATE_TABLE_MIGRATION: OpId = OpId(63);
 }
 
-pub static OPS: [OpMeta; 58] = [
+pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "CompleteTableMigration",
         iam_action: IamAction("s3tables:CompleteTableMigration"),
@@ -131,6 +137,18 @@ pub static OPS: [OpMeta; 58] = [
         iam_action: IamAction("s3tables:DeleteNamespace"),
         resource: ResourceExtractor::PathParam("tableBucketARN"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteStorageLensConfiguration",
+        iam_action: IamAction("s3tables:DeleteStorageLensConfiguration"),
+        resource: ResourceExtractor::PathParam("storageLensId"),
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -247,10 +265,34 @@ pub static OPS: [OpMeta; 58] = [
         permissions: &[],
     },
     OpMeta {
+        name: "GetChannel",
+        iam_action: IamAction("s3tables:GetChannel"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "GetNamespace",
         iam_action: IamAction("s3tables:GetNamespace"),
         resource: ResourceExtractor::PathParam("tableBucketARN"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetStorageLensConfiguration",
+        iam_action: IamAction("s3tables:GetStorageLensConfiguration"),
+        resource: ResourceExtractor::PathParam("storageLensId"),
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -511,6 +553,18 @@ pub static OPS: [OpMeta; 58] = [
         permissions: &[],
     },
     OpMeta {
+        name: "ListStorageLensConfigurations",
+        iam_action: IamAction("s3tables:ListStorageLensConfigurations"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "ListTableBuckets",
         iam_action: IamAction("s3tables:ListTableBuckets"),
         resource: ResourceExtractor::Scope,
@@ -551,6 +605,30 @@ pub static OPS: [OpMeta; 58] = [
         iam_action: IamAction("s3tables:ListTagsForResource"),
         resource: ResourceExtractor::PathParam("resourceArn"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "PutRows",
+        iam_action: IamAction("s3tables:PutRows"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "PutStorageLensConfiguration",
+        iam_action: IamAction("s3tables:PutStorageLensConfiguration"),
+        resource: ResourceExtractor::PathParam("storageLensId"),
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -823,7 +901,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}",
+                path: "/storagelens/{storageLensId}",
                 query: &[],
             },
         },
@@ -831,7 +909,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/buckets/{tableBucketARN}",
+                path: "/tables/{tableBucketARN}/{namespace}/{name}",
                 query: &[],
             },
         },
@@ -839,7 +917,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/buckets/{tableBucketARN}/encryption",
+                path: "/buckets/{tableBucketARN}",
                 query: &[],
             },
         },
@@ -847,7 +925,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/buckets/{tableBucketARN}/metrics",
+                path: "/buckets/{tableBucketARN}/encryption",
                 query: &[],
             },
         },
@@ -855,7 +933,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/buckets/{tableBucketARN}/policy",
+                path: "/buckets/{tableBucketARN}/metrics",
                 query: &[],
             },
         },
@@ -863,12 +941,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
+                path: "/buckets/{tableBucketARN}/policy",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
                 path: "/table-bucket-replication",
                 query: &["tableBucketARN"],
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/tables/{tableBucketARN}/{namespace}/{name}/policy",
@@ -876,7 +962,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/table-replication",
@@ -884,7 +970,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(13),
+            op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/table-replication/disassociate",
@@ -892,7 +978,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/tables/channel",
+                query: &["tableArn"],
+            },
+        },
+        Route {
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/namespaces/{tableBucketARN}/{namespace}",
@@ -900,26 +994,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/get-table",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(16),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/buckets/{tableBucketARN}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/encryption",
+                path: "/storagelens/{storageLensId}",
                 query: &[],
             },
         },
@@ -927,7 +1005,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/logging",
+                path: "/get-table",
                 query: &[],
             },
         },
@@ -935,7 +1013,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/maintenance",
+                path: "/buckets/{tableBucketARN}",
                 query: &[],
             },
         },
@@ -943,7 +1021,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/metrics",
+                path: "/buckets/{tableBucketARN}/encryption",
                 query: &[],
             },
         },
@@ -951,7 +1029,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/policy",
+                path: "/buckets/{tableBucketARN}/logging",
                 query: &[],
             },
         },
@@ -959,15 +1037,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/table-bucket-replication",
-                query: &["tableBucketARN"],
+                path: "/buckets/{tableBucketARN}/maintenance",
+                query: &[],
             },
         },
         Route {
             op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets/{tableBucketARN}/storage-class",
+                path: "/buckets/{tableBucketARN}/metrics",
                 query: &[],
             },
         },
@@ -975,7 +1053,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/encryption",
+                path: "/buckets/{tableBucketARN}/policy",
                 query: &[],
             },
         },
@@ -983,15 +1061,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance",
-                query: &[],
+                path: "/table-bucket-replication",
+                query: &["tableBucketARN"],
             },
         },
         Route {
             op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance-job-status",
+                path: "/buckets/{tableBucketARN}/storage-class",
                 query: &[],
             },
         },
@@ -999,7 +1077,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location",
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/encryption",
                 query: &[],
             },
         },
@@ -1007,7 +1085,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/get-table-migration",
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance",
                 query: &[],
             },
         },
@@ -1015,7 +1093,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/policy",
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance-job-status",
                 query: &[],
             },
         },
@@ -1023,31 +1101,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/table-record-expiration",
-                query: &["tableArn"],
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location",
+                query: &[],
             },
         },
         Route {
             op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/table-record-expiration-job-status",
-                query: &["tableArn"],
+                path: "/get-table-migration",
+                query: &[],
             },
         },
         Route {
             op: OpId(32),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/table-replication",
-                query: &["tableArn"],
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/policy",
+                query: &[],
             },
         },
         Route {
             op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/replication-status",
+                path: "/table-record-expiration",
                 query: &["tableArn"],
             },
         },
@@ -1055,31 +1133,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}/{namespace}/{name}/storage-class",
-                query: &[],
+                path: "/table-record-expiration-job-status",
+                query: &["tableArn"],
             },
         },
         Route {
             op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/namespaces/{tableBucketARN}",
-                query: &[],
+                path: "/table-replication",
+                query: &["tableArn"],
             },
         },
         Route {
             op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/buckets",
-                query: &[],
+                path: "/replication-status",
+                query: &["tableArn"],
             },
         },
         Route {
             op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/list-table-migrations",
+                path: "/tables/{tableBucketARN}/{namespace}/{name}/storage-class",
                 query: &[],
             },
         },
@@ -1087,7 +1165,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tables/{tableBucketARN}",
+                path: "/namespaces/{tableBucketARN}",
                 query: &[],
             },
         },
@@ -1095,12 +1173,60 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/tag/{resourceArn}",
+                path: "/storagelens",
                 query: &[],
             },
         },
         Route {
             op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/buckets",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/list-table-migrations",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(42),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/tables/{tableBucketARN}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/tag/{resourceArn}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/tables/rows",
+                query: &["tableArn"],
+            },
+        },
+        Route {
+            op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/storagelens/{storageLensId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(46),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/encryption",
@@ -1108,7 +1234,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(41),
+            op: OpId(47),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/logging",
@@ -1116,7 +1242,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(42),
+            op: OpId(48),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/maintenance/{type}",
@@ -1124,7 +1250,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(43),
+            op: OpId(49),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/metrics",
@@ -1132,7 +1258,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(44),
+            op: OpId(50),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/policy",
@@ -1140,7 +1266,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(45),
+            op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/table-bucket-replication",
@@ -1148,7 +1274,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(46),
+            op: OpId(52),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/buckets/{tableBucketARN}/storage-class",
@@ -1156,7 +1282,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(47),
+            op: OpId(53),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/tables/{tableBucketARN}/{namespace}/{name}/maintenance/{type}",
@@ -1164,7 +1290,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(48),
+            op: OpId(54),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/tables/{tableBucketARN}/{namespace}/{name}/policy",
@@ -1172,7 +1298,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(49),
+            op: OpId(55),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/table-record-expiration",
@@ -1180,7 +1306,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(50),
+            op: OpId(56),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/table-replication",
@@ -1188,7 +1314,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(51),
+            op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/tables/{tableBucketARN}/{namespace}/{name}/rename",
@@ -1196,7 +1322,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(52),
+            op: OpId(58),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/start-table-migration",
@@ -1204,7 +1330,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(53),
+            op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/sync-table-migration",
@@ -1212,7 +1338,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(54),
+            op: OpId(60),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/tag/{resourceArn}",
@@ -1220,7 +1346,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(55),
+            op: OpId(61),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/tag/{resourceArn}",
@@ -1228,7 +1354,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(56),
+            op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location",
@@ -1236,7 +1362,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(57),
+            op: OpId(63),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/update-table-migration",
