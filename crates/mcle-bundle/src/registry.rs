@@ -7,6 +7,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "account", "aws-account"),
     ("aws", "acm", "aws-acm"),
     ("aws", "acm-pca", "aws-acm-pca"),
+    ("aws", "amplify", "aws-amplify"),
     ("aws", "apigateway", "aws-apigateway"),
     (
         "aws",
@@ -307,6 +308,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-acm-pca")]
         p.services
             .push(mcle_svc_aws_acm_pca::facade(host, &*adapter));
+        #[cfg(feature = "aws-amplify")]
+        p.services
+            .push(mcle_svc_aws_amplify::facade(host, &*adapter));
         #[cfg(feature = "aws-apigateway")]
         p.services
             .push(mcle_svc_aws_apigateway::facade(host, &*adapter));
