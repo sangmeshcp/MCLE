@@ -1244,6 +1244,7 @@ dependencies = [
  "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudfrontkeyvaluestore",
+ "mcle-svc-aws-cloudtrail",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
@@ -2290,6 +2291,17 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudtrail"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

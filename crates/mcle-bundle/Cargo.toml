@@ -25,20 +25,24 @@ mcle-svc-aws-applicationautoscaling = { path = "../../services/aws/applicationau
 mcle-svc-aws-apprunner = { path = "../../services/aws/apprunner", optional = true }
 mcle-svc-aws-athena = { path = "../../services/aws/athena", optional = true }
 mcle-svc-aws-autoscaling = { path = "../../services/aws/autoscaling", optional = true }
+mcle-svc-aws-backup = { path = "../../services/aws/backup", optional = true }
 mcle-svc-aws-bedrock = { path = "../../services/aws/bedrock", optional = true }
 mcle-svc-aws-bedrockruntime = { path = "../../services/aws/bedrockruntime", optional = true }
 mcle-svc-aws-cloudformation = { path = "../../services/aws/cloudformation", optional = true }
 mcle-svc-aws-cloudfront = { path = "../../services/aws/cloudfront", optional = true }
 mcle-svc-aws-cloudfrontkeyvaluestore = { path = "../../services/aws/cloudfrontkeyvaluestore", optional = true }
+mcle-svc-aws-cloudtrail = { path = "../../services/aws/cloudtrail", optional = true }
 mcle-svc-aws-cloudwatch = { path = "../../services/aws/cloudwatch", optional = true }
 mcle-svc-aws-cognitoidentity = { path = "../../services/aws/cognitoidentity", optional = true }
 mcle-svc-aws-cognitoidp = { path = "../../services/aws/cognitoidp", optional = true }
+mcle-svc-aws-config = { path = "../../services/aws/config", optional = true }
 mcle-svc-aws-dax = { path = "../../services/aws/dax", optional = true }
 mcle-svc-aws-dynamodb = { path = "../../services/aws/dynamodb", optional = true }
 mcle-svc-aws-dynamodbstreams = { path = "../../services/aws/dynamodbstreams", optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
 mcle-svc-aws-ecr = { path = "../../services/aws/ecr", optional = true }
 mcle-svc-aws-ecs = { path = "../../services/aws/ecs", optional = true }
+mcle-svc-aws-efs = { path = "../../services/aws/efs", optional = true }
 mcle-svc-aws-eks = { path = "../../services/aws/eks", optional = true }
 mcle-svc-aws-elasticache = { path = "../../services/aws/elasticache", optional = true }
 mcle-svc-aws-elb = { path = "../../services/aws/elb", optional = true }
@@ -61,13 +65,17 @@ mcle-svc-aws-opensearch = { path = "../../services/aws/opensearch", optional = t
 mcle-svc-aws-opensearchdata = { path = "../../services/aws/opensearchdata", optional = true }
 mcle-svc-aws-organizations = { path = "../../services/aws/organizations", optional = true }
 mcle-svc-aws-pipes = { path = "../../services/aws/pipes", optional = true }
+mcle-svc-aws-ram = { path = "../../services/aws/ram", optional = true }
 mcle-svc-aws-rds = { path = "../../services/aws/rds", optional = true }
 mcle-svc-aws-redshift = { path = "../../services/aws/redshift", optional = true }
+mcle-svc-aws-resourcegroups = { path = "../../services/aws/resourcegroups", optional = true }
 mcle-svc-aws-route53 = { path = "../../services/aws/route53", optional = true }
+mcle-svc-aws-route53resolver = { path = "../../services/aws/route53resolver", optional = true }
 mcle-svc-aws-s3 = { path = "../../services/aws/s3", optional = true }
 mcle-svc-aws-s3control = { path = "../../services/aws/s3control", optional = true }
 mcle-svc-aws-scheduler = { path = "../../services/aws/scheduler", optional = true }
 mcle-svc-aws-secretsmanager = { path = "../../services/aws/secretsmanager", optional = true }
+mcle-svc-aws-servicediscovery = { path = "../../services/aws/servicediscovery", optional = true }
 mcle-svc-aws-ses = { path = "../../services/aws/ses", optional = true }
 mcle-svc-aws-sesv2 = { path = "../../services/aws/sesv2", optional = true }
 mcle-svc-aws-sfn = { path = "../../services/aws/sfn", optional = true }
@@ -259,20 +267,24 @@ aws-applicationautoscaling = ["cloud-aws", "dep:mcle-svc-aws-applicationautoscal
 aws-apprunner = ["cloud-aws", "dep:mcle-svc-aws-apprunner"]
 aws-athena = ["cloud-aws", "dep:mcle-svc-aws-athena"]
 aws-autoscaling = ["cloud-aws", "dep:mcle-svc-aws-autoscaling"]
+aws-backup = ["cloud-aws", "dep:mcle-svc-aws-backup"]
 aws-bedrock = ["cloud-aws", "dep:mcle-svc-aws-bedrock"]
 aws-bedrockruntime = ["cloud-aws", "dep:mcle-svc-aws-bedrockruntime"]
 aws-cloudformation = ["cloud-aws", "dep:mcle-svc-aws-cloudformation"]
 aws-cloudfront = ["cloud-aws", "dep:mcle-svc-aws-cloudfront"]
 aws-cloudfrontkeyvaluestore = ["cloud-aws", "dep:mcle-svc-aws-cloudfrontkeyvaluestore"]
+aws-cloudtrail = ["cloud-aws", "dep:mcle-svc-aws-cloudtrail"]
 aws-cloudwatch = ["cloud-aws", "dep:mcle-svc-aws-cloudwatch"]
 aws-cognitoidentity = ["cloud-aws", "dep:mcle-svc-aws-cognitoidentity"]
 aws-cognitoidp = ["cloud-aws", "dep:mcle-svc-aws-cognitoidp"]
+aws-config = ["cloud-aws", "dep:mcle-svc-aws-config"]
 aws-dax = ["cloud-aws", "dep:mcle-svc-aws-dax"]
 aws-dynamodb = ["cloud-aws", "dep:mcle-svc-aws-dynamodb"]
 aws-dynamodbstreams = ["cloud-aws", "dep:mcle-svc-aws-dynamodbstreams"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
 aws-ecr = ["cloud-aws", "dep:mcle-svc-aws-ecr"]
 aws-ecs = ["cloud-aws", "dep:mcle-svc-aws-ecs"]
+aws-efs = ["cloud-aws", "dep:mcle-svc-aws-efs"]
 aws-eks = ["cloud-aws", "dep:mcle-svc-aws-eks"]
 aws-elasticache = ["cloud-aws", "dep:mcle-svc-aws-elasticache"]
 aws-elb = ["cloud-aws", "dep:mcle-svc-aws-elb"]
@@ -295,13 +307,17 @@ aws-opensearch = ["cloud-aws", "dep:mcle-svc-aws-opensearch"]
 aws-opensearchdata = ["cloud-aws", "dep:mcle-svc-aws-opensearchdata"]
 aws-organizations = ["cloud-aws", "dep:mcle-svc-aws-organizations"]
 aws-pipes = ["cloud-aws", "dep:mcle-svc-aws-pipes"]
+aws-ram = ["cloud-aws", "dep:mcle-svc-aws-ram"]
 aws-rds = ["cloud-aws", "dep:mcle-svc-aws-rds"]
 aws-redshift = ["cloud-aws", "dep:mcle-svc-aws-redshift"]
+aws-resourcegroups = ["cloud-aws", "dep:mcle-svc-aws-resourcegroups"]
 aws-route53 = ["cloud-aws", "dep:mcle-svc-aws-route53"]
+aws-route53resolver = ["cloud-aws", "dep:mcle-svc-aws-route53resolver"]
 aws-s3 = ["cloud-aws", "dep:mcle-svc-aws-s3"]
 aws-s3control = ["cloud-aws", "dep:mcle-svc-aws-s3control"]
 aws-scheduler = ["cloud-aws", "dep:mcle-svc-aws-scheduler"]
 aws-secretsmanager = ["cloud-aws", "dep:mcle-svc-aws-secretsmanager"]
+aws-servicediscovery = ["cloud-aws", "dep:mcle-svc-aws-servicediscovery"]
 aws-ses = ["cloud-aws", "dep:mcle-svc-aws-ses"]
 aws-sesv2 = ["cloud-aws", "dep:mcle-svc-aws-sesv2"]
 aws-sfn = ["cloud-aws", "dep:mcle-svc-aws-sfn"]
@@ -476,7 +492,7 @@ oci-secrets = ["cloud-oci", "dep:mcle-svc-oci-secrets"]
 oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
 oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
 oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
-all-aws = ["cloud-aws", "aws-acm", "aws-apigateway", "aws-apigatewaymanagementapi", "aws-apigatewayv2", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-apprunner", "aws-athena", "aws-autoscaling", "aws-bedrock", "aws-bedrockruntime", "aws-cloudformation", "aws-cloudfront", "aws-cloudfrontkeyvaluestore", "aws-cloudwatch", "aws-cognitoidentity", "aws-cognitoidp", "aws-dax", "aws-dynamodb", "aws-dynamodbstreams", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elb", "aws-elbv2", "aws-events", "aws-executeapi", "aws-firehose", "aws-glue", "aws-httpendpoints", "aws-iam", "aws-identitystore", "aws-imds", "aws-kafka", "aws-kinesis", "aws-kms", "aws-lambda", "aws-logs", "aws-memorydb", "aws-opensearch", "aws-opensearchdata", "aws-organizations", "aws-pipes", "aws-rds", "aws-redshift", "aws-route53", "aws-s3", "aws-s3control", "aws-scheduler", "aws-secretsmanager", "aws-ses", "aws-sesv2", "aws-sfn", "aws-sns", "aws-sqs", "aws-ssm", "aws-ssoadmin", "aws-sts", "aws-tagging", "aws-wafv2", "aws-xray"]
+all-aws = ["cloud-aws", "aws-acm", "aws-apigateway", "aws-apigatewaymanagementapi", "aws-apigatewayv2", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-apprunner", "aws-athena", "aws-autoscaling", "aws-backup", "aws-bedrock", "aws-bedrockruntime", "aws-cloudformation", "aws-cloudfront", "aws-cloudfrontkeyvaluestore", "aws-cloudtrail", "aws-cloudwatch", "aws-cognitoidentity", "aws-cognitoidp", "aws-config", "aws-dax", "aws-dynamodb", "aws-dynamodbstreams", "aws-ec2", "aws-ecr", "aws-ecs", "aws-efs", "aws-eks", "aws-elasticache", "aws-elb", "aws-elbv2", "aws-events", "aws-executeapi", "aws-firehose", "aws-glue", "aws-httpendpoints", "aws-iam", "aws-identitystore", "aws-imds", "aws-kafka", "aws-kinesis", "aws-kms", "aws-lambda", "aws-logs", "aws-memorydb", "aws-opensearch", "aws-opensearchdata", "aws-organizations", "aws-pipes", "aws-ram", "aws-rds", "aws-redshift", "aws-resourcegroups", "aws-route53", "aws-route53resolver", "aws-s3", "aws-s3control", "aws-scheduler", "aws-secretsmanager", "aws-servicediscovery", "aws-ses", "aws-sesv2", "aws-sfn", "aws-sns", "aws-sqs", "aws-ssm", "aws-ssoadmin", "aws-sts", "aws-tagging", "aws-wafv2", "aws-xray"]
 all-azure = ["cloud-azure", "azure-apimanagement", "azure-appconfigdata", "azure-appconfiguration", "azure-appinsights", "azure-appinsightsdata", "azure-applicationgateway", "azure-arm", "azure-authorization", "azure-blob", "azure-cognitiveservices", "azure-communication", "azure-compute", "azure-consumption", "azure-containerapps", "azure-containerinstance", "azure-containerservice", "azure-cosmosdata", "azure-cosmosdb", "azure-datafactory", "azure-dns", "azure-emaildata", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-functions", "azure-graph", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-loganalyticsdata", "azure-logic", "azure-managedidentity", "azure-monitoringestion", "azure-msi", "azure-mysql", "azure-openai", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-search", "azure-servicebus", "azure-smsdata", "azure-sql", "azure-storage", "azure-synapse", "azure-tables", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-aiplatform", "gcp-alloydb", "gcp-apigateway", "gcp-apikeys", "gcp-artifactregistry", "gcp-bigquery", "gcp-bigtable", "gcp-certificatemanager", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-cloudtrace", "gcp-cloudtracev1", "gcp-compute", "gcp-container", "gcp-dataflow", "gcp-datastore", "gcp-discoveryengine", "gcp-dns", "gcp-eventarc", "gcp-firestore", "gcp-iam", "gcp-iamcredentials", "gcp-iamv2", "gcp-identitytoolkit", "gcp-logging", "gcp-managedkafka", "gcp-metadata", "gcp-monitoring", "gcp-monitoringv1", "gcp-oauth2", "gcp-parametermanager", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-spanner", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess", "gcp-workflowexecutions", "gcp-workflows"]
 all-ibm = ["cloud-ibm", "ibm-appconfiguration", "ibm-atracker", "ibm-cbr", "ibm-cis", "ibm-cloudant", "ibm-clouddatabases", "ibm-codeengine", "ibm-containerregistry", "ibm-containers", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-eventstreams", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-logs", "ibm-logs-router", "ibm-monitoring", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata", "ibm-watsonx"]

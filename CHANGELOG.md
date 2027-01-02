@@ -15,6 +15,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### AWS
 
+- Eight new services: CloudTrail (trails, event selectors and event data stores; calls are not
+  recorded), Config (recorders, rules with custom Lambda evaluation, aggregators), Cloud Map (with
+  Route 53 records), Route 53 Resolver and DNS Firewall configuration, Resource Groups with tag
+  queries, RAM, the EFS control plane, and Backup (vaults, plans and selections; backup and restore
+  jobs for DynamoDB tables).
+- Requests whose `X-Amz-Target` carries a fully qualified namespace reach their service.
 - EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,
   instance profile associations, VPC endpoint services, Spot requests and fleets, dedicated hosts,
   snapshots and subnet CIDR reservations.

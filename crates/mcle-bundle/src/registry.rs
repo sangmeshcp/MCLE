@@ -32,6 +32,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
         "cloudfrontkeyvaluestore",
         "aws-cloudfrontkeyvaluestore",
     ),
+    ("aws", "cloudtrail", "aws-cloudtrail"),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
@@ -310,6 +311,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_cloudfrontkeyvaluestore::facade(
                 host, &*adapter,
             ));
+        #[cfg(feature = "aws-cloudtrail")]
+        p.services
+            .push(mcle_svc_aws_cloudtrail::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudwatch")]
         p.services
             .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
