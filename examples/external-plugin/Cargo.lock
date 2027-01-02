@@ -781,6 +781,7 @@ dependencies = [
  "mcle-svc-aws-config",
  "mcle-svc-aws-costexplorer",
  "mcle-svc-aws-dax",
+ "mcle-svc-aws-dms",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-dynamodbstreams",
  "mcle-svc-aws-ec2",
@@ -1729,6 +1730,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+]
+
+[[package]]
+name = "mcle-svc-aws-dms"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-directory",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

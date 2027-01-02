@@ -3896,3 +3896,12 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/dms.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

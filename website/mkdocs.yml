@@ -113,6 +113,7 @@ nav:
       - Serverless Application Repository: services/serverlessrepo.md
       - Amplify Hosting: services/amplify.md
       - Elastic Beanstalk: services/elasticbeanstalk.md
+      - Database Migration Service: services/dms.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

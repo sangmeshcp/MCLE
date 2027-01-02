@@ -52,6 +52,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "config", "aws-config"),
     ("aws", "costexplorer", "aws-costexplorer"),
     ("aws", "dax", "aws-dax"),
+    ("aws", "dms", "aws-dms"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "dynamodbstreams", "aws-dynamodbstreams"),
     ("aws", "ec2", "aws-ec2"),
@@ -410,6 +411,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_costexplorer::facade(host, &*adapter));
         #[cfg(feature = "aws-dax")]
         p.services.push(mcle_svc_aws_dax::facade(host, &*adapter));
+        #[cfg(feature = "aws-dms")]
+        p.services.push(mcle_svc_aws_dms::facade(host, &*adapter));
         #[cfg(feature = "aws-dynamodb")]
         p.services
             .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));

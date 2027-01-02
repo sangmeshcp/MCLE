@@ -40,6 +40,7 @@
 /services/aws/config/ @mcle/aws
 /services/aws/costexplorer/ @mcle/aws
 /services/aws/dax/ @mcle/aws
+/services/aws/dms/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
 /services/aws/dynamodbstreams/ @mcle/aws
 /services/aws/ec2/ @mcle/aws
