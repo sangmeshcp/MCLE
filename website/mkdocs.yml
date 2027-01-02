@@ -117,6 +117,7 @@ nav:
       - Aurora DSQL: services/dsql.md
       - Elemental MediaConvert: services/mediaconvert.md
       - S3 Files: services/s3files.md
+      - IoT Wireless: services/iotwireless.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

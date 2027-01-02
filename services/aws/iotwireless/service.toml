@@ -1,0 +1,188 @@
+[service]
+cloud = "aws"
+name = "iotwireless"
+display = "IoT Wireless"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Destinations, profiles, devices and gateways are records: there is no LoRaWAN or Sidewalk network, so nothing is sent or received and no statistics exist.",
+    "Only LoRaWAN devices; Sidewalk is refused. Profiles hold only what the request gave.",
+    "FUOTA tasks, multicast groups, gateway tasks, positioning, log levels and the network server endpoint are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/iotwireless.json"
+version = "2020-11-22"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateDestination]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetDestination]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteDestination]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateDeviceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetDeviceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteDeviceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateServiceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetServiceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteServiceProfile]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateWirelessDevice]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetWirelessDevice]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteWirelessDevice]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateWirelessGateway]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetWirelessGateway]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteWirelessGateway]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListDestinations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListDeviceProfiles]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListServiceProfiles]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListWirelessDevices]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListWirelessGateways]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateDestination]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateWirelessDevice]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateWirelessGateway]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.AssociateWirelessDeviceWithThing]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DisassociateWirelessDeviceFromThing]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.AssociateWirelessGatewayWithThing]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DisassociateWirelessGatewayFromThing]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.AssociateWirelessGatewayWithCertificate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetWirelessGatewayCertificate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DisassociateWirelessGatewayFromCertificate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
