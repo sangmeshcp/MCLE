@@ -1,0 +1,128 @@
+[service]
+cloud = "aws"
+name = "s3files"
+display = "S3 Files"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "File systems, mount targets and access points are records: nothing can be mounted and no data is synchronized.",
+    "Only that the bucket exists is checked, not its versioning or what the role may do; file system policies are stored and not enforced.",
+    "A mount target has only the addresses the request gives.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/s3files.json"
+version = "2025-05-05"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateFileSystem]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetFileSystem]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListFileSystems]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteFileSystem]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateMountTarget]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetMountTarget]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListMountTargets]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateMountTarget]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteMountTarget]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateAccessPoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetAccessPoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListAccessPoints]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteAccessPoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutSynchronizationConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetSynchronizationConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
