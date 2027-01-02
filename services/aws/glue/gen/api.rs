@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn batch_stop_job_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchStopJobRunRequest>,
+    ) -> Result<BatchStopJobRunResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_update_partition(
@@ -2406,7 +2406,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_STOP_JOB_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchStopJobRunRequest = decode(&input.body)?;
             encode(
                 api.batch_stop_job_run(ctx, Request { body, raw: input })
                     .await?,

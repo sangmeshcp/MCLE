@@ -3,12 +3,16 @@ cloud = "aws"
 name = "glue"
 display = "Glue"
 tier = "T2"
-engines = []
+engines = ["compute"]
 owners = ["@mcle/aws"]
 facade = "custom"
 signing_name = "glue"
 known_gaps = [
-  "No crawler or job runs: StartCrawler, StartJobRun and StartTrigger are refused with a not-implemented error, GetJobRuns and ListCrawls are empty, and crawler and trigger schedules are recorded and do not fire",
+  "No crawler runs: StartCrawler and StartTrigger are refused with a not-implemented error, ListCrawls is empty, and crawler and trigger schedules are recorded and do not fire",
+  "Without --sidecars StartJobRun is refused. With it glueetl and pythonshell jobs run, one container each of the plain Apache Spark image (MCLE_SPARK_IMAGE) with Spark in local mode, whatever the Glue version, worker type and number of workers. No real image has been run in MCLE's tests",
+  "AWS Glue's own Python library (awsglue, with GlueContext, DynamicFrame and job bookmarks) is not available: a script that imports it ends FAILED and says so",
+  "The plain image has no Hadoop S3 connector and no boto3: MCLE fetches the script, --extra-py-files, --extra-jars and --extra-files from S3, and a script reads or writes s3:// paths only with an image that has hadoop-aws",
+  "gluestreaming and Ray jobs, Scala source, job run queuing, ExecutionRoleSessionPolicy and the arguments --additional-python-modules, --datalake-formats, --enable-glue-datacatalog and --user-jars-first are refused; metrics, Spark UI and continuous logging arguments change nothing; connections of a job are not used",
   "Data quality, open table formats, transactions, workflow graphs and runs, GetSchemaVersionsDiff and development endpoints are not implemented",
   "The schema registry takes AVRO and JSON, not PROTOBUF. Compatibility is checked for AVRO only, so a JSON schema needs NONE or DISABLED, and a JSON definition is only checked to be JSON",
   "Partition indexes are recorded and do not change how GetPartitions finds partitions; column statistics are stored as given and never computed",
@@ -328,7 +332,7 @@ resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
 
 [ops.StartJobRun]
 custom = true
-level = "L0"
+level = "L2"
 resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
 
 [ops.CreateConnection]
@@ -679,12 +683,17 @@ resource = "template:arn:aws:glue:{region}:{account}:workflow/{Name}"
 
 [ops.GetJobRun]
 custom = true
-level = "L1"
+level = "L2"
 resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
 
 [ops.GetJobRuns]
 custom = true
-level = "L1"
+level = "L2"
+resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
+
+[ops.BatchStopJobRun]
+custom = true
+level = "L2"
 resource = "template:arn:aws:glue:{region}:{account}:job/{JobName}"
 
 [ops.ListCrawls]

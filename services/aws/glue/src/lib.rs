@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 //! The AWS Glue Data Catalog (databases, tables, partitions) and the definitions of crawlers,
-//! jobs and connections. No crawl or job run happens. `athena` reads the catalog from the same
+//! jobs and connections. No crawl happens; jobs run only with `--sidecars`. `athena` reads the catalog from the same
 //! store.
 
 #[path = "../gen/mod.rs"]
@@ -10,6 +10,7 @@ mod avro;
 mod catalog;
 mod definitions;
 mod expression;
+mod runs;
 mod schema;
 
 use mcle_sdk::{
@@ -47,7 +48,7 @@ fn exists(what: &str) -> CloudError {
 /// An operation that would run something.
 fn refused(op: &str) -> CloudError {
     let mut e = CloudError::not_implemented("glue", op);
-    e.message = format!("MCLE runs no crawlers or jobs, so {op} is not implemented.");
+    e.message = format!("MCLE runs no crawlers or triggers, so {op} is not implemented.");
     e
 }
 
@@ -163,6 +164,7 @@ struct Glue {
     host: Host,
     records: Store<Value>,
     changes: Mutex<()>,
+    runs: Arc<runs::Runs>,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -170,6 +172,7 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         host: host.clone(),
         records: Store::new(host.state.clone(), "glue"),
         changes: Mutex::new(()),
+        runs: runs::Runs::new(host, Store::new(host.state.clone(), "glue")),
     })
 }
 
@@ -1082,10 +1085,6 @@ impl Glue {
                 Ok(json!({}))
             }
             "GetTags" => Ok(json!({ "Tags": self.tags(ctx, &self.tagged(ctx, body)?) })),
-            "StartJobRun" => {
-                self.job(ctx, text(body, "JobName"))?;
-                Err(refused("StartJobRun"))
-            }
             "GetPartitionIndexes"
             | "CreatePartitionIndex"
             | "DeletePartitionIndex"
@@ -1139,6 +1138,13 @@ impl ServiceFacade for Glue {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        Ok(OpOutput::json(self.serve(ctx, meta.name, &input.body)?))
+        let body = &input.body;
+        Ok(OpOutput::json(match meta.name {
+            "StartJobRun" => self.runs.start(ctx, body).await?,
+            "GetJobRun" => self.runs.get(ctx, body)?,
+            "GetJobRuns" => self.runs.list(ctx, body)?,
+            "BatchStopJobRun" => self.runs.stop(ctx, body)?,
+            name => self.serve(ctx, name, body)?,
+        }))
     }
 }
