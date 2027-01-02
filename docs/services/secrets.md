@@ -56,6 +56,9 @@ ETag preconditions, locks and snapshots. `SecureString` parameters are sealed wi
 engine, and `/aws/reference/secretsmanager/<id>` reads Secrets Manager. See
 [0029](../decisions/0029-config-engine.md).
 
+AWS AppConfig runs a profile's validators: JSON Schema on each new hosted version, and JSON
+Schema and Lambda functions at `ValidateConfiguration` and `StartDeployment`.
+
 ## Certificates
 
 Google Certificate Manager keeps certificates, certificate maps and their entries, DNS

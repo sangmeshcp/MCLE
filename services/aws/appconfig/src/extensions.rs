@@ -493,6 +493,7 @@ impl AppConfig {
                     .map_err(|_| bad("The extension returned content that is not base64."))?
                     .into();
             }
+            crate::validators::check_schemas(&profile, &input.raw)?;
         }
         let _turn = crate::turn();
         self.op(ctx, "CreateHostedConfigurationVersion", &input)
@@ -520,14 +521,17 @@ impl AppConfig {
         let event = json!({"Application": {"Id": app.name}, "Environment": {"Id": env.name},
             "ConfigurationProfile": {"Id": profile.name, "Name": profile.body["Name"]},
             "ConfigurationVersion": version});
+        let (content, _, _) = self.resolve_content(ctx, &app.name, &profile.body, &version)?;
         let mut changed = None;
         if !self.actions_at(ctx, &resources, PRE_DEPLOY).is_empty() {
-            let (content, _, _) = self.resolve_content(ctx, &app.name, &profile.body, &version)?;
             changed = Some(
-                self.transform(ctx, &resources, PRE_DEPLOY, event.clone(), content)
+                self.transform(ctx, &resources, PRE_DEPLOY, event.clone(), content.clone())
                     .await?,
             );
         }
+        let deployed = changed.as_deref().unwrap_or(&content);
+        self.validate(ctx, &app.name, &profile, &version, deployed)
+            .await?;
         let out = {
             let _turn = crate::turn();
             self.start_deployment(ctx, &input, changed)?

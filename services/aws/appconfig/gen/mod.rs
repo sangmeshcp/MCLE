@@ -813,8 +813,8 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ValidateConfiguration",
         iam_action: IamAction("appconfig:ValidateConfiguration"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("*"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
