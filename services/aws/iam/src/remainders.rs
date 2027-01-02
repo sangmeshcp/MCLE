@@ -6,10 +6,10 @@ use crate::{account, no_such_entity, required, url_encode, Iam};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
 use mcle_cloud_aws::keys;
+use mcle_engine_directory::PasswordHash;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, CrudRecord, OpInput, RequestContext, Store};
 use serde_json::{json, Value};
-use sha2::{Digest, Sha256};
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
@@ -23,11 +23,14 @@ const PER_SERVICE: usize = 2;
 const REPORT_LIFETIME: i64 = 4 * 3600;
 
 /// What is kept of a console password, which `ChangePassword` checks the old one against.
-pub fn digest(user: &str, password: &str) -> String {
-    Sha256::digest(format!("{user}\0{password}"))
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
+pub fn hashed(password: &str) -> Result<Value, CloudError> {
+    PasswordHash::new(password)
+        .map(|h| json!(h))
+        .map_err(|_| CloudError::new(ErrorKind::Internal, "no randomness for a password hash"))
+}
+
+fn matches(kept: &Value, password: &str) -> bool {
+    serde_json::from_value::<PasswordHash>(kept.clone()).is_ok_and(|h| h.verify(password))
 }
 
 /// The password rules of the account, applied to a new password.
@@ -123,7 +126,7 @@ impl Iam {
             )));
         }
         let mut body = user.body.clone();
-        if body["_password"] != json!(digest(&user.name, old)) {
+        if !matches(&body["_password"], old) {
             return Err(CloudError::new(
                 ErrorKind::AccessDenied,
                 "The old password was incorrect.",
@@ -131,7 +134,7 @@ impl Iam {
             .with_code("AccessDenied"));
         }
         allowed(self.setting(ctx, "password-policy").as_ref(), new)?;
-        body["_password"] = json!(digest(&user.name, new));
+        body["_password"] = hashed(new)?;
         body["_login"]["PasswordResetRequired"] = json!(false);
         self.save(ctx, user, body)?;
         Ok(json!({}))

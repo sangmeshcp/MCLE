@@ -724,9 +724,9 @@ impl Iam {
                 if op == "GetLoginProfile" {
                     return Ok(json!({ "LoginProfile": profile }));
                 }
-                // There is no console to sign in to; only a digest is kept, for ChangePassword.
+                // There is no console to sign in to; only a salted hash is kept, for ChangePassword.
                 if let Some(password) = input.body_str("Password") {
-                    body["_password"] = json!(crate::remainders::digest(name, password));
+                    body["_password"] = crate::remainders::hashed(password)?;
                 }
                 if create {
                     required(input, "Password")?;
@@ -738,6 +738,9 @@ impl Iam {
                 }
                 if let Some(reset) = input.body_str("PasswordResetRequired") {
                     profile["PasswordResetRequired"] = json!(reset == "true");
+                }
+                if op == "DeleteLoginProfile" {
+                    body["_password"] = Value::Null;
                 }
                 body["_login"] = match op {
                     "DeleteLoginProfile" => Value::Null,
