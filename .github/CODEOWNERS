@@ -69,6 +69,7 @@
 /services/aws/iotwireless/ @mcle/aws
 /services/aws/kafka/ @mcle/aws
 /services/aws/kinesis/ @mcle/aws
+/services/aws/kinesisanalyticsv2/ @mcle/aws
 /services/aws/kms/ @mcle/aws
 /services/aws/lakeformation/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
