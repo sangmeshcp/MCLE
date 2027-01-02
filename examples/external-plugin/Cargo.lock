@@ -754,9 +754,12 @@ dependencies = [
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
  "mcle-svc-aws-apprunner",
+ "mcle-svc-aws-appsync",
+ "mcle-svc-aws-appsyncdata",
  "mcle-svc-aws-athena",
  "mcle-svc-aws-autoscaling",
  "mcle-svc-aws-backup",
+ "mcle-svc-aws-batch",
  "mcle-svc-aws-bedrock",
  "mcle-svc-aws-bedrockruntime",
  "mcle-svc-aws-cloudformation",
@@ -837,6 +840,7 @@ dependencies = [
  "mcle-engine-mail",
  "mcle-engine-pubsub",
  "mcle-identity",
+ "mcle-runtime",
  "mcle-s3",
  "mcle-sdk",
  "quick-xml",
@@ -940,6 +944,14 @@ version = "0.3.0"
 dependencies = [
  "mcle-sdk",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-engine-graphql"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
  "serde_json",
 ]
 
@@ -1343,6 +1355,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-appsync"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-graphql",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-appsyncdata"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-directory",
+ "mcle-engine-graphql",
+ "mcle-identity",
+ "mcle-runtime",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-aws-athena"
 version = "0.3.0"
 dependencies = [
@@ -1375,6 +1418,21 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-batch"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-compute",
+ "mcle-engine-registry",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

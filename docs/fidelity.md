@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 72 | 5670 | 2794 | 49% | 2794 | 0 | 219 |
+| AWS | 78 | 5910 | 2927 | 49% | 2927 | 0 | 237 |
 | Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
@@ -37,6 +37,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
 | Certificate Manager | 55 | 15 | 27% | 15 | 1 |
+| Private CA | 23 | 18 | 78% | 18 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
 | API Gateway HTTP and WebSocket APIs | 103 | 62 | 60% | 62 | 6 |
@@ -44,9 +45,12 @@ CI builds a release binary for every change and fails if one of these is missed,
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
 | App Runner | 37 | 25 | 67% | 25 | 2 |
+| AppSync | 74 | 39 | 52% | 39 | 3 |
+| AppSync GraphQL endpoint | 3 | 3 | 100% | 3 | 0 |
 | Athena | 76 | 29 | 38% | 29 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
 | Backup | 115 | 29 | 25% | 29 | 1 |
+| Batch | 48 | 24 | 50% | 24 | 4 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
 | CloudFormation | 96 | 36 | 37% | 36 | 1 |
@@ -94,6 +98,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
 | S3 | 118 | 96 | 81% | 96 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
+| S3 Tables | 58 | 26 | 44% | 26 | 3 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |
 | Cloud Map | 30 | 27 | 90% | 27 | 2 |
@@ -106,6 +111,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
 | Security Token Service | 15 | 6 | 40% | 6 | 0 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
+| Verified Permissions | 34 | 23 | 67% | 23 | 4 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |
 

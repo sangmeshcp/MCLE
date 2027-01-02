@@ -11,6 +11,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 40 | 0 | 15 | 0 | 55/55 |
+| aws | [Private CA](#aws-acm-pca) | T2 | custom | 23 | 5 | 0 | 18 | 0 | 23/23 |
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 12 | 0 | 112 | 0 | 124/124 |
 | aws | [API Gateway WebSocket connections](#aws-apigatewaymanagementapi) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | aws | [API Gateway HTTP and WebSocket APIs](#aws-apigatewayv2) | T1 | custom | 103 | 41 | 0 | 62 | 0 | 103/103 |
@@ -18,9 +19,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [App Runner](#aws-apprunner) | T1 | custom | 37 | 12 | 0 | 25 | 0 | 37/37 |
+| aws | [AppSync](#aws-appsync) | T1 | custom | 74 | 35 | 0 | 39 | 0 | 74/74 |
+| aws | [AppSync GraphQL endpoint](#aws-appsyncdata) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 4 | 0 | 64 | 0 | 68/68 |
 | aws | [Backup](#aws-backup) | T1 | custom | 115 | 86 | 0 | 29 | 0 | 115/115 |
+| aws | [Batch](#aws-batch) | T2 | custom | 48 | 24 | 0 | 24 | 0 | 48/48 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
 | aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 96 | 52 | 8 | 36 | 0 | 96/96 |
@@ -68,6 +72,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Route 53 Resolver](#aws-route53resolver) | T1 | custom | 73 | 20 | 0 | 53 | 0 | 73/73 |
 | aws | [S3](#aws-s3) | T0 | custom | 118 | 16 | 6 | 96 | 0 | 118/118 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 71 | 0 | 26 | 0 | 97/97 |
+| aws | [S3 Tables](#aws-s3tables) | T2 | custom | 58 | 32 | 0 | 26 | 0 | 58/58 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 3 | 0 | 23 | 0 | 26/26 |
 | aws | [Cloud Map](#aws-servicediscovery) | T1 | custom | 30 | 3 | 0 | 27 | 0 | 30/30 |
@@ -80,6 +85,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [IAM Identity Center](#aws-ssoadmin) | T0 | custom | 79 | 43 | 0 | 36 | 0 | 79/79 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 9 | 0 | 6 | 0 | 15/15 |
 | aws | [Resource Groups Tagging API](#aws-tagging) | T1 | custom | 9 | 4 | 0 | 5 | 0 | 9/9 |
+| aws | [Verified Permissions](#aws-verifiedpermissions) | T2 | custom | 34 | 11 | 0 | 23 | 0 | 34/34 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 31 | 0 | 33 | 0 | 64/64 |
 | aws | [X-Ray](#aws-xray) | T0 | custom | 38 | 17 | 0 | 21 | 0 | 38/38 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 21 | 0 | 38 | 0 | 59/59 |
@@ -315,6 +321,36 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `UpdateCertificateOptions` | L2 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
 | `UpdateMemberCertificateAuthority` | L0 | — | `acm:UpdateMemberCertificateAuthority` | — | none | control |
 | `UpdateMemberCertificateOptions` | L0 | — | `acm:UpdateMemberCertificateOptions` | — | none | control |
+
+### aws-acm-pca
+
+Private CA — `mcle-svc-aws-acm-pca` — spec `specs/aws/api/acm-pca.json` (smithy, https://github.com/aws/api-models-aws @ 2017-08-22), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCertificateAuthority` | L2 | ✔ | `acm-pca:CreateCertificateAuthority` | custom | none | control |
+| `CreateCertificateAuthorityAuditReport` | L0 | — | `acm-pca:CreateCertificateAuthorityAuditReport` | — | none | control |
+| `CreatePermission` | L2 | ✔ | `acm-pca:CreatePermission` | custom | none | control |
+| `DeleteCertificateAuthority` | L2 | ✔ | `acm-pca:DeleteCertificateAuthority` | custom | none | control |
+| `DeletePermission` | L2 | ✔ | `acm-pca:DeletePermission` | custom | none | control |
+| `DeletePolicy` | L0 | — | `acm-pca:DeletePolicy` | — | none | control |
+| `DescribeCertificateAuthority` | L2 | ✔ | `acm-pca:DescribeCertificateAuthority` | custom | none | control |
+| `DescribeCertificateAuthorityAuditReport` | L0 | — | `acm-pca:DescribeCertificateAuthorityAuditReport` | — | none | control |
+| `GetCertificate` | L2 | ✔ | `acm-pca:GetCertificate` | custom | none | control |
+| `GetCertificateAuthorityCertificate` | L2 | ✔ | `acm-pca:GetCertificateAuthorityCertificate` | custom | none | control |
+| `GetCertificateAuthorityCsr` | L2 | ✔ | `acm-pca:GetCertificateAuthorityCsr` | custom | none | control |
+| `GetPolicy` | L0 | — | `acm-pca:GetPolicy` | — | none | control |
+| `ImportCertificateAuthorityCertificate` | L2 | ✔ | `acm-pca:ImportCertificateAuthorityCertificate` | custom | none | control |
+| `IssueCertificate` | L2 | ✔ | `acm-pca:IssueCertificate` | custom | none | control |
+| `ListCertificateAuthorities` | L2 | ✔ | `acm-pca:ListCertificateAuthorities` | custom | none | control |
+| `ListPermissions` | L2 | ✔ | `acm-pca:ListPermissions` | custom | none | control |
+| `ListTags` | L2 | ✔ | `acm-pca:ListTags` | custom | none | control |
+| `PutPolicy` | L0 | — | `acm-pca:PutPolicy` | — | none | control |
+| `RestoreCertificateAuthority` | L2 | ✔ | `acm-pca:RestoreCertificateAuthority` | custom | none | control |
+| `RevokeCertificate` | L2 | ✔ | `acm-pca:RevokeCertificate` | custom | none | control |
+| `TagCertificateAuthority` | L2 | ✔ | `acm-pca:TagCertificateAuthority` | custom | none | control |
+| `UntagCertificateAuthority` | L2 | ✔ | `acm-pca:UntagCertificateAuthority` | custom | none | control |
+| `UpdateCertificateAuthority` | L2 | ✔ | `acm-pca:UpdateCertificateAuthority` | custom | none | control |
 
 ### aws-apigateway
 
@@ -704,6 +740,97 @@ App Runner — `mcle-svc-aws-apprunner` — spec `specs/aws/api/apprunner.json` 
 | `UpdateService` | L2 | ✔ | `apprunner:UpdateService` | custom | none | control |
 | `UpdateVpcIngressConnection` | L0 | — | `apprunner:UpdateVpcIngressConnection` | — | none | control |
 
+### aws-appsync
+
+AppSync — `mcle-svc-aws-appsync` — spec `specs/aws/api/appsync.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-07-25), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateApi` | L0 | — | `appsync:AssociateApi` | — | none | control |
+| `AssociateMergedGraphqlApi` | L0 | — | `appsync:AssociateMergedGraphqlApi` | — | none | control |
+| `AssociateSourceGraphqlApi` | L0 | — | `appsync:AssociateSourceGraphqlApi` | — | none | control |
+| `CreateApi` | L0 | — | `appsync:CreateApi` | — | none | control |
+| `CreateApiCache` | L0 | — | `appsync:CreateApiCache` | — | none | control |
+| `CreateApiKey` | L2 | ✔ | `appsync:CreateApiKey` | custom | none | control |
+| `CreateChannelNamespace` | L0 | — | `appsync:CreateChannelNamespace` | — | none | control |
+| `CreateDataSource` | L2 | ✔ | `appsync:CreateDataSource` | custom | none | control |
+| `CreateDomainName` | L0 | — | `appsync:CreateDomainName` | — | none | control |
+| `CreateFunction` | L2 | ✔ | `appsync:CreateFunction` | custom | none | control |
+| `CreateGraphqlApi` | L2 | ✔ | `appsync:CreateGraphqlApi` | custom | none | control |
+| `CreateResolver` | L2 | ✔ | `appsync:CreateResolver` | custom | none | control |
+| `CreateType` | L2 | ✔ | `appsync:CreateType` | custom | none | control |
+| `DeleteApi` | L0 | — | `appsync:DeleteApi` | — | none | control |
+| `DeleteApiCache` | L0 | — | `appsync:DeleteApiCache` | — | none | control |
+| `DeleteApiKey` | L2 | ✔ | `appsync:DeleteApiKey` | custom | none | control |
+| `DeleteChannelNamespace` | L0 | — | `appsync:DeleteChannelNamespace` | — | none | control |
+| `DeleteDataSource` | L2 | ✔ | `appsync:DeleteDataSource` | custom | none | control |
+| `DeleteDomainName` | L0 | — | `appsync:DeleteDomainName` | — | none | control |
+| `DeleteFunction` | L2 | ✔ | `appsync:DeleteFunction` | custom | none | control |
+| `DeleteGraphqlApi` | L2 | ✔ | `appsync:DeleteGraphqlApi` | custom | none | control |
+| `DeleteResolver` | L2 | ✔ | `appsync:DeleteResolver` | custom | none | control |
+| `DeleteType` | L2 | ✔ | `appsync:DeleteType` | custom | none | control |
+| `DisassociateApi` | L0 | — | `appsync:DisassociateApi` | — | none | control |
+| `DisassociateMergedGraphqlApi` | L0 | — | `appsync:DisassociateMergedGraphqlApi` | — | none | control |
+| `DisassociateSourceGraphqlApi` | L0 | — | `appsync:DisassociateSourceGraphqlApi` | — | none | control |
+| `EvaluateCode` | L2 | ✔ | `appsync:EvaluateCode` | custom | none | control |
+| `EvaluateMappingTemplate` | L0 | — | `appsync:EvaluateMappingTemplate` | — | none | control |
+| `FlushApiCache` | L0 | — | `appsync:FlushApiCache` | — | none | control |
+| `GetApi` | L0 | — | `appsync:GetApi` | — | none | control |
+| `GetApiAssociation` | L0 | — | `appsync:GetApiAssociation` | — | none | control |
+| `GetApiCache` | L0 | — | `appsync:GetApiCache` | — | none | control |
+| `GetChannelNamespace` | L0 | — | `appsync:GetChannelNamespace` | — | none | control |
+| `GetDataSource` | L2 | ✔ | `appsync:GetDataSource` | custom | none | control |
+| `GetDataSourceIntrospection` | L0 | — | `appsync:GetDataSourceIntrospection` | — | none | control |
+| `GetDomainName` | L0 | — | `appsync:GetDomainName` | — | none | control |
+| `GetFunction` | L2 | ✔ | `appsync:GetFunction` | custom | none | control |
+| `GetGraphqlApi` | L2 | ✔ | `appsync:GetGraphqlApi` | custom | none | control |
+| `GetGraphqlApiEnvironmentVariables` | L2 | ✔ | `appsync:GetGraphqlApiEnvironmentVariables` | custom | none | control |
+| `GetIntrospectionSchema` | L2 | ✔ | `appsync:GetIntrospectionSchema` | custom | none | control |
+| `GetResolver` | L2 | ✔ | `appsync:GetResolver` | custom | none | control |
+| `GetSchemaCreationStatus` | L2 | ✔ | `appsync:GetSchemaCreationStatus` | custom | none | control |
+| `GetSourceApiAssociation` | L0 | — | `appsync:GetSourceApiAssociation` | — | none | control |
+| `GetType` | L2 | ✔ | `appsync:GetType` | custom | none | control |
+| `ListApiKeys` | L2 | ✔ | `appsync:ListApiKeys` | custom | none | control |
+| `ListApis` | L0 | — | `appsync:ListApis` | — | none | control |
+| `ListChannelNamespaces` | L0 | — | `appsync:ListChannelNamespaces` | — | none | control |
+| `ListDataSources` | L2 | ✔ | `appsync:ListDataSources` | custom | none | control |
+| `ListDomainNames` | L0 | — | `appsync:ListDomainNames` | — | none | control |
+| `ListFunctions` | L2 | ✔ | `appsync:ListFunctions` | custom | none | control |
+| `ListGraphqlApis` | L2 | ✔ | `appsync:ListGraphqlApis` | custom | none | control |
+| `ListResolvers` | L2 | ✔ | `appsync:ListResolvers` | custom | none | control |
+| `ListResolversByFunction` | L2 | ✔ | `appsync:ListResolversByFunction` | custom | none | control |
+| `ListSourceApiAssociations` | L0 | — | `appsync:ListSourceApiAssociations` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `appsync:ListTagsForResource` | custom | none | control |
+| `ListTypes` | L2 | ✔ | `appsync:ListTypes` | custom | none | control |
+| `ListTypesByAssociation` | L0 | — | `appsync:ListTypesByAssociation` | — | none | control |
+| `PutGraphqlApiEnvironmentVariables` | L2 | ✔ | `appsync:PutGraphqlApiEnvironmentVariables` | custom | none | control |
+| `StartDataSourceIntrospection` | L0 | — | `appsync:StartDataSourceIntrospection` | — | none | control |
+| `StartSchemaCreation` | L2 | ✔ | `appsync:StartSchemaCreation` | custom | none | control |
+| `StartSchemaMerge` | L0 | — | `appsync:StartSchemaMerge` | — | none | control |
+| `TagResource` | L2 | ✔ | `appsync:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `appsync:UntagResource` | custom | none | control |
+| `UpdateApi` | L0 | — | `appsync:UpdateApi` | — | none | control |
+| `UpdateApiCache` | L0 | — | `appsync:UpdateApiCache` | — | none | control |
+| `UpdateApiKey` | L2 | ✔ | `appsync:UpdateApiKey` | custom | none | control |
+| `UpdateChannelNamespace` | L0 | — | `appsync:UpdateChannelNamespace` | — | none | control |
+| `UpdateDataSource` | L2 | ✔ | `appsync:UpdateDataSource` | custom | none | control |
+| `UpdateDomainName` | L0 | — | `appsync:UpdateDomainName` | — | none | control |
+| `UpdateFunction` | L2 | ✔ | `appsync:UpdateFunction` | custom | none | control |
+| `UpdateGraphqlApi` | L2 | ✔ | `appsync:UpdateGraphqlApi` | custom | none | control |
+| `UpdateResolver` | L2 | ✔ | `appsync:UpdateResolver` | custom | none | control |
+| `UpdateSourceApiAssociation` | L0 | — | `appsync:UpdateSourceApiAssociation` | — | none | control |
+| `UpdateType` | L2 | ✔ | `appsync:UpdateType` | custom | none | control |
+
+### aws-appsyncdata
+
+AppSync GraphQL endpoint — `mcle-svc-aws-appsyncdata` — spec `specs/aws/api/appsyncdata.json` (openapi, MCLE-authored (AWS AppSync developer guide: GraphQL endpoint and authorization) @ latest), protocol `http`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AuthorizeField` | L2 | ✔ | `appsync:GraphQL` | custom | none | data |
+| `GraphqlPreflight` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `GraphqlRequest` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+
 ### aws-athena
 
 Athena — `mcle-svc-aws-athena` — spec `specs/aws/api/athena.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2017-05-18), protocol `restJson1`
@@ -983,6 +1110,61 @@ Backup — `mcle-svc-aws-backup` — spec `specs/aws/api/backup.json` (smithy, a
 | `UpdateRestoreTestingPlan` | L0 | — | `backup:UpdateRestoreTestingPlan` | — | none | control |
 | `UpdateRestoreTestingSelection` | L0 | — | `backup:UpdateRestoreTestingSelection` | — | none | control |
 | `UpdateTieringConfiguration` | L0 | — | `backup:UpdateTieringConfiguration` | — | none | control |
+
+### aws-batch
+
+Batch — `mcle-svc-aws-batch` — spec `specs/aws/api/batch.json` (smithy, https://github.com/aws/api-models-aws @ 2016-08-10), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelJob` | L2 | ✔ | `batch:CancelJob` | custom | none | control |
+| `CancelJobs` | L0 | — | `batch:CancelJobs` | — | none | control |
+| `CreateComputeEnvironment` | L2 | ✔ | `batch:CreateComputeEnvironment` | custom | none | control |
+| `CreateConsumableResource` | L0 | — | `batch:CreateConsumableResource` | — | none | control |
+| `CreateJobQueue` | L2 | ✔ | `batch:CreateJobQueue` | custom | none | control |
+| `CreateQuotaShare` | L0 | — | `batch:CreateQuotaShare` | — | none | control |
+| `CreateSchedulingPolicy` | L2 | ✔ | `batch:CreateSchedulingPolicy` | custom | none | control |
+| `CreateServiceEnvironment` | L0 | — | `batch:CreateServiceEnvironment` | — | none | control |
+| `DeleteComputeEnvironment` | L2 | ✔ | `batch:DeleteComputeEnvironment` | custom | none | control |
+| `DeleteConsumableResource` | L0 | — | `batch:DeleteConsumableResource` | — | none | control |
+| `DeleteJobQueue` | L2 | ✔ | `batch:DeleteJobQueue` | custom | none | control |
+| `DeleteQuotaShare` | L0 | — | `batch:DeleteQuotaShare` | — | none | control |
+| `DeleteSchedulingPolicy` | L2 | ✔ | `batch:DeleteSchedulingPolicy` | custom | none | control |
+| `DeleteServiceEnvironment` | L0 | — | `batch:DeleteServiceEnvironment` | — | none | control |
+| `DeregisterJobDefinition` | L2 | ✔ | `batch:DeregisterJobDefinition` | custom | none | control |
+| `DescribeComputeEnvironments` | L2 | ✔ | `batch:DescribeComputeEnvironments` | custom | none | control |
+| `DescribeConsumableResource` | L0 | — | `batch:DescribeConsumableResource` | — | none | control |
+| `DescribeJobDefinitions` | L2 | ✔ | `batch:DescribeJobDefinitions` | custom | none | control |
+| `DescribeJobQueues` | L2 | ✔ | `batch:DescribeJobQueues` | custom | none | control |
+| `DescribeJobs` | L2 | ✔ | `batch:DescribeJobs` | custom | none | control |
+| `DescribeQuotaShare` | L0 | — | `batch:DescribeQuotaShare` | — | none | control |
+| `DescribeSchedulingPolicies` | L2 | ✔ | `batch:DescribeSchedulingPolicies` | custom | none | control |
+| `DescribeServiceEnvironments` | L0 | — | `batch:DescribeServiceEnvironments` | — | none | control |
+| `DescribeServiceJob` | L0 | — | `batch:DescribeServiceJob` | — | none | control |
+| `GetJobQueueSnapshot` | L0 | — | `batch:GetJobQueueSnapshot` | — | none | control |
+| `ListConsumableResources` | L0 | — | `batch:ListConsumableResources` | — | none | control |
+| `ListJobs` | L2 | ✔ | `batch:ListJobs` | custom | none | control |
+| `ListJobsByConsumableResource` | L0 | — | `batch:ListJobsByConsumableResource` | — | none | control |
+| `ListQuotaShares` | L0 | — | `batch:ListQuotaShares` | — | none | control |
+| `ListSchedulingPolicies` | L2 | ✔ | `batch:ListSchedulingPolicies` | custom | none | control |
+| `ListServiceJobs` | L0 | — | `batch:ListServiceJobs` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `batch:ListTagsForResource` | custom | none | control |
+| `RegisterJobDefinition` | L2 | ✔ | `batch:RegisterJobDefinition` | custom | none | control |
+| `SubmitJob` | L2 | ✔ | `batch:SubmitJob` | custom | none | control |
+| `SubmitServiceJob` | L0 | — | `batch:SubmitServiceJob` | — | none | control |
+| `TagResource` | L2 | ✔ | `batch:TagResource` | custom | none | control |
+| `TerminateJob` | L2 | ✔ | `batch:TerminateJob` | custom | none | control |
+| `TerminateJobs` | L0 | — | `batch:TerminateJobs` | — | none | control |
+| `TerminateServiceJob` | L0 | — | `batch:TerminateServiceJob` | — | none | control |
+| `TerminateServiceJobs` | L0 | — | `batch:TerminateServiceJobs` | — | none | control |
+| `UntagResource` | L2 | ✔ | `batch:UntagResource` | custom | none | control |
+| `UpdateComputeEnvironment` | L2 | ✔ | `batch:UpdateComputeEnvironment` | custom | none | control |
+| `UpdateConsumableResource` | L0 | — | `batch:UpdateConsumableResource` | — | none | control |
+| `UpdateJobQueue` | L2 | ✔ | `batch:UpdateJobQueue` | custom | none | control |
+| `UpdateQuotaShare` | L0 | — | `batch:UpdateQuotaShare` | — | none | control |
+| `UpdateSchedulingPolicy` | L2 | ✔ | `batch:UpdateSchedulingPolicy` | custom | none | control |
+| `UpdateServiceEnvironment` | L0 | — | `batch:UpdateServiceEnvironment` | — | none | control |
+| `UpdateServiceJob` | L0 | — | `batch:UpdateServiceJob` | — | none | control |
 
 ### aws-bedrock
 
@@ -5606,6 +5788,71 @@ S3 Control — `mcle-svc-aws-s3control` — spec `specs/aws/api/s3control.json` 
 | `UpdateJobStatus` | L0 | — | `s3:UpdateJobStatus` | — | none | control |
 | `UpdateStorageLensGroup` | L0 | — | `s3:UpdateStorageLensGroup` | — | none | control |
 
+### aws-s3tables
+
+S3 Tables — `mcle-svc-aws-s3tables` — spec `specs/aws/api/s3tables.json` (smithy, https://github.com/aws/api-models-aws @ 2018-05-10), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CompleteTableMigration` | L0 | — | `s3tables:CompleteTableMigration` | — | none | control |
+| `CreateNamespace` | L2 | ✔ | `s3tables:CreateNamespace` | custom | none | control |
+| `CreateTable` | L2 | ✔ | `s3tables:CreateTable` | custom | none | control |
+| `CreateTableBucket` | L2 | ✔ | `s3tables:CreateTableBucket` | custom | none | control |
+| `DeleteNamespace` | L2 | ✔ | `s3tables:DeleteNamespace` | custom | none | control |
+| `DeleteTable` | L2 | ✔ | `s3tables:DeleteTable` | custom | none | control |
+| `DeleteTableBucket` | L2 | ✔ | `s3tables:DeleteTableBucket` | custom | none | control |
+| `DeleteTableBucketEncryption` | L2 | ✔ | `s3tables:DeleteTableBucketEncryption` | custom | none | control |
+| `DeleteTableBucketMetricsConfiguration` | L0 | — | `s3tables:DeleteTableBucketMetricsConfiguration` | — | none | control |
+| `DeleteTableBucketPolicy` | L0 | — | `s3tables:DeleteTableBucketPolicy` | — | none | control |
+| `DeleteTableBucketReplication` | L0 | — | `s3tables:DeleteTableBucketReplication` | — | none | control |
+| `DeleteTablePolicy` | L0 | — | `s3tables:DeleteTablePolicy` | — | none | control |
+| `DeleteTableReplication` | L0 | — | `s3tables:DeleteTableReplication` | — | none | control |
+| `DisassociateTableReplication` | L0 | — | `s3tables:DisassociateTableReplication` | — | none | control |
+| `GetNamespace` | L2 | ✔ | `s3tables:GetNamespace` | custom | none | control |
+| `GetTable` | L2 | ✔ | `s3tables:GetTable` | custom | none | control |
+| `GetTableBucket` | L2 | ✔ | `s3tables:GetTableBucket` | custom | none | control |
+| `GetTableBucketEncryption` | L2 | ✔ | `s3tables:GetTableBucketEncryption` | custom | none | control |
+| `GetTableBucketLogging` | L0 | — | `s3tables:GetTableBucketLogging` | — | none | control |
+| `GetTableBucketMaintenanceConfiguration` | L2 | ✔ | `s3tables:GetTableBucketMaintenanceConfiguration` | custom | none | control |
+| `GetTableBucketMetricsConfiguration` | L0 | — | `s3tables:GetTableBucketMetricsConfiguration` | — | none | control |
+| `GetTableBucketPolicy` | L0 | — | `s3tables:GetTableBucketPolicy` | — | none | control |
+| `GetTableBucketReplication` | L0 | — | `s3tables:GetTableBucketReplication` | — | none | control |
+| `GetTableBucketStorageClass` | L0 | — | `s3tables:GetTableBucketStorageClass` | — | none | control |
+| `GetTableEncryption` | L2 | ✔ | `s3tables:GetTableEncryption` | custom | none | control |
+| `GetTableMaintenanceConfiguration` | L2 | ✔ | `s3tables:GetTableMaintenanceConfiguration` | custom | none | control |
+| `GetTableMaintenanceJobStatus` | L0 | — | `s3tables:GetTableMaintenanceJobStatus` | — | none | control |
+| `GetTableMetadataLocation` | L2 | ✔ | `s3tables:GetTableMetadataLocation` | custom | none | control |
+| `GetTableMigration` | L0 | — | `s3tables:GetTableMigration` | — | none | control |
+| `GetTablePolicy` | L0 | — | `s3tables:GetTablePolicy` | — | none | control |
+| `GetTableRecordExpirationConfiguration` | L0 | — | `s3tables:GetTableRecordExpirationConfiguration` | — | none | control |
+| `GetTableRecordExpirationJobStatus` | L0 | — | `s3tables:GetTableRecordExpirationJobStatus` | — | none | control |
+| `GetTableReplication` | L0 | — | `s3tables:GetTableReplication` | — | none | control |
+| `GetTableReplicationStatus` | L0 | — | `s3tables:GetTableReplicationStatus` | — | none | control |
+| `GetTableStorageClass` | L0 | — | `s3tables:GetTableStorageClass` | — | none | control |
+| `ListNamespaces` | L2 | ✔ | `s3tables:ListNamespaces` | custom | none | control |
+| `ListTableBuckets` | L2 | ✔ | `s3tables:ListTableBuckets` | custom | none | control |
+| `ListTableMigrations` | L0 | — | `s3tables:ListTableMigrations` | — | none | control |
+| `ListTables` | L2 | ✔ | `s3tables:ListTables` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `s3tables:ListTagsForResource` | custom | none | control |
+| `PutTableBucketEncryption` | L2 | ✔ | `s3tables:PutTableBucketEncryption` | custom | none | control |
+| `PutTableBucketLogging` | L0 | — | `s3tables:PutTableBucketLogging` | — | none | control |
+| `PutTableBucketMaintenanceConfiguration` | L2 | ✔ | `s3tables:PutTableBucketMaintenanceConfiguration` | custom | none | control |
+| `PutTableBucketMetricsConfiguration` | L0 | — | `s3tables:PutTableBucketMetricsConfiguration` | — | none | control |
+| `PutTableBucketPolicy` | L0 | — | `s3tables:PutTableBucketPolicy` | — | none | control |
+| `PutTableBucketReplication` | L0 | — | `s3tables:PutTableBucketReplication` | — | none | control |
+| `PutTableBucketStorageClass` | L0 | — | `s3tables:PutTableBucketStorageClass` | — | none | control |
+| `PutTableMaintenanceConfiguration` | L2 | ✔ | `s3tables:PutTableMaintenanceConfiguration` | custom | none | control |
+| `PutTablePolicy` | L0 | — | `s3tables:PutTablePolicy` | — | none | control |
+| `PutTableRecordExpirationConfiguration` | L0 | — | `s3tables:PutTableRecordExpirationConfiguration` | — | none | control |
+| `PutTableReplication` | L0 | — | `s3tables:PutTableReplication` | — | none | control |
+| `RenameTable` | L2 | ✔ | `s3tables:RenameTable` | custom | none | control |
+| `StartTableMigration` | L0 | — | `s3tables:StartTableMigration` | — | none | control |
+| `SyncTableMigration` | L0 | — | `s3tables:SyncTableMigration` | — | none | control |
+| `TagResource` | L2 | ✔ | `s3tables:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `s3tables:UntagResource` | custom | none | control |
+| `UpdateTableMetadataLocation` | L2 | ✔ | `s3tables:UpdateTableMetadataLocation` | custom | none | control |
+| `UpdateTableMigration` | L0 | — | `s3tables:UpdateTableMigration` | — | none | control |
+
 ### aws-scheduler
 
 EventBridge Scheduler — `mcle-svc-aws-scheduler` — spec `specs/aws/api/scheduler.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2021-06-30), protocol `restJson1`
@@ -6311,6 +6558,47 @@ Resource Groups Tagging API — `mcle-svc-aws-tagging` — spec `specs/aws/api/t
 | `StartReportCreation` | L0 | — | `tagging:StartReportCreation` | — | none | control |
 | `TagResources` | L2 | ✔ | `tag:TagResources` | custom | none | control |
 | `UntagResources` | L2 | ✔ | `tag:UntagResources` | custom | none | control |
+
+### aws-verifiedpermissions
+
+Verified Permissions — `mcle-svc-aws-verifiedpermissions` — spec `specs/aws/api/verifiedpermissions.json` (smithy, https://github.com/aws/api-models-aws @ 2021-12-01), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchGetPolicy` | L2 | ✔ | `verifiedpermissions:GetPolicy` | custom | none | control |
+| `BatchIsAuthorized` | L2 | ✔ | `verifiedpermissions:IsAuthorized` | custom | none | control |
+| `BatchIsAuthorizedWithToken` | L0 | — | `verifiedpermissions:BatchIsAuthorizedWithToken` | — | none | control |
+| `CreateIdentitySource` | L0 | — | `verifiedpermissions:CreateIdentitySource` | — | none | control |
+| `CreatePolicy` | L2 | ✔ | `verifiedpermissions:CreatePolicy` | custom | none | control |
+| `CreatePolicyStore` | L2 | ✔ | `verifiedpermissions:CreatePolicyStore` | custom | none | control |
+| `CreatePolicyStoreAlias` | L0 | — | `verifiedpermissions:CreatePolicyStoreAlias` | — | none | control |
+| `CreatePolicyTemplate` | L2 | ✔ | `verifiedpermissions:CreatePolicyTemplate` | custom | none | control |
+| `DeleteIdentitySource` | L0 | — | `verifiedpermissions:DeleteIdentitySource` | — | none | control |
+| `DeletePolicy` | L2 | ✔ | `verifiedpermissions:DeletePolicy` | custom | none | control |
+| `DeletePolicyStore` | L2 | ✔ | `verifiedpermissions:DeletePolicyStore` | custom | none | control |
+| `DeletePolicyStoreAlias` | L0 | — | `verifiedpermissions:DeletePolicyStoreAlias` | — | none | control |
+| `DeletePolicyTemplate` | L2 | ✔ | `verifiedpermissions:DeletePolicyTemplate` | custom | none | control |
+| `GetIdentitySource` | L0 | — | `verifiedpermissions:GetIdentitySource` | — | none | control |
+| `GetPolicy` | L2 | ✔ | `verifiedpermissions:GetPolicy` | custom | none | control |
+| `GetPolicyStore` | L2 | ✔ | `verifiedpermissions:GetPolicyStore` | custom | none | control |
+| `GetPolicyStoreAlias` | L0 | — | `verifiedpermissions:GetPolicyStoreAlias` | — | none | control |
+| `GetPolicyTemplate` | L2 | ✔ | `verifiedpermissions:GetPolicyTemplate` | custom | none | control |
+| `GetSchema` | L2 | ✔ | `verifiedpermissions:GetSchema` | custom | none | control |
+| `IsAuthorized` | L2 | ✔ | `verifiedpermissions:IsAuthorized` | custom | none | control |
+| `IsAuthorizedWithToken` | L0 | — | `verifiedpermissions:IsAuthorizedWithToken` | — | none | control |
+| `ListIdentitySources` | L0 | — | `verifiedpermissions:ListIdentitySources` | — | none | control |
+| `ListPolicies` | L2 | ✔ | `verifiedpermissions:ListPolicies` | custom | none | control |
+| `ListPolicyStoreAliases` | L0 | — | `verifiedpermissions:ListPolicyStoreAliases` | — | none | control |
+| `ListPolicyStores` | L2 | ✔ | `verifiedpermissions:ListPolicyStores` | custom | none | control |
+| `ListPolicyTemplates` | L2 | ✔ | `verifiedpermissions:ListPolicyTemplates` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `verifiedpermissions:ListTagsForResource` | custom | none | control |
+| `PutSchema` | L2 | ✔ | `verifiedpermissions:PutSchema` | custom | none | control |
+| `TagResource` | L2 | ✔ | `verifiedpermissions:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `verifiedpermissions:UntagResource` | custom | none | control |
+| `UpdateIdentitySource` | L0 | — | `verifiedpermissions:UpdateIdentitySource` | — | none | control |
+| `UpdatePolicy` | L2 | ✔ | `verifiedpermissions:UpdatePolicy` | custom | none | control |
+| `UpdatePolicyStore` | L2 | ✔ | `verifiedpermissions:UpdatePolicyStore` | custom | none | control |
+| `UpdatePolicyTemplate` | L2 | ✔ | `verifiedpermissions:UpdatePolicyTemplate` | custom | none | control |
 
 ### aws-wafv2
 

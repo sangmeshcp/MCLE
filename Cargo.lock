@@ -1242,6 +1242,7 @@ dependencies = [
  "mcle-svc-aws-athena",
  "mcle-svc-aws-autoscaling",
  "mcle-svc-aws-backup",
+ "mcle-svc-aws-batch",
  "mcle-svc-aws-bedrock",
  "mcle-svc-aws-bedrockruntime",
  "mcle-svc-aws-cloudformation",
@@ -2280,6 +2281,22 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-batch"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-compute",
+ "mcle-engine-registry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

@@ -20,6 +20,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   Route 53 records), Route 53 Resolver and DNS Firewall configuration, Resource Groups with tag
   queries, RAM, the EFS control plane, and Backup (vaults, plans and selections; backup and restore
   jobs for DynamoDB tables).
+- AppSync: GraphQL APIs with `APPSYNC_JS` and direct Lambda resolvers over DynamoDB, Lambda and NONE
+  data sources, served by a working endpoint. VTL and subscriptions are refused.
+- Batch: compute environments, queues, scheduling policies, job definitions and jobs that run as
+  containers (`--sidecars`).
+- Verified Permissions: policy stores, schemas, policies, templates and authorization over a documented
+  subset of Cedar.
+- Private CA: certificate authorities that issue and revoke real X.509 certificates.
+- S3 Tables: the control plane for table buckets, namespaces and tables.
 - Requests whose `X-Amz-Target` carries a fully qualified namespace reach their service.
 - EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,
   instance profile associations, VPC endpoint services, Spot requests and fleets, dedicated hosts,

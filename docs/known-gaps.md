@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 72 | 5670 | 2827 | 49 |
+| AWS | 78 | 5910 | 2934 | 49 |
 | Azure | 50 | 2638 | 1416 | 90 |
 | Google Cloud | 48 | 3531 | 2119 | 56 |
 | Oracle Cloud | 34 | 838 | 0 | 12 |
@@ -23,6 +23,18 @@ This page cannot list everything that is missing:
 ### Certificate Manager (`aws/acm`)
 
 **L0** (40): `CreateAcmeDomainValidation`, `CreateAcmeEndpoint`, `CreateAcmeExternalAccountBinding`, `DeleteAcmeDomainValidation`, `DeleteAcmeEndpoint`, `DeleteAcmeExternalAccountBinding`, `DeleteMemberCertificate`, `DeleteMemberCertificateAuthority`, `DescribeAcmeAccount`, `DescribeAcmeDomainValidation`, `DescribeAcmeEndpoint`, `DescribeAcmeExternalAccountBinding`, `ExportCertificate`, `GetAcmeExternalAccountBindingCredentials`, `GetInventoryConfiguration`, `GetInventoryInsights`, `ListAcmeAccounts`, `ListAcmeDomainValidations`, `ListAcmeEndpoints`, `ListAcmeExternalAccountBindings`, `ListCertificateDomainValidations`, `ListInventoryFindings`, `ListInventoryRelatedResources`, `ListInventoryUsages`, `PutInventoryConfiguration`, `RenewCertificate`, `RenewMemberCertificate`, `ResendValidationEmail`, `RestoreMemberCertificateAuthority`, `RevokeAcmeAccount`, `RevokeAcmeExternalAccountBinding`, `RevokeCertificate`, `RevokeMemberCertificate`, `RevokeMemberIssuedCertificate`, `SearchCertificates`, `SearchInventory`, `UpdateAcmeDomainValidation`, `UpdateAcmeEndpoint`, `UpdateMemberCertificateAuthority`, `UpdateMemberCertificateOptions`
+
+### Private CA (`aws/acm-pca`)
+
+**L0** (5): `CreateCertificateAuthorityAuditReport`, `DeletePolicy`, `DescribeCertificateAuthorityAuditReport`, `GetPolicy`, `PutPolicy`
+
+**Known differences**
+
+- CRL distribution and OCSP are refused: a revocation is recorded, but nothing publishes it
+- only the V1 root, subordinate, end-entity, code-signing and OCSP-signing templates; passthrough templates, ApiPassthrough and CsrExtensions are refused
+- CustomAttributes in a subject, repeated subject attributes and SM2 and ML-DSA keys are refused
+- audit reports and resource policies are not implemented
+- ACM does not issue from a private CA here
 
 ### API Gateway REST APIs (`aws/apigateway`)
 
@@ -68,6 +80,30 @@ This page cannot list everything that is missing:
 - Custom domains, observability configurations and VPC ingress connections are not implemented
 - The subnets and security groups of a VPC connector are not checked against EC2
 
+### AppSync (`aws/appsync`)
+
+**L0** (35): `AssociateApi`, `AssociateMergedGraphqlApi`, `AssociateSourceGraphqlApi`, `CreateApi`, `CreateApiCache`, `CreateChannelNamespace`, `CreateDomainName`, `DeleteApi`, `DeleteApiCache`, `DeleteChannelNamespace`, `DeleteDomainName`, `DisassociateApi`, `DisassociateMergedGraphqlApi`, `DisassociateSourceGraphqlApi`, `EvaluateMappingTemplate`, `FlushApiCache`, `GetApi`, `GetApiAssociation`, `GetApiCache`, `GetChannelNamespace`, `GetDataSourceIntrospection`, `GetDomainName`, `GetSourceApiAssociation`, `ListApis`, `ListChannelNamespaces`, `ListDomainNames`, `ListSourceApiAssociations`, `ListTypesByAssociation`, `StartDataSourceIntrospection`, `StartSchemaMerge`, `UpdateApi`, `UpdateApiCache`, `UpdateChannelNamespace`, `UpdateDomainName`, `UpdateSourceApiAssociation`
+
+**Known differences**
+
+- VTL mapping templates are refused: resolvers and functions run only APPSYNC_JS code, or invoke a Lambda data source directly.
+- Data sources are NONE, AMAZON_DYNAMODB and AWS_LAMBDA; HTTP, relational, OpenSearch, EventBridge and Bedrock are refused.
+- OpenID Connect authorization, subscriptions over the real-time endpoint, caching, batching, conflict detection, request logging, X-Ray, metrics, private and merged APIs are refused or not served.
+- Event APIs (CreateApi, channel namespaces), custom domain names, API caches, source API associations and data source introspection are not implemented.
+- Types are written and read as SDL; GetIntrospectionSchema cannot drop directives; a schema takes effect at once, without a PROCESSING period.
+- Without Node.js, resolver code is accepted unchecked and fails when it runs.
+
+### AppSync GraphQL endpoint (`aws/appsyncdata`)
+
+**Known differences**
+
+- Subscriptions and the real-time WebSocket endpoint are not served.
+- Queries are sent with POST; fields of one level run one after another.
+- Lambda authorizer answers are not cached.
+- A failed PutItem condition is reported without AppSync's check for an item already equal to the one written.
+- DynamoDB transactions are not run from resolvers.
+- APPSYNC_JS runs in Node.js: extensions, util.http, util.xml, util.rds and other utilities beyond the core, time, string, math, DynamoDB and transform ones are missing.
+
 ### Athena (`aws/athena`)
 
 **L0** (47): `BatchGetQueryExecution`, `CancelCapacityReservation`, `CreateCapacityReservation`, `CreateNotebook`, `CreatePresignedNotebookUrl`, `CreateSystemTableConfiguration`, `DeleteCapacityReservation`, `DeleteNotebook`, `DeleteSystemTableConfiguration`, `ExportNotebook`, `GetCalculationExecution`, `GetCalculationExecutionCode`, `GetCalculationExecutionStatus`, `GetCapacityAssignmentConfiguration`, `GetCapacityReservation`, `GetNotebookMetadata`, `GetQueryExecution`, `GetQueryResultStream`, `GetQueryResults`, `GetQueryRuntimeStatistics`, `GetResourceDashboard`, `GetSession`, `GetSessionEndpoint`, `GetSessionStatus`, `GetSystemTableConfiguration`, `ImportNotebook`, `ListApplicationDPUSizes`, `ListCalculationExecutions`, `ListCapacityReservations`, `ListEngineVersions`, `ListExecutors`, `ListNotebookMetadata`, `ListNotebookSessions`, `ListQueryExecutions`, `ListSessions`, `ListSystemTableStatuses`, `PutCapacityAssignmentConfiguration`, `StartCalculationExecution`, `StartQueryExecution`, `StartSession`, `StopCalculationExecution`, `StopQueryExecution`, `TerminateSession`, `UpdateCapacityReservation`, `UpdateNotebook`, `UpdateNotebookMetadata`, `UpdateSystemTableConfiguration`
@@ -93,6 +129,19 @@ This page cannot list everything that is missing:
 - Plans and selections are stored but never run: no schedule starts a job, copies a recovery point or expires one.
 - Vault access policies are not enforced, and jobs run with the caller's permissions, not the role's.
 - Vault locks, notifications, logically air-gapped vaults, report and restore testing plans, and frameworks are not implemented.
+
+### Batch (`aws/batch`)
+
+**L0** (24): `CancelJobs`, `CreateConsumableResource`, `CreateQuotaShare`, `CreateServiceEnvironment`, `DeleteConsumableResource`, `DeleteQuotaShare`, `DeleteServiceEnvironment`, `DescribeConsumableResource`, `DescribeQuotaShare`, `DescribeServiceEnvironments`, `DescribeServiceJob`, `GetJobQueueSnapshot`, `ListConsumableResources`, `ListJobsByConsumableResource`, `ListQuotaShares`, `ListServiceJobs`, `SubmitServiceJob`, `TerminateJobs`, `TerminateServiceJob`, `TerminateServiceJobs`, `UpdateConsumableResource`, `UpdateQuotaShare`, `UpdateServiceEnvironment`, `UpdateServiceJob`
+
+**Known differences**
+
+- only container job definitions run; multi-node, EKS and ecsProperties jobs are refused
+- secrets, volumes, mount points, privileged containers, ulimits, linuxParameters and GPUs are refused
+- compute environments only describe capacity: no instances or ECS cluster are made, and jobs queued on an UNMANAGED environment stay RUNNABLE
+- shareDecaySeconds is stored but past usage is not weighed: fair share looks at the vCPUs running now
+- array jobs have at most 1000 children
+- service environments, service jobs, consumable resources, quota shares, CancelJobs, TerminateJobs and GetJobQueueSnapshot are not implemented
 
 ### Bedrock (`aws/bedrock`)
 
@@ -542,6 +591,17 @@ This page cannot list everything that is missing:
 - Requests with a VPC network origin are always denied: none comes from inside a VPC.
 - Storage Lens configurations are stored; no metrics are computed, and data export is refused.
 
+### S3 Tables (`aws/s3tables`)
+
+**L0** (32): `CompleteTableMigration`, `DeleteTableBucketMetricsConfiguration`, `DeleteTableBucketPolicy`, `DeleteTableBucketReplication`, `DeleteTablePolicy`, `DeleteTableReplication`, `DisassociateTableReplication`, `GetTableBucketLogging`, `GetTableBucketMetricsConfiguration`, `GetTableBucketPolicy`, `GetTableBucketReplication`, `GetTableBucketStorageClass`, `GetTableMaintenanceJobStatus`, `GetTableMigration`, `GetTablePolicy`, `GetTableRecordExpirationConfiguration`, `GetTableRecordExpirationJobStatus`, `GetTableReplication`, `GetTableReplicationStatus`, `GetTableStorageClass`, `ListTableMigrations`, `PutTableBucketLogging`, `PutTableBucketMetricsConfiguration`, `PutTableBucketPolicy`, `PutTableBucketReplication`, `PutTableBucketStorageClass`, `PutTablePolicy`, `PutTableRecordExpirationConfiguration`, `PutTableReplication`, `StartTableMigration`, `SyncTableMigration`, `UpdateTableMigration`
+
+**Known differences**
+
+- control plane only: no table data or Iceberg metadata is written, there is no Iceberg REST catalog, and CreateTable with `metadata` is refused
+- maintenance configurations are kept and reported, but no compaction or cleanup runs
+- table and table bucket resource policies, replication, metrics, logging, storage classes, record expiration and migrations are not implemented
+- GetTable is authorized on *, not on the table or bucket it names
+
 ### EventBridge Scheduler (`aws/scheduler`)
 
 **Known differences**
@@ -665,6 +725,19 @@ This page cannot list everything that is missing:
 
 - Covers S3 buckets, SQS, SNS, Lambda, DynamoDB, Kinesis, Secrets Manager, KMS, Step Functions, EventBridge rules, CloudWatch log groups, Pipes, Data Firehose, MSK and schedule groups; tags on other resources are not listed.
 - Compliance reports and tag policies are not modelled.
+
+### Verified Permissions (`aws/verifiedpermissions`)
+
+**L0** (11): `BatchIsAuthorizedWithToken`, `CreateIdentitySource`, `CreatePolicyStoreAlias`, `DeleteIdentitySource`, `DeletePolicyStoreAlias`, `GetIdentitySource`, `GetPolicyStoreAlias`, `IsAuthorizedWithToken`, `ListIdentitySources`, `ListPolicyStoreAliases`, `UpdateIdentitySource`
+
+**Known differences**
+
+- Cedar is evaluated for a subset: extension types and functions (ip, decimal, datetime, duration) and entity tags are refused, never approximated
+- STRICT validation only checks that the entity types and actions a policy's scope names are in the schema; conditions are not type checked and requests are not validated against the schema
+- schemas are accepted in the cedarJson format only
+- identity sources, IsAuthorizedWithToken, BatchIsAuthorizedWithToken and policy store aliases are not implemented
+- customer KMS encryption is refused
+- BatchGetPolicy is checked as GetPolicy on *, not on each policy store it names
 
 ### WAF (`aws/wafv2`)
 

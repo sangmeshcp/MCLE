@@ -21,6 +21,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 ## AWS services
 
 - Certificate Manager (`acm`): 15 of 55 operations at L2 or above, 0 at L1
+- Private CA (`acm-pca`): 18 of 23 operations at L2 or above, 0 at L1
 - API Gateway REST APIs (`apigateway`): 112 of 124 operations at L2 or above, 0 at L1
 - API Gateway WebSocket connections (`apigatewaymanagementapi`): 3 of 3 operations at L2 or above, 0 at L1
 - API Gateway HTTP and WebSocket APIs (`apigatewayv2`): 62 of 103 operations at L2 or above, 0 at L1
@@ -28,9 +29,12 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1
 - App Runner (`apprunner`): 25 of 37 operations at L2 or above, 0 at L1
+- AppSync (`appsync`): 39 of 74 operations at L2 or above, 0 at L1
+- AppSync GraphQL endpoint (`appsyncdata`): 3 of 3 operations at L2 or above, 0 at L1
 - Athena (`athena`): 29 of 76 operations at L2 or above, 0 at L1
 - Auto Scaling (`autoscaling`): 64 of 68 operations at L2 or above, 0 at L1
 - Backup (`backup`): 29 of 115 operations at L2 or above, 0 at L1
+- Batch (`batch`): 24 of 48 operations at L2 or above, 0 at L1
 - Bedrock (`bedrock`): 4 of 133 operations at L2 or above, 0 at L1
 - Bedrock Runtime (`bedrockruntime`): 5 of 11 operations at L2 or above, 0 at L1
 - CloudFormation (`cloudformation`): 36 of 96 operations at L2 or above, 8 at L1
@@ -78,6 +82,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Route 53 Resolver (`route53resolver`): 53 of 73 operations at L2 or above, 0 at L1
 - S3 (`s3`): 96 of 118 operations at L2 or above, 6 at L1
 - S3 Control (`s3control`): 26 of 97 operations at L2 or above, 0 at L1
+- S3 Tables (`s3tables`): 26 of 58 operations at L2 or above, 0 at L1
 - EventBridge Scheduler (`scheduler`): 12 of 12 operations at L2 or above, 0 at L1
 - Secrets Manager (`secretsmanager`): 23 of 26 operations at L2 or above, 0 at L1
 - Cloud Map (`servicediscovery`): 27 of 30 operations at L2 or above, 0 at L1
@@ -90,6 +95,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - IAM Identity Center (`ssoadmin`): 36 of 79 operations at L2 or above, 0 at L1
 - Security Token Service (`sts`): 6 of 15 operations at L2 or above, 0 at L1
 - Resource Groups Tagging API (`tagging`): 5 of 9 operations at L2 or above, 0 at L1
+- Verified Permissions (`verifiedpermissions`): 23 of 34 operations at L2 or above, 0 at L1
 - WAF (`wafv2`): 33 of 64 operations at L2 or above, 0 at L1
 - X-Ray (`xray`): 21 of 38 operations at L2 or above, 0 at L1
 

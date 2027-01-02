@@ -18,6 +18,7 @@
 /services/aws/athena/ @mcle/aws
 /services/aws/autoscaling/ @mcle/aws
 /services/aws/backup/ @mcle/aws
+/services/aws/batch/ @mcle/aws
 /services/aws/bedrock/ @mcle/aws
 /services/aws/bedrockruntime/ @mcle/aws
 /services/aws/cloudformation/ @mcle/aws
