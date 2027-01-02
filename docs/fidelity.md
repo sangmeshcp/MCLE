@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 64 | 5200 | 2569 | 49% | 2569 | 0 | 203 |
+| AWS | 72 | 5670 | 2794 | 49% | 2794 | 0 | 219 |
 | Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
@@ -46,20 +46,24 @@ CI builds a release binary for every change and fails if one of these is missed,
 | App Runner | 37 | 25 | 67% | 25 | 2 |
 | Athena | 76 | 29 | 38% | 29 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
+| Backup | 115 | 29 | 25% | 29 | 1 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
 | CloudFormation | 96 | 36 | 37% | 36 | 1 |
 | CloudFront | 181 | 89 | 49% | 89 | 9 |
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
+| CloudTrail | 60 | 24 | 40% | 24 | 2 |
 | CloudWatch | 59 | 19 | 32% | 19 | 1 |
 | Cognito identity pools | 23 | 23 | 100% | 23 | 2 |
 | Cognito user pools | 169 | 96 | 56% | 96 | 4 |
+| Config | 102 | 33 | 32% | 33 | 3 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
 | DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 247 | 28% | 247 | 35 |
 | Elastic Container Registry | 62 | 34 | 54% | 34 | 2 |
 | Elastic Container Service | 89 | 47 | 52% | 47 | 5 |
+| Elastic File System | 31 | 26 | 83% | 26 | 3 |
 | Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
@@ -82,13 +86,17 @@ CI builds a release binary for every change and fails if one of these is missed,
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 41 | 64% | 41 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
+| Resource Access Manager | 36 | 19 | 52% | 19 | 1 |
 | RDS | 193 | 96 | 49% | 96 | 4 |
 | Redshift | 146 | 34 | 23% | 34 | 1 |
+| Resource Groups | 23 | 14 | 60% | 14 | 1 |
 | Route 53 | 83 | 32 | 38% | 32 | 3 |
+| Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
 | S3 | 118 | 96 | 81% | 96 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |
+| Cloud Map | 30 | 27 | 90% | 27 | 2 |
 | Simple Email Service | 71 | 59 | 83% | 59 | 4 |
 | Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
 | Step Functions | 37 | 37 | 100% | 37 | 2 |

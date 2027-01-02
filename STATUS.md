@@ -20,20 +20,24 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [App Runner](#aws-apprunner) | T1 | custom | 37 | 12 | 0 | 25 | 0 | 37/37 |
 | aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 4 | 0 | 64 | 0 | 68/68 |
+| aws | [Backup](#aws-backup) | T1 | custom | 115 | 86 | 0 | 29 | 0 | 115/115 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
 | aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 96 | 52 | 8 | 36 | 0 | 96/96 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 181 | 92 | 0 | 89 | 0 | 181/181 |
 | aws | [CloudFront KeyValueStore](#aws-cloudfrontkeyvaluestore) | T2 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
+| aws | [CloudTrail](#aws-cloudtrail) | T1 | custom | 60 | 36 | 0 | 24 | 0 | 60/60 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 40 | 0 | 19 | 0 | 59/59 |
 | aws | [Cognito identity pools](#aws-cognitoidentity) | T1 | custom | 23 | 0 | 0 | 23 | 0 | 23/23 |
 | aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 169 | 73 | 0 | 96 | 0 | 169/169 |
+| aws | [Config](#aws-config) | T1 | custom | 102 | 69 | 0 | 33 | 0 | 102/102 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 15 | 3 | 44 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 622 | 0 | 247 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 25 | 3 | 34 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 41 | 1 | 47 | 0 | 89/89 |
+| aws | [Elastic File System](#aws-efs) | T1 | custom | 31 | 5 | 0 | 26 | 0 | 31/31 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 28 | 0 | 42 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing (Classic)](#aws-elb) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
@@ -56,13 +60,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 23 | 0 | 41 | 0 | 64/64 |
 | aws | [EventBridge Pipes](#aws-pipes) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
+| aws | [Resource Access Manager](#aws-ram) | T1 | custom | 36 | 16 | 1 | 19 | 0 | 36/36 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 97 | 0 | 96 | 0 | 193/193 |
 | aws | [Redshift](#aws-redshift) | T2 | custom | 146 | 105 | 7 | 34 | 0 | 146/146 |
+| aws | [Resource Groups](#aws-resourcegroups) | T1 | custom | 23 | 9 | 0 | 14 | 0 | 23/23 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 51 | 0 | 32 | 0 | 83/83 |
+| aws | [Route 53 Resolver](#aws-route53resolver) | T1 | custom | 73 | 20 | 0 | 53 | 0 | 73/73 |
 | aws | [S3](#aws-s3) | T0 | custom | 118 | 16 | 6 | 96 | 0 | 118/118 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 71 | 0 | 26 | 0 | 97/97 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 3 | 0 | 23 | 0 | 26/26 |
+| aws | [Cloud Map](#aws-servicediscovery) | T1 | custom | 30 | 3 | 0 | 27 | 0 | 30/30 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 12 | 0 | 59 | 0 | 71/71 |
 | aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 124 | 73 | 0 | 51 | 0 | 124/124 |
 | aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 0 | 0 | 37 | 0 | 37/37 |
@@ -854,6 +862,128 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 | `TerminateInstanceInAutoScalingGroup` | L2 | ✔ | `autoscaling:TerminateInstanceInAutoScalingGroup` | custom | none | control |
 | `UpdateAutoScalingGroup` | L2 | ✔ | `autoscaling:UpdateAutoScalingGroup` | custom | none | control |
 
+### aws-backup
+
+Backup — `mcle-svc-aws-backup` — spec `specs/aws/api/backup.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-11-15), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateBackupVaultMpaApprovalTeam` | L0 | — | `backup:AssociateBackupVaultMpaApprovalTeam` | — | none | control |
+| `CancelLegalHold` | L0 | — | `backup:CancelLegalHold` | — | none | control |
+| `CreateBackupAccessPoint` | L0 | — | `backup:CreateBackupAccessPoint` | — | none | control |
+| `CreateBackupPlan` | L2 | ✔ | `backup:CreateBackupPlan` | custom | none | control |
+| `CreateBackupSelection` | L2 | ✔ | `backup:CreateBackupSelection` | custom | none | control |
+| `CreateBackupVault` | L2 | ✔ | `backup:CreateBackupVault` | custom | none | control |
+| `CreateFramework` | L0 | — | `backup:CreateFramework` | — | none | control |
+| `CreateLegalHold` | L0 | — | `backup:CreateLegalHold` | — | none | control |
+| `CreateLogicallyAirGappedBackupVault` | L0 | — | `backup:CreateLogicallyAirGappedBackupVault` | — | none | control |
+| `CreateReportPlan` | L0 | — | `backup:CreateReportPlan` | — | none | control |
+| `CreateRestoreAccessBackupVault` | L0 | — | `backup:CreateRestoreAccessBackupVault` | — | none | control |
+| `CreateRestoreTestingPlan` | L0 | — | `backup:CreateRestoreTestingPlan` | — | none | control |
+| `CreateRestoreTestingSelection` | L0 | — | `backup:CreateRestoreTestingSelection` | — | none | control |
+| `CreateTieringConfiguration` | L0 | — | `backup:CreateTieringConfiguration` | — | none | control |
+| `DeleteBackupAccessPoint` | L0 | — | `backup:DeleteBackupAccessPoint` | — | none | control |
+| `DeleteBackupPlan` | L2 | ✔ | `backup:DeleteBackupPlan` | custom | none | control |
+| `DeleteBackupSelection` | L2 | ✔ | `backup:DeleteBackupSelection` | custom | none | control |
+| `DeleteBackupVault` | L2 | ✔ | `backup:DeleteBackupVault` | custom | none | control |
+| `DeleteBackupVaultAccessPolicy` | L2 | ✔ | `backup:DeleteBackupVaultAccessPolicy` | custom | none | control |
+| `DeleteBackupVaultLockConfiguration` | L0 | — | `backup:DeleteBackupVaultLockConfiguration` | — | none | control |
+| `DeleteBackupVaultNotifications` | L0 | — | `backup:DeleteBackupVaultNotifications` | — | none | control |
+| `DeleteFramework` | L0 | — | `backup:DeleteFramework` | — | none | control |
+| `DeleteRecoveryPoint` | L2 | ✔ | `backup:DeleteRecoveryPoint` | custom | none | control |
+| `DeleteReportPlan` | L0 | — | `backup:DeleteReportPlan` | — | none | control |
+| `DeleteRestoreTestingPlan` | L0 | — | `backup:DeleteRestoreTestingPlan` | — | none | control |
+| `DeleteRestoreTestingSelection` | L0 | — | `backup:DeleteRestoreTestingSelection` | — | none | control |
+| `DeleteTieringConfiguration` | L0 | — | `backup:DeleteTieringConfiguration` | — | none | control |
+| `DescribeBackupAccessPoint` | L0 | — | `backup:DescribeBackupAccessPoint` | — | none | control |
+| `DescribeBackupJob` | L2 | ✔ | `backup:DescribeBackupJob` | custom | none | control |
+| `DescribeBackupVault` | L2 | ✔ | `backup:DescribeBackupVault` | custom | none | control |
+| `DescribeCopyJob` | L0 | — | `backup:DescribeCopyJob` | — | none | control |
+| `DescribeFramework` | L0 | — | `backup:DescribeFramework` | — | none | control |
+| `DescribeGlobalSettings` | L0 | — | `backup:DescribeGlobalSettings` | — | none | control |
+| `DescribeProtectedResource` | L0 | — | `backup:DescribeProtectedResource` | — | none | control |
+| `DescribeRecoveryPoint` | L2 | ✔ | `backup:DescribeRecoveryPoint` | custom | none | control |
+| `DescribeRegionSettings` | L0 | — | `backup:DescribeRegionSettings` | — | none | control |
+| `DescribeReportJob` | L0 | — | `backup:DescribeReportJob` | — | none | control |
+| `DescribeReportPlan` | L0 | — | `backup:DescribeReportPlan` | — | none | control |
+| `DescribeRestoreJob` | L2 | ✔ | `backup:DescribeRestoreJob` | custom | none | control |
+| `DescribeScanJob` | L0 | — | `backup:DescribeScanJob` | — | none | control |
+| `DisassociateBackupVaultMpaApprovalTeam` | L0 | — | `backup:DisassociateBackupVaultMpaApprovalTeam` | — | none | control |
+| `DisassociateRecoveryPoint` | L0 | — | `backup:DisassociateRecoveryPoint` | — | none | control |
+| `DisassociateRecoveryPointFromParent` | L0 | — | `backup:DisassociateRecoveryPointFromParent` | — | none | control |
+| `ExportBackupPlanTemplate` | L0 | — | `backup:ExportBackupPlanTemplate` | — | none | control |
+| `GetBackupPlan` | L2 | ✔ | `backup:GetBackupPlan` | custom | none | control |
+| `GetBackupPlanFromJSON` | L0 | — | `backup:GetBackupPlanFromJSON` | — | none | control |
+| `GetBackupPlanFromTemplate` | L0 | — | `backup:GetBackupPlanFromTemplate` | — | none | control |
+| `GetBackupSelection` | L2 | ✔ | `backup:GetBackupSelection` | custom | none | control |
+| `GetBackupVaultAccessPolicy` | L2 | ✔ | `backup:GetBackupVaultAccessPolicy` | custom | none | control |
+| `GetBackupVaultNotifications` | L0 | — | `backup:GetBackupVaultNotifications` | — | none | control |
+| `GetLegalHold` | L0 | — | `backup:GetLegalHold` | — | none | control |
+| `GetPITRMalwareScanResults` | L0 | — | `backup:GetPITRMalwareScanResults` | — | none | control |
+| `GetRecoveryPointIndexDetails` | L0 | — | `backup:GetRecoveryPointIndexDetails` | — | none | control |
+| `GetRecoveryPointRestoreMetadata` | L0 | — | `backup:GetRecoveryPointRestoreMetadata` | — | none | control |
+| `GetRestoreJobMetadata` | L0 | — | `backup:GetRestoreJobMetadata` | — | none | control |
+| `GetRestoreTestingInferredMetadata` | L0 | — | `backup:GetRestoreTestingInferredMetadata` | — | none | control |
+| `GetRestoreTestingPlan` | L0 | — | `backup:GetRestoreTestingPlan` | — | none | control |
+| `GetRestoreTestingSelection` | L0 | — | `backup:GetRestoreTestingSelection` | — | none | control |
+| `GetSupportedResourceTypes` | L0 | — | `backup:GetSupportedResourceTypes` | — | none | control |
+| `GetTieringConfiguration` | L0 | — | `backup:GetTieringConfiguration` | — | none | control |
+| `ListBackupAccessPoints` | L0 | — | `backup:ListBackupAccessPoints` | — | none | control |
+| `ListBackupAccessPointsByRecoveryPoint` | L0 | — | `backup:ListBackupAccessPointsByRecoveryPoint` | — | none | control |
+| `ListBackupAccessPointsByResource` | L0 | — | `backup:ListBackupAccessPointsByResource` | — | none | control |
+| `ListBackupJobSummaries` | L0 | — | `backup:ListBackupJobSummaries` | — | none | control |
+| `ListBackupJobs` | L2 | ✔ | `backup:ListBackupJobs` | custom | none | control |
+| `ListBackupPlanTemplates` | L0 | — | `backup:ListBackupPlanTemplates` | — | none | control |
+| `ListBackupPlanVersions` | L0 | — | `backup:ListBackupPlanVersions` | — | none | control |
+| `ListBackupPlans` | L2 | ✔ | `backup:ListBackupPlans` | custom | none | control |
+| `ListBackupSelections` | L2 | ✔ | `backup:ListBackupSelections` | custom | none | control |
+| `ListBackupVaults` | L2 | ✔ | `backup:ListBackupVaults` | custom | none | control |
+| `ListCopyJobSummaries` | L0 | — | `backup:ListCopyJobSummaries` | — | none | control |
+| `ListCopyJobs` | L0 | — | `backup:ListCopyJobs` | — | none | control |
+| `ListFrameworks` | L0 | — | `backup:ListFrameworks` | — | none | control |
+| `ListIndexedRecoveryPoints` | L0 | — | `backup:ListIndexedRecoveryPoints` | — | none | control |
+| `ListLegalHolds` | L0 | — | `backup:ListLegalHolds` | — | none | control |
+| `ListProtectedResources` | L0 | — | `backup:ListProtectedResources` | — | none | control |
+| `ListProtectedResourcesByBackupVault` | L0 | — | `backup:ListProtectedResourcesByBackupVault` | — | none | control |
+| `ListRecoveryPointsByBackupVault` | L2 | ✔ | `backup:ListRecoveryPointsByBackupVault` | custom | none | control |
+| `ListRecoveryPointsByLegalHold` | L0 | — | `backup:ListRecoveryPointsByLegalHold` | — | none | control |
+| `ListRecoveryPointsByResource` | L2 | ✔ | `backup:ListRecoveryPointsByResource` | custom | none | control |
+| `ListReportJobs` | L0 | — | `backup:ListReportJobs` | — | none | control |
+| `ListReportPlans` | L0 | — | `backup:ListReportPlans` | — | none | control |
+| `ListRestoreAccessBackupVaults` | L0 | — | `backup:ListRestoreAccessBackupVaults` | — | none | control |
+| `ListRestoreJobSummaries` | L0 | — | `backup:ListRestoreJobSummaries` | — | none | control |
+| `ListRestoreJobs` | L2 | ✔ | `backup:ListRestoreJobs` | custom | none | control |
+| `ListRestoreJobsByProtectedResource` | L0 | — | `backup:ListRestoreJobsByProtectedResource` | — | none | control |
+| `ListRestoreTestingPlans` | L0 | — | `backup:ListRestoreTestingPlans` | — | none | control |
+| `ListRestoreTestingSelections` | L0 | — | `backup:ListRestoreTestingSelections` | — | none | control |
+| `ListScanJobSummaries` | L0 | — | `backup:ListScanJobSummaries` | — | none | control |
+| `ListScanJobs` | L0 | — | `backup:ListScanJobs` | — | none | control |
+| `ListTags` | L2 | ✔ | `backup:ListTags` | custom | none | control |
+| `ListTieringConfigurations` | L0 | — | `backup:ListTieringConfigurations` | — | none | control |
+| `PutBackupVaultAccessPolicy` | L2 | ✔ | `backup:PutBackupVaultAccessPolicy` | custom | none | control |
+| `PutBackupVaultLockConfiguration` | L0 | — | `backup:PutBackupVaultLockConfiguration` | — | none | control |
+| `PutBackupVaultNotifications` | L0 | — | `backup:PutBackupVaultNotifications` | — | none | control |
+| `PutRestoreValidationResult` | L0 | — | `backup:PutRestoreValidationResult` | — | none | control |
+| `RevokeRestoreAccessBackupVault` | L0 | — | `backup:RevokeRestoreAccessBackupVault` | — | none | control |
+| `StartBackupJob` | L2 | ✔ | `backup:StartBackupJob` | custom | none | control |
+| `StartCopyJob` | L0 | — | `backup:StartCopyJob` | — | none | control |
+| `StartReportJob` | L0 | — | `backup:StartReportJob` | — | none | control |
+| `StartRestoreJob` | L2 | ✔ | `backup:StartRestoreJob` | custom | none | control |
+| `StartScanJob` | L0 | — | `backup:StartScanJob` | — | none | control |
+| `StopBackupJob` | L0 | — | `backup:StopBackupJob` | — | none | control |
+| `TagResource` | L2 | ✔ | `backup:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `backup:UntagResource` | custom | none | control |
+| `UpdateBackupPlan` | L2 | ✔ | `backup:UpdateBackupPlan` | custom | none | control |
+| `UpdateFramework` | L0 | — | `backup:UpdateFramework` | — | none | control |
+| `UpdateGlobalSettings` | L0 | — | `backup:UpdateGlobalSettings` | — | none | control |
+| `UpdateRecoveryPointIndexSettings` | L0 | — | `backup:UpdateRecoveryPointIndexSettings` | — | none | control |
+| `UpdateRecoveryPointLifecycle` | L0 | — | `backup:UpdateRecoveryPointLifecycle` | — | none | control |
+| `UpdateRegionSettings` | L0 | — | `backup:UpdateRegionSettings` | — | none | control |
+| `UpdateReportPlan` | L0 | — | `backup:UpdateReportPlan` | — | none | control |
+| `UpdateRestoreTestingPlan` | L0 | — | `backup:UpdateRestoreTestingPlan` | — | none | control |
+| `UpdateRestoreTestingSelection` | L0 | — | `backup:UpdateRestoreTestingSelection` | — | none | control |
+| `UpdateTieringConfiguration` | L0 | — | `backup:UpdateTieringConfiguration` | — | none | control |
+
 ### aws-bedrock
 
 Bedrock — `mcle-svc-aws-bedrock` — spec `specs/aws/api/bedrock.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2023-04-20), protocol `restJson1`
@@ -1316,6 +1446,73 @@ CloudFront KeyValueStore — `mcle-svc-aws-cloudfrontkeyvaluestore` — spec `sp
 | `PutKey` | L2 | ✔ | `cloudfront-keyvaluestore:PutKey` | custom | none | data |
 | `UpdateKeys` | L2 | ✔ | `cloudfront-keyvaluestore:UpdateKeys` | custom | none | data |
 
+### aws-cloudtrail
+
+CloudTrail — `mcle-svc-aws-cloudtrail` — spec `specs/aws/api/cloudtrail.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2013-11-01), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddTags` | L2 | ✔ | `cloudtrail:AddTags` | custom | none | control |
+| `CancelQuery` | L0 | — | `cloudtrail:CancelQuery` | — | none | control |
+| `CreateChannel` | L0 | — | `cloudtrail:CreateChannel` | — | none | control |
+| `CreateDashboard` | L0 | — | `cloudtrail:CreateDashboard` | — | none | control |
+| `CreateEventDataStore` | L2 | ✔ | `cloudtrail:CreateEventDataStore` | custom | none | control |
+| `CreateTrail` | L2 | ✔ | `cloudtrail:CreateTrail` | custom | none | control |
+| `DeleteChannel` | L0 | — | `cloudtrail:DeleteChannel` | — | none | control |
+| `DeleteDashboard` | L0 | — | `cloudtrail:DeleteDashboard` | — | none | control |
+| `DeleteEventDataStore` | L2 | ✔ | `cloudtrail:DeleteEventDataStore` | custom | none | control |
+| `DeleteResourcePolicy` | L0 | — | `cloudtrail:DeleteResourcePolicy` | — | none | control |
+| `DeleteTrail` | L2 | ✔ | `cloudtrail:DeleteTrail` | custom | none | control |
+| `DeregisterOrganizationDelegatedAdmin` | L0 | — | `cloudtrail:DeregisterOrganizationDelegatedAdmin` | — | none | control |
+| `DescribeQuery` | L0 | — | `cloudtrail:DescribeQuery` | — | none | control |
+| `DescribeTrails` | L2 | ✔ | `cloudtrail:DescribeTrails` | custom | none | control |
+| `DisableFederation` | L0 | — | `cloudtrail:DisableFederation` | — | none | control |
+| `EnableFederation` | L0 | — | `cloudtrail:EnableFederation` | — | none | control |
+| `GenerateQuery` | L0 | — | `cloudtrail:GenerateQuery` | — | none | control |
+| `GetChannel` | L0 | — | `cloudtrail:GetChannel` | — | none | control |
+| `GetDashboard` | L0 | — | `cloudtrail:GetDashboard` | — | none | control |
+| `GetEventConfiguration` | L0 | — | `cloudtrail:GetEventConfiguration` | — | none | control |
+| `GetEventDataStore` | L2 | ✔ | `cloudtrail:GetEventDataStore` | custom | none | control |
+| `GetEventSelectors` | L2 | ✔ | `cloudtrail:GetEventSelectors` | custom | none | control |
+| `GetImport` | L0 | — | `cloudtrail:GetImport` | — | none | control |
+| `GetInsightSelectors` | L2 | ✔ | `cloudtrail:GetInsightSelectors` | custom | none | control |
+| `GetQueryResults` | L0 | — | `cloudtrail:GetQueryResults` | — | none | control |
+| `GetResourcePolicy` | L0 | — | `cloudtrail:GetResourcePolicy` | — | none | control |
+| `GetTrail` | L2 | ✔ | `cloudtrail:GetTrail` | custom | none | control |
+| `GetTrailStatus` | L2 | ✔ | `cloudtrail:GetTrailStatus` | custom | none | control |
+| `ListChannels` | L0 | — | `cloudtrail:ListChannels` | — | none | control |
+| `ListDashboards` | L0 | — | `cloudtrail:ListDashboards` | — | none | control |
+| `ListEventDataStores` | L2 | ✔ | `cloudtrail:ListEventDataStores` | custom | none | control |
+| `ListImportFailures` | L0 | — | `cloudtrail:ListImportFailures` | — | none | control |
+| `ListImports` | L0 | — | `cloudtrail:ListImports` | — | none | control |
+| `ListInsightsData` | L0 | — | `cloudtrail:ListInsightsData` | — | none | control |
+| `ListInsightsMetricData` | L0 | — | `cloudtrail:ListInsightsMetricData` | — | none | control |
+| `ListPublicKeys` | L0 | — | `cloudtrail:ListPublicKeys` | — | none | control |
+| `ListQueries` | L0 | — | `cloudtrail:ListQueries` | — | none | control |
+| `ListTags` | L2 | ✔ | `cloudtrail:ListTags` | custom | none | control |
+| `ListTrails` | L2 | ✔ | `cloudtrail:ListTrails` | custom | none | control |
+| `LookupEvents` | L0 | — | `cloudtrail:LookupEvents` | — | none | control |
+| `PutEventConfiguration` | L0 | — | `cloudtrail:PutEventConfiguration` | — | none | control |
+| `PutEventSelectors` | L2 | ✔ | `cloudtrail:PutEventSelectors` | custom | none | control |
+| `PutInsightSelectors` | L2 | ✔ | `cloudtrail:PutInsightSelectors` | custom | none | control |
+| `PutResourcePolicy` | L0 | — | `cloudtrail:PutResourcePolicy` | — | none | control |
+| `RegisterOrganizationDelegatedAdmin` | L0 | — | `cloudtrail:RegisterOrganizationDelegatedAdmin` | — | none | control |
+| `RemoveTags` | L2 | ✔ | `cloudtrail:RemoveTags` | custom | none | control |
+| `RestoreEventDataStore` | L2 | ✔ | `cloudtrail:RestoreEventDataStore` | custom | none | control |
+| `SearchSampleQueries` | L0 | — | `cloudtrail:SearchSampleQueries` | — | none | control |
+| `StartDashboardRefresh` | L0 | — | `cloudtrail:StartDashboardRefresh` | — | none | control |
+| `StartEventDataStoreIngestion` | L2 | ✔ | `cloudtrail:StartEventDataStoreIngestion` | custom | none | control |
+| `StartImport` | L0 | — | `cloudtrail:StartImport` | — | none | control |
+| `StartLogging` | L2 | ✔ | `cloudtrail:StartLogging` | custom | none | control |
+| `StartQuery` | L0 | — | `cloudtrail:StartQuery` | — | none | control |
+| `StopEventDataStoreIngestion` | L2 | ✔ | `cloudtrail:StopEventDataStoreIngestion` | custom | none | control |
+| `StopImport` | L0 | — | `cloudtrail:StopImport` | — | none | control |
+| `StopLogging` | L2 | ✔ | `cloudtrail:StopLogging` | custom | none | control |
+| `UpdateChannel` | L0 | — | `cloudtrail:UpdateChannel` | — | none | control |
+| `UpdateDashboard` | L0 | — | `cloudtrail:UpdateDashboard` | — | none | control |
+| `UpdateEventDataStore` | L2 | ✔ | `cloudtrail:UpdateEventDataStore` | custom | none | control |
+| `UpdateTrail` | L2 | ✔ | `cloudtrail:UpdateTrail` | custom | none | control |
+
 ### aws-cloudwatch
 
 CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2010-08-01), protocol `rpcv2Cbor`
@@ -1587,6 +1784,115 @@ Cognito user pools — `mcle-svc-aws-cognitoidp` — spec `specs/aws/api/cognito
 | `UserInfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `VerifySoftwareToken` | L2 | ✔ | `none:access-token` | custom | none | control |
 | `VerifyUserAttribute` | L2 | ✔ | `none:access-token` | custom | none | control |
+
+### aws-config
+
+Config — `mcle-svc-aws-config` — spec `specs/aws/api/config.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-12), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateResourceTypes` | L0 | — | `config:AssociateResourceTypes` | — | none | control |
+| `BatchGetAggregateResourceConfig` | L0 | — | `config:BatchGetAggregateResourceConfig` | — | none | control |
+| `BatchGetResourceConfig` | L2 | ✔ | `config:BatchGetResourceConfig` | custom | none | control |
+| `DeleteAggregationAuthorization` | L2 | ✔ | `config:DeleteAggregationAuthorization` | custom | none | control |
+| `DeleteConfigRule` | L2 | ✔ | `config:DeleteConfigRule` | custom | none | control |
+| `DeleteConfigurationAggregator` | L2 | ✔ | `config:DeleteConfigurationAggregator` | custom | none | control |
+| `DeleteConfigurationRecorder` | L2 | ✔ | `config:DeleteConfigurationRecorder` | custom | none | control |
+| `DeleteConformancePack` | L0 | — | `config:DeleteConformancePack` | — | none | control |
+| `DeleteConnector` | L0 | — | `config:DeleteConnector` | — | none | control |
+| `DeleteDeliveryChannel` | L2 | ✔ | `config:DeleteDeliveryChannel` | custom | none | control |
+| `DeleteEvaluationResults` | L0 | — | `config:DeleteEvaluationResults` | — | none | control |
+| `DeleteOrganizationConfigRule` | L0 | — | `config:DeleteOrganizationConfigRule` | — | none | control |
+| `DeleteOrganizationConformancePack` | L0 | — | `config:DeleteOrganizationConformancePack` | — | none | control |
+| `DeletePendingAggregationRequest` | L0 | — | `config:DeletePendingAggregationRequest` | — | none | control |
+| `DeleteRemediationConfiguration` | L0 | — | `config:DeleteRemediationConfiguration` | — | none | control |
+| `DeleteRemediationExceptions` | L0 | — | `config:DeleteRemediationExceptions` | — | none | control |
+| `DeleteResourceConfig` | L2 | ✔ | `config:DeleteResourceConfig` | custom | none | control |
+| `DeleteRetentionConfiguration` | L2 | ✔ | `config:DeleteRetentionConfiguration` | custom | none | control |
+| `DeleteServiceLinkedConfigurationRecorder` | L0 | — | `config:DeleteServiceLinkedConfigurationRecorder` | — | none | control |
+| `DeleteStoredQuery` | L0 | — | `config:DeleteStoredQuery` | — | none | control |
+| `DeliverConfigSnapshot` | L0 | — | `config:DeliverConfigSnapshot` | — | none | control |
+| `DescribeAggregateComplianceByConfigRules` | L0 | — | `config:DescribeAggregateComplianceByConfigRules` | — | none | control |
+| `DescribeAggregateComplianceByConformancePacks` | L0 | — | `config:DescribeAggregateComplianceByConformancePacks` | — | none | control |
+| `DescribeAggregationAuthorizations` | L2 | ✔ | `config:DescribeAggregationAuthorizations` | custom | none | control |
+| `DescribeComplianceByConfigRule` | L2 | ✔ | `config:DescribeComplianceByConfigRule` | custom | none | control |
+| `DescribeComplianceByResource` | L0 | — | `config:DescribeComplianceByResource` | — | none | control |
+| `DescribeConfigRuleEvaluationStatus` | L0 | — | `config:DescribeConfigRuleEvaluationStatus` | — | none | control |
+| `DescribeConfigRules` | L2 | ✔ | `config:DescribeConfigRules` | custom | none | control |
+| `DescribeConfigurationAggregatorSourcesStatus` | L0 | — | `config:DescribeConfigurationAggregatorSourcesStatus` | — | none | control |
+| `DescribeConfigurationAggregators` | L2 | ✔ | `config:DescribeConfigurationAggregators` | custom | none | control |
+| `DescribeConfigurationRecorderStatus` | L2 | ✔ | `config:DescribeConfigurationRecorderStatus` | custom | none | control |
+| `DescribeConfigurationRecorders` | L2 | ✔ | `config:DescribeConfigurationRecorders` | custom | none | control |
+| `DescribeConformancePackCompliance` | L0 | — | `config:DescribeConformancePackCompliance` | — | none | control |
+| `DescribeConformancePackStatus` | L0 | — | `config:DescribeConformancePackStatus` | — | none | control |
+| `DescribeConformancePacks` | L0 | — | `config:DescribeConformancePacks` | — | none | control |
+| `DescribeDeliveryChannelStatus` | L0 | — | `config:DescribeDeliveryChannelStatus` | — | none | control |
+| `DescribeDeliveryChannels` | L2 | ✔ | `config:DescribeDeliveryChannels` | custom | none | control |
+| `DescribeOrganizationConfigRuleStatuses` | L0 | — | `config:DescribeOrganizationConfigRuleStatuses` | — | none | control |
+| `DescribeOrganizationConfigRules` | L0 | — | `config:DescribeOrganizationConfigRules` | — | none | control |
+| `DescribeOrganizationConformancePackStatuses` | L0 | — | `config:DescribeOrganizationConformancePackStatuses` | — | none | control |
+| `DescribeOrganizationConformancePacks` | L0 | — | `config:DescribeOrganizationConformancePacks` | — | none | control |
+| `DescribePendingAggregationRequests` | L0 | — | `config:DescribePendingAggregationRequests` | — | none | control |
+| `DescribeRemediationConfigurations` | L0 | — | `config:DescribeRemediationConfigurations` | — | none | control |
+| `DescribeRemediationExceptions` | L0 | — | `config:DescribeRemediationExceptions` | — | none | control |
+| `DescribeRemediationExecutionStatus` | L0 | — | `config:DescribeRemediationExecutionStatus` | — | none | control |
+| `DescribeRetentionConfigurations` | L2 | ✔ | `config:DescribeRetentionConfigurations` | custom | none | control |
+| `DisassociateResourceTypes` | L0 | — | `config:DisassociateResourceTypes` | — | none | control |
+| `GetAggregateComplianceDetailsByConfigRule` | L0 | — | `config:GetAggregateComplianceDetailsByConfigRule` | — | none | control |
+| `GetAggregateConfigRuleComplianceSummary` | L0 | — | `config:GetAggregateConfigRuleComplianceSummary` | — | none | control |
+| `GetAggregateConformancePackComplianceSummary` | L0 | — | `config:GetAggregateConformancePackComplianceSummary` | — | none | control |
+| `GetAggregateDiscoveredResourceCounts` | L0 | — | `config:GetAggregateDiscoveredResourceCounts` | — | none | control |
+| `GetAggregateResourceConfig` | L0 | — | `config:GetAggregateResourceConfig` | — | none | control |
+| `GetComplianceDetailsByConfigRule` | L2 | ✔ | `config:GetComplianceDetailsByConfigRule` | custom | none | control |
+| `GetComplianceDetailsByResource` | L0 | — | `config:GetComplianceDetailsByResource` | — | none | control |
+| `GetComplianceSummaryByConfigRule` | L0 | — | `config:GetComplianceSummaryByConfigRule` | — | none | control |
+| `GetComplianceSummaryByResourceType` | L0 | — | `config:GetComplianceSummaryByResourceType` | — | none | control |
+| `GetConformancePackComplianceDetails` | L0 | — | `config:GetConformancePackComplianceDetails` | — | none | control |
+| `GetConformancePackComplianceSummary` | L0 | — | `config:GetConformancePackComplianceSummary` | — | none | control |
+| `GetConnector` | L0 | — | `config:GetConnector` | — | none | control |
+| `GetCustomRulePolicy` | L0 | — | `config:GetCustomRulePolicy` | — | none | control |
+| `GetDiscoveredResourceCounts` | L0 | — | `config:GetDiscoveredResourceCounts` | — | none | control |
+| `GetOrganizationConfigRuleDetailedStatus` | L0 | — | `config:GetOrganizationConfigRuleDetailedStatus` | — | none | control |
+| `GetOrganizationConformancePackDetailedStatus` | L0 | — | `config:GetOrganizationConformancePackDetailedStatus` | — | none | control |
+| `GetOrganizationCustomRulePolicy` | L0 | — | `config:GetOrganizationCustomRulePolicy` | — | none | control |
+| `GetResourceConfigHistory` | L2 | ✔ | `config:GetResourceConfigHistory` | custom | none | control |
+| `GetResourceEvaluationSummary` | L0 | — | `config:GetResourceEvaluationSummary` | — | none | control |
+| `GetStoredQuery` | L0 | — | `config:GetStoredQuery` | — | none | control |
+| `ListAggregateDiscoveredResources` | L0 | — | `config:ListAggregateDiscoveredResources` | — | none | control |
+| `ListConfigurationRecorders` | L0 | — | `config:ListConfigurationRecorders` | — | none | control |
+| `ListConformancePackComplianceScores` | L0 | — | `config:ListConformancePackComplianceScores` | — | none | control |
+| `ListConnectors` | L0 | — | `config:ListConnectors` | — | none | control |
+| `ListDiscoveredResources` | L2 | ✔ | `config:ListDiscoveredResources` | custom | none | control |
+| `ListResourceEvaluations` | L0 | — | `config:ListResourceEvaluations` | — | none | control |
+| `ListStoredQueries` | L0 | — | `config:ListStoredQueries` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `config:ListTagsForResource` | custom | none | control |
+| `PutAggregationAuthorization` | L2 | ✔ | `config:PutAggregationAuthorization` | custom | none | control |
+| `PutConfigRule` | L2 | ✔ | `config:PutConfigRule` | custom | none | control |
+| `PutConfigurationAggregator` | L2 | ✔ | `config:PutConfigurationAggregator` | custom | none | control |
+| `PutConfigurationRecorder` | L2 | ✔ | `config:PutConfigurationRecorder` | custom | none | control |
+| `PutConformancePack` | L0 | — | `config:PutConformancePack` | — | none | control |
+| `PutConnector` | L0 | — | `config:PutConnector` | — | none | control |
+| `PutDeliveryChannel` | L2 | ✔ | `config:PutDeliveryChannel` | custom | none | control |
+| `PutEvaluations` | L2 | ✔ | `config:PutEvaluations` | custom | none | control |
+| `PutExternalEvaluation` | L0 | — | `config:PutExternalEvaluation` | — | none | control |
+| `PutOrganizationConfigRule` | L0 | — | `config:PutOrganizationConfigRule` | — | none | control |
+| `PutOrganizationConformancePack` | L0 | — | `config:PutOrganizationConformancePack` | — | none | control |
+| `PutRemediationConfigurations` | L0 | — | `config:PutRemediationConfigurations` | — | none | control |
+| `PutRemediationExceptions` | L0 | — | `config:PutRemediationExceptions` | — | none | control |
+| `PutResourceConfig` | L2 | ✔ | `config:PutResourceConfig` | custom | none | control |
+| `PutRetentionConfiguration` | L2 | ✔ | `config:PutRetentionConfiguration` | custom | none | control |
+| `PutServiceLinkedConfigurationRecorder` | L0 | — | `config:PutServiceLinkedConfigurationRecorder` | — | none | control |
+| `PutStoredQuery` | L0 | — | `config:PutStoredQuery` | — | none | control |
+| `PutThirdPartyServiceLinkedConfigurationRecorder` | L0 | — | `config:PutThirdPartyServiceLinkedConfigurationRecorder` | — | none | control |
+| `SelectAggregateResourceConfig` | L0 | — | `config:SelectAggregateResourceConfig` | — | none | control |
+| `SelectResourceConfig` | L0 | — | `config:SelectResourceConfig` | — | none | control |
+| `StartConfigRulesEvaluation` | L2 | ✔ | `config:StartConfigRulesEvaluation` | custom | none | control |
+| `StartConfigurationRecorder` | L2 | ✔ | `config:StartConfigurationRecorder` | custom | none | control |
+| `StartRemediationExecution` | L0 | — | `config:StartRemediationExecution` | — | none | control |
+| `StartResourceEvaluation` | L0 | — | `config:StartResourceEvaluation` | — | none | control |
+| `StopConfigurationRecorder` | L2 | ✔ | `config:StopConfigurationRecorder` | custom | none | control |
+| `TagResource` | L2 | ✔ | `config:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `config:UntagResource` | custom | none | control |
 
 ### aws-dax
 
@@ -2736,6 +3042,44 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `UpdateServicePrimaryTaskSet` | L2 | ✔ | `ecs:UpdateServicePrimaryTaskSet` | custom | none | control |
 | `UpdateTaskProtection` | L0 | — | `ecs:UpdateTaskProtection` | — | none | control |
 | `UpdateTaskSet` | L2 | ✔ | `ecs:UpdateTaskSet` | custom | none | control |
+
+### aws-efs
+
+Elastic File System — `mcle-svc-aws-efs` — spec `specs/aws/api/efs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-02-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAccessPoint` | L2 | ✔ | `elasticfilesystem:CreateAccessPoint` | custom | none | control |
+| `CreateFileSystem` | L2 | ✔ | `elasticfilesystem:CreateFileSystem` | custom | none | control |
+| `CreateMountTarget` | L2 | ✔ | `elasticfilesystem:CreateMountTarget` | custom | none | control |
+| `CreateReplicationConfiguration` | L2 | ✔ | `elasticfilesystem:CreateReplicationConfiguration` | custom | none | control |
+| `CreateTags` | L0 | — | `elasticfilesystem:CreateTags` | — | none | control |
+| `DeleteAccessPoint` | L2 | ✔ | `elasticfilesystem:DeleteAccessPoint` | custom | none | control |
+| `DeleteFileSystem` | L2 | ✔ | `elasticfilesystem:DeleteFileSystem` | custom | none | control |
+| `DeleteFileSystemPolicy` | L2 | ✔ | `elasticfilesystem:DeleteFileSystemPolicy` | custom | none | control |
+| `DeleteMountTarget` | L2 | ✔ | `elasticfilesystem:DeleteMountTarget` | custom | none | control |
+| `DeleteReplicationConfiguration` | L2 | ✔ | `elasticfilesystem:DeleteReplicationConfiguration` | custom | none | control |
+| `DeleteTags` | L0 | — | `elasticfilesystem:DeleteTags` | — | none | control |
+| `DescribeAccessPoints` | L2 | ✔ | `elasticfilesystem:DescribeAccessPoints` | custom | none | control |
+| `DescribeAccountPreferences` | L0 | — | `elasticfilesystem:DescribeAccountPreferences` | — | none | control |
+| `DescribeBackupPolicy` | L2 | ✔ | `elasticfilesystem:DescribeBackupPolicy` | custom | none | control |
+| `DescribeFileSystemPolicy` | L2 | ✔ | `elasticfilesystem:DescribeFileSystemPolicy` | custom | none | control |
+| `DescribeFileSystems` | L2 | ✔ | `elasticfilesystem:DescribeFileSystems` | custom | none | control |
+| `DescribeLifecycleConfiguration` | L2 | ✔ | `elasticfilesystem:DescribeLifecycleConfiguration` | custom | none | control |
+| `DescribeMountTargetSecurityGroups` | L2 | ✔ | `elasticfilesystem:DescribeMountTargetSecurityGroups` | custom | none | control |
+| `DescribeMountTargets` | L2 | ✔ | `elasticfilesystem:DescribeMountTargets` | custom | none | control |
+| `DescribeReplicationConfigurations` | L2 | ✔ | `elasticfilesystem:DescribeReplicationConfigurations` | custom | none | control |
+| `DescribeTags` | L0 | — | `elasticfilesystem:DescribeTags` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `elasticfilesystem:ListTagsForResource` | custom | none | control |
+| `ModifyMountTargetSecurityGroups` | L2 | ✔ | `elasticfilesystem:ModifyMountTargetSecurityGroups` | custom | none | control |
+| `PutAccountPreferences` | L0 | — | `elasticfilesystem:PutAccountPreferences` | — | none | control |
+| `PutBackupPolicy` | L2 | ✔ | `elasticfilesystem:PutBackupPolicy` | custom | none | control |
+| `PutFileSystemPolicy` | L2 | ✔ | `elasticfilesystem:PutFileSystemPolicy` | custom | none | control |
+| `PutLifecycleConfiguration` | L2 | ✔ | `elasticfilesystem:PutLifecycleConfiguration` | custom | none | control |
+| `TagResource` | L2 | ✔ | `elasticfilesystem:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `elasticfilesystem:UntagResource` | custom | none | control |
+| `UpdateFileSystem` | L2 | ✔ | `elasticfilesystem:UpdateFileSystem` | custom | none | control |
+| `UpdateFileSystemProtection` | L2 | ✔ | `elasticfilesystem:UpdateFileSystemProtection` | custom | none | control |
 
 ### aws-eks
 
@@ -4437,6 +4781,49 @@ EventBridge Pipes — `mcle-svc-aws-pipes` — spec `specs/aws/api/pipes.json` (
 | `UntagResource` | L2 | ✔ | `pipes:UntagResource` | custom | none | control |
 | `UpdatePipe` | L2 | ✔ | `pipes:UpdatePipe` | custom | none | control |
 
+### aws-ram
+
+Resource Access Manager — `mcle-svc-aws-ram` — spec `specs/aws/api/ram.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-01-04), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptResourceShareInvitation` | L2 | ✔ | `ram:AcceptResourceShareInvitation` | custom | none | control |
+| `AssociateResourceShare` | L2 | ✔ | `ram:AssociateResourceShare` | custom | none | control |
+| `AssociateResourceSharePermission` | L0 | — | `ram:AssociateResourceSharePermission` | — | none | control |
+| `CreatePermission` | L2 | ✔ | `ram:CreatePermission` | custom | none | control |
+| `CreatePermissionVersion` | L0 | — | `ram:CreatePermissionVersion` | — | none | control |
+| `CreateResourceShare` | L2 | ✔ | `ram:CreateResourceShare` | custom | none | control |
+| `DeletePermission` | L2 | ✔ | `ram:DeletePermission` | custom | none | control |
+| `DeletePermissionVersion` | L0 | — | `ram:DeletePermissionVersion` | — | none | control |
+| `DeleteResourceShare` | L2 | ✔ | `ram:DeleteResourceShare` | custom | none | control |
+| `DisassociateResourceShare` | L2 | ✔ | `ram:DisassociateResourceShare` | custom | none | control |
+| `DisassociateResourceSharePermission` | L0 | — | `ram:DisassociateResourceSharePermission` | — | none | control |
+| `EnableSharingWithAwsOrganization` | L2 | ✔ | `ram:EnableSharingWithAwsOrganization` | custom | none | control |
+| `GetPermission` | L2 | ✔ | `ram:GetPermission` | custom | none | control |
+| `GetResourcePolicies` | L0 | — | `ram:GetResourcePolicies` | — | none | control |
+| `GetResourceShareAssociations` | L2 | ✔ | `ram:GetResourceShareAssociations` | custom | none | control |
+| `GetResourceShareInvitations` | L2 | ✔ | `ram:GetResourceShareInvitations` | custom | none | control |
+| `GetResourceShares` | L2 | ✔ | `ram:GetResourceShares` | custom | none | control |
+| `ListPendingInvitationResources` | L0 | — | `ram:ListPendingInvitationResources` | — | none | control |
+| `ListPermissionAssociations` | L0 | — | `ram:ListPermissionAssociations` | — | none | control |
+| `ListPermissionVersions` | L0 | — | `ram:ListPermissionVersions` | — | none | control |
+| `ListPermissions` | L2 | ✔ | `ram:ListPermissions` | custom | none | control |
+| `ListPrincipals` | L0 | — | `ram:ListPrincipals` | — | none | control |
+| `ListReplacePermissionAssociationsWork` | L0 | — | `ram:ListReplacePermissionAssociationsWork` | — | none | control |
+| `ListResourceSharePermissions` | L2 | ✔ | `ram:ListResourceSharePermissions` | custom | none | control |
+| `ListResourceTypes` | L1 | ✔ | `ram:ListResourceTypes` | custom | none | control |
+| `ListResources` | L2 | ✔ | `ram:ListResources` | custom | none | control |
+| `ListSourceAssociations` | L0 | — | `ram:ListSourceAssociations` | — | none | control |
+| `PromotePermissionCreatedFromPolicy` | L0 | — | `ram:PromotePermissionCreatedFromPolicy` | — | none | control |
+| `PromoteResourceShareCreatedFromPolicy` | L0 | — | `ram:PromoteResourceShareCreatedFromPolicy` | — | none | control |
+| `RejectResourceShareInvitation` | L2 | ✔ | `ram:RejectResourceShareInvitation` | custom | none | control |
+| `ReplacePermissionAssociations` | L0 | — | `ram:ReplacePermissionAssociations` | — | none | control |
+| `SetDefaultPermissionVersion` | L0 | — | `ram:SetDefaultPermissionVersion` | — | none | control |
+| `TagResource` | L2 | ✔ | `ram:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `ram:UntagResource` | custom | none | control |
+| `UpdatePermission` | L0 | — | `ram:UpdatePermission` | — | none | control |
+| `UpdateResourceShare` | L2 | ✔ | `ram:UpdateResourceShare` | custom | none | control |
+
 ### aws-rds
 
 RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@b31319e3813d8737c5930cb477e9edc0857d2df2 @ 2014-10-31), protocol `awsQuery`
@@ -4790,6 +5177,36 @@ Redshift — `mcle-svc-aws-redshift` — spec `specs/aws/api/redshift.json` (smi
 | `RotateEncryptionKey` | L0 | — | `redshift:RotateEncryptionKey` | — | none | control |
 | `UpdatePartnerStatus` | L0 | — | `redshift:UpdatePartnerStatus` | — | none | control |
 
+### aws-resourcegroups
+
+Resource Groups — `mcle-svc-aws-resourcegroups` — spec `specs/aws/api/resourcegroups.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-11-27), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelTagSyncTask` | L0 | — | `resource-groups:CancelTagSyncTask` | — | none | control |
+| `CreateGroup` | L2 | ✔ | `resource-groups:CreateGroup` | custom | none | control |
+| `DeleteGroup` | L2 | ✔ | `resource-groups:DeleteGroup` | custom | none | control |
+| `GetAccountSettings` | L0 | — | `resource-groups:GetAccountSettings` | — | none | control |
+| `GetGroup` | L2 | ✔ | `resource-groups:GetGroup` | custom | none | control |
+| `GetGroupConfiguration` | L2 | ✔ | `resource-groups:GetGroupConfiguration` | custom | none | control |
+| `GetGroupQuery` | L2 | ✔ | `resource-groups:GetGroupQuery` | custom | none | control |
+| `GetTagSyncTask` | L0 | — | `resource-groups:GetTagSyncTask` | — | none | control |
+| `GetTags` | L2 | ✔ | `resource-groups:GetTags` | custom | none | control |
+| `GroupResources` | L0 | — | `resource-groups:GroupResources` | — | none | control |
+| `ListGroupResources` | L2 | ✔ | `resource-groups:ListGroupResources` | custom | none | control |
+| `ListGroupingStatuses` | L0 | — | `resource-groups:ListGroupingStatuses` | — | none | control |
+| `ListGroups` | L2 | ✔ | `resource-groups:ListGroups` | custom | none | control |
+| `ListTagSyncTasks` | L0 | — | `resource-groups:ListTagSyncTasks` | — | none | control |
+| `PutGroupConfiguration` | L2 | ✔ | `resource-groups:PutGroupConfiguration` | custom | none | control |
+| `SearchResources` | L2 | ✔ | `resource-groups:SearchResources` | custom | none | control |
+| `StartTagSyncTask` | L0 | — | `resource-groups:StartTagSyncTask` | — | none | control |
+| `Tag` | L2 | ✔ | `resource-groups:Tag` | custom | none | control |
+| `UngroupResources` | L0 | — | `resource-groups:UngroupResources` | — | none | control |
+| `Untag` | L2 | ✔ | `resource-groups:Untag` | custom | none | control |
+| `UpdateAccountSettings` | L0 | — | `resource-groups:UpdateAccountSettings` | — | none | control |
+| `UpdateGroup` | L2 | ✔ | `resource-groups:UpdateGroup` | custom | none | control |
+| `UpdateGroupQuery` | L2 | ✔ | `resource-groups:UpdateGroupQuery` | custom | none | control |
+
 ### aws-route53
 
 Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2013-04-01), protocol `restXml`
@@ -4879,6 +5296,86 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `UpdateHostedZoneTier` | L0 | — | `route53:UpdateHostedZoneTier` | — | none | control |
 | `UpdateTrafficPolicyComment` | L0 | — | `route53:UpdateTrafficPolicyComment` | — | none | control |
 | `UpdateTrafficPolicyInstance` | L0 | — | `route53:UpdateTrafficPolicyInstance` | — | none | control |
+
+### aws-route53resolver
+
+Route 53 Resolver — `mcle-svc-aws-route53resolver` — spec `specs/aws/api/route53resolver.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-04-01), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateFirewallRuleGroup` | L2 | ✔ | `route53resolver:AssociateFirewallRuleGroup` | custom | none | control |
+| `AssociateResolverEndpointIpAddress` | L2 | ✔ | `route53resolver:AssociateResolverEndpointIpAddress` | custom | none | control |
+| `AssociateResolverQueryLogConfig` | L2 | ✔ | `route53resolver:AssociateResolverQueryLogConfig` | custom | none | control |
+| `AssociateResolverRule` | L2 | ✔ | `route53resolver:AssociateResolverRule` | custom | none | control |
+| `BatchCreateFirewallRule` | L0 | — | `route53resolver:BatchCreateFirewallRule` | — | none | control |
+| `BatchDeleteFirewallRule` | L0 | — | `route53resolver:BatchDeleteFirewallRule` | — | none | control |
+| `BatchUpdateFirewallRule` | L0 | — | `route53resolver:BatchUpdateFirewallRule` | — | none | control |
+| `CreateFirewallDomainList` | L2 | ✔ | `route53resolver:CreateFirewallDomainList` | custom | none | control |
+| `CreateFirewallRule` | L2 | ✔ | `route53resolver:CreateFirewallRule` | custom | none | control |
+| `CreateFirewallRuleGroup` | L2 | ✔ | `route53resolver:CreateFirewallRuleGroup` | custom | none | control |
+| `CreateOutpostResolver` | L0 | — | `route53resolver:CreateOutpostResolver` | — | none | control |
+| `CreateResolverEndpoint` | L2 | ✔ | `route53resolver:CreateResolverEndpoint` | custom | none | control |
+| `CreateResolverQueryLogConfig` | L2 | ✔ | `route53resolver:CreateResolverQueryLogConfig` | custom | none | control |
+| `CreateResolverRule` | L2 | ✔ | `route53resolver:CreateResolverRule` | custom | none | control |
+| `DeleteFirewallDomainList` | L2 | ✔ | `route53resolver:DeleteFirewallDomainList` | custom | none | control |
+| `DeleteFirewallRule` | L2 | ✔ | `route53resolver:DeleteFirewallRule` | custom | none | control |
+| `DeleteFirewallRuleGroup` | L2 | ✔ | `route53resolver:DeleteFirewallRuleGroup` | custom | none | control |
+| `DeleteOutpostResolver` | L0 | — | `route53resolver:DeleteOutpostResolver` | — | none | control |
+| `DeleteResolverEndpoint` | L2 | ✔ | `route53resolver:DeleteResolverEndpoint` | custom | none | control |
+| `DeleteResolverQueryLogConfig` | L2 | ✔ | `route53resolver:DeleteResolverQueryLogConfig` | custom | none | control |
+| `DeleteResolverRule` | L2 | ✔ | `route53resolver:DeleteResolverRule` | custom | none | control |
+| `DisassociateFirewallRuleGroup` | L2 | ✔ | `route53resolver:DisassociateFirewallRuleGroup` | custom | none | control |
+| `DisassociateResolverEndpointIpAddress` | L2 | ✔ | `route53resolver:DisassociateResolverEndpointIpAddress` | custom | none | control |
+| `DisassociateResolverQueryLogConfig` | L2 | ✔ | `route53resolver:DisassociateResolverQueryLogConfig` | custom | none | control |
+| `DisassociateResolverRule` | L2 | ✔ | `route53resolver:DisassociateResolverRule` | custom | none | control |
+| `GetFirewallConfig` | L2 | ✔ | `route53resolver:GetFirewallConfig` | custom | none | control |
+| `GetFirewallDomainList` | L2 | ✔ | `route53resolver:GetFirewallDomainList` | custom | none | control |
+| `GetFirewallRuleGroup` | L2 | ✔ | `route53resolver:GetFirewallRuleGroup` | custom | none | control |
+| `GetFirewallRuleGroupAssociation` | L2 | ✔ | `route53resolver:GetFirewallRuleGroupAssociation` | custom | none | control |
+| `GetFirewallRuleGroupPolicy` | L0 | — | `route53resolver:GetFirewallRuleGroupPolicy` | — | none | control |
+| `GetOutpostResolver` | L0 | — | `route53resolver:GetOutpostResolver` | — | none | control |
+| `GetResolverConfig` | L0 | — | `route53resolver:GetResolverConfig` | — | none | control |
+| `GetResolverDnssecConfig` | L2 | ✔ | `route53resolver:GetResolverDnssecConfig` | custom | none | control |
+| `GetResolverEndpoint` | L2 | ✔ | `route53resolver:GetResolverEndpoint` | custom | none | control |
+| `GetResolverQueryLogConfig` | L2 | ✔ | `route53resolver:GetResolverQueryLogConfig` | custom | none | control |
+| `GetResolverQueryLogConfigAssociation` | L2 | ✔ | `route53resolver:GetResolverQueryLogConfigAssociation` | custom | none | control |
+| `GetResolverQueryLogConfigPolicy` | L0 | — | `route53resolver:GetResolverQueryLogConfigPolicy` | — | none | control |
+| `GetResolverRule` | L2 | ✔ | `route53resolver:GetResolverRule` | custom | none | control |
+| `GetResolverRuleAssociation` | L2 | ✔ | `route53resolver:GetResolverRuleAssociation` | custom | none | control |
+| `GetResolverRulePolicy` | L0 | — | `route53resolver:GetResolverRulePolicy` | — | none | control |
+| `ImportFirewallDomains` | L0 | — | `route53resolver:ImportFirewallDomains` | — | none | control |
+| `ListFirewallConfigs` | L2 | ✔ | `route53resolver:ListFirewallConfigs` | custom | none | control |
+| `ListFirewallDomainLists` | L2 | ✔ | `route53resolver:ListFirewallDomainLists` | custom | none | control |
+| `ListFirewallDomains` | L2 | ✔ | `route53resolver:ListFirewallDomains` | custom | none | control |
+| `ListFirewallRuleDomains` | L0 | — | `route53resolver:ListFirewallRuleDomains` | — | none | control |
+| `ListFirewallRuleGroupAssociations` | L2 | ✔ | `route53resolver:ListFirewallRuleGroupAssociations` | custom | none | control |
+| `ListFirewallRuleGroups` | L2 | ✔ | `route53resolver:ListFirewallRuleGroups` | custom | none | control |
+| `ListFirewallRuleTypes` | L0 | — | `route53resolver:ListFirewallRuleTypes` | — | none | control |
+| `ListFirewallRules` | L2 | ✔ | `route53resolver:ListFirewallRules` | custom | none | control |
+| `ListOutpostResolvers` | L0 | — | `route53resolver:ListOutpostResolvers` | — | none | control |
+| `ListResolverConfigs` | L0 | — | `route53resolver:ListResolverConfigs` | — | none | control |
+| `ListResolverDnssecConfigs` | L2 | ✔ | `route53resolver:ListResolverDnssecConfigs` | custom | none | control |
+| `ListResolverEndpointIpAddresses` | L2 | ✔ | `route53resolver:ListResolverEndpointIpAddresses` | custom | none | control |
+| `ListResolverEndpoints` | L2 | ✔ | `route53resolver:ListResolverEndpoints` | custom | none | control |
+| `ListResolverQueryLogConfigAssociations` | L2 | ✔ | `route53resolver:ListResolverQueryLogConfigAssociations` | custom | none | control |
+| `ListResolverQueryLogConfigs` | L2 | ✔ | `route53resolver:ListResolverQueryLogConfigs` | custom | none | control |
+| `ListResolverRuleAssociations` | L2 | ✔ | `route53resolver:ListResolverRuleAssociations` | custom | none | control |
+| `ListResolverRules` | L2 | ✔ | `route53resolver:ListResolverRules` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `route53resolver:ListTagsForResource` | custom | none | control |
+| `PutFirewallRuleGroupPolicy` | L0 | — | `route53resolver:PutFirewallRuleGroupPolicy` | — | none | control |
+| `PutResolverQueryLogConfigPolicy` | L0 | — | `route53resolver:PutResolverQueryLogConfigPolicy` | — | none | control |
+| `PutResolverRulePolicy` | L0 | — | `route53resolver:PutResolverRulePolicy` | — | none | control |
+| `TagResource` | L2 | ✔ | `route53resolver:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `route53resolver:UntagResource` | custom | none | control |
+| `UpdateFirewallConfig` | L2 | ✔ | `route53resolver:UpdateFirewallConfig` | custom | none | control |
+| `UpdateFirewallDomains` | L2 | ✔ | `route53resolver:UpdateFirewallDomains` | custom | none | control |
+| `UpdateFirewallRule` | L2 | ✔ | `route53resolver:UpdateFirewallRule` | custom | none | control |
+| `UpdateFirewallRuleGroupAssociation` | L2 | ✔ | `route53resolver:UpdateFirewallRuleGroupAssociation` | custom | none | control |
+| `UpdateOutpostResolver` | L0 | — | `route53resolver:UpdateOutpostResolver` | — | none | control |
+| `UpdateResolverConfig` | L0 | — | `route53resolver:UpdateResolverConfig` | — | none | control |
+| `UpdateResolverDnssecConfig` | L2 | ✔ | `route53resolver:UpdateResolverDnssecConfig` | custom | none | control |
+| `UpdateResolverEndpoint` | L2 | ✔ | `route53resolver:UpdateResolverEndpoint` | custom | none | control |
+| `UpdateResolverRule` | L2 | ✔ | `route53resolver:UpdateResolverRule` | custom | none | control |
 
 ### aws-s3
 
@@ -5160,6 +5657,43 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `UpdateSecret` | L2 | ✔ | `secretsmanager:UpdateSecret` | secret:Update | none | control |
 | `UpdateSecretVersionStage` | L2 | ✔ | `secretsmanager:UpdateSecretVersionStage` | custom | none | control |
 | `ValidateResourcePolicy` | L2 | ✔ | `secretsmanager:ValidateResourcePolicy` | custom | none | control |
+
+### aws-servicediscovery
+
+Cloud Map — `mcle-svc-aws-servicediscovery` — spec `specs/aws/api/servicediscovery.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-03-14), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateHttpNamespace` | L2 | ✔ | `servicediscovery:CreateHttpNamespace` | custom | none | control |
+| `CreatePrivateDnsNamespace` | L2 | ✔ | `servicediscovery:CreatePrivateDnsNamespace` | custom | none | control |
+| `CreatePublicDnsNamespace` | L2 | ✔ | `servicediscovery:CreatePublicDnsNamespace` | custom | none | control |
+| `CreateService` | L2 | ✔ | `servicediscovery:CreateService` | custom | none | control |
+| `DeleteNamespace` | L2 | ✔ | `servicediscovery:DeleteNamespace` | custom | none | control |
+| `DeleteService` | L2 | ✔ | `servicediscovery:DeleteService` | custom | none | control |
+| `DeleteServiceAttributes` | L0 | — | `servicediscovery:DeleteServiceAttributes` | — | none | control |
+| `DeregisterInstance` | L2 | ✔ | `servicediscovery:DeregisterInstance` | custom | none | control |
+| `DiscoverInstances` | L2 | ✔ | `servicediscovery:DiscoverInstances` | custom | none | control |
+| `DiscoverInstancesRevision` | L2 | ✔ | `servicediscovery:DiscoverInstancesRevision` | custom | none | control |
+| `GetInstance` | L2 | ✔ | `servicediscovery:GetInstance` | custom | none | control |
+| `GetInstancesHealthStatus` | L2 | ✔ | `servicediscovery:GetInstancesHealthStatus` | custom | none | control |
+| `GetNamespace` | L2 | ✔ | `servicediscovery:GetNamespace` | custom | none | control |
+| `GetOperation` | L2 | ✔ | `servicediscovery:GetOperation` | custom | none | control |
+| `GetService` | L2 | ✔ | `servicediscovery:GetService` | custom | none | control |
+| `GetServiceAttributes` | L0 | — | `servicediscovery:GetServiceAttributes` | — | none | control |
+| `ListInstances` | L2 | ✔ | `servicediscovery:ListInstances` | custom | none | control |
+| `ListNamespaces` | L2 | ✔ | `servicediscovery:ListNamespaces` | custom | none | control |
+| `ListOperations` | L2 | ✔ | `servicediscovery:ListOperations` | custom | none | control |
+| `ListServices` | L2 | ✔ | `servicediscovery:ListServices` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `servicediscovery:ListTagsForResource` | custom | none | control |
+| `RegisterInstance` | L2 | ✔ | `servicediscovery:RegisterInstance` | custom | none | control |
+| `TagResource` | L2 | ✔ | `servicediscovery:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `servicediscovery:UntagResource` | custom | none | control |
+| `UpdateHttpNamespace` | L2 | ✔ | `servicediscovery:UpdateHttpNamespace` | custom | none | control |
+| `UpdateInstanceCustomHealthStatus` | L2 | ✔ | `servicediscovery:UpdateInstanceCustomHealthStatus` | custom | none | control |
+| `UpdatePrivateDnsNamespace` | L2 | ✔ | `servicediscovery:UpdatePrivateDnsNamespace` | custom | none | control |
+| `UpdatePublicDnsNamespace` | L2 | ✔ | `servicediscovery:UpdatePublicDnsNamespace` | custom | none | control |
+| `UpdateService` | L2 | ✔ | `servicediscovery:UpdateService` | custom | none | control |
+| `UpdateServiceAttributes` | L0 | — | `servicediscovery:UpdateServiceAttributes` | — | none | control |
 
 ### aws-ses
 
