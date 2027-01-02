@@ -85,3 +85,11 @@ Vaults, access policies, plans, selections, tags, and on-demand backup and resto
 DynamoDB tables. A job takes a real DynamoDB backup and a restore creates a real table from it;
 jobs for other resource types are refused. Plans and selections are stored but never run, so no
 schedule starts, copies or expires a backup.
+
+## Filestore
+
+Google Filestore instances, snapshots and backups are a control plane: tiers, capacity limits,
+zonal and regional placement, deletion protection, restore and revert are checked, and every
+write is a finished long-running operation. No NFS server runs, so nothing can be mounted and no
+data is kept. Networks are recorded as given. Replication, directory services, customer-managed
+keys, custom performance, shares and volume pools are refused or not implemented.

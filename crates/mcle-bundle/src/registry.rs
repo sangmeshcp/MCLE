@@ -186,6 +186,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "discoveryengine", "gcp-discoveryengine"),
     ("gcp", "dns", "gcp-dns"),
     ("gcp", "eventarc", "gcp-eventarc"),
+    ("gcp", "file", "gcp-file"),
     ("gcp", "firestore", "gcp-firestore"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
@@ -204,6 +205,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "run", "gcp-run"),
     ("gcp", "runv1", "gcp-runv1"),
     ("gcp", "secretmanager", "gcp-secretmanager"),
+    ("gcp", "servicedirectory", "gcp-servicedirectory"),
     ("gcp", "servicenetworking", "gcp-servicenetworking"),
     ("gcp", "serviceusage", "gcp-serviceusage"),
     ("gcp", "spanner", "gcp-spanner"),
@@ -777,6 +779,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-eventarc")]
         p.services
             .push(mcle_svc_gcp_eventarc::facade(host, &*adapter));
+        #[cfg(feature = "gcp-file")]
+        p.services.push(mcle_svc_gcp_file::facade(host, &*adapter));
         #[cfg(feature = "gcp-firestore")]
         p.services
             .push(mcle_svc_gcp_firestore::facade(host, &*adapter));
@@ -826,6 +830,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-secretmanager")]
         p.services
             .push(mcle_svc_gcp_secretmanager::facade(host, &*adapter));
+        #[cfg(feature = "gcp-servicedirectory")]
+        p.services
+            .push(mcle_svc_gcp_servicedirectory::facade(host, &*adapter));
         #[cfg(feature = "gcp-servicenetworking")]
         p.services
             .push(mcle_svc_gcp_servicenetworking::facade(host, &*adapter));

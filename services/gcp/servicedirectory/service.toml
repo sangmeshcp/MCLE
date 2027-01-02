@@ -1,0 +1,161 @@
+[service]
+cloud = "gcp"
+name = "servicedirectory"
+display = "Service Directory"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Nothing is published to Cloud DNS: a managed zone cannot be backed by a namespace",
+  "List and resolve filters are `field=value` and `field:value` terms joined by AND; orderBy is refused",
+  "An endpoint's network is recorded and not checked",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (servicedirectory/v1)"
+format = "discovery"
+spec = "specs/gcp/api/servicedirectory.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.namespaces.create"]
+iam_action = "servicedirectory.namespaces.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.get"]
+iam_action = "servicedirectory.namespaces.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.list"]
+iam_action = "servicedirectory.namespaces.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.patch"]
+iam_action = "servicedirectory.namespaces.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.delete"]
+iam_action = "servicedirectory.namespaces.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.getIamPolicy"]
+iam_action = "servicedirectory.namespaces.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.setIamPolicy"]
+iam_action = "servicedirectory.namespaces.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.create"]
+iam_action = "servicedirectory.services.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.get"]
+iam_action = "servicedirectory.services.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.list"]
+iam_action = "servicedirectory.services.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.patch"]
+iam_action = "servicedirectory.services.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.delete"]
+iam_action = "servicedirectory.services.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.getIamPolicy"]
+iam_action = "servicedirectory.services.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.setIamPolicy"]
+iam_action = "servicedirectory.services.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.resolve"]
+iam_action = "servicedirectory.services.resolve"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.endpoints.create"]
+iam_action = "servicedirectory.endpoints.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.endpoints.get"]
+iam_action = "servicedirectory.endpoints.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}/endpoints/{endpointsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.endpoints.list"]
+iam_action = "servicedirectory.endpoints.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.endpoints.patch"]
+iam_action = "servicedirectory.endpoints.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}/endpoints/{endpointsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.namespaces.services.endpoints.delete"]
+iam_action = "servicedirectory.endpoints.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/namespaces/{namespacesId}/services/{servicesId}/endpoints/{endpointsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"
