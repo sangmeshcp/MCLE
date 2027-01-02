@@ -129,7 +129,8 @@ def test_catalogue_and_refusals(mcle):
     found = mq.describe_broker(BrokerId=rabbit)
     assert "Users" not in found and found["BrokerInstances"][0]["Endpoints"][0].startswith("amqps://")
     assert code(mq.list_users, BrokerId=rabbit) == "BadRequestException"
-    assert mq.describe_shared_resources(BrokerId=rabbit)["SharedResources"] == []
+    if hasattr(mq, "describe_shared_resources"):  # not in the oldest supported boto3
+        assert mq.describe_shared_resources(BrokerId=rabbit)["SharedResources"] == []
     assert found["EngineType"] == "RABBITMQ"
     mq.delete_broker(BrokerId=rabbit)
 

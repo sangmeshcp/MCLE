@@ -1,4 +1,5 @@
 # verifies(L1): aws/s3files: CreateAccessPoint, GetAccessPoint, DeleteAccessPoint
+# needs: hashicorp/aws >= 6.40.0
 resource "aws_s3_bucket" "test" {
   bucket = "tf-files-ap"
 }

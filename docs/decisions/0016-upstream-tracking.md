@@ -75,6 +75,8 @@ changes upstream stays served from the retained previous spec. Remaining:
   arguments or blocks that the previous major does not have. `aws_s3tables_table_bucket`, `_namespace`
   and `_table` fail because aws 5 does not expect the default encryption that a table bucket reports;
   aws 6 marks it as computed.
+- `aws_mq_broker` fails on aws 5 because it reads a RabbitMQ broker's users back and then plans a
+  change; aws 6 leaves them as they are.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
 
