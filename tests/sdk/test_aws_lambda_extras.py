@@ -109,6 +109,8 @@ def enforcing():
 
 def test_resource_policy(enforcing):
     lam = boto3.client("lambda", **kwargs(enforcing, "test"))
+    if not hasattr(lam, "put_resource_policy"):
+        pytest.skip("this boto3 has no put_resource_policy")
     iam = boto3.client("iam", **kwargs(enforcing, "test"))
     arn = function(lam, "policied")["FunctionArn"]
     iam.create_user(UserName="caller")

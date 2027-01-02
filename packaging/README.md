@@ -1,6 +1,6 @@
 # Packages
 
-Each package carries, or goes with, the prebuilt binary of one GitHub release. From 0.2.0 the
+Each package carries, or goes with, the prebuilt binary of one GitHub release. From 0.3.0 the
 [release workflow](../.github/workflows/release.yml) publishes them after the release itself is
 verified; [releasing](../docs/releasing.md) has the account setup and the steps.
 
@@ -14,9 +14,9 @@ verified; [releasing](../docs/releasing.md) has the account setup and the steps.
 To build everything from a release, without publishing:
 
 ```sh
-TAG=v0.2.0
+TAG=v0.3.0
 mkdir -p rel && cd rel
-for f in SHA256SUMS mcle-0.2.0-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-0.2.0-universal-apple-darwin.tar.gz; do
+for f in SHA256SUMS mcle-0.3.0-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-0.3.0-universal-apple-darwin.tar.gz; do
   curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/$TAG/$f"
 done
 cd ..

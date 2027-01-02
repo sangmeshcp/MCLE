@@ -7,13 +7,45 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
-### Testing and tools
-
-- `mcle tf deps` reads the Terraform states of applied services and reports circular dependencies
-  between them, resources managed twice, missing dependencies, and dependencies that the configuration
-  no longer declares ([Terraform](docs/terraform.md#check-dependencies-between-states)).
-
 ### AWS
+
+- Serverless Application Repository applications, versions and change sets; Amplify Hosting, Elastic
+  Beanstalk and Database Migration Service as records: nothing is built, launched or moved.
+- S3 `SelectObjectContent` over CSV and JSON, and `ListDirectoryBuckets`. `ListBuckets` no longer lists
+  directory buckets.
+- Outbound web identity federation in IAM, and STS `GetWebIdentityToken`.
+- Lake Formation settings, registered locations and permission grants, which are recorded and not
+  enforced.
+- Fault Injection Service experiments that stop, reboot or terminate EC2 instances and stop ECS tasks,
+  with alarm stop conditions.
+- IoT Core fleet indexing, dynamic thing groups, role aliases and job templates; CloudWatch composite
+  alarms; Batch consumable resources; Verified Permissions with Cognito tokens and store aliases.
+
+### Google Cloud
+
+- Certificate Authority Service: pools, authorities, certificates and templates, with real signing and
+  revocation, publishing CA certificates and revocation lists to Cloud Storage.
+- Filestore and Service Directory. Filestore serves no files.
+- Batch jobs whose tasks run as containers (`--sidecars`).
+- Cloud Asset Inventory: `searchAllResources` and `assets.list` over 17 asset types.
+- Cloud Build triggers, and Cloud Deploy pipelines, targets and custom target types. Neither runs
+  anything.
+
+### Oracle Cloud and IBM Cloud
+
+- OCI File Storage: file systems, mount targets, exports and snapshots. No files are served.
+- OCI Search: `SearchResources` over 14 resource types.
+- OCI Budgets: budgets and alert rules. No spend is reported and no alert fires.
+- IBM Cloud VPC file shares, mount targets and share snapshots. No files are served.
+
+### Fixed
+
+- `validateOnly` is refused where MCLE has no dry run (Cloud Run, AlloyDB, Eventarc, Spanner, Monitoring
+  groups, Compute Engine). It was ignored, so the change was made.
+
+## [0.3.0] - 2027-01-02
+
+### AWS: more services and operations
 
 - Eight new services: CloudTrail (trails, event selectors and event data stores; calls are not
   recorded), Config (recorders, rules with custom Lambda evaluation, aggregators), Cloud Map (with
@@ -38,17 +70,6 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - S3 Glacier vaults, archives, multipart uploads and retrieval jobs.
 - Transfer Family, Account, Shield, Support and Cost Explorer: the control plane, kept as records. Cost
   reports are refused.
-- Serverless Application Repository applications, versions and change sets; Amplify Hosting, Elastic
-  Beanstalk and Database Migration Service as records: nothing is built, launched or moved.
-- S3 `SelectObjectContent` over CSV and JSON, and `ListDirectoryBuckets`. `ListBuckets` no longer lists
-  directory buckets.
-- Outbound web identity federation in IAM, and STS `GetWebIdentityToken`.
-- Lake Formation settings, registered locations and permission grants, which are recorded and not
-  enforced.
-- Fault Injection Service experiments that stop, reboot or terminate EC2 instances and stop ECS tasks,
-  with alarm stop conditions.
-- IoT Core fleet indexing, dynamic thing groups, role aliases and job templates; CloudWatch composite
-  alarms; Batch consumable resources; Verified Permissions with Cognito tokens and store aliases.
 - Cloud Control API for 13 CloudFormation resource types, among them S3 buckets, SQS queues, DynamoDB
   tables, Lambda functions and IAM roles.
 - S3 Tables: the control plane for table buckets, namespaces and tables.
@@ -98,7 +119,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
   without a version is 7.10, not 1.5.
 
-### Azure
+### Azure: more services
 
 - Resource Graph: query resources with a documented subset of KQL. Callers see only what they can read.
 - Monitor: metric alerts evaluated on Application Insights metrics, action groups that notify by mail
@@ -106,27 +127,6 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Virtual machine scale sets: instances, scaling, extensions and power states.
 - Front Door Standard and Premium, and Azure Firewall with policies and rule collection groups: the
   control plane. They serve and filter no traffic.
-
-### Google Cloud
-
-- Certificate Authority Service: pools, authorities, certificates and templates, with real signing and
-  revocation, publishing CA certificates and revocation lists to Cloud Storage.
-- Filestore and Service Directory. Filestore serves no files.
-- Batch jobs whose tasks run as containers (`--sidecars`).
-- Cloud Asset Inventory: `searchAllResources` and `assets.list` over 17 asset types.
-- Cloud Build triggers, and Cloud Deploy pipelines, targets and custom target types. Neither runs
-  anything.
-- `validateOnly` is refused where MCLE has no dry run (Cloud Run, AlloyDB, Eventarc, Spanner, Monitoring
-  groups, Compute Engine). It was ignored, so the change was made.
-
-### Oracle Cloud and IBM Cloud
-
-- OCI File Storage: file systems, mount targets, exports and snapshots. No files are served.
-- OCI Search: `SearchResources` over 14 resource types.
-- OCI Budgets: budgets and alert rules. No spend is reported and no alert fires.
-- IBM Cloud VPC file shares, mount targets and share snapshots. No files are served.
-
-## [0.3.0] - 2027-01-01
 
 ### New services on every cloud
 
@@ -145,6 +145,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Testing and tools
 
+- `mcle tf deps` reads the Terraform states of applied services and reports circular dependencies
+  between them, resources managed twice, missing dependencies, and dependencies that the configuration
+  no longer declares ([Terraform](docs/terraform.md#check-dependencies-between-states)).
 - [Seed files](docs/seeding.md) cover all five clouds, with identities and permissions, and functions
   from local directories.
 - Fault injection for failed long-running operations (Azure), short pages, connection resets,

@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 100 | 7088 | 3599 | 62 |
+| AWS | 100 | 7105 | 3616 | 62 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 55 | 3793 | 2250 | 56 |
 | Oracle Cloud | 37 | 874 | 0 | 12 |
@@ -22,7 +22,7 @@ This page cannot list everything that is missing:
 
 ### Account Management (`aws/account`)
 
-**L0** (11): `AcceptPrimaryEmailUpdate`, `DisableRegion`, `EnableRegion`, `GetAccountInformation`, `GetGovCloudAccountInformation`, `GetPrimaryEmail`, `GetPrimaryEmailUpdateStatus`, `PutAccountName`, `SendPhoneNumberVerification`, `StartPrimaryEmailUpdate`, `VerifyPhoneNumber`
+**L0** (14): `AcceptPrimaryEmailUpdate`, `DeleteMpaConfiguration`, `DisableRegion`, `EnableRegion`, `GetAccountInformation`, `GetGovCloudAccountInformation`, `GetMpaConfiguration`, `GetPrimaryEmail`, `GetPrimaryEmailUpdateStatus`, `PutAccountName`, `PutMpaConfiguration`, `SendPhoneNumberVerification`, `StartPrimaryEmailUpdate`, `VerifyPhoneNumber`
 
 **Known differences**
 
@@ -41,7 +41,7 @@ This page cannot list everything that is missing:
 
 ### Private CA (`aws/acm-pca`)
 
-**L0** (5): `CreateCertificateAuthorityAuditReport`, `DeletePolicy`, `DescribeCertificateAuthorityAuditReport`, `GetPolicy`, `PutPolicy`
+**L0** (11): `BatchCreateCertificateAuthorityReplica`, `CreateCertificateAuthorityAssociation`, `CreateCertificateAuthorityAuditReport`, `CreateCertificateAuthorityReplica`, `DeleteCertificateAuthorityAssociation`, `DeletePolicy`, `DescribeCertificateAuthorityAuditReport`, `GetPolicy`, `ListCertificateAuthorityAssociations`, `ListCertificateAuthorityReplicas`, `PutPolicy`
 
 **Known differences**
 
@@ -147,7 +147,7 @@ This page cannot list everything that is missing:
 
 ### Backup (`aws/backup`)
 
-**L0** (86): `AssociateBackupVaultMpaApprovalTeam`, `CancelLegalHold`, `CreateBackupAccessPoint`, `CreateFramework`, `CreateLegalHold`, `CreateLogicallyAirGappedBackupVault`, `CreateReportPlan`, `CreateRestoreAccessBackupVault`, `CreateRestoreTestingPlan`, `CreateRestoreTestingSelection`, `CreateTieringConfiguration`, `DeleteBackupAccessPoint`, `DeleteBackupVaultLockConfiguration`, `DeleteBackupVaultNotifications`, `DeleteFramework`, `DeleteReportPlan`, `DeleteRestoreTestingPlan`, `DeleteRestoreTestingSelection`, `DeleteTieringConfiguration`, `DescribeBackupAccessPoint`, `DescribeCopyJob`, `DescribeFramework`, `DescribeGlobalSettings`, `DescribeProtectedResource`, `DescribeRegionSettings`, `DescribeReportJob`, `DescribeReportPlan`, `DescribeScanJob`, `DisassociateBackupVaultMpaApprovalTeam`, `DisassociateRecoveryPoint`, `DisassociateRecoveryPointFromParent`, `ExportBackupPlanTemplate`, `GetBackupPlanFromJSON`, `GetBackupPlanFromTemplate`, `GetBackupVaultNotifications`, `GetLegalHold`, `GetPITRMalwareScanResults`, `GetRecoveryPointIndexDetails`, `GetRecoveryPointRestoreMetadata`, `GetRestoreJobMetadata`, `GetRestoreTestingInferredMetadata`, `GetRestoreTestingPlan`, `GetRestoreTestingSelection`, `GetSupportedResourceTypes`, `GetTieringConfiguration`, `ListBackupAccessPoints`, `ListBackupAccessPointsByRecoveryPoint`, `ListBackupAccessPointsByResource`, `ListBackupJobSummaries`, `ListBackupPlanTemplates`, `ListBackupPlanVersions`, `ListCopyJobSummaries`, `ListCopyJobs`, `ListFrameworks`, `ListIndexedRecoveryPoints`, `ListLegalHolds`, `ListProtectedResources`, `ListProtectedResourcesByBackupVault`, `ListRecoveryPointsByLegalHold`, `ListReportJobs`, `ListReportPlans`, `ListRestoreAccessBackupVaults`, `ListRestoreJobSummaries`, `ListRestoreJobsByProtectedResource`, `ListRestoreTestingPlans`, `ListRestoreTestingSelections`, `ListScanJobSummaries`, `ListScanJobs`, `ListTieringConfigurations`, `PutBackupVaultLockConfiguration`, `PutBackupVaultNotifications`, `PutRestoreValidationResult`, `RevokeRestoreAccessBackupVault`, `StartCopyJob`, `StartReportJob`, `StartScanJob`, `StopBackupJob`, `UpdateFramework`, `UpdateGlobalSettings`, `UpdateRecoveryPointIndexSettings`, `UpdateRecoveryPointLifecycle`, `UpdateRegionSettings`, `UpdateReportPlan`, `UpdateRestoreTestingPlan`, `UpdateRestoreTestingSelection`, `UpdateTieringConfiguration`
+**L0** (87): `AssociateBackupVaultMpaApprovalTeam`, `CancelLegalHold`, `CreateBackupAccessPoint`, `CreateFramework`, `CreateLegalHold`, `CreateLocalBackupVault`, `CreateLogicallyAirGappedBackupVault`, `CreateReportPlan`, `CreateRestoreAccessBackupVault`, `CreateRestoreTestingPlan`, `CreateRestoreTestingSelection`, `CreateTieringConfiguration`, `DeleteBackupAccessPoint`, `DeleteBackupVaultLockConfiguration`, `DeleteBackupVaultNotifications`, `DeleteFramework`, `DeleteReportPlan`, `DeleteRestoreTestingPlan`, `DeleteRestoreTestingSelection`, `DeleteTieringConfiguration`, `DescribeBackupAccessPoint`, `DescribeCopyJob`, `DescribeFramework`, `DescribeGlobalSettings`, `DescribeProtectedResource`, `DescribeRegionSettings`, `DescribeReportJob`, `DescribeReportPlan`, `DescribeScanJob`, `DisassociateBackupVaultMpaApprovalTeam`, `DisassociateRecoveryPoint`, `DisassociateRecoveryPointFromParent`, `ExportBackupPlanTemplate`, `GetBackupPlanFromJSON`, `GetBackupPlanFromTemplate`, `GetBackupVaultNotifications`, `GetLegalHold`, `GetPITRMalwareScanResults`, `GetRecoveryPointIndexDetails`, `GetRecoveryPointRestoreMetadata`, `GetRestoreJobMetadata`, `GetRestoreTestingInferredMetadata`, `GetRestoreTestingPlan`, `GetRestoreTestingSelection`, `GetSupportedResourceTypes`, `GetTieringConfiguration`, `ListBackupAccessPoints`, `ListBackupAccessPointsByRecoveryPoint`, `ListBackupAccessPointsByResource`, `ListBackupJobSummaries`, `ListBackupPlanTemplates`, `ListBackupPlanVersions`, `ListCopyJobSummaries`, `ListCopyJobs`, `ListFrameworks`, `ListIndexedRecoveryPoints`, `ListLegalHolds`, `ListProtectedResources`, `ListProtectedResourcesByBackupVault`, `ListRecoveryPointsByLegalHold`, `ListReportJobs`, `ListReportPlans`, `ListRestoreAccessBackupVaults`, `ListRestoreJobSummaries`, `ListRestoreJobsByProtectedResource`, `ListRestoreTestingPlans`, `ListRestoreTestingSelections`, `ListScanJobSummaries`, `ListScanJobs`, `ListTieringConfigurations`, `PutBackupVaultLockConfiguration`, `PutBackupVaultNotifications`, `PutRestoreValidationResult`, `RevokeRestoreAccessBackupVault`, `StartCopyJob`, `StartReportJob`, `StartScanJob`, `StopBackupJob`, `UpdateFramework`, `UpdateGlobalSettings`, `UpdateRecoveryPointIndexSettings`, `UpdateRecoveryPointLifecycle`, `UpdateRegionSettings`, `UpdateReportPlan`, `UpdateRestoreTestingPlan`, `UpdateRestoreTestingSelection`, `UpdateTieringConfiguration`
 
 **Known differences**
 
@@ -419,7 +419,7 @@ This page cannot list everything that is missing:
 
 ### Elastic File System (`aws/efs`)
 
-**L0** (5): `CreateTags`, `DeleteTags`, `DescribeAccountPreferences`, `DescribeTags`, `PutAccountPreferences`
+**L0** (6): `CreateMountSession`, `CreateTags`, `DeleteTags`, `DescribeAccountPreferences`, `DescribeTags`, `PutAccountPreferences`
 
 **Known differences**
 
@@ -781,7 +781,7 @@ This page cannot list everything that is missing:
 
 ### S3 Tables (`aws/s3tables`)
 
-**L0** (32): `CompleteTableMigration`, `DeleteTableBucketMetricsConfiguration`, `DeleteTableBucketPolicy`, `DeleteTableBucketReplication`, `DeleteTablePolicy`, `DeleteTableReplication`, `DisassociateTableReplication`, `GetTableBucketLogging`, `GetTableBucketMetricsConfiguration`, `GetTableBucketPolicy`, `GetTableBucketReplication`, `GetTableBucketStorageClass`, `GetTableMaintenanceJobStatus`, `GetTableMigration`, `GetTablePolicy`, `GetTableRecordExpirationConfiguration`, `GetTableRecordExpirationJobStatus`, `GetTableReplication`, `GetTableReplicationStatus`, `GetTableStorageClass`, `ListTableMigrations`, `PutTableBucketLogging`, `PutTableBucketMetricsConfiguration`, `PutTableBucketPolicy`, `PutTableBucketReplication`, `PutTableBucketStorageClass`, `PutTablePolicy`, `PutTableRecordExpirationConfiguration`, `PutTableReplication`, `StartTableMigration`, `SyncTableMigration`, `UpdateTableMigration`
+**L0** (38): `CompleteTableMigration`, `DeleteStorageLensConfiguration`, `DeleteTableBucketMetricsConfiguration`, `DeleteTableBucketPolicy`, `DeleteTableBucketReplication`, `DeleteTablePolicy`, `DeleteTableReplication`, `DisassociateTableReplication`, `GetChannel`, `GetStorageLensConfiguration`, `GetTableBucketLogging`, `GetTableBucketMetricsConfiguration`, `GetTableBucketPolicy`, `GetTableBucketReplication`, `GetTableBucketStorageClass`, `GetTableMaintenanceJobStatus`, `GetTableMigration`, `GetTablePolicy`, `GetTableRecordExpirationConfiguration`, `GetTableRecordExpirationJobStatus`, `GetTableReplication`, `GetTableReplicationStatus`, `GetTableStorageClass`, `ListStorageLensConfigurations`, `ListTableMigrations`, `PutRows`, `PutStorageLensConfiguration`, `PutTableBucketLogging`, `PutTableBucketMetricsConfiguration`, `PutTableBucketPolicy`, `PutTableBucketReplication`, `PutTableBucketStorageClass`, `PutTablePolicy`, `PutTableRecordExpirationConfiguration`, `PutTableReplication`, `StartTableMigration`, `SyncTableMigration`, `UpdateTableMigration`
 
 **Known differences**
 

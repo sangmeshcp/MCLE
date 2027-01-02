@@ -5,7 +5,7 @@ Bazel Central Registry, so point to a copy:
 
 ```python
 # MODULE.bazel
-bazel_dep(name = "mcle", version = "0.2.0")
+bazel_dep(name = "mcle", version = "0.3.0")
 local_path_override(module_name = "mcle", path = "path/to/MCLE/integrations/bazel")
 ```
 

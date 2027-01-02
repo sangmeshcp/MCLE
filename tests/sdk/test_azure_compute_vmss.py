@@ -115,7 +115,7 @@ def test_power_states(clients):
     group, compute, network = clients
     sets, vms = compute.virtual_machine_scale_sets, compute.virtual_machine_scale_set_vms
     sets.begin_create_or_update(group, "web", scale_set(subnet(network, group))).result()
-    sets.begin_deallocate(group, "web", {"instanceIds": ["0"]}).result()
+    sets.begin_deallocate(group, "web", vm_instance_i_ds={"instanceIds": ["0"]}).result()
     assert (power(compute, group, "0"), power(compute, group, "1")) == ("deallocated", "running")
     sets.begin_power_off(group, "web").result()
     assert (power(compute, group, "0"), power(compute, group, "1")) == ("deallocated", "stopped")

@@ -35,4 +35,5 @@ def test_cases_and_attachments(sandbox):
     got = s.describe_cases(includeResolvedCases=True)["cases"][0]
     assert got["status"] == "resolved" and len(got["recentCommunications"]["communications"]) == 2
     assert code(s.describe_communications, caseId="case-none") == "CaseIdNotFound"
-    assert code(s.create_case, subject="s", communicationBody="b", dryRun=True) == "DryRunOperationException"
+    if "dryRun" in s.meta.service_model.operation_model("CreateCase").input_shape.members:
+        assert code(s.create_case, subject="s", communicationBody="b", dryRun=True) == "DryRunOperationException"

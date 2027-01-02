@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 100 | 7088 | 3427 | 48% | 3427 | 0 | 282 |
+| AWS | 100 | 7105 | 3427 | 48% | 3427 | 0 | 282 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
 | Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
@@ -36,9 +36,9 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
-| Account Management | 18 | 7 | 38% | 7 | 2 |
+| Account Management | 21 | 7 | 33% | 7 | 2 |
 | Certificate Manager | 55 | 16 | 29% | 16 | 1 |
-| Private CA | 23 | 18 | 78% | 18 | 4 |
+| Private CA | 29 | 18 | 62% | 18 | 4 |
 | Amplify Hosting | 38 | 22 | 57% | 22 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
@@ -51,7 +51,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | AppSync GraphQL endpoint | 3 | 3 | 100% | 3 | 0 |
 | Athena | 76 | 29 | 38% | 29 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
-| Backup | 115 | 29 | 25% | 29 | 1 |
+| Backup | 116 | 29 | 25% | 29 | 1 |
 | Batch | 48 | 32 | 66% | 32 | 4 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
@@ -78,7 +78,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EC2 | 869 | 247 | 28% | 247 | 35 |
 | Elastic Container Registry | 62 | 34 | 54% | 34 | 2 |
 | Elastic Container Service | 89 | 47 | 52% | 47 | 5 |
-| Elastic File System | 31 | 26 | 83% | 26 | 3 |
+| Elastic File System | 32 | 26 | 81% | 26 | 3 |
 | Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Beanstalk | 47 | 21 | 44% | 21 | 4 |
@@ -115,7 +115,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
 | S3 | 118 | 97 | 82% | 97 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
-| S3 Tables | 58 | 26 | 44% | 26 | 3 |
+| S3 Tables | 64 | 26 | 40% | 26 | 3 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |
 | Serverless Application Repository | 15 | 11 | 73% | 11 | 0 |

@@ -10,9 +10,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
-| aws | [Account Management](#aws-account) | T2 | custom | 18 | 11 | 0 | 7 | 0 | 18/18 |
+| aws | [Account Management](#aws-account) | T2 | custom | 21 | 14 | 0 | 7 | 0 | 21/21 |
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 39 | 0 | 16 | 0 | 55/55 |
-| aws | [Private CA](#aws-acm-pca) | T2 | custom | 23 | 5 | 0 | 18 | 0 | 23/23 |
+| aws | [Private CA](#aws-acm-pca) | T2 | custom | 29 | 11 | 0 | 18 | 0 | 29/29 |
 | aws | [Amplify Hosting](#aws-amplify) | T2 | custom | 38 | 15 | 1 | 22 | 0 | 38/38 |
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 12 | 0 | 112 | 0 | 124/124 |
 | aws | [API Gateway WebSocket connections](#aws-apigatewaymanagementapi) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -25,7 +25,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppSync GraphQL endpoint](#aws-appsyncdata) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 4 | 0 | 64 | 0 | 68/68 |
-| aws | [Backup](#aws-backup) | T1 | custom | 115 | 86 | 0 | 29 | 0 | 115/115 |
+| aws | [Backup](#aws-backup) | T1 | custom | 116 | 87 | 0 | 29 | 0 | 116/116 |
 | aws | [Batch](#aws-batch) | T2 | custom | 48 | 16 | 0 | 32 | 0 | 48/48 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
@@ -52,7 +52,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 622 | 0 | 247 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 25 | 3 | 34 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | custom | 89 | 41 | 1 | 47 | 0 | 89/89 |
-| aws | [Elastic File System](#aws-efs) | T1 | custom | 31 | 5 | 0 | 26 | 0 | 31/31 |
+| aws | [Elastic File System](#aws-efs) | T1 | custom | 32 | 6 | 0 | 26 | 0 | 32/32 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 28 | 0 | 42 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Beanstalk](#aws-elasticbeanstalk) | T2 | custom | 47 | 26 | 0 | 21 | 0 | 47/47 |
@@ -89,7 +89,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Route 53 Resolver](#aws-route53resolver) | T1 | custom | 73 | 20 | 0 | 53 | 0 | 73/73 |
 | aws | [S3](#aws-s3) | T0 | custom | 118 | 15 | 6 | 97 | 0 | 118/118 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 71 | 0 | 26 | 0 | 97/97 |
-| aws | [S3 Tables](#aws-s3tables) | T2 | custom | 58 | 32 | 0 | 26 | 0 | 58/58 |
+| aws | [S3 Tables](#aws-s3tables) | T2 | custom | 64 | 38 | 0 | 26 | 0 | 64/64 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 3 | 0 | 23 | 0 | 26/26 |
 | aws | [Serverless Application Repository](#aws-serverlessrepo) | T2 | custom | 15 | 4 | 0 | 11 | 0 | 15/15 |
@@ -298,18 +298,20 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 ### aws-account
 
-Account Management — `mcle-svc-aws-account` — spec `specs/aws/api/account.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2021-02-01), protocol `restJson1`
+Account Management — `mcle-svc-aws-account` — spec `specs/aws/api/account.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2021-02-01), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AcceptPrimaryEmailUpdate` | L0 | — | `account:AcceptPrimaryEmailUpdate` | — | none | control |
 | `DeleteAlternateContact` | L2 | ✔ | `account:DeleteAlternateContact` | custom | none | control |
+| `DeleteMpaConfiguration` | L0 | — | `account:DeleteMpaConfiguration` | — | none | control |
 | `DisableRegion` | L0 | — | `account:DisableRegion` | — | none | control |
 | `EnableRegion` | L0 | — | `account:EnableRegion` | — | none | control |
 | `GetAccountInformation` | L0 | — | `account:GetAccountInformation` | — | none | control |
 | `GetAlternateContact` | L2 | ✔ | `account:GetAlternateContact` | custom | none | control |
 | `GetContactInformation` | L2 | ✔ | `account:GetContactInformation` | custom | none | control |
 | `GetGovCloudAccountInformation` | L0 | — | `account:GetGovCloudAccountInformation` | — | none | control |
+| `GetMpaConfiguration` | L0 | — | `account:GetMpaConfiguration` | — | none | control |
 | `GetPrimaryEmail` | L0 | — | `account:GetPrimaryEmail` | — | none | control |
 | `GetPrimaryEmailUpdateStatus` | L0 | — | `account:GetPrimaryEmailUpdateStatus` | — | none | control |
 | `GetRegionOptStatus` | L2 | ✔ | `account:GetRegionOptStatus` | custom | none | control |
@@ -317,6 +319,7 @@ Account Management — `mcle-svc-aws-account` — spec `specs/aws/api/account.js
 | `PutAccountName` | L0 | — | `account:PutAccountName` | — | none | control |
 | `PutAlternateContact` | L2 | ✔ | `account:PutAlternateContact` | custom | none | control |
 | `PutContactInformation` | L2 | ✔ | `account:PutContactInformation` | custom | none | control |
+| `PutMpaConfiguration` | L0 | — | `account:PutMpaConfiguration` | — | none | control |
 | `SendPhoneNumberVerification` | L0 | — | `account:SendPhoneNumberVerification` | — | none | control |
 | `StartPrimaryEmailUpdate` | L0 | — | `account:StartPrimaryEmailUpdate` | — | none | control |
 | `VerifyPhoneNumber` | L0 | — | `account:VerifyPhoneNumber` | — | none | control |
@@ -389,10 +392,14 @@ Private CA — `mcle-svc-aws-acm-pca` — spec `specs/aws/api/acm-pca.json` (smi
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `BatchCreateCertificateAuthorityReplica` | L0 | — | `acm-pca:BatchCreateCertificateAuthorityReplica` | — | none | control |
 | `CreateCertificateAuthority` | L2 | ✔ | `acm-pca:CreateCertificateAuthority` | custom | none | control |
+| `CreateCertificateAuthorityAssociation` | L0 | — | `acm-pca:CreateCertificateAuthorityAssociation` | — | none | control |
 | `CreateCertificateAuthorityAuditReport` | L0 | — | `acm-pca:CreateCertificateAuthorityAuditReport` | — | none | control |
+| `CreateCertificateAuthorityReplica` | L0 | — | `acm-pca:CreateCertificateAuthorityReplica` | — | none | control |
 | `CreatePermission` | L2 | ✔ | `acm-pca:CreatePermission` | custom | none | control |
 | `DeleteCertificateAuthority` | L2 | ✔ | `acm-pca:DeleteCertificateAuthority` | custom | none | control |
+| `DeleteCertificateAuthorityAssociation` | L0 | — | `acm-pca:DeleteCertificateAuthorityAssociation` | — | none | control |
 | `DeletePermission` | L2 | ✔ | `acm-pca:DeletePermission` | custom | none | control |
 | `DeletePolicy` | L0 | — | `acm-pca:DeletePolicy` | — | none | control |
 | `DescribeCertificateAuthority` | L2 | ✔ | `acm-pca:DescribeCertificateAuthority` | custom | none | control |
@@ -404,6 +411,8 @@ Private CA — `mcle-svc-aws-acm-pca` — spec `specs/aws/api/acm-pca.json` (smi
 | `ImportCertificateAuthorityCertificate` | L2 | ✔ | `acm-pca:ImportCertificateAuthorityCertificate` | custom | none | control |
 | `IssueCertificate` | L2 | ✔ | `acm-pca:IssueCertificate` | custom | none | control |
 | `ListCertificateAuthorities` | L2 | ✔ | `acm-pca:ListCertificateAuthorities` | custom | none | control |
+| `ListCertificateAuthorityAssociations` | L0 | — | `acm-pca:ListCertificateAuthorityAssociations` | — | none | control |
+| `ListCertificateAuthorityReplicas` | L0 | — | `acm-pca:ListCertificateAuthorityReplicas` | — | none | control |
 | `ListPermissions` | L2 | ✔ | `acm-pca:ListPermissions` | custom | none | control |
 | `ListTags` | L2 | ✔ | `acm-pca:ListTags` | custom | none | control |
 | `PutPolicy` | L0 | — | `acm-pca:PutPolicy` | — | none | control |
@@ -1097,7 +1106,7 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 
 ### aws-backup
 
-Backup — `mcle-svc-aws-backup` — spec `specs/aws/api/backup.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-11-15), protocol `restJson1`
+Backup — `mcle-svc-aws-backup` — spec `specs/aws/api/backup.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2018-11-15), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -1109,6 +1118,7 @@ Backup — `mcle-svc-aws-backup` — spec `specs/aws/api/backup.json` (smithy, a
 | `CreateBackupVault` | L2 | ✔ | `backup:CreateBackupVault` | custom | none | control |
 | `CreateFramework` | L0 | — | `backup:CreateFramework` | — | none | control |
 | `CreateLegalHold` | L0 | — | `backup:CreateLegalHold` | — | none | control |
+| `CreateLocalBackupVault` | L0 | — | `backup:CreateLocalBackupVault` | — | none | control |
 | `CreateLogicallyAirGappedBackupVault` | L0 | — | `backup:CreateLogicallyAirGappedBackupVault` | — | none | control |
 | `CreateReportPlan` | L0 | — | `backup:CreateReportPlan` | — | none | control |
 | `CreateRestoreAccessBackupVault` | L0 | — | `backup:CreateRestoreAccessBackupVault` | — | none | control |
@@ -1939,7 +1949,7 @@ CodeArtifact — `mcle-svc-aws-codeartifact` — spec `specs/aws/api/codeartifac
 
 ### aws-codebuild
 
-CodeBuild — `mcle-svc-aws-codebuild` — spec `specs/aws/api/codebuild.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-10-06), protocol `rpcv2Cbor`
+CodeBuild — `mcle-svc-aws-codebuild` — spec `specs/aws/api/codebuild.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2016-10-06), protocol `rpcv2Cbor`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2126,7 +2136,7 @@ CodeConnections — `mcle-svc-aws-codeconnections` — spec `specs/aws/api/codec
 
 ### aws-codedeploy
 
-CodeDeploy — `mcle-svc-aws-codedeploy` — spec `specs/aws/api/codedeploy.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-10-06), protocol `rpcv2Cbor`
+CodeDeploy — `mcle-svc-aws-codedeploy` — spec `specs/aws/api/codedeploy.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2014-10-06), protocol `rpcv2Cbor`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2546,7 +2556,7 @@ Config — `mcle-svc-aws-config` — spec `specs/aws/api/config.json` (smithy, a
 
 ### aws-costexplorer
 
-Cost Explorer — `mcle-svc-aws-costexplorer` — spec `specs/aws/api/costexplorer.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-10-25), protocol `awsJson1_1`
+Cost Explorer — `mcle-svc-aws-costexplorer` — spec `specs/aws/api/costexplorer.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2017-10-25), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3875,12 +3885,13 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 
 ### aws-efs
 
-Elastic File System — `mcle-svc-aws-efs` — spec `specs/aws/api/efs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-02-01), protocol `restJson1`
+Elastic File System — `mcle-svc-aws-efs` — spec `specs/aws/api/efs.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2015-02-01), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `CreateAccessPoint` | L2 | ✔ | `elasticfilesystem:CreateAccessPoint` | custom | none | control |
 | `CreateFileSystem` | L2 | ✔ | `elasticfilesystem:CreateFileSystem` | custom | none | control |
+| `CreateMountSession` | L0 | — | `elasticfilesystem:CreateMountSession` | — | none | control |
 | `CreateMountTarget` | L2 | ✔ | `elasticfilesystem:CreateMountTarget` | custom | none | control |
 | `CreateReplicationConfiguration` | L2 | ✔ | `elasticfilesystem:CreateReplicationConfiguration` | custom | none | control |
 | `CreateTags` | L0 | — | `elasticfilesystem:CreateTags` | — | none | control |
@@ -6631,7 +6642,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 
 ### aws-route53resolver
 
-Route 53 Resolver — `mcle-svc-aws-route53resolver` — spec `specs/aws/api/route53resolver.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-04-01), protocol `awsJson1_1`
+Route 53 Resolver — `mcle-svc-aws-route53resolver` — spec `specs/aws/api/route53resolver.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2018-04-01), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6949,6 +6960,7 @@ S3 Tables — `mcle-svc-aws-s3tables` — spec `specs/aws/api/s3tables.json` (sm
 | `CreateTable` | L2 | ✔ | `s3tables:CreateTable` | custom | none | control |
 | `CreateTableBucket` | L2 | ✔ | `s3tables:CreateTableBucket` | custom | none | control |
 | `DeleteNamespace` | L2 | ✔ | `s3tables:DeleteNamespace` | custom | none | control |
+| `DeleteStorageLensConfiguration` | L0 | — | `s3tables:DeleteStorageLensConfiguration` | — | none | control |
 | `DeleteTable` | L2 | ✔ | `s3tables:DeleteTable` | custom | none | control |
 | `DeleteTableBucket` | L2 | ✔ | `s3tables:DeleteTableBucket` | custom | none | control |
 | `DeleteTableBucketEncryption` | L2 | ✔ | `s3tables:DeleteTableBucketEncryption` | custom | none | control |
@@ -6958,7 +6970,9 @@ S3 Tables — `mcle-svc-aws-s3tables` — spec `specs/aws/api/s3tables.json` (sm
 | `DeleteTablePolicy` | L0 | — | `s3tables:DeleteTablePolicy` | — | none | control |
 | `DeleteTableReplication` | L0 | — | `s3tables:DeleteTableReplication` | — | none | control |
 | `DisassociateTableReplication` | L0 | — | `s3tables:DisassociateTableReplication` | — | none | control |
+| `GetChannel` | L0 | — | `s3tables:GetChannel` | — | none | control |
 | `GetNamespace` | L2 | ✔ | `s3tables:GetNamespace` | custom | none | control |
+| `GetStorageLensConfiguration` | L0 | — | `s3tables:GetStorageLensConfiguration` | — | none | control |
 | `GetTable` | L2 | ✔ | `s3tables:GetTable` | custom | none | control |
 | `GetTableBucket` | L2 | ✔ | `s3tables:GetTableBucket` | custom | none | control |
 | `GetTableBucketEncryption` | L2 | ✔ | `s3tables:GetTableBucketEncryption` | custom | none | control |
@@ -6980,10 +6994,13 @@ S3 Tables — `mcle-svc-aws-s3tables` — spec `specs/aws/api/s3tables.json` (sm
 | `GetTableReplicationStatus` | L0 | — | `s3tables:GetTableReplicationStatus` | — | none | control |
 | `GetTableStorageClass` | L0 | — | `s3tables:GetTableStorageClass` | — | none | control |
 | `ListNamespaces` | L2 | ✔ | `s3tables:ListNamespaces` | custom | none | control |
+| `ListStorageLensConfigurations` | L0 | — | `s3tables:ListStorageLensConfigurations` | — | none | control |
 | `ListTableBuckets` | L2 | ✔ | `s3tables:ListTableBuckets` | custom | none | control |
 | `ListTableMigrations` | L0 | — | `s3tables:ListTableMigrations` | — | none | control |
 | `ListTables` | L2 | ✔ | `s3tables:ListTables` | custom | none | control |
 | `ListTagsForResource` | L2 | ✔ | `s3tables:ListTagsForResource` | custom | none | control |
+| `PutRows` | L0 | — | `s3tables:PutRows` | — | none | control |
+| `PutStorageLensConfiguration` | L0 | — | `s3tables:PutStorageLensConfiguration` | — | none | control |
 | `PutTableBucketEncryption` | L2 | ✔ | `s3tables:PutTableBucketEncryption` | custom | none | control |
 | `PutTableBucketLogging` | L0 | — | `s3tables:PutTableBucketLogging` | — | none | control |
 | `PutTableBucketMaintenanceConfiguration` | L2 | ✔ | `s3tables:PutTableBucketMaintenanceConfiguration` | custom | none | control |

@@ -1,10 +1,10 @@
 """The MCLE binary the rules run: a release, or the one MCLE_BIN names."""
 
-_VERSION = "0.2.0"
+_VERSION = "0.3.0"
 _SHA256 = {
-    "aarch64-unknown-linux-musl": "d60427afe0ebf23c7eb0189672c2f0944a583ab04b09658cb0fcec1e6dcaed41",
-    "universal-apple-darwin": "9dbdfd48b243aade13bee8597a69e5bf11c908310d2be2526587f4bd58539ee3",
-    "x86_64-unknown-linux-musl": "feb442dbc39cf799f87b948ae047f1d1219279f893c32e8d8e9d18b826c922f4",
+    "aarch64-unknown-linux-musl": "1a35940a494c291682ffe463d6ae212c1a3880f1b5bde0ff5bfb9b782f7f7ab8",
+    "universal-apple-darwin": "2fab673b338606027cc8fc4ce3b22f580d1e784f0fdec45b021f40624fe49666",
+    "x86_64-unknown-linux-musl": "e9543f9ef6e9bff370ccfad79639dcef9ebaafe03700fc90ad1ed29c193c5447",
 }
 
 def _triple(os):

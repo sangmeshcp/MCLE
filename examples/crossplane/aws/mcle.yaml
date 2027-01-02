@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: mcle
-          image: ghcr.io/sangmeshcp/mcle:0.2.0
+          image: ghcr.io/sangmeshcp/mcle:0.3.0
           args: ["start", "--public-host", "mcle.mcle-system.svc.cluster.local"]
           ports:
             - containerPort: 4700
