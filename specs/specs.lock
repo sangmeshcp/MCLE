@@ -3608,3 +3608,21 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/firewall.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2024-07-01/azureFirewall.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/firewall-policy.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2024-07-01/firewallPolicy.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

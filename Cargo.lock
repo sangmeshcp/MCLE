@@ -1333,6 +1333,7 @@ dependencies = [
  "mcle-svc-azure-eventgrid",
  "mcle-svc-azure-eventgriddata",
  "mcle-svc-azure-eventhub",
+ "mcle-svc-azure-firewall",
  "mcle-svc-azure-functions",
  "mcle-svc-azure-graph",
  "mcle-svc-azure-keyvault",
@@ -3704,6 +3705,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-firewall"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

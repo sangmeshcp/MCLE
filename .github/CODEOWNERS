@@ -109,6 +109,7 @@
 /services/azure/eventgrid/ @mcle/azure
 /services/azure/eventgriddata/ @mcle/azure
 /services/azure/eventhub/ @mcle/azure
+/services/azure/firewall/ @mcle/azure
 /services/azure/functions/ @mcle/azure
 /services/azure/graph/ @mcle/azure
 /services/azure/keyvault/ @mcle/azure

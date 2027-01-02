@@ -115,6 +115,7 @@ nav:
       - CloudFront and edge code: services/cloudfront.md
       - Virtual machines and disks: services/virtual-machines.md
       - Azure Front Door: services/front-door.md
+      - Azure Firewall: services/azure-firewall.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
       - Model APIs: services/ai.md
