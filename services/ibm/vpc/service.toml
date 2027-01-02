@@ -8,6 +8,11 @@ owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
 signing_name = "iaas"
+known_gaps = [
+  "File shares are control plane only: nothing is served over NFS and no mount path is reported",
+  "File shares take the dp2 profile and access_control_mode vpc only (no security group mount targets), and iops defaults to 100",
+  "Share replication, accessor bindings, share profiles and creating a share from a snapshot are not implemented",
+]
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud VPC API)"
@@ -941,5 +946,65 @@ custom = true
 level = "L2"
 
 [ops.delete_security_group_target_binding]
+custom = true
+level = "L2"
+
+[ops.create_share]
+custom = true
+level = "L2"
+
+[ops.list_shares]
+custom = true
+level = "L2"
+
+[ops.get_share]
+custom = true
+level = "L2"
+
+[ops.update_share]
+custom = true
+level = "L2"
+
+[ops.delete_share]
+custom = true
+level = "L2"
+
+[ops.create_share_mount_target]
+custom = true
+level = "L2"
+
+[ops.list_share_mount_targets]
+custom = true
+level = "L2"
+
+[ops.get_share_mount_target]
+custom = true
+level = "L2"
+
+[ops.update_share_mount_target]
+custom = true
+level = "L2"
+
+[ops.delete_share_mount_target]
+custom = true
+level = "L2"
+
+[ops.create_share_snapshot]
+custom = true
+level = "L2"
+
+[ops.list_share_snapshots]
+custom = true
+level = "L2"
+
+[ops.get_share_snapshot]
+custom = true
+level = "L2"
+
+[ops.update_share_snapshot]
+custom = true
+level = "L2"
+
+[ops.delete_share_snapshot]
 custom = true
 level = "L2"

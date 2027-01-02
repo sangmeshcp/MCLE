@@ -264,6 +264,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_share(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_share_mount_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_share_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_snapshot(
         &self,
         ctx: &RequestContext,
@@ -552,6 +573,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_security_group_target_binding(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_share(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_share_mount_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_share_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -867,6 +909,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_security_group_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_share(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_share_mount_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_share_snapshot(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1237,6 +1300,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_share_mount_targets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_share_snapshots(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_shares(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_snapshots(
         &self,
         ctx: &RequestContext,
@@ -1573,6 +1657,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_share(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_share_mount_target(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_share_snapshot(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_snapshot(
         &self,
         ctx: &RequestContext,
@@ -1899,6 +2004,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SHARE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_share(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_SHARE_MOUNT_TARGET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_share_mount_target(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SHARE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_share_snapshot(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SNAPSHOT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -2175,6 +2298,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_security_group_target_binding(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SHARE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_share(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_SHARE_MOUNT_TARGET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_share_mount_target(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SHARE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_share_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -2472,6 +2613,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_security_group_target(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SHARE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_share(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_SHARE_MOUNT_TARGET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_share_mount_target(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_SHARE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_share_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -2818,6 +2977,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_SHARE_MOUNT_TARGETS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_share_mount_targets(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SHARE_SNAPSHOTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_share_snapshots(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SHARES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_shares(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_SNAPSHOTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -3136,6 +3313,24 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_security_group_rule(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SHARE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_share(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_SHARE_MOUNT_TARGET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_share_mount_target(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SHARE_SNAPSHOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_share_snapshot(ctx, Request { body, raw: input })
                     .await?,
             )
         }

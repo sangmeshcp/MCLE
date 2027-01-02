@@ -1139,6 +1139,78 @@
         "operationId": "delete_placement_group",
         "x-mcle-iam-action": "is.placement-group.delete"
       }
+    },
+    "/v1/shares": {
+      "post": {
+        "operationId": "create_share",
+        "x-mcle-iam-action": "is.share.create"
+      },
+      "get": {
+        "operationId": "list_shares",
+        "x-mcle-iam-action": "is.share.read"
+      }
+    },
+    "/v1/shares/{id}": {
+      "get": {
+        "operationId": "get_share",
+        "x-mcle-iam-action": "is.share.read"
+      },
+      "patch": {
+        "operationId": "update_share",
+        "x-mcle-iam-action": "is.share.update"
+      },
+      "delete": {
+        "operationId": "delete_share",
+        "x-mcle-iam-action": "is.share.delete"
+      }
+    },
+    "/v1/shares/{share_id}/mount_targets": {
+      "post": {
+        "operationId": "create_share_mount_target",
+        "x-mcle-iam-action": "is.share.update"
+      },
+      "get": {
+        "operationId": "list_share_mount_targets",
+        "x-mcle-iam-action": "is.share.read"
+      }
+    },
+    "/v1/shares/{share_id}/mount_targets/{id}": {
+      "get": {
+        "operationId": "get_share_mount_target",
+        "x-mcle-iam-action": "is.share.read"
+      },
+      "patch": {
+        "operationId": "update_share_mount_target",
+        "x-mcle-iam-action": "is.share.update"
+      },
+      "delete": {
+        "operationId": "delete_share_mount_target",
+        "x-mcle-iam-action": "is.share.update"
+      }
+    },
+    "/v1/shares/{share_id}/snapshots": {
+      "post": {
+        "operationId": "create_share_snapshot",
+        "x-mcle-iam-action": "is.share.update"
+      },
+      "get": {
+        "operationId": "list_share_snapshots",
+        "x-mcle-iam-action": "is.share.read"
+      }
+    },
+    "/v1/shares/{share_id}/snapshots/{id}": {
+      "get": {
+        "operationId": "get_share_snapshot",
+        "x-mcle-iam-action": "is.share.read"
+      },
+      "patch": {
+        "operationId": "update_share_snapshot",
+        "x-mcle-iam-action": "is.share.update"
+      },
+      "delete": {
+        "operationId": "delete_share_snapshot",
+        "x-mcle-iam-action": "is.share.update"
+      }
     }
   }
 }

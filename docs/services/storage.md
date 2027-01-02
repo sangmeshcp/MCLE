@@ -100,3 +100,10 @@ File systems, mount targets, export sets, exports and snapshots are a control pl
 `file-family` policy verbs. A mount target needs an existing subnet and gets its export set; no
 NFS server runs and it has no private IP. Cloning, KMS keys, snapshot policies, replication and
 LDAP or Kerberos are refused or not implemented.
+
+## IBM VPC file storage
+
+Shares, mount targets and share snapshots of the `dp2` profile, in `access_control_mode` vpc.
+A share with mount targets, and a VPC a mount target uses, cannot be deleted. Nothing is served
+over NFS, so no mount path is reported; replication, accessor bindings, security group mount
+targets and creating a share from a snapshot are refused or not implemented.
