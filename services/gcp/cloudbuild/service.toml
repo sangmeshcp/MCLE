@@ -1,0 +1,83 @@
+[service]
+cloud = "gcp"
+name = "cloudbuild"
+display = "Cloud Build"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Only build triggers: they are records, and MCLE runs no builds, so triggers.run, triggers.webhook and builds are not implemented",
+  "No repository, Pub/Sub topic or webhook is watched, so no event starts a trigger, and a pubsubConfig gets no subscription",
+  "Substitutions, filters and build configurations are stored and not evaluated",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (cloudbuild/v1)"
+format = "discovery"
+spec = "specs/gcp/api/cloudbuild.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.triggers.create"]
+iam_action = "cloudbuild.builds.create"
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.triggers.get"]
+iam_action = "cloudbuild.builds.get"
+resource = "template:projects/{projectId}/locations/global/triggers/{triggerId}"
+custom = true
+level = "L2"
+
+[ops."projects.triggers.list"]
+iam_action = "cloudbuild.builds.list"
+resource = "template:projects/{projectId}"
+custom = true
+level = "L2"
+
+[ops."projects.triggers.patch"]
+iam_action = "cloudbuild.builds.update"
+resource = "template:projects/{projectId}/locations/global/triggers/{triggerId}"
+custom = true
+level = "L2"
+
+[ops."projects.triggers.delete"]
+iam_action = "cloudbuild.builds.delete"
+resource = "template:projects/{projectId}/locations/global/triggers/{triggerId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.create"]
+iam_action = "cloudbuild.builds.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.get"]
+iam_action = "cloudbuild.builds.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/triggers/{triggersId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.list"]
+iam_action = "cloudbuild.builds.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.patch"]
+iam_action = "cloudbuild.builds.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/triggers/{triggersId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.triggers.delete"]
+iam_action = "cloudbuild.builds.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/triggers/{triggersId}"
+custom = true
+level = "L2"

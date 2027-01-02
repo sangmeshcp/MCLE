@@ -3851,3 +3851,12 @@ ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/gcp/api/cloudbuild.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudbuild/v1/cloudbuild-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"

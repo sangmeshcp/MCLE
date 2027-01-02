@@ -224,6 +224,8 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/batch.jobsViewer" => &["batch.*.get", "batch.*.list"],
         "roles/file.editor" => &["file.*"],
         "roles/file.viewer" => &["file.*.get", "file.*.list"],
+        "roles/cloudbuild.builds.editor" => &["cloudbuild.builds.*"],
+        "roles/cloudbuild.builds.viewer" => &["cloudbuild.builds.get", "cloudbuild.builds.list"],
         "roles/servicedirectory.admin" => &["servicedirectory.*"],
         "roles/servicedirectory.editor" => &["servicedirectory.*"],
         "roles/servicedirectory.viewer" => &[

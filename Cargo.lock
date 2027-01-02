@@ -1388,6 +1388,7 @@ dependencies = [
  "mcle-svc-gcp-bigtable",
  "mcle-svc-gcp-certificatemanager",
  "mcle-svc-gcp-cloudasset",
+ "mcle-svc-gcp-cloudbuild",
  "mcle-svc-gcp-cloudfunctions",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
@@ -4560,6 +4561,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudasset"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudbuild"
 version = "0.3.0"
 dependencies = [
  "async-trait",
