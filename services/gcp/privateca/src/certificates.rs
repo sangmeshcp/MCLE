@@ -8,10 +8,31 @@ use mcle_cloud_gcp::ts;
 use mcle_engine_pki::x509::{self, AltName, Attribute, PublicKey};
 use mcle_engine_pki::{PkiError, Revoked};
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
-use rcgen::{CertificateParams, IsCa, SerialNumber};
+use rcgen::{CertificateParams, CrlDistributionPoint, CustomExtension, IsCa, SerialNumber};
 use ring::digest;
 use serde_json::{json, Value};
 use time::Duration;
+
+/// A DER element; `body` is shorter than 64 KiB.
+fn der(tag: u8, body: &[u8]) -> Vec<u8> {
+    let mut out = vec![tag];
+    match body.len() {
+        n @ 0..=127 => out.push(n as u8),
+        n @ 128..=255 => out.extend([0x81, n as u8]),
+        n => out.extend([0x82, (n >> 8) as u8, n as u8]),
+    }
+    out.extend(body);
+    out
+}
+
+/// The authority information access extension naming the issuer's certificate.
+fn ca_issuers(url: &str) -> CustomExtension {
+    // id-ad-caIssuers, then a uniformResourceIdentifier.
+    let mut access = der(0x06, &[0x2b, 6, 1, 5, 5, 7, 0x30, 2]);
+    access.extend(der(0x86, url.as_bytes()));
+    let content = der(0x30, &der(0x30, &access));
+    CustomExtension::from_oid_content(&[1, 3, 6, 1, 5, 5, 7, 1, 1], content)
+}
 
 /// `RevocationReason` names and their RFC 5280 codes.
 const REASONS: [(&str, u8); 9] = [
@@ -314,6 +335,17 @@ impl Cas {
                 "The issuing authority's path length does not allow a subordinate.",
             ));
         }
+        let urls = &issuer["accessUrls"];
+        let ca_url = urls["caCertificateAccessUrl"].as_str();
+        let list_url = urls["crlAccessUrls"][0].as_str();
+        if let Some(url) = ca_url {
+            p.custom_extensions.push(ca_issuers(url));
+        }
+        if let Some(url) = list_url {
+            p.crl_distribution_points = vec![CrlDistributionPoint {
+                uris: vec![url.to_string()],
+            }];
+        }
         let pem = mcle_engine_pki::issue(
             p,
             &wanted.subject,
@@ -345,6 +377,12 @@ impl Cas {
             .ok_or_else(|| CloudError::internal("unreadable certificate"))?;
         description["subjectDescription"]["subjectAltName"] =
             profile::describe_names(&wanted.names);
+        if let Some(url) = ca_url {
+            description["aiaIssuingCertificateUrls"] = json!([url]);
+        }
+        if let Some(url) = list_url {
+            description["crlDistributionPoints"] = json!([url]);
+        }
         out["certificateDescription"] = description;
         out["pemCertificate"] = json!(pem);
         out["pemCertificateChain"] = issuer["pemCaCertificates"].clone();
@@ -362,7 +400,7 @@ impl Cas {
         ctx: &RequestContext,
         name: &str,
         body: &Value,
-    ) -> Result<OpOutput, CloudError> {
+    ) -> Result<(OpOutput, String), CloudError> {
         let sb = &ctx.sandbox;
         self.tracked(sb, name)?;
         let reason = match &body["reason"] {
@@ -389,11 +427,16 @@ impl Cas {
         if self.records.get(sb, issuer).is_some() {
             self.publish_revocations(sb, issuer)?;
         }
-        Ok(OpOutput::json(certificate))
+        let issuer = issuer.to_string();
+        Ok((OpOutput::json(certificate), issuer))
     }
 
     /// Signs the next revocation list of `authority`.
-    fn publish_revocations(&self, sb: &SandboxId, authority: &str) -> Result<(), CloudError> {
+    pub(crate) fn publish_revocations(
+        &self,
+        sb: &SandboxId,
+        authority: &str,
+    ) -> Result<(), CloudError> {
         let body = self.records.require(sb, authority)?;
         let key = self.key(sb, authority, &body)?;
         let revoked: Vec<(String, Value)> = self

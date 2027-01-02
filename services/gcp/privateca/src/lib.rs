@@ -9,6 +9,7 @@ pub mod gen;
 mod authority;
 mod certificates;
 mod profile;
+mod publish;
 
 use mcle_cloud_gcp::aip::{self, invalid, precondition, Kind, Records, Rules};
 use mcle_cloud_gcp::iam;
@@ -176,10 +177,17 @@ impl Cas {
             return Err(invalid("MCLE does not support encryptionSpec."));
         }
         let publishing = &body["publishingOptions"];
-        if publishing["publishCaCert"] == true || publishing["publishCrl"] == true {
+        if publishing["publishCrl"] == true && body["tier"] == "DEVOPS" {
             return Err(invalid(
-                "MCLE does not publish CA certificates or CRLs to Cloud Storage; set \
-                 publishingOptions.publishCaCert and publishCrl to false.",
+                "A DevOps tier CA pool does not revoke certificates, so it publishes no CRL.",
+            ));
+        }
+        if !matches!(
+            publishing["encodingFormat"].as_str(),
+            None | Some("PEM" | "DER" | "ENCODING_FORMAT_UNSPECIFIED")
+        ) {
+            return Err(invalid(
+                "publishingOptions.encodingFormat must be PEM or DER.",
             ));
         }
         let policy = &body["issuancePolicy"];
@@ -317,19 +325,54 @@ impl ServiceFacade for Cas {
         let name = aip::name_of(op, &input);
         match (collection, verb) {
             ("caPools", "fetchCaCerts") => self.fetch_ca_certs(ctx, &name),
-            ("certificateAuthorities", "activate") => self.activate(ctx, &name, &input.body),
+            ("certificateAuthorities", "create") => {
+                if let Some(bucket) = input.body["gcsBucket"].as_str().filter(|b| !b.is_empty()) {
+                    self.require_bucket(ctx, bucket).await?;
+                }
+                let id = mcle_cloud_gcp::query(&input, AUTHORITY.id_query).unwrap_or_default();
+                let authority = format!("{name}/certificateAuthorities/{id}");
+                let out = self.records.serve(ctx, op, &input, &AUTHORITY, self)?;
+                if let Err(e) = self.publish(ctx, &authority).await {
+                    let _guard = self.records.lock();
+                    self.remove_authority(&ctx.sandbox, &authority);
+                    return Err(e);
+                }
+                Ok(out)
+            }
+            ("certificateAuthorities", "activate") => {
+                let before = self.records.get(&ctx.sandbox, &name);
+                let out = self.activate(ctx, &name, &input.body)?;
+                if let Err(e) = self.publish(ctx, &name).await {
+                    if let Some(before) = before {
+                        self.records.put(&ctx.sandbox, &name, &before)?;
+                    }
+                    return Err(e);
+                }
+                Ok(out)
+            }
             ("certificateAuthorities", "enable" | "disable" | "undelete") => {
                 self.transition(ctx, &name, verb)
             }
             ("certificateAuthorities", "fetch") => self.fetch_request(ctx, &name),
             ("certificateAuthorities", "delete") => self.delete_authority(ctx, &name, &input),
             ("certificates", "create") => self.issue(ctx, &name, &input),
-            ("certificates", "revoke") => self.revoke(ctx, &name, &input.body),
+            ("certificates", "revoke") => {
+                let (out, issuer) = self.revoke(ctx, &name, &input.body)?;
+                // The revocation stands whether or not the list can be written now; as in
+                // the cloud, publication follows it, and the next one carries the entry.
+                let _ = self.publish(ctx, &issuer).await;
+                Ok(out)
+            }
             ("certificates", "get" | "list" | "patch") => {
                 self.tracked(&ctx.sandbox, &name)?;
                 self.records.serve(ctx, op, &input, &CERTIFICATE, self)
             }
             ("certificateRevocationLists", _) => self.records.serve(ctx, op, &input, &LIST, self),
+            ("caPools", "patch") => {
+                let out = self.records.serve(ctx, op, &input, &POOL, self)?;
+                self.republish_pool(ctx, &name).await?;
+                Ok(out)
+            }
             ("caPools", _) => self.records.serve(ctx, op, &input, &POOL, self),
             ("certificateAuthorities", _) => self.records.serve(ctx, op, &input, &AUTHORITY, self),
             ("certificateTemplates", _) => self.records.serve(ctx, op, &input, &TEMPLATE, self),

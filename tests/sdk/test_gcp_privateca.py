@@ -365,3 +365,61 @@ def test_roles_decide_who_may_issue(enforced, parent):
     call(headers, pools.list(parent=parent)).execute()
     refused(call(headers, pools.create(parent=parent, caPoolId="p", body={"tier": "DEVOPS"})), 403)
     refused(call(bearer("stranger")[1], pools.list(parent=parent)), 403)
+
+
+def download(url):
+    got = requests.get(url, timeout=30)
+    assert got.status_code == 200, (url, got.text)
+    return got.content
+
+
+@pytest.mark.parametrize("encoding", ["PEM", "DER"])
+def test_publication_to_cloud_storage(ca, parent, encoding):
+    parse_cert = x509.load_pem_x509_certificate if encoding == "PEM" else x509.load_der_x509_certificate
+    parse_list = x509.load_pem_x509_crl if encoding == "PEM" else x509.load_der_x509_crl
+    options = {"publishCaCert": True, "publishCrl": True, "encodingFormat": encoding}
+    p = pool(ca, parent, publishingOptions=options)
+    root = enabled_root(ca, p)
+    urls = root["accessUrls"]
+    published = parse_cert(download(urls["caCertificateAccessUrl"]))
+    assert published == load(root["pemCaCertificates"][0])
+    [list_url] = urls["crlAccessUrls"]
+    first = parse_list(download(list_url))
+    assert len(first) == 0 and first.is_signature_valid(published.public_key())
+
+    certificates = ca.caPools().certificates()
+    made = certificates.create(parent=p, certificateId="web",
+                               body=leaf(ec.generate_private_key(ec.SECP256R1()))).execute()
+    cert = load(made["pemCertificate"])
+    access = cert.extensions.get_extension_for_class(x509.AuthorityInformationAccess).value
+    assert [a.access_location.value for a in access] == [urls["caCertificateAccessUrl"]]
+    points = cert.extensions.get_extension_for_class(x509.CRLDistributionPoints).value
+    assert [n.value for point in points for n in point.full_name] == [list_url]
+
+    certificates.revoke(name=made["name"], body={"reason": "KEY_COMPROMISE"}).execute()
+    second = parse_list(download(list_url))
+    assert second.get_revoked_certificate_by_serial_number(cert.serial_number) is not None
+    assert second.is_signature_valid(published.public_key())
+
+
+def test_publication_to_a_named_bucket_and_after_a_patch(mcle, ca, parent):
+    project = parent.split("/")[1]
+    bucket = f"{project}-ca"
+    cas = ca.caPools().certificateAuthorities()
+    p = pool(ca, parent)
+    body = {**authority(), "gcsBucket": bucket}
+    refused(cas.create(parent=p, certificateAuthorityId="early", body=body), 400, "cannot be used")
+    made = requests.post(f"{mcle}/_gcp/storage/storage/v1/b?project={project}", json={"name": bucket}, timeout=30)
+    assert made.status_code == 200, made.text
+    op = cas.create(parent=p, certificateAuthorityId="root", body=body).execute()
+    assert op["response"]["accessUrls"] == {}
+
+    ca.caPools().patch(name=p, updateMask="publishingOptions",
+                       body={"publishingOptions": {"publishCaCert": True}}).execute()
+    urls = cas.get(name=f"{p}/certificateAuthorities/root").execute()["accessUrls"]
+    assert list(urls) == ["caCertificateAccessUrl"] and f"/b/{bucket}/o/" in urls["caCertificateAccessUrl"]
+    assert download(urls["caCertificateAccessUrl"]).startswith(b"-----BEGIN CERTIFICATE-----")
+
+    refused(ca.caPools().create(parent=parent, caPoolId="devops",
+                                body={"tier": "DEVOPS", "publishingOptions": {"publishCrl": True}}),
+            400, "DevOps")

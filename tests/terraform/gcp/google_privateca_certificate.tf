@@ -7,6 +7,10 @@ resource "google_privateca_ca_pool" "pool" {
   location = "us-central1"
   tier     = "ENTERPRISE"
   labels   = { env = "test" }
+  publishing_options {
+    publish_ca_cert = true
+    publish_crl     = true
+  }
 }
 
 resource "google_privateca_certificate_authority" "root" {

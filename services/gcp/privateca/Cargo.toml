@@ -9,6 +9,7 @@ publish.workspace = true
 [dependencies]
 async-trait.workspace = true
 base64.workspace = true
+bytes.workspace = true
 mcle-cloud-gcp.workspace = true
 mcle-engine-kms.workspace = true
 mcle-engine-pki.workspace = true

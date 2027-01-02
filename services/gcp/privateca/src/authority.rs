@@ -124,10 +124,8 @@ impl Cas {
             Some("SUBORDINATE") => false,
             _ => return Err(invalid("type must be SELF_SIGNED or SUBORDINATE.")),
         };
-        for field in ["gcsBucket", "userDefinedAccessUrls"] {
-            if !body[field].is_null() && body[field] != "" {
-                return Err(invalid(format!("MCLE does not support {field}.")));
-            }
+        if !body["userDefinedAccessUrls"].is_null() {
+            return Err(invalid("MCLE does not support userDefinedAccessUrls."));
         }
         if !body["keySpec"]["cloudKmsKeyVersion"]
             .as_str()
@@ -162,7 +160,7 @@ impl Cas {
         }
         let pem = mcle_engine_pki::new_key(&self.kms, spec).map_err(certificates::failed)?;
         body["tier"] = pool["tier"].clone();
-        body["accessUrls"] = json!({});
+        let mut record = self.place(&ctx.public_base_url, &pool, body);
         if self_signed {
             let now = self.host.clock.now();
             let mut p = CertificateParams::default();
@@ -185,7 +183,8 @@ impl Cas {
         } else {
             body["state"] = json!("AWAITING_USER_ACTIVATION");
         }
-        self.keys.put(sb, name, &json!({ "pem": pem }))
+        record["pem"] = json!(pem);
+        self.keys.put(sb, name, &record)
     }
 
     fn authority(&self, sb: &SandboxId, name: &str) -> Result<Value, CloudError> {
@@ -242,7 +241,7 @@ impl Cas {
         self.save(sb, name, verb, authority)
     }
 
-    fn remove_authority(&self, sb: &SandboxId, name: &str) {
+    pub(crate) fn remove_authority(&self, sb: &SandboxId, name: &str) {
         for (list, _) in self
             .records
             .list(sb, &format!("{name}/certificateRevocationLists"))

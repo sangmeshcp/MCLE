@@ -8,7 +8,7 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 known_gaps = [
   "Keys are made locally: Cloud KMS keys, RSA-PSS and other algorithms are refused",
-  "Nothing is published to Cloud Storage: pools that ask to publish CA certificates or CRLs are refused, accessUrls is empty and certificates name no CRL or issuer URL; CRLs are read with certificateRevocationLists",
+  "Publication writes to Cloud Storage as the caller, into gcsBucket or a public-read bucket made in the caller's project; userDefinedAccessUrls and the daily republication of CRLs are not implemented",
   "Certificate policies, name constraints, OCSP servers, custom subject alternative names, RDN sequences, SPIFFE subjects and CEL identity constraints are refused",
   "Certificate revocation lists have no patch or IAM policy",
   "requestId is not used to make retries idempotent",
