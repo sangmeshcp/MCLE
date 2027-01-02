@@ -4,7 +4,7 @@ site_url: https://sangmeshcp.github.io/MCLE/
 repo_url: https://github.com/sangmeshcp/MCLE
 repo_name: sangmeshcp/MCLE
 edit_uri: edit/main/docs/
-copyright: Apache License 2.0. Not affiliated with or endorsed by any cloud provider.
+copyright: Copyright 2026-2027 The MCLE Authors. Apache License 2.0. Not affiliated with or endorsed by any cloud provider.
 
 docs_dir: ../docs
 site_dir: ../target/docs-site
