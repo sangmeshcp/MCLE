@@ -14,9 +14,9 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 96 | 6867 | 3467 | 61 |
 | Azure | 54 | 2868 | 1525 | 93 |
-| Google Cloud | 53 | 3675 | 2169 | 56 |
-| Oracle Cloud | 36 | 864 | 0 | 12 |
-| IBM Cloud | 31 | 806 | 0 | 15 |
+| Google Cloud | 55 | 3793 | 2250 | 56 |
+| Oracle Cloud | 37 | 874 | 0 | 12 |
+| IBM Cloud | 31 | 808 | 0 | 15 |
 
 ## AWS
 
@@ -1396,6 +1396,26 @@ This page cannot list everything that is missing:
 - No history, feeds, exports, IAM policy content or analysis; readTime, snapshotTime, relationships, orderBy, readMask and assetTypes patterns other than a trailing `.*` are refused
 - Queries are words and `field:value` or `field=value` terms joined by AND; OR, NOT and parentheses are refused
 
+### Cloud Build (`gcp/cloudbuild`)
+
+**L0** (47): `githubDotComWebhook.receive`, `locations.regionalWebhook`, `operations.cancel`, `operations.get`, `projects.builds.approve`, `projects.builds.cancel`, `projects.builds.create`, `projects.builds.get`, `projects.builds.list`, `projects.builds.retry`, `projects.githubEnterpriseConfigs.create`, `projects.githubEnterpriseConfigs.delete`, `projects.githubEnterpriseConfigs.get`, `projects.githubEnterpriseConfigs.list`, `projects.githubEnterpriseConfigs.patch`, `projects.locations.bitbucketServerConfigs.connectedRepositories.batchCreate`, `projects.locations.bitbucketServerConfigs.create`, `projects.locations.bitbucketServerConfigs.delete`, `projects.locations.bitbucketServerConfigs.get`, `projects.locations.bitbucketServerConfigs.list`, `projects.locations.bitbucketServerConfigs.patch`, `projects.locations.bitbucketServerConfigs.removeBitbucketServerConnectedRepository`, `projects.locations.bitbucketServerConfigs.repos.list`, `projects.locations.builds.approve`, `projects.locations.builds.cancel`, `projects.locations.builds.create`, `projects.locations.builds.get`, `projects.locations.builds.list`, `projects.locations.builds.retry`, `projects.locations.getDefaultServiceAccount`, `projects.locations.githubEnterpriseConfigs.create`, `projects.locations.githubEnterpriseConfigs.delete`, `projects.locations.githubEnterpriseConfigs.get`, `projects.locations.githubEnterpriseConfigs.list`, `projects.locations.githubEnterpriseConfigs.patch`, `projects.locations.operations.cancel`, `projects.locations.operations.get`, `projects.locations.triggers.run`, `projects.locations.triggers.webhook`, `projects.locations.workerPools.create`, `projects.locations.workerPools.delete`, `projects.locations.workerPools.get`, `projects.locations.workerPools.list`, `projects.locations.workerPools.patch`, `projects.triggers.run`, `projects.triggers.webhook`, `webhook`
+
+**Known differences**
+
+- Only build triggers: they are records, and MCLE runs no builds, so triggers.run, triggers.webhook and builds are not implemented
+- No repository, Pub/Sub topic or webhook is watched, so no event starts a trigger, and a pubsubConfig gets no subscription
+- Substitutions, filters and build configurations are stored and not evaluated
+
+### Cloud Deploy (`gcp/clouddeploy`)
+
+**L0** (34): `projects.locations.deliveryPipelines.automationRuns.cancel`, `projects.locations.deliveryPipelines.automationRuns.get`, `projects.locations.deliveryPipelines.automationRuns.list`, `projects.locations.deliveryPipelines.automations.create`, `projects.locations.deliveryPipelines.automations.delete`, `projects.locations.deliveryPipelines.automations.get`, `projects.locations.deliveryPipelines.automations.list`, `projects.locations.deliveryPipelines.automations.patch`, `projects.locations.deliveryPipelines.releases.abandon`, `projects.locations.deliveryPipelines.releases.create`, `projects.locations.deliveryPipelines.releases.get`, `projects.locations.deliveryPipelines.releases.list`, `projects.locations.deliveryPipelines.releases.rollouts.advance`, `projects.locations.deliveryPipelines.releases.rollouts.approve`, `projects.locations.deliveryPipelines.releases.rollouts.cancel`, `projects.locations.deliveryPipelines.releases.rollouts.create`, `projects.locations.deliveryPipelines.releases.rollouts.get`, `projects.locations.deliveryPipelines.releases.rollouts.ignoreJob`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.get`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.list`, `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.terminate`, `projects.locations.deliveryPipelines.releases.rollouts.list`, `projects.locations.deliveryPipelines.releases.rollouts.retryJob`, `projects.locations.deliveryPipelines.rollbackTarget`, `projects.locations.deployPolicies.create`, `projects.locations.deployPolicies.delete`, `projects.locations.deployPolicies.get`, `projects.locations.deployPolicies.getIamPolicy`, `projects.locations.deployPolicies.list`, `projects.locations.deployPolicies.patch`, `projects.locations.deployPolicies.setIamPolicy`, `projects.locations.get`, `projects.locations.getConfig`, `projects.locations.list`
+
+**Known differences**
+
+- Delivery pipelines, targets and custom target types are records; MCLE renders and deploys nothing, so releases, rollouts, job runs, rollbacks, automations and deploy policies are not implemented
+- Clusters, Cloud Run locations, service accounts, worker pools and buckets a target names are not checked
+- A pipeline's condition reports only which of its targets exist; validateOnly and allowMissing are refused
+
 ### Cloud Functions (`gcp/cloudfunctions`)
 
 **L0** (11): `projects.locations.functions.abortFunctionUpgrade`, `projects.locations.functions.commitFunctionUpgrade`, `projects.locations.functions.commitFunctionUpgradeAsGen2`, `projects.locations.functions.detachFunction`, `projects.locations.functions.redirectFunctionUpgradeTraffic`, `projects.locations.functions.rollbackFunctionUpgradeTraffic`, `projects.locations.functions.setupFunctionUpgradeConfig`, `projects.locations.list`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.runtimes.list`
@@ -1577,7 +1597,7 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - Keys are made locally: Cloud KMS keys, RSA-PSS and other algorithms are refused
-- Nothing is published to Cloud Storage: pools that ask to publish CA certificates or CRLs are refused, accessUrls is empty and certificates name no CRL or issuer URL; CRLs are read with certificateRevocationLists
+- Publication writes to Cloud Storage as the caller, into gcsBucket or a public-read bucket made in the caller's project; userDefinedAccessUrls and the daily republication of CRLs are not implemented
 - Certificate policies, name constraints, OCSP servers, custom subject alternative names, RDN sequences, SPIFFE subjects and CEL identity constraints are refused
 - Certificate revocation lists have no patch or IAM policy
 - requestId is not used to make retries idempotent
@@ -1851,6 +1871,12 @@ This page cannot list everything that is missing:
 - An external Redis server is shared by every cluster that uses it
 - Backups, config sets, OCI Cache users, imports and cross-region replication are not implemented; requests that name them are refused
 
+### Budgets (`oci/usage`)
+
+**Known differences**
+
+- Nothing is metered: budgets report no actual or forecast spend, and alert rules never fire
+
 ### Vault Secrets (`oci/vault`)
 
 **Known differences**
@@ -1970,7 +1996,8 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - File shares are control plane only: nothing is served over NFS and no mount path is reported
-- File shares take the dp2 profile and access_control_mode vpc only (no security group mount targets), and iops defaults to 100
+- File shares take the dp2 profile only; iops defaults to 100, which is unconfirmed (docs/decisions/0068)
+- Virtual network interfaces are made by share mount targets only, with default settings, and are read with get and list
 - Share replication, accessor bindings, share profiles and creating a share from a snapshot are not implemented
 
 ### watsonx.ai (inference) (`ibm/watsonx`)

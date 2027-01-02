@@ -469,6 +469,7 @@ impl ServiceFacade for Facade {
             mcle_cloud_gcp::strip_route_marker(&mut input);
             return Ok(run.invoke(ctx, &input).await);
         }
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             let name = iam::resource_name(&input);
             let exists = run

@@ -412,6 +412,7 @@ impl ServiceFacade for Facade {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             return self.0.policy(ctx, meta.name, &input);
         }

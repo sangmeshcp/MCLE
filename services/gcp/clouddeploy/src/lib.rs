@@ -217,11 +217,8 @@ impl ServiceFacade for Deploy {
             return iam::serve_policy_op(&self.host, ctx, op, &name, &input)
                 .unwrap_or_else(|| Err(CloudError::not_implemented("clouddeploy", op)));
         }
-        if let Some(refused) = ["validateOnly", "allowMissing"]
-            .into_iter()
-            .find(|p| query(&input, p) == Some("true"))
-        {
-            return Err(invalid(format!("MCLE does not support {refused}.")));
+        if query(&input, "allowMissing") == Some("true") {
+            return Err(invalid("MCLE does not support allowMissing."));
         }
         let collection = op.rsplit('.').nth(1).unwrap_or_default();
         let kind = [&PIPELINE, &TARGET, &CUSTOM]

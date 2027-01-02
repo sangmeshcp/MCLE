@@ -17,9 +17,9 @@ There is no single score. It would need weights for operations and services, and
 |---|---|---|---|---|---|---|---|
 | AWS | 96 | 6867 | 3339 | 48% | 3339 | 0 | 261 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
-| Google Cloud | 53 | 3675 | 1450 | 39% | 1450 | 0 | 75 |
-| Oracle Cloud | 36 | 864 | 852 | 98% | 852 | 0 | 88 |
-| IBM Cloud | 31 | 806 | 791 | 98% | 791 | 0 | 83 |
+| Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
+| Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
+| IBM Cloud | 31 | 808 | 793 | 98% | 793 | 0 | 83 |
 
 ## Speed and size
 
@@ -206,6 +206,8 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Bigtable | 90 | 51 | 56% | 51 | 2 |
 | Certificate Manager | 36 | 34 | 94% | 34 | 1 |
 | Cloud Asset Inventory | 24 | 2 | 8% | 2 | 0 |
+| Cloud Build | 57 | 10 | 17% | 10 | 1 |
+| Cloud Deploy | 61 | 27 | 44% | 27 | 1 |
 | Cloud Functions | 36 | 25 | 69% | 25 | 1 |
 | Cloud KMS | 87 | 35 | 40% | 35 | 3 |
 | Resource Manager | 78 | 44 | 56% | 44 | 6 |
@@ -288,6 +290,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cache | 11 | 11 | 100% | 11 | 1 |
 | Vault Secret Retrieval | 3 | 3 | 100% | 3 | 0 |
 | Streaming | 28 | 28 | 100% | 28 | 3 |
+| Budgets | 10 | 10 | 100% | 10 | 1 |
 | Vault Secrets | 13 | 13 | 100% | 13 | 1 |
 | Work Requests | 3 | 3 | 100% | 3 | 1 |
 
@@ -323,6 +326,6 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Secrets Manager | 32 | 32 | 100% | 32 | 5 |
 | Transit Gateway | 11 | 11 | 100% | 11 | 2 |
 | User Management | 5 | 5 | 100% | 5 | 1 |
-| VPC Infrastructure | 246 | 246 | 100% | 246 | 30 |
+| VPC Infrastructure | 248 | 248 | 100% | 248 | 30 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
 | watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |

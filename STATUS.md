@@ -170,6 +170,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
 | gcp | [Certificate Manager](#gcp-certificatemanager) | T1 | custom | 36 | 2 | 0 | 34 | 0 | 36/36 |
 | gcp | [Cloud Asset Inventory](#gcp-cloudasset) | T1 | custom | 24 | 22 | 0 | 2 | 0 | 24/24 |
+| gcp | [Cloud Build](#gcp-cloudbuild) | T1 | custom | 57 | 47 | 0 | 10 | 0 | 57/57 |
+| gcp | [Cloud Deploy](#gcp-clouddeploy) | T1 | custom | 61 | 34 | 0 | 27 | 0 | 61/61 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 36 | 11 | 0 | 25 | 0 | 36/36 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 52 | 0 | 35 | 0 | 87/87 |
 | gcp | [Resource Manager](#gcp-cloudresourcemanager) | T0 | custom | 78 | 34 | 0 | 44 | 0 | 78/78 |
@@ -241,7 +243,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 32 | 0 | 0 | 32 | 0 | 32/32 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
-| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 246 | 0 | 0 | 246 | 0 | 246/246 |
+| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 248 | 0 | 0 | 248 | 0 | 248/248 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 28 | 0 | 0 | 28 | 0 | 28/28 |
@@ -278,6 +280,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Cache](#oci-redis) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 28 | 0 | 0 | 28 | 0 | 28/28 |
+| oci | [Budgets](#oci-usage) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 
@@ -11531,6 +11534,138 @@ Cloud Asset Inventory — `mcle-svc-gcp-cloudasset` — spec `specs/gcp/api/clou
 | `searchAllIamPolicies` | L0 | — | `cloudasset.v1.searchAllIamPolicies` | — | none | control |
 | `searchAllResources` | L2 | ✔ | `cloudasset.assets.searchAllResources` | custom | none | control |
 
+### gcp-cloudbuild
+
+Cloud Build — `mcle-svc-gcp-cloudbuild` — spec `specs/gcp/api/cloudbuild.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (cloudbuild/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `githubDotComWebhook.receive` | L0 | — | `cloudbuild.githubDotComWebhook.receive` | — | none | control |
+| `locations.regionalWebhook` | L0 | — | `cloudbuild.regionalWebhook` | — | none | control |
+| `operations.cancel` | L0 | — | `cloudbuild.operations.cancel` | — | none | control |
+| `operations.get` | L0 | — | `cloudbuild.operations.get` | — | action | control |
+| `projects.builds.approve` | L0 | — | `cloudbuild.builds.approve` | — | action | control |
+| `projects.builds.cancel` | L0 | — | `cloudbuild.builds.cancel` | — | none | control |
+| `projects.builds.create` | L0 | — | `cloudbuild.builds.create` | — | create | control |
+| `projects.builds.get` | L0 | — | `cloudbuild.builds.get` | — | none | control |
+| `projects.builds.list` | L0 | — | `cloudbuild.builds.list` | — | none | control |
+| `projects.builds.retry` | L0 | — | `cloudbuild.builds.retry` | — | action | control |
+| `projects.githubEnterpriseConfigs.create` | L0 | — | `cloudbuild.githubEnterpriseConfigs.create` | — | create | control |
+| `projects.githubEnterpriseConfigs.delete` | L0 | — | `cloudbuild.githubEnterpriseConfigs.delete` | — | delete | control |
+| `projects.githubEnterpriseConfigs.get` | L0 | — | `cloudbuild.githubEnterpriseConfigs.get` | — | none | control |
+| `projects.githubEnterpriseConfigs.list` | L0 | — | `cloudbuild.githubEnterpriseConfigs.list` | — | none | control |
+| `projects.githubEnterpriseConfigs.patch` | L0 | — | `cloudbuild.githubEnterpriseConfigs.update` | — | update | control |
+| `projects.locations.bitbucketServerConfigs.connectedRepositories.batchCreate` | L0 | — | `cloudbuild.connectedRepositories.batchCreate` | — | action | control |
+| `projects.locations.bitbucketServerConfigs.create` | L0 | — | `cloudbuild.bitbucketServerConfigs.create` | — | create | control |
+| `projects.locations.bitbucketServerConfigs.delete` | L0 | — | `cloudbuild.bitbucketServerConfigs.delete` | — | delete | control |
+| `projects.locations.bitbucketServerConfigs.get` | L0 | — | `cloudbuild.bitbucketServerConfigs.get` | — | none | control |
+| `projects.locations.bitbucketServerConfigs.list` | L0 | — | `cloudbuild.bitbucketServerConfigs.list` | — | none | control |
+| `projects.locations.bitbucketServerConfigs.patch` | L0 | — | `cloudbuild.bitbucketServerConfigs.update` | — | update | control |
+| `projects.locations.bitbucketServerConfigs.removeBitbucketServerConnectedRepository` | L0 | — | `cloudbuild.bitbucketServerConfigs.removeBitbucketServerConnectedRepository` | — | none | control |
+| `projects.locations.bitbucketServerConfigs.repos.list` | L0 | — | `cloudbuild.repos.list` | — | none | control |
+| `projects.locations.builds.approve` | L0 | — | `cloudbuild.builds.approve` | — | action | control |
+| `projects.locations.builds.cancel` | L0 | — | `cloudbuild.builds.cancel` | — | none | control |
+| `projects.locations.builds.create` | L0 | — | `cloudbuild.builds.create` | — | create | control |
+| `projects.locations.builds.get` | L0 | — | `cloudbuild.builds.get` | — | none | control |
+| `projects.locations.builds.list` | L0 | — | `cloudbuild.builds.list` | — | none | control |
+| `projects.locations.builds.retry` | L0 | — | `cloudbuild.builds.retry` | — | action | control |
+| `projects.locations.getDefaultServiceAccount` | L0 | — | `cloudbuild.getDefaultServiceAccount` | — | none | control |
+| `projects.locations.githubEnterpriseConfigs.create` | L0 | — | `cloudbuild.githubEnterpriseConfigs.create` | — | create | control |
+| `projects.locations.githubEnterpriseConfigs.delete` | L0 | — | `cloudbuild.githubEnterpriseConfigs.delete` | — | delete | control |
+| `projects.locations.githubEnterpriseConfigs.get` | L0 | — | `cloudbuild.githubEnterpriseConfigs.get` | — | none | control |
+| `projects.locations.githubEnterpriseConfigs.list` | L0 | — | `cloudbuild.githubEnterpriseConfigs.list` | — | none | control |
+| `projects.locations.githubEnterpriseConfigs.patch` | L0 | — | `cloudbuild.githubEnterpriseConfigs.update` | — | update | control |
+| `projects.locations.operations.cancel` | L0 | — | `cloudbuild.operations.cancel` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `cloudbuild.operations.get` | — | action | control |
+| `projects.locations.triggers.create` | L2 | ✔ | `cloudbuild.builds.create` | custom | none | control |
+| `projects.locations.triggers.delete` | L2 | ✔ | `cloudbuild.builds.delete` | custom | none | control |
+| `projects.locations.triggers.get` | L2 | ✔ | `cloudbuild.builds.get` | custom | none | control |
+| `projects.locations.triggers.list` | L2 | ✔ | `cloudbuild.builds.list` | custom | none | control |
+| `projects.locations.triggers.patch` | L2 | ✔ | `cloudbuild.builds.update` | custom | none | control |
+| `projects.locations.triggers.run` | L0 | — | `cloudbuild.triggers.run` | — | action | control |
+| `projects.locations.triggers.webhook` | L0 | — | `cloudbuild.triggers.webhook` | — | none | control |
+| `projects.locations.workerPools.create` | L0 | — | `cloudbuild.workerPools.create` | — | create | control |
+| `projects.locations.workerPools.delete` | L0 | — | `cloudbuild.workerPools.delete` | — | delete | control |
+| `projects.locations.workerPools.get` | L0 | — | `cloudbuild.workerPools.get` | — | none | control |
+| `projects.locations.workerPools.list` | L0 | — | `cloudbuild.workerPools.list` | — | none | control |
+| `projects.locations.workerPools.patch` | L0 | — | `cloudbuild.workerPools.update` | — | update | control |
+| `projects.triggers.create` | L2 | ✔ | `cloudbuild.builds.create` | custom | none | control |
+| `projects.triggers.delete` | L2 | ✔ | `cloudbuild.builds.delete` | custom | none | control |
+| `projects.triggers.get` | L2 | ✔ | `cloudbuild.builds.get` | custom | none | control |
+| `projects.triggers.list` | L2 | ✔ | `cloudbuild.builds.list` | custom | none | control |
+| `projects.triggers.patch` | L2 | ✔ | `cloudbuild.builds.update` | custom | none | control |
+| `projects.triggers.run` | L0 | — | `cloudbuild.triggers.run` | — | action | control |
+| `projects.triggers.webhook` | L0 | — | `cloudbuild.triggers.webhook` | — | none | control |
+| `webhook` | L0 | — | `cloudbuild.v1.webhook` | — | none | control |
+
+### gcp-clouddeploy
+
+Cloud Deploy — `mcle-svc-gcp-clouddeploy` — spec `specs/gcp/api/clouddeploy.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (clouddeploy/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.customTargetTypes.create` | L2 | ✔ | `clouddeploy.customTargetTypes.create` | custom | create | control |
+| `projects.locations.customTargetTypes.delete` | L2 | ✔ | `clouddeploy.customTargetTypes.delete` | custom | delete | control |
+| `projects.locations.customTargetTypes.get` | L2 | ✔ | `clouddeploy.customTargetTypes.get` | custom | none | control |
+| `projects.locations.customTargetTypes.getIamPolicy` | L2 | ✔ | `clouddeploy.customTargetTypes.getIamPolicy` | custom | none | control |
+| `projects.locations.customTargetTypes.list` | L2 | ✔ | `clouddeploy.customTargetTypes.list` | custom | none | control |
+| `projects.locations.customTargetTypes.patch` | L2 | ✔ | `clouddeploy.customTargetTypes.update` | custom | update | control |
+| `projects.locations.customTargetTypes.setIamPolicy` | L2 | ✔ | `clouddeploy.customTargetTypes.setIamPolicy` | custom | none | control |
+| `projects.locations.deliveryPipelines.automationRuns.cancel` | L0 | — | `clouddeploy.automationRuns.cancel` | — | none | control |
+| `projects.locations.deliveryPipelines.automationRuns.get` | L0 | — | `clouddeploy.automationRuns.get` | — | none | control |
+| `projects.locations.deliveryPipelines.automationRuns.list` | L0 | — | `clouddeploy.automationRuns.list` | — | none | control |
+| `projects.locations.deliveryPipelines.automations.create` | L0 | — | `clouddeploy.automations.create` | — | create | control |
+| `projects.locations.deliveryPipelines.automations.delete` | L0 | — | `clouddeploy.automations.delete` | — | delete | control |
+| `projects.locations.deliveryPipelines.automations.get` | L0 | — | `clouddeploy.automations.get` | — | none | control |
+| `projects.locations.deliveryPipelines.automations.list` | L0 | — | `clouddeploy.automations.list` | — | none | control |
+| `projects.locations.deliveryPipelines.automations.patch` | L0 | — | `clouddeploy.automations.update` | — | update | control |
+| `projects.locations.deliveryPipelines.create` | L2 | ✔ | `clouddeploy.deliveryPipelines.create` | custom | create | control |
+| `projects.locations.deliveryPipelines.delete` | L2 | ✔ | `clouddeploy.deliveryPipelines.delete` | custom | delete | control |
+| `projects.locations.deliveryPipelines.get` | L2 | ✔ | `clouddeploy.deliveryPipelines.get` | custom | none | control |
+| `projects.locations.deliveryPipelines.getIamPolicy` | L2 | ✔ | `clouddeploy.deliveryPipelines.getIamPolicy` | custom | none | control |
+| `projects.locations.deliveryPipelines.list` | L2 | ✔ | `clouddeploy.deliveryPipelines.list` | custom | none | control |
+| `projects.locations.deliveryPipelines.patch` | L2 | ✔ | `clouddeploy.deliveryPipelines.update` | custom | update | control |
+| `projects.locations.deliveryPipelines.releases.abandon` | L0 | — | `clouddeploy.releases.abandon` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.create` | L0 | — | `clouddeploy.releases.create` | — | create | control |
+| `projects.locations.deliveryPipelines.releases.get` | L0 | — | `clouddeploy.releases.get` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.list` | L0 | — | `clouddeploy.releases.list` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.advance` | L0 | — | `clouddeploy.rollouts.advance` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.approve` | L0 | — | `clouddeploy.rollouts.approve` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.cancel` | L0 | — | `clouddeploy.rollouts.cancel` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.create` | L0 | — | `clouddeploy.rollouts.create` | — | create | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.get` | L0 | — | `clouddeploy.rollouts.get` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.ignoreJob` | L0 | — | `clouddeploy.rollouts.ignoreJob` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.get` | L0 | — | `clouddeploy.jobRuns.get` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.list` | L0 | — | `clouddeploy.jobRuns.list` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.jobRuns.terminate` | L0 | — | `clouddeploy.jobRuns.terminate` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.list` | L0 | — | `clouddeploy.rollouts.list` | — | none | control |
+| `projects.locations.deliveryPipelines.releases.rollouts.retryJob` | L0 | — | `clouddeploy.rollouts.retryJob` | — | none | control |
+| `projects.locations.deliveryPipelines.rollbackTarget` | L0 | — | `clouddeploy.deliveryPipelines.rollbackTarget` | — | none | control |
+| `projects.locations.deliveryPipelines.setIamPolicy` | L2 | ✔ | `clouddeploy.deliveryPipelines.setIamPolicy` | custom | none | control |
+| `projects.locations.deliveryPipelines.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.locations.deployPolicies.create` | L0 | — | `clouddeploy.deployPolicies.create` | — | create | control |
+| `projects.locations.deployPolicies.delete` | L0 | — | `clouddeploy.deployPolicies.delete` | — | delete | control |
+| `projects.locations.deployPolicies.get` | L0 | — | `clouddeploy.deployPolicies.get` | — | none | control |
+| `projects.locations.deployPolicies.getIamPolicy` | L0 | — | `clouddeploy.deployPolicies.getIamPolicy` | — | none | control |
+| `projects.locations.deployPolicies.list` | L0 | — | `clouddeploy.deployPolicies.list` | — | none | control |
+| `projects.locations.deployPolicies.patch` | L0 | — | `clouddeploy.deployPolicies.update` | — | update | control |
+| `projects.locations.deployPolicies.setIamPolicy` | L0 | — | `clouddeploy.deployPolicies.setIamPolicy` | — | none | control |
+| `projects.locations.get` | L0 | — | `clouddeploy.get` | — | none | control |
+| `projects.locations.getConfig` | L0 | — | `clouddeploy.getConfig` | — | none | control |
+| `projects.locations.list` | L0 | — | `clouddeploy.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `clouddeploy.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `clouddeploy.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `clouddeploy.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `clouddeploy.operations.list` | custom | none | control |
+| `projects.locations.targets.create` | L2 | ✔ | `clouddeploy.targets.create` | custom | create | control |
+| `projects.locations.targets.delete` | L2 | ✔ | `clouddeploy.targets.delete` | custom | delete | control |
+| `projects.locations.targets.get` | L2 | ✔ | `clouddeploy.targets.get` | custom | none | control |
+| `projects.locations.targets.getIamPolicy` | L2 | ✔ | `clouddeploy.targets.getIamPolicy` | custom | none | control |
+| `projects.locations.targets.list` | L2 | ✔ | `clouddeploy.targets.list` | custom | none | control |
+| `projects.locations.targets.patch` | L2 | ✔ | `clouddeploy.targets.update` | custom | update | control |
+| `projects.locations.targets.setIamPolicy` | L2 | ✔ | `clouddeploy.targets.setIamPolicy` | custom | none | control |
+| `projects.locations.targets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+
 ### gcp-cloudfunctions
 
 Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudfunctions.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudfunctions/v2) @ v2), protocol `gcpRest`
@@ -16005,6 +16140,7 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `get_snapshot` | L2 | ✔ | `is.snapshot.read` | custom | none | control |
 | `get_subnet` | L2 | ✔ | `is.subnet.read` | custom | none | control |
 | `get_subnet_reserved_ip` | L2 | ✔ | `is.subnet.read` | custom | none | control |
+| `get_virtual_network_interface` | L2 | ✔ | `is.virtual-network-interface.read` | custom | none | control |
 | `get_volume` | L2 | ✔ | `is.volume.read` | custom | none | control |
 | `get_vpc` | L2 | ✔ | `is.vpc.read` | custom | none | control |
 | `get_vpc_address_prefix` | L2 | ✔ | `is.vpc.read` | custom | none | control |
@@ -16060,6 +16196,7 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `list_snapshots` | L2 | ✔ | `is.snapshot.read` | custom | none | control |
 | `list_subnet_reserved_ips` | L2 | ✔ | `is.subnet.read` | custom | none | control |
 | `list_subnets` | L2 | ✔ | `is.subnet.read` | custom | none | control |
+| `list_virtual_network_interfaces` | L2 | ✔ | `is.virtual-network-interface.read` | custom | none | control |
 | `list_volume_profiles` | L2 | ✔ | `is.volume.read` | custom | none | control |
 | `list_volumes` | L2 | ✔ | `is.volume.read` | custom | none | control |
 | `list_vpc_address_prefixes` | L2 | ✔ | `is.vpc.read` | custom | none | control |
@@ -17228,6 +17365,23 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 | `UpdateGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `UpdateStream` | L2 | ✔ | `STREAM_UPDATE` | custom | none | control |
 | `UpdateStreamPool` | L2 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
+
+### oci-usage
+
+Budgets — `mcle-svc-oci-usage` — spec `specs/oci/api/usage.json` (openapi, MCLE-authored excerpt (OCI Budgets API 20190111) @ 20190111), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAlertRule` | L2 | ✔ | `USAGE_BUDGET_UPDATE` | custom | none | control |
+| `CreateBudget` | L2 | ✔ | `USAGE_BUDGET_CREATE` | custom | none | control |
+| `DeleteAlertRule` | L2 | ✔ | `USAGE_BUDGET_UPDATE` | custom | none | control |
+| `DeleteBudget` | L2 | ✔ | `USAGE_BUDGET_DELETE` | custom | none | control |
+| `GetAlertRule` | L2 | ✔ | `USAGE_BUDGET_READ` | custom | none | control |
+| `GetBudget` | L2 | ✔ | `USAGE_BUDGET_READ` | custom | none | control |
+| `ListAlertRules` | L2 | ✔ | `USAGE_BUDGET_READ` | custom | none | control |
+| `ListBudgets` | L2 | ✔ | `USAGE_BUDGET_INSPECT` | custom | none | control |
+| `UpdateAlertRule` | L2 | ✔ | `USAGE_BUDGET_UPDATE` | custom | none | control |
+| `UpdateBudget` | L2 | ✔ | `USAGE_BUDGET_UPDATE` | custom | none | control |
 
 ### oci-vault
 

@@ -95,6 +95,7 @@ impl ServiceFacade for Monitoring {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         if meta.name.starts_with("projects.timeSeries.")
             || meta.name.starts_with("projects.metricDescriptors.")
             || meta

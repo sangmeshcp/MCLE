@@ -317,6 +317,7 @@ impl ServiceFacade for AlloyDb {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         let name = meta.name;
         let sb = &ctx.sandbox;
         let (collection, verb) = name

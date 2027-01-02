@@ -307,7 +307,14 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
 
 /// The service a path means when nothing else in the request names one. Several services serve
 /// these paths; the others need their own host or `/_gcp/<service>`.
-fn shared_path(path: &str) -> Option<&'static str> {
+fn shared_path(method: &str, path: &str) -> Option<&'static str> {
+    if let Some(operation) = path.strip_prefix("/v1/operations/") {
+        // `:cancel` and `DELETE` are not Resource Manager's.
+        return match operation.contains(':') {
+            true => Some("servicenetworking"),
+            false => (method == "GET").then_some("cloudresourcemanager"),
+        };
+    }
     let rest = path.strip_prefix("/v1/projects/")?;
     let segments: Vec<&str> = rest.trim_end_matches('/').split('/').collect();
     match segments.as_slice() {
@@ -315,6 +322,9 @@ fn shared_path(path: &str) -> Option<&'static str> {
         [_, "locations", location] if !location.contains(':') => Some("parametermanager"),
         [_, "locations", _, "clusters" | "operations"]
         | [_, "locations", _, "clusters" | "operations", _] => Some("container"),
+        [_, "locations", _, "jobs"] | [_, "locations", _, "jobs", _] => Some("cloudscheduler"),
+        [_, "locations", _, "triggers"] | [_, "locations", _, "triggers", _] => Some("eventarc"),
+        [_, "locations", _, "instances"] | [_, "locations", _, "instances", _] => Some("redis"),
         _ => None,
     }
 }
@@ -381,7 +391,7 @@ impl CloudAdapter for GcpAdapter {
                 .collect(),
             target: None,
             action: None,
-            service_hint: api_host(head).or_else(|| shared_path(&head.path)),
+            service_hint: api_host(head).or_else(|| shared_path(head.method.as_str(), &head.path)),
         }
     }
 
@@ -896,6 +906,14 @@ impl CrudShaper for AipShaper {
     }
 }
 
+/// Refuses `validateOnly`, which a service without dry runs must not answer by making the change.
+pub fn refuse_dry_run(input: &OpInput) -> Result<(), CloudError> {
+    if query(input, "validateOnly") == Some("true") || input.body["validateOnly"] == true {
+        return Err(aip::invalid("MCLE does not support validateOnly here."));
+    }
+    Ok(())
+}
+
 /// A query parameter by its camelCase name; Google APIs accept the snake_case spelling too.
 pub fn query<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
     input.query(name).or_else(|| {
@@ -1008,9 +1026,19 @@ mod tests {
             ("/v1/projects/p/locations/l/clusters/c", Some("container")),
             ("/v1/projects/p/locations/l/operations/o", Some("container")),
             ("/v1/projects/p/locations/l/clusters/c/topics", None),
+            (
+                "/v1/projects/p/locations/l/jobs/j:run",
+                Some("cloudscheduler"),
+            ),
+            ("/v1/projects/p/locations/l/jobs/j/taskGroups/g/tasks", None),
+            ("/v1/projects/p/locations/l/triggers", Some("eventarc")),
+            ("/v1/projects/p/locations/l/instances/i", Some("redis")),
+            ("/v1/operations/o", Some("cloudresourcemanager")),
+            ("/v1/operations/o:cancel", Some("servicenetworking")),
         ] {
-            assert_eq!(shared_path(path), service, "{path}");
+            assert_eq!(shared_path("GET", path), service, "{path}");
         }
+        assert_eq!(shared_path("DELETE", "/v1/operations/o"), None);
     }
 
     #[test]

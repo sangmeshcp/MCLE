@@ -335,6 +335,7 @@ impl Records {
         kind: &Kind,
         rules: &dyn Rules,
     ) -> Result<OpOutput, CloudError> {
+        crate::refuse_dry_run(input)?;
         let sb = &ctx.sandbox;
         let verb = op.rsplit('.').next().unwrap_or_default();
         let name = name_of(op, input);

@@ -105,15 +105,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 ### Google Cloud
 
 - Certificate Authority Service: pools, authorities, certificates and templates, with real signing and
-  revocation.
+  revocation, publishing CA certificates and revocation lists to Cloud Storage.
 - Filestore and Service Directory. Filestore serves no files.
 - Batch jobs whose tasks run as containers (`--sidecars`).
 - Cloud Asset Inventory: `searchAllResources` and `assets.list` over 17 asset types.
+- Cloud Build triggers, and Cloud Deploy pipelines, targets and custom target types. Neither runs
+  anything.
+- `validateOnly` is refused where MCLE has no dry run (Cloud Run, AlloyDB, Eventarc, Spanner, Monitoring
+  groups, Compute Engine). It was ignored, so the change was made.
 
 ### Oracle Cloud and IBM Cloud
 
 - OCI File Storage: file systems, mount targets, exports and snapshots. No files are served.
 - OCI Search: `SearchResources` over 14 resource types.
+- OCI Budgets: budgets and alert rules. No spend is reported and no alert fires.
 - IBM Cloud VPC file shares, mount targets and share snapshots. No files are served.
 
 ## [0.3.0] - 2027-01-01

@@ -1,4 +1,4 @@
-# 0068 — Defaults of IBM VPC file shares
+# 0096 — Defaults of IBM VPC file shares
 
 Date: 2027-01-02 · Status: accepted
 
