@@ -1,0 +1,161 @@
+[service]
+cloud = "aws"
+name = "costexplorer"
+display = "Cost Explorer"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "No usage is metered and nothing has a price: cost, usage, forecast and dimension reports are refused, and GetAnomalies finds none.",
+    "Cost categories and anomaly monitors are definitions only; no anomaly alert is ever sent.",
+    "Cost allocation tag status, reservations, savings plans and rightsizing are not served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/costexplorer.json"
+version = "2017-10-25"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCostCategoryDefinition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListCostCategoryDefinitions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateAnomalyMonitor]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateAnomalySubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetAnomalyMonitors]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetAnomalySubscriptions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetAnomalies]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeCostCategoryDefinition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:CostCategoryArn"
+
+[ops.UpdateCostCategoryDefinition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:CostCategoryArn"
+
+[ops.DeleteCostCategoryDefinition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:CostCategoryArn"
+
+[ops.UpdateAnomalyMonitor]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:MonitorArn"
+
+[ops.DeleteAnomalyMonitor]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:MonitorArn"
+
+[ops.UpdateAnomalySubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:SubscriptionArn"
+
+[ops.DeleteAnomalySubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:SubscriptionArn"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.GetCostAndUsage]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetCostAndUsageWithResources]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetCostForecast]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetUsageForecast]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetDimensionValues]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetTags]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"

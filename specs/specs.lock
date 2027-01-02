@@ -3743,3 +3743,12 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/costexplorer.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
