@@ -5,6 +5,7 @@
 pub mod gen;
 
 mod extras;
+mod family;
 mod global;
 mod more;
 mod proxy;
@@ -268,6 +269,8 @@ fn engine_info(engine: &str, version: Option<&str>) -> EngineInfo {
             50000,
             "bring-your-own-license",
         ),
+        "docdb" => (Some(Engine::Documentdb), "5.0.0", 27017, "na"),
+        "neptune" => (Some(Engine::Arcadedb), "1.4.5.1", 8182, "amazon-license"),
         _ => (None, "1.0", 3306, "general-public-license"),
     };
     let version = version
@@ -276,7 +279,9 @@ fn engine_info(engine: &str, version: Option<&str>) -> EngineInfo {
         .to_string();
     let family = match engine {
         "postgres" | "aurora-postgresql" => format!("{engine}{}", major(&version, 1)),
-        "mysql" | "mariadb" | "aurora-mysql" => format!("{engine}{}", major(&version, 2)),
+        "mysql" | "mariadb" | "aurora-mysql" | "docdb" | "neptune" => {
+            format!("{engine}{}", major(&version, 2))
+        }
         e if e.starts_with("sqlserver") => {
             format!("{e}-{}.0", major(&version, 1).trim_start_matches('0'))
         }
@@ -776,6 +781,7 @@ impl Rds {
         if let Some(l) = local {
             v["_local"] = l.clone();
         }
+        family::shape_instance(engine, &mut v);
         Ok(v)
     }
 
@@ -1005,6 +1011,7 @@ impl Rds {
                         "The parameter MasterUsername must be provided and must not be blank.",
                     ));
                 }
+                family::check_member(opt_str(b, "Engine"), cluster.as_ref())?;
                 let local = local
                     .cloned()
                     .or_else(|| cluster.as_ref().and_then(|c| c.get("_local").cloned()));
@@ -1253,6 +1260,7 @@ impl Rds {
                 if let Some(l) = local {
                     body["_local"] = l.clone();
                 }
+                family::shape_cluster(engine, b, &mut body);
                 let global = opt_str(b, "GlobalClusterIdentifier").map(str::to_ascii_lowercase);
                 if let Some(g) = &global {
                     self.may_join(ctx, g, engine)?;
@@ -1523,6 +1531,8 @@ impl Rds {
             ),
             ("sqlserver-ex", &["15.00.4385.2.v1", "16.00.4135.4.v1"]),
             ("sqlserver-se", &["15.00.4385.2.v1", "16.00.4135.4.v1"]),
+            ("docdb", &["3.6.0", "4.0.0", "5.0.0"]),
+            ("neptune", &["1.2.1.0", "1.3.5.0", "1.4.5.1"]),
         ];
         let want_engine = opt_str(b, "Engine");
         let want_version = opt_str(b, "EngineVersion");
@@ -1633,6 +1643,19 @@ impl Rds {
         if op.contains("DBInstance") {
             return self.instance(ctx, op, b, local);
         }
+        // Restores bypass this: they carry no password, as the snapshot's applies.
+        if op == "CreateDBCluster" {
+            family::check_cluster(str_of(b, "Engine"), b)?;
+        }
+        if op == "ModifyDBCluster" && opt_str(b, "MasterUserPassword").is_some() {
+            let id = str_of(b, "DBClusterIdentifier");
+            let cluster = self.find(ctx, CLUSTER, id)?.body;
+            if cluster["Engine"] == "docdb" && cluster.get("_local").is_some() {
+                return Err(combination(
+                    "MCLE cannot change the password of a running DocumentDB server.",
+                ));
+            }
+        }
         if op.contains("DBCluster") {
             return self.cluster(ctx, op, b, local);
         }
@@ -1682,12 +1705,15 @@ impl Rds {
                     if let (Some(d), false) = (db, server == Engine::SqlServer) {
                         spec = spec.database(d);
                     }
+                    family::check_server(engine, b)?;
+                    spec = family::server_spec(spec);
                     let key = Self::server_key(ctx, *kind, id);
                     if let Some(ep) = servers
                         .ensure(&key, &spec)
                         .await
                         .map_err(CloudError::internal)?
                     {
+                        family::announce(id, &ep, &servers.ports(&key));
                         local = Some(json!({"Address": ep.host, "Port": ep.port}));
                         started = Some(key);
                     }

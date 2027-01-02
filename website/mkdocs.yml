@@ -128,6 +128,7 @@ nav:
       - Kubernetes: services/kubernetes.md
       - Secrets, keys and configuration: services/secrets.md
       - Databases: services/databases.md
+      - DocumentDB and Neptune: services/documentdb-neptune.md
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
       - Audit and resource management: services/governance.md
