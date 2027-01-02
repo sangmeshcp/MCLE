@@ -65,6 +65,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "elasticbeanstalk", "aws-elasticbeanstalk"),
     ("aws", "elb", "aws-elb"),
     ("aws", "elbv2", "aws-elbv2"),
+    ("aws", "emr", "aws-emr"),
     ("aws", "events", "aws-events"),
     ("aws", "executeapi", "aws-executeapi"),
     ("aws", "firehose", "aws-firehose"),
@@ -447,6 +448,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_elb::facade(host, &*adapter));
         #[cfg(feature = "aws-elbv2")]
         p.services.push(mcle_svc_aws_elbv2::facade(host, &*adapter));
+        #[cfg(feature = "aws-emr")]
+        p.services.push(mcle_svc_aws_emr::facade(host, &*adapter));
         #[cfg(feature = "aws-events")]
         p.services
             .push(mcle_svc_aws_events::facade(host, &*adapter));

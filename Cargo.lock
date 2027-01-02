@@ -1277,6 +1277,7 @@ dependencies = [
  "mcle-svc-aws-elasticbeanstalk",
  "mcle-svc-aws-elb",
  "mcle-svc-aws-elbv2",
+ "mcle-svc-aws-emr",
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
  "mcle-svc-aws-firehose",
@@ -1582,6 +1583,7 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+ "tracing",
  "uuid",
 ]
 
@@ -2860,6 +2862,21 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-emr"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-compute",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

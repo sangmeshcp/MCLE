@@ -3,6 +3,33 @@
 The control planes of AWS Glue, Amazon Athena and Amazon Redshift. Nothing here runs a query,
 a crawl or a job: MCLE refuses those calls and does not make up results.
 
+## Amazon EMR
+
+Clusters, steps, instance groups and fleets, security configurations, scaling and
+auto-termination policies, block public access and tags. A cluster is a record: no machines are
+made, and capacity is reported as requested. Without `--sidecars` steps stay `PENDING` and say
+that nothing runs them.
+
+With `--sidecars`, a `command-runner.jar` step whose arguments start with `spark-submit` runs in
+a container of `spark:3.5.10-python3` (`MCLE_SPARK_IMAGE` replaces it), one container a step,
+with Spark in local mode. The step's output goes to `{LogUri}{cluster}/steps/{step}/stderr`,
+its state follows the container's exit code, and `ActionOnFailure` is applied. The container
+gets temporary credentials of the step's execution role, or of the role named like the
+cluster's instance profile, and `AWS_ENDPOINT_URL`.
+
+How `s3://` paths reach MCLE:
+
+- The application and what `--jars`, `--py-files` and `--files` name are read from MCLE's S3
+  by MCLE, as that role, and mounted into the container read-only. This needs nothing of the
+  image.
+- Paths the application itself reads or writes go through Hadoop's S3A connector, which MCLE
+  points at itself (`fs.s3a.endpoint`, path style; `s3://` and `s3n://` are mapped to it). The
+  plain Spark image does not ship that connector (`hadoop-aws`), and MCLE downloads nothing, so
+  such a step fails and says so. Name an image that has it with `MCLE_SPARK_IMAGE`.
+- The plain image has no `boto3` either.
+
+No real Spark image has been run in MCLE's tests; they use a stand-in container CLI.
+
 ## AWS Glue
 
 The Data Catalog keeps databases, tables with their versions, partitions, partition indexes,
