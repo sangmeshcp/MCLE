@@ -7,7 +7,7 @@
 use mcle_runtime::container::{self, remove, run, run_input, CliBackend};
 use mcle_sdk::traits::{ContainerSpec, ImageRef, PortMap};
 use mcle_sdk::Host;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -30,10 +30,18 @@ pub enum Engine {
     Bigquery,
     /// OpenSearch with its security plugin off, serving HTTP.
     Opensearch,
+    /// Apache ActiveMQ, serving OpenWire on its main port.
+    Activemq,
+    /// RabbitMQ with its management plugin, serving AMQP 0-9-1 on its main port.
+    Rabbitmq,
+    /// documentdb-local, serving the MongoDB wire protocol.
+    Documentdb,
+    /// ArcadeDB standing in for Neptune, serving Gremlin on its main port.
+    Arcadedb,
 }
 
 impl Engine {
-    pub const ALL: [Engine; 9] = [
+    pub const ALL: [Engine; 13] = [
         Engine::Postgres,
         Engine::Mysql,
         Engine::SqlServer,
@@ -43,6 +51,10 @@ impl Engine {
         Engine::Spanner,
         Engine::Bigquery,
         Engine::Opensearch,
+        Engine::Activemq,
+        Engine::Rabbitmq,
+        Engine::Documentdb,
+        Engine::Arcadedb,
     ];
 
     pub fn name(self) -> &'static str {
@@ -56,6 +68,10 @@ impl Engine {
             Engine::Spanner => "spanner",
             Engine::Bigquery => "bigquery",
             Engine::Opensearch => "opensearch",
+            Engine::Activemq => "activemq",
+            Engine::Rabbitmq => "rabbitmq",
+            Engine::Documentdb => "documentdb",
+            Engine::Arcadedb => "arcadedb",
         }
     }
 
@@ -70,6 +86,10 @@ impl Engine {
             Engine::Spanner => 9010,
             Engine::Bigquery => 9050,
             Engine::Opensearch => 9200,
+            Engine::Activemq => 61616,
+            Engine::Rabbitmq => 5672,
+            Engine::Documentdb => 10260,
+            Engine::Arcadedb => 8182,
         }
     }
 
@@ -94,6 +114,10 @@ pub struct Spec {
     pub cluster_mode: bool,
     /// OpenSearch: it runs in place of Elasticsearch, whose version `version` is.
     pub elasticsearch: bool,
+    /// Further container ports to publish; [`DbServers::ports`] tells where.
+    pub extra_ports: Vec<u16>,
+    /// Keep the host ports across a restart, for servers whose clients are told them once.
+    pub stable_ports: bool,
 }
 
 impl Spec {
@@ -107,7 +131,19 @@ impl Spec {
             standard_port: false,
             cluster_mode: false,
             elasticsearch: false,
+            extra_ports: Vec::new(),
+            stable_ports: false,
         }
+    }
+    /// Publishes `ports` as well, on host ports that a restart keeps.
+    pub fn with_ports(mut self, ports: &[u16]) -> Self {
+        self.extra_ports = ports.to_vec();
+        self.stable_ports = true;
+        self
+    }
+    pub fn stable_ports(mut self) -> Self {
+        self.stable_ports = true;
+        self
     }
     pub fn elasticsearch(mut self) -> Self {
         self.elasticsearch = true;
@@ -158,6 +194,8 @@ struct Running {
     engine: Engine,
     /// SQL Server's sa password, used to run setup statements.
     admin: String,
+    /// Container port to host port, for the main and extra ports.
+    ports: BTreeMap<u16, u16>,
     /// The password of the login [`DbServers::set_redis_users`] keeps for itself.
     redis_admin: std::sync::OnceLock<String>,
 }
@@ -171,6 +209,20 @@ pub enum Control {
     Stop,
     Restart,
 }
+
+/// A login on an ActiveMQ broker.
+#[derive(Clone, Debug)]
+pub struct BrokerUser {
+    pub name: String,
+    pub password: String,
+    pub groups: Vec<String>,
+    /// Whether it may sign in to the web console.
+    pub console: bool,
+}
+
+/// The root password of the ArcadeDB that stands in for Neptune. Neptune takes no password,
+/// but ArcadeDB always asks for one; this is a fixed local default, not a secret.
+pub const ARCADEDB_PASSWORD: &str = "mcle-neptune-local";
 
 /// A login on a Redis or Valkey server.
 #[derive(Clone, Debug)]
@@ -335,6 +387,18 @@ pub fn substitution_notice(spec: &Spec, image: &str) -> Option<String> {
              Elastic's own clients from 7.14 refuse to connect: use an OpenSearch client or an \
              Elasticsearch client up to 7.13",
             spec.version
+        )
+    })
+}
+
+/// What the user must know when a server stands in for the service asked for.
+pub fn stand_in_notice(engine: Engine, image: &str) -> Option<String> {
+    (engine == Engine::Arcadedb).then(|| {
+        format!(
+            "starting {image}: ArcadeDB approximates Amazon Neptune. Its Gremlin and openCypher \
+             implementations differ from Neptune's, it asks for a password (root) where Neptune \
+             takes none, and it has no SPARQL, no /openCypher or /gremlin HTTP API and no bulk \
+             loader"
         )
     })
 }
@@ -577,7 +641,12 @@ impl DbServers {
             return Ok(());
         }
         let deadline = tokio::time::Instant::now() + self.timeout;
-        while !probe(srv.engine, &srv.endpoint.host, srv.endpoint.port).await {
+        let port = srv
+            .ports
+            .get(&probe_port(srv.engine))
+            .copied()
+            .unwrap_or(srv.endpoint.port);
+        while !probe(srv.engine, &srv.endpoint.host, port).await {
             if tokio::time::Instant::now() >= deadline {
                 return Err(format!(
                     "{} was not ready after {}s",
@@ -730,6 +799,31 @@ impl DbServers {
         Ok(())
     }
 
+    /// Where each published container port of `key`'s server is, on the host.
+    pub fn ports(&self, key: &str) -> BTreeMap<u16, u16> {
+        let slot = self.lock().get(key).cloned();
+        slot.and_then(|s| s.get().map(|r| r.ports.clone()))
+            .unwrap_or_default()
+    }
+
+    /// Makes the logins of the ActiveMQ broker started for `key` exactly `users`, then restarts
+    /// it. Does nothing for user-supplied servers or when no server was started.
+    pub async fn set_activemq_users(&self, key: &str, users: &[BrokerUser]) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let Some(id) = &srv.container else {
+            return Ok(());
+        };
+        let script = activemq_script(users)?;
+        Exec::new(id, None, &["sh"], script)
+            .run(cli)
+            .await
+            .map_err(|_| "could not write the broker's users".to_string())?;
+        self.control(key, Control::Restart).await
+    }
+
     /// Stops the server for `key`, if one was started.
     pub async fn release(&self, key: &str) {
         let slot = self.lock().remove(key);
@@ -778,22 +872,32 @@ impl DbServers {
         let port = spec.engine.port();
         let address = if spec.standard_port { reserve()? } else { None };
         let host = format!("127.0.0.{}", address.unwrap_or(1));
-        let publish = PortMap {
-            container: port,
-            host_ip: host.clone(),
-            host_port: spec.standard_port.then_some(port),
-        };
+        let mut publish = Vec::new();
+        for container in std::iter::once(port).chain(spec.extra_ports.iter().copied()) {
+            let host_port = match (spec.standard_port, spec.stable_ports) {
+                (true, _) => Some(container),
+                (false, true) => Some(free_port()?),
+                (false, false) => None,
+            };
+            publish.push(PortMap {
+                container,
+                host_ip: host.clone(),
+                host_port,
+            });
+        }
         let started = self.launch(cli, key, spec, &plan, &host, publish).await;
         if started.is_err() {
             free(address);
         }
-        let (id, host_port) = started?;
+        let (id, ports) = started?;
+        let host_port = ports.get(&port).copied().unwrap_or(port);
         Ok(Running {
             container: Some(id),
             address,
             engine: spec.engine,
             admin: plan.admin.clone(),
             redis_admin: Default::default(),
+            ports,
             endpoint: Endpoint {
                 host,
                 port: host_port,
@@ -812,8 +916,8 @@ impl DbServers {
         spec: &Spec,
         plan: &Plan,
         host: &str,
-        publish: PortMap,
-    ) -> Result<(String, u16), String> {
+        publish: Vec<PortMap>,
+    ) -> Result<(String, BTreeMap<u16, u16>), String> {
         let container = ContainerSpec {
             image: ImageRef {
                 reference: plan.image.clone(),
@@ -823,7 +927,7 @@ impl DbServers {
             command: plan.args.clone(),
             env: plan.env.iter().cloned().collect(),
             labels: [("mcle.key".to_string(), key.to_string())].into(),
-            ports: vec![publish],
+            ports: publish,
             ..Default::default()
         };
         for notice in [
@@ -834,6 +938,10 @@ impl DbServers {
         .flatten()
         {
             tracing::warn!("{notice}");
+        }
+        static TOLD: std::sync::Once = std::sync::Once::new();
+        if let Some(notice) = stand_in_notice(spec.engine, &plan.image) {
+            TOLD.call_once(|| tracing::warn!("{notice}"));
         }
         let backend = CliBackend::new(cli, self.owner.as_str());
         // OpenSearch's settings have dots in their names, which an environment file may not;
@@ -852,7 +960,19 @@ impl DbServers {
             ready => ready,
         };
         match ready {
-            Ok(host_port) => Ok((id, host_port)),
+            Ok(host_port) => {
+                let mut ports = BTreeMap::from([(spec.engine.port(), host_port)]);
+                for extra in &spec.extra_ports {
+                    match backend.port(&id, *extra).await {
+                        Ok(p) => ports.insert(*extra, p),
+                        Err(e) => {
+                            remove(cli, std::slice::from_ref(&id)).await;
+                            return Err(e);
+                        }
+                    };
+                }
+                Ok((id, ports))
+            }
             Err(e) => {
                 remove(cli, std::slice::from_ref(&id)).await;
                 Err(e)
@@ -871,10 +991,14 @@ impl DbServers {
         let port = spec.engine.port();
         let backend = CliBackend::new(cli, self.owner.as_str());
         let host_port = backend.port(id, port).await?;
+        let checked = match probe_port(spec.engine) {
+            p if p == port => host_port,
+            p => backend.port(id, p).await?,
+        };
         let deadline = tokio::time::Instant::now() + self.timeout;
         let mut checks = 0u32;
         loop {
-            if probe(spec.engine, host, host_port).await {
+            if probe(spec.engine, host, checked).await {
                 let Some(setup) = &plan.setup else {
                     return Ok(host_port);
                 };
@@ -955,6 +1079,72 @@ fn free(address: Option<u8>) {
             .unwrap_or_else(|e| e.into_inner())
             .remove(&n);
     }
+}
+
+/// The container port whose answer shows that the server is up.
+fn probe_port(engine: Engine) -> u16 {
+    match engine {
+        // The HTTP listener starts after the Gremlin one.
+        Engine::Arcadedb => 2480,
+        e => e.port(),
+    }
+}
+
+/// A host port that was free a moment ago.
+fn free_port() -> Result<u16, String> {
+    std::net::TcpListener::bind("127.0.0.1:0")
+        .and_then(|l| l.local_addr())
+        .map(|a| a.port())
+        .map_err(|e| format!("no free port: {e}"))
+}
+
+fn xml_attribute(v: &str) -> String {
+    v.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
+
+/// Writes the broker's users into its configuration, starting from the image's own files.
+fn activemq_script(users: &[BrokerUser]) -> Result<String, String> {
+    let mut xml = String::from("<plugins><simpleAuthenticationPlugin><users>\n");
+    let (mut properties, mut admins) = (String::new(), Vec::new());
+    for u in users {
+        let values = [&u.name, &u.password]
+            .into_iter()
+            .chain(&u.groups)
+            .cloned()
+            .collect::<String>();
+        // The configuration file expands `${...}`, and no escape stops it.
+        if values.contains("${") || values.chars().any(char::is_control) {
+            return Err(format!("the broker cannot take the login of {}", u.name));
+        }
+        xml.push_str(&format!(
+            "<authenticationUser username=\"{}\" password=\"{}\" groups=\"{}\"/>\n",
+            xml_attribute(&u.name),
+            xml_attribute(&u.password),
+            xml_attribute(&u.groups.join(",")),
+        ));
+        if u.console {
+            properties.push_str(&format!(
+                "{}={}\n",
+                u.name,
+                u.password.replace('\\', "\\\\")
+            ));
+            admins.push(u.name.clone());
+        }
+    }
+    xml.push_str("</users></simpleAuthenticationPlugin></plugins>\n");
+    Ok(format!(
+        "set -e\ncd /opt/apache-activemq/conf\n\
+         [ -f activemq.xml.mcle ] || cp activemq.xml activemq.xml.mcle\n\
+         cat > mcle-users.xml <<'MCLE_END'\n{xml}MCLE_END\n\
+         cat > users.properties <<'MCLE_END'\n{properties}MCLE_END\n\
+         cat > groups.properties <<'MCLE_END'\nadmins={}\nMCLE_END\n\
+         awk '/<\\/broker>/ {{ while ((getline line < \"mcle-users.xml\") > 0) print line }} {{ print }}' \
+         activemq.xml.mcle > activemq.xml\n",
+        admins.join(",")
+    ))
 }
 
 struct Plan {
@@ -1226,6 +1416,45 @@ fn plan(spec: &Spec, image: Option<&str>) -> Plan {
                 _ => "opensearchproject/opensearch:3.10.1".to_string(),
             }
         }
+        // Its logins are written after it starts, by `set_activemq_users`.
+        Engine::Activemq => "apache/activemq:5.19.13".to_string(),
+        Engine::Rabbitmq => {
+            env.push(("RABBITMQ_DEFAULT_USER".into(), user.clone()));
+            env.push(("RABBITMQ_DEFAULT_PASS".into(), password.clone()));
+            match major {
+                Some(3) => "rabbitmq:3.13-management-alpine".to_string(),
+                _ => "rabbitmq:4.2-management-alpine".to_string(),
+            }
+        }
+        Engine::Documentdb => {
+            for (name, value) in [
+                ("USERNAME", user.as_str()),
+                ("PASSWORD", password.as_str()),
+                // The image reports usage to its project unless told not to.
+                ("DOCUMENTDB_USAGE_TELEMETRY", "false"),
+                ("NO_ANALYTICS", "1"),
+                ("DO_NOT_TRACK", "1"),
+                ("ENABLE_TELEMETRY", "false"),
+            ] {
+                env.push((name.into(), value.into()));
+            }
+            "ghcr.io/documentdb/documentdb/documentdb-local:pg17-1.3.0".to_string()
+        }
+        Engine::Arcadedb => {
+            user = "root".into();
+            password = ARCADEDB_PASSWORD.into();
+            env.push((
+                "ARCADEDB_SETTINGS".into(),
+                format!(
+                    "-Darcadedb.server.rootPassword={ARCADEDB_PASSWORD} \
+                     -Darcadedb.server.defaultDatabases=graph[root] \
+                     -Darcadedb.server.plugins=\
+                     Gremlin:com.arcadedb.server.gremlin.GremlinServerPlugin,\
+                     Bolt:com.arcadedb.bolt.BoltProtocolPlugin"
+                ),
+            ));
+            "arcadedata/arcadedb:26.12.1".to_string()
+        }
     };
     Plan {
         image: image.map(str::to_string).unwrap_or(default_image),
@@ -1301,6 +1530,39 @@ async fn probe(engine: Engine, host: &str, port: u16) -> bool {
                 let n = s.read(&mut buf).await.ok()?;
                 buf[..n].starts_with(b"HTTP/1.1 200").then_some(())
             }
+            Engine::Activemq => {
+                // The broker speaks first, with its OpenWire format.
+                let mut seen = Vec::new();
+                while !seen.windows(8).any(|w| w == b"ActiveMQ") && seen.len() < 64 {
+                    let n = s.read(&mut buf).await.ok()?;
+                    if n == 0 {
+                        return None;
+                    }
+                    seen.extend_from_slice(&buf[..n]);
+                }
+                seen.windows(8).any(|w| w == b"ActiveMQ").then_some(())
+            }
+            Engine::Rabbitmq => {
+                // The protocol header; the answer is a Connection.Start method frame.
+                s.write_all(b"AMQP\0\0\x09\x01").await.ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 1 && buf[0] == 1).then_some(())
+            }
+            Engine::Documentdb => {
+                s.write_all(&mongo_hello()).await.ok()?;
+                s.read_exact(&mut buf[..16]).await.ok()?;
+                // The reply is an OP_MSG.
+                (buf[12..16] == 2013u32.to_le_bytes()).then_some(())
+            }
+            Engine::Arcadedb => {
+                s.write_all(
+                    b"GET /api/v1/ready HTTP/1.1\r\nHost: arcadedb\r\nConnection: close\r\n\r\n",
+                )
+                .await
+                .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"HTTP/1.1 204").then_some(())
+            }
             Engine::Bigquery => {
                 s.write_all(b"GET / HTTP/1.1\r\nHost: emulator\r\nConnection: close\r\n\r\n")
                     .await
@@ -1314,6 +1576,23 @@ async fn probe(engine: Engine, host: &str, port: u16) -> bool {
         tokio::time::timeout(Duration::from_secs(2), attempt).await,
         Ok(Some(()))
     )
+}
+
+/// `{hello: 1, $db: "admin"}` as an OP_MSG, which a server answers before any sign-in.
+fn mongo_hello() -> Vec<u8> {
+    let mut doc = Vec::new();
+    doc.extend_from_slice(b"\x10hello\0\x01\0\0\0");
+    doc.extend_from_slice(b"\x02$db\0\x06\0\0\0admin\0\0");
+    let mut body = (doc.len() as u32 + 4).to_le_bytes().to_vec();
+    body.extend(doc);
+    let mut out = (16 + 5 + body.len() as u32).to_le_bytes().to_vec();
+    // Request id, response to, OP_MSG, flag bits and a body section.
+    for word in [1u32, 0, 2013, 0] {
+        out.extend(word.to_le_bytes());
+    }
+    out.push(0);
+    out.extend(body);
+    out
 }
 
 fn decode(s: &str) -> String {
@@ -1487,6 +1766,65 @@ mod tests {
         );
         assert!(p.env.contains(&("MYSQL_USER".into(), "app".into())));
         assert!(p.env.contains(&("MYSQL_DATABASE".into(), "d".into())));
+    }
+
+    #[test]
+    fn broker_and_database_images() {
+        let plan_of =
+            |e, v: &str| plan(&Spec::new(e).version(v).user("app").password("pw-12"), None);
+        assert_eq!(
+            plan_of(Engine::Activemq, "5.18").image,
+            "apache/activemq:5.19.13"
+        );
+        assert_eq!(
+            plan_of(Engine::Rabbitmq, "3.13").image,
+            "rabbitmq:3.13-management-alpine"
+        );
+        assert_eq!(
+            plan_of(Engine::Rabbitmq, "").image,
+            "rabbitmq:4.2-management-alpine"
+        );
+        let p = plan_of(Engine::Documentdb, "5.0.0");
+        assert_eq!(
+            p.image,
+            "ghcr.io/documentdb/documentdb/documentdb-local:pg17-1.3.0"
+        );
+        for (name, value) in [
+            ("DOCUMENTDB_USAGE_TELEMETRY", "false"),
+            ("NO_ANALYTICS", "1"),
+            ("DO_NOT_TRACK", "1"),
+            ("USERNAME", "app"),
+            ("PASSWORD", "pw-12"),
+        ] {
+            assert!(p.env.contains(&(name.into(), value.into())), "{name}");
+        }
+        assert!(p.args.is_empty() && p.entrypoint.is_empty());
+        let p = plan_of(Engine::Arcadedb, "");
+        assert_eq!(p.image, "arcadedata/arcadedb:26.12.1");
+        assert_eq!(
+            (p.user.as_str(), p.password.as_str()),
+            ("root", ARCADEDB_PASSWORD)
+        );
+        assert!(stand_in_notice(Engine::Arcadedb, "i").is_some());
+        assert!(stand_in_notice(Engine::Documentdb, "i").is_none());
+    }
+
+    #[test]
+    fn broker_users_are_escaped_and_not_expanded() {
+        let user = |password: &str| BrokerUser {
+            name: "app".into(),
+            password: password.into(),
+            groups: vec!["g".into()],
+            console: true,
+        };
+        let script = activemq_script(&[user("a<b&\"c")]).unwrap();
+        assert!(
+            script.contains("password=\"a&lt;b&amp;&quot;c\""),
+            "{script}"
+        );
+        assert!(script.contains("admins=app\n"));
+        assert!(activemq_script(&[user("x${y}")]).is_err());
+        assert!(activemq_script(&[user("x\ny")]).is_err());
     }
 
     #[tokio::test]
