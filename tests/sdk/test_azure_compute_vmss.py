@@ -83,6 +83,7 @@ def test_model_instances_and_scaling(clients):
     assert "Standard_D4s_v5" in sizes
 
     sets.begin_delete(group, "web").result()
+    sets.begin_delete(group, "web").result()
     with pytest.raises(ResourceNotFoundError):
         sets.get(group, "web")
     with pytest.raises(ResourceNotFoundError):

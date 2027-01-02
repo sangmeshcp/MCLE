@@ -92,6 +92,7 @@
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
+/services/azure/cdn/ @mcle/azure
 /services/azure/cognitiveservices/ @mcle/azure
 /services/azure/communication/ @mcle/azure
 /services/azure/compute/ @mcle/azure

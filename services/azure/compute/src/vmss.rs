@@ -433,6 +433,10 @@ impl Compute {
                 validate(self, ctx, previous.as_ref(), &next)?;
             }
         }
+        // ARM answers 204 to a delete of what is not there.
+        if matches!(verb, CrudVerb::Delete) && previous.is_none() {
+            return Ok(OpOutput::empty(204));
+        }
         let mut out = self.generic.serve_now(ctx, meta, input)?;
         match verb {
             CrudVerb::Upsert | CrudVerb::Update => {

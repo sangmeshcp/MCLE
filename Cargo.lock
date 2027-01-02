@@ -1316,6 +1316,7 @@ dependencies = [
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
+ "mcle-svc-azure-cdn",
  "mcle-svc-azure-cognitiveservices",
  "mcle-svc-azure-communication",
  "mcle-svc-azure-compute",
@@ -3441,6 +3442,21 @@ dependencies = [
  "mcle-engine-crud",
  "mcle-engine-object",
  "mcle-engine-pubsub",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-cdn"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

@@ -104,6 +104,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
+    ("azure", "cdn", "azure-cdn"),
     ("azure", "cognitiveservices", "azure-cognitiveservices"),
     ("azure", "communication", "azure-communication"),
     ("azure", "compute", "azure-compute"),
@@ -514,6 +515,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-blob")]
         p.services
             .push(mcle_svc_azure_blob::facade(host, &*adapter));
+        #[cfg(feature = "azure-cdn")]
+        p.services.push(mcle_svc_azure_cdn::facade(host, &*adapter));
         #[cfg(feature = "azure-cognitiveservices")]
         p.services
             .push(mcle_svc_azure_cognitiveservices::facade(host, &*adapter));

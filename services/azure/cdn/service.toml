@@ -1,0 +1,231 @@
+[service]
+cloud = "azure"
+name = "cdn"
+display = "Azure Front Door (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "No request is served, cached, routed or probed; endpoint host names do not resolve",
+  "Custom domains stay Pending: ownership is not validated and no certificate is issued",
+  "Security policies, secrets, log analytics, usage and migration operations are not implemented",
+  "Classic CDN endpoints, origins and custom domains (Microsoft.Cdn/profiles/endpoints) are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Cdn 2025-04-15)"
+format = "openapi"
+spec = "specs/azure/api/cdn-profiles.json"
+extra_specs = ["specs/azure/api/cdn-afd.json"]
+version = "2025-04-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.profile]
+type = "Microsoft.Cdn/profiles"
+
+[crud.resources.endpoint]
+type = "Microsoft.Cdn/profiles/afdEndpoints"
+
+[crud.resources.origin_group]
+type = "Microsoft.Cdn/profiles/originGroups"
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.origin]
+type = "Microsoft.Cdn/profiles/originGroups/origins"
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.route]
+type = "Microsoft.Cdn/profiles/afdEndpoints/routes"
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.rule_set]
+type = "Microsoft.Cdn/profiles/ruleSets"
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.rule]
+type = "Microsoft.Cdn/profiles/ruleSets/rules"
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.custom_domain]
+type = "Microsoft.Cdn/profiles/customDomains"
+no_location = "true"
+no_tags = "true"
+
+[ops.Profiles_Get]
+crud = "profile:read"
+level = "L2"
+
+[ops.Profiles_Delete]
+crud = "profile:delete"
+level = "L2"
+
+[ops.Profiles_Create]
+crud = "profile:upsert"
+level = "L2"
+
+[ops.Profiles_Update]
+crud = "profile:update"
+level = "L2"
+
+[ops.Profiles_List]
+crud = "profile:list"
+level = "L2"
+
+[ops.Profiles_ListByResourceGroup]
+crud = "profile:list"
+level = "L2"
+
+[ops.AFDEndpoints_Get]
+crud = "endpoint:read"
+level = "L2"
+
+[ops.AFDEndpoints_Delete]
+crud = "endpoint:delete"
+level = "L2"
+
+[ops.AFDEndpoints_Create]
+crud = "endpoint:upsert"
+level = "L2"
+
+[ops.AFDEndpoints_Update]
+crud = "endpoint:update"
+level = "L2"
+
+[ops.AFDEndpoints_ListByProfile]
+crud = "endpoint:list"
+level = "L2"
+
+[ops.AFDOriginGroups_Get]
+crud = "origin_group:read"
+level = "L2"
+
+[ops.AFDOriginGroups_Delete]
+crud = "origin_group:delete"
+level = "L2"
+
+[ops.AFDOriginGroups_Create]
+crud = "origin_group:upsert"
+level = "L2"
+
+[ops.AFDOriginGroups_Update]
+crud = "origin_group:update"
+level = "L2"
+
+[ops.AFDOriginGroups_ListByProfile]
+crud = "origin_group:list"
+level = "L2"
+
+[ops.AFDOrigins_Get]
+crud = "origin:read"
+level = "L2"
+
+[ops.AFDOrigins_Delete]
+crud = "origin:delete"
+level = "L2"
+
+[ops.AFDOrigins_Create]
+crud = "origin:upsert"
+level = "L2"
+
+[ops.AFDOrigins_Update]
+crud = "origin:update"
+level = "L2"
+
+[ops.AFDOrigins_ListByOriginGroup]
+crud = "origin:list"
+level = "L2"
+
+[ops.Routes_Get]
+crud = "route:read"
+level = "L2"
+
+[ops.Routes_Delete]
+crud = "route:delete"
+level = "L2"
+
+[ops.Routes_Create]
+crud = "route:upsert"
+level = "L2"
+
+[ops.Routes_Update]
+crud = "route:update"
+level = "L2"
+
+[ops.Routes_ListByEndpoint]
+crud = "route:list"
+level = "L2"
+
+[ops.RuleSets_Get]
+crud = "rule_set:read"
+level = "L2"
+
+[ops.RuleSets_Delete]
+crud = "rule_set:delete"
+level = "L2"
+
+[ops.RuleSets_Create]
+crud = "rule_set:upsert"
+level = "L2"
+
+[ops.RuleSets_ListByProfile]
+crud = "rule_set:list"
+level = "L2"
+
+[ops.Rules_Get]
+crud = "rule:read"
+level = "L2"
+
+[ops.Rules_Delete]
+crud = "rule:delete"
+level = "L2"
+
+[ops.Rules_Create]
+crud = "rule:upsert"
+level = "L2"
+
+[ops.Rules_Update]
+crud = "rule:update"
+level = "L2"
+
+[ops.Rules_ListByRuleSet]
+crud = "rule:list"
+level = "L2"
+
+[ops.AFDCustomDomains_Get]
+crud = "custom_domain:read"
+level = "L2"
+
+[ops.AFDCustomDomains_Delete]
+crud = "custom_domain:delete"
+level = "L2"
+
+[ops.AFDCustomDomains_Create]
+crud = "custom_domain:upsert"
+level = "L2"
+
+[ops.AFDCustomDomains_Update]
+crud = "custom_domain:update"
+level = "L2"
+
+[ops.AFDCustomDomains_ListByProfile]
+crud = "custom_domain:list"
+level = "L2"
+
+[ops.AFDEndpoints_PurgeContent]
+custom = true
+level = "L2"
+
+[ops.AFDCustomDomains_RefreshValidationToken]
+custom = true
+level = "L2"

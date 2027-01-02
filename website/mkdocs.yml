@@ -114,6 +114,7 @@ nav:
       - Azure Resource Graph: services/resource-graph.md
       - CloudFront and edge code: services/cloudfront.md
       - Virtual machines and disks: services/virtual-machines.md
+      - Azure Front Door: services/front-door.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
       - Model APIs: services/ai.md
