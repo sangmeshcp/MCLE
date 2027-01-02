@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 100 | 7105 | 3616 | 62 |
+| AWS | 105 | 7315 | 3709 | 62 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 55 | 3793 | 2250 | 56 |
 | Oracle Cloud | 37 | 874 | 0 | 12 |
@@ -86,7 +86,7 @@ This page cannot list everything that is missing:
 
 ### AppConfig (`aws/appconfig`)
 
-**L0** (14): `CreateExperimentDefinition`, `DeleteExperimentDefinition`, `GetAccountSettings`, `GetExperimentDefinition`, `GetExperimentRun`, `ListExperimentDefinitions`, `ListExperimentRunEvents`, `ListExperimentRuns`, `StartExperimentRun`, `StopExperimentRun`, `UpdateAccountSettings`, `UpdateExperimentDefinition`, `UpdateExperimentRun`, `ValidateConfiguration`
+**L0** (13): `CreateExperimentDefinition`, `DeleteExperimentDefinition`, `GetAccountSettings`, `GetExperimentDefinition`, `GetExperimentRun`, `ListExperimentDefinitions`, `ListExperimentRunEvents`, `ListExperimentRuns`, `StartExperimentRun`, `StopExperimentRun`, `UpdateAccountSettings`, `UpdateExperimentDefinition`, `UpdateExperimentRun`
 
 ### Application Auto Scaling (`aws/applicationautoscaling`)
 
@@ -362,6 +362,16 @@ This page cannot list everything that is missing:
 - Endpoint passwords are kept hashed and never returned; passwords inside engine settings are dropped.
 - Endpoint types and settings listings, certificates, event subscriptions, assessments, data providers and migration projects are not implemented.
 
+### Aurora DSQL (`aws/dsql`)
+
+**L0** (4): `CreateStream`, `DeleteStream`, `GetStream`, `ListStreams`
+
+**Known differences**
+
+- Clusters are records: they have no endpoint and no database to connect to.
+- Cluster policies are stored and not enforced, as there is nothing to connect to.
+- Multi-Region clusters are refused, and change data capture streams are not implemented.
+
 ### DynamoDB (`aws/dynamodb`)
 
 **L1** (3): `DescribeContributorInsights`, `ListContributorInsights`, `UpdateContributorInsights`
@@ -558,12 +568,13 @@ This page cannot list everything that is missing:
 
 ### IoT Core (`aws/iot`)
 
-**L0** (175): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateFleetMetric`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCACertificate`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteFleetMetric`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteRegistrationCode`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCACertificate`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetRegistrationCode`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCACertificates`, `ListCertificateProviders`, `ListCertificatesByCA`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterCACertificate`, `RegisterThing`, `RejectCertificateTransfer`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCACertificate`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
+**L0** (167): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateFleetMetric`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteFleetMetric`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCertificateProviders`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterThing`, `RejectCertificateTransfer`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
 
 **Known differences**
 
 - There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.
-- Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.
+- Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced.
+- No device connects, so a CA certificate's auto-registration status and registration config are stored and never acted on.
 - Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.
 - Job rollout, abort, retry, timeout and scheduling settings, documentSource and documentParameters are refused, and there are no AWS managed job templates.
 - Thing type mqtt5Configuration is not supported.
@@ -578,6 +589,16 @@ This page cannot list everything that is missing:
 
 - There is no MQTT broker: clients cannot subscribe. Published messages reach IoT Core topic rules and the shadow topics' own actions.
 - MQTT 5 message properties are refused; connection and subscription operations are not served.
+
+### IoT Wireless (`aws/iotwireless`)
+
+**L0** (79): `AssociateAwsAccountWithPartnerAccount`, `AssociateMulticastGroupWithFuotaTask`, `AssociateWirelessDeviceWithFuotaTask`, `AssociateWirelessDeviceWithMulticastGroup`, `CancelMulticastGroupSession`, `CreateFuotaTask`, `CreateMulticastGroup`, `CreateNetworkAnalyzerConfiguration`, `CreateWirelessGatewayTask`, `CreateWirelessGatewayTaskDefinition`, `DeleteFuotaTask`, `DeleteMulticastGroup`, `DeleteNetworkAnalyzerConfiguration`, `DeleteQueuedMessages`, `DeleteWirelessDeviceImportTask`, `DeleteWirelessGatewayTask`, `DeleteWirelessGatewayTaskDefinition`, `DeregisterWirelessDevice`, `DisassociateAwsAccountFromPartnerAccount`, `DisassociateMulticastGroupFromFuotaTask`, `DisassociateWirelessDeviceFromFuotaTask`, `DisassociateWirelessDeviceFromMulticastGroup`, `GetEventConfigurationByResourceTypes`, `GetFuotaTask`, `GetLogLevelsByResourceTypes`, `GetMetricConfiguration`, `GetMetrics`, `GetMulticastGroup`, `GetMulticastGroupSession`, `GetNetworkAnalyzerConfiguration`, `GetPartnerAccount`, `GetPosition`, `GetPositionConfiguration`, `GetPositionEstimate`, `GetResourceEventConfiguration`, `GetResourceLogLevel`, `GetResourcePosition`, `GetServiceEndpoint`, `GetWirelessDeviceImportTask`, `GetWirelessDeviceStatistics`, `GetWirelessGatewayFirmwareInformation`, `GetWirelessGatewayStatistics`, `GetWirelessGatewayTask`, `GetWirelessGatewayTaskDefinition`, `ListDevicesForWirelessDeviceImportTask`, `ListEventConfigurations`, `ListFuotaTasks`, `ListMulticastGroups`, `ListMulticastGroupsByFuotaTask`, `ListNetworkAnalyzerConfigurations`, `ListPartnerAccounts`, `ListPositionConfigurations`, `ListQueuedMessages`, `ListWirelessDeviceImportTasks`, `ListWirelessGatewayTaskDefinitions`, `PutPositionConfiguration`, `PutResourceLogLevel`, `ResetAllResourceLogLevels`, `ResetResourceLogLevel`, `SendDataToMulticastGroup`, `SendDataToWirelessDevice`, `StartBulkAssociateWirelessDeviceWithMulticastGroup`, `StartBulkDisassociateWirelessDeviceFromMulticastGroup`, `StartFuotaTask`, `StartMulticastGroupSession`, `StartSingleWirelessDeviceImportTask`, `StartWirelessDeviceImportTask`, `TestWirelessDevice`, `UpdateEventConfigurationByResourceTypes`, `UpdateFuotaTask`, `UpdateLogLevelsByResourceTypes`, `UpdateMetricConfiguration`, `UpdateMulticastGroup`, `UpdateNetworkAnalyzerConfiguration`, `UpdatePartnerAccount`, `UpdatePosition`, `UpdateResourceEventConfiguration`, `UpdateResourcePosition`, `UpdateWirelessDeviceImportTask`
+
+**Known differences**
+
+- Destinations, profiles, devices and gateways are records: there is no LoRaWAN or Sidewalk network, so nothing is sent or received and no statistics exist.
+- Only LoRaWAN devices; Sidewalk is refused. Profiles hold only what the request gave.
+- FUOTA tasks, multicast groups, gateway tasks, positioning, log levels and the network server endpoint are not implemented.
 
 ### Amazon MSK (`aws/kafka`)
 
@@ -602,11 +623,13 @@ This page cannot list everything that is missing:
 
 ### Key Management Service (`aws/kms`)
 
-**L0** (12): `ConnectCustomKeyStore`, `CreateCustomKeyStore`, `Decapsulate`, `DeleteCustomKeyStore`, `DeriveSharedSecret`, `DescribeCustomKeyStores`, `DisconnectCustomKeyStore`, `Encapsulate`, `GetKeyLastUsage`, `ReplicateKey`, `UpdateCustomKeyStore`, `UpdatePrimaryRegion`
+**L0** (9): `ConnectCustomKeyStore`, `CreateCustomKeyStore`, `Decapsulate`, `DeleteCustomKeyStore`, `DescribeCustomKeyStores`, `DisconnectCustomKeyStore`, `Encapsulate`, `GetKeyLastUsage`, `UpdateCustomKeyStore`
 
 **Known differences**
 
 - Grants take effect at once; grant constraints are not supported, and a grant token is not needed to use a grant.
+- DeriveSharedSecret and KEY_AGREEMENT keys are P-256 only, and Recipient is not supported.
+- Multi-Region keys with imported material are not supported.
 
 ### Lake Formation (`aws/lakeformation`)
 
@@ -643,6 +666,27 @@ This page cannot list everything that is missing:
 - Data protection policies are stored and returned; nothing is masked.
 - Destinations are records: subscription filters that name one deliver nothing through it.
 - ListLogGroups name patterns take names, ^ and | only, and filters by linked account, data source, field index and tag are refused.
+
+### Managed Blockchain (`aws/managedblockchain`)
+
+**L0** (10): `CreateMember`, `CreateProposal`, `GetProposal`, `ListInvitations`, `ListProposalVotes`, `ListProposals`, `RejectInvitation`, `UpdateMember`, `UpdateNode`, `VoteOnProposal`
+
+**Known differences**
+
+- Networks, members, peer nodes and accessors are records: no ledger or peer runs, there are no endpoints and billing tokens authorize nothing.
+- Only Hyperledger Fabric networks; invitations, proposals, adding members, and updating members and nodes are not implemented.
+- Log publishing and customer KMS keys are refused; the admin password is checked and not kept.
+
+### Elemental MediaConvert (`aws/mediaconvert`)
+
+**L0** (12): `AssociateCertificate`, `CancelJob`, `CreateJob`, `CreateResourceShare`, `DisassociateCertificate`, `GetJob`, `GetJobsQueryResults`, `ListJobs`, `ListVersions`, `Probe`, `SearchJobs`, `StartJobsQuery`
+
+**Known differences**
+
+- Nothing is transcoded: jobs and jobs queries are not implemented.
+- Preset and job template settings are stored and returned as sent, not validated; there are no system presets or job templates.
+- Queue reservation plans are refused, and the input policy is stored and has no jobs to govern.
+- Resource shares, certificates, versions and Probe are not implemented.
 
 ### MemoryDB (`aws/memorydb`)
 
@@ -778,6 +822,14 @@ This page cannot list everything that is missing:
 - A multi-region access point serves from its bucket in the request region, else its first; nothing replicates.
 - Requests with a VPC network origin are always denied: none comes from inside a VPC.
 - Storage Lens configurations are stored; no metrics are computed, and data export is refused.
+
+### S3 Files (`aws/s3files`)
+
+**Known differences**
+
+- File systems, mount targets and access points are records: nothing can be mounted and no data is synchronized.
+- Only that the bucket exists is checked, not its versioning or what the role may do; file system policies are stored and not enforced.
+- A mount target has only the addresses the request gives.
 
 ### S3 Tables (`aws/s3tables`)
 

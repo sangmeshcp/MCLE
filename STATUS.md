@@ -17,7 +17,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 12 | 0 | 112 | 0 | 124/124 |
 | aws | [API Gateway WebSocket connections](#aws-apigatewaymanagementapi) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | aws | [API Gateway HTTP and WebSocket APIs](#aws-apigatewayv2) | T1 | custom | 103 | 41 | 0 | 62 | 0 | 103/103 |
-| aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 14 | 0 | 42 | 0 | 56/56 |
+| aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 13 | 0 | 43 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [App Runner](#aws-apprunner) | T1 | custom | 37 | 12 | 0 | 25 | 0 | 37/37 |
@@ -47,6 +47,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Cost Explorer](#aws-costexplorer) | T2 | custom | 47 | 24 | 6 | 17 | 0 | 47/47 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [Database Migration Service](#aws-dms) | T2 | custom | 119 | 92 | 0 | 27 | 0 | 119/119 |
+| aws | [Aurora DSQL](#aws-dsql) | T2 | custom | 16 | 4 | 0 | 12 | 0 | 16/16 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 15 | 3 | 44 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 622 | 0 | 247 | 0 | 869/869 |
@@ -68,14 +69,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [IAM](#aws-iam) | T0 | custom | 211 | 56 | 0 | 155 | 0 | 211/211 |
 | aws | [IAM Identity Center identity store](#aws-identitystore) | T0 | custom | 22 | 1 | 0 | 21 | 0 | 22/22 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| aws | [IoT Core](#aws-iot) | T2 | custom | 272 | 175 | 0 | 97 | 0 | 272/272 |
+| aws | [IoT Core](#aws-iot) | T2 | custom | 272 | 167 | 0 | 105 | 0 | 272/272 |
 | aws | [IoT Data Plane](#aws-iotdata) | T2 | custom | 11 | 4 | 0 | 7 | 0 | 11/11 |
+| aws | [IoT Wireless](#aws-iotwireless) | T2 | custom | 112 | 79 | 0 | 33 | 0 | 112/112 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 41 | 0 | 32 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 17 | 1 | 39 | 0 | 57/57 |
-| aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 12 | 0 | 44 | 0 | 56/56 |
+| aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 9 | 0 | 47 | 0 | 56/56 |
 | aws | [Lake Formation](#aws-lakeformation) | T2 | custom | 71 | 59 | 0 | 12 | 0 | 71/71 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 29 | 0 | 70 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 58 | 3 | 57 | 0 | 118/118 |
+| aws | [Managed Blockchain](#aws-managedblockchain) | T2 | custom | 27 | 10 | 0 | 17 | 0 | 27/27 |
+| aws | [Elemental MediaConvert](#aws-mediaconvert) | T2 | custom | 34 | 12 | 0 | 22 | 0 | 34/34 |
 | aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
 | aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 135 | 115 | 0 | 20 | 0 | 135/135 |
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
@@ -89,6 +93,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Route 53 Resolver](#aws-route53resolver) | T1 | custom | 73 | 20 | 0 | 53 | 0 | 73/73 |
 | aws | [S3](#aws-s3) | T0 | custom | 118 | 15 | 6 | 97 | 0 | 118/118 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 71 | 0 | 26 | 0 | 97/97 |
+| aws | [S3 Files](#aws-s3files) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [S3 Tables](#aws-s3tables) | T2 | custom | 64 | 38 | 0 | 26 | 0 | 64/64 |
 | aws | [EventBridge Scheduler](#aws-scheduler) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 3 | 0 | 23 | 0 | 26/26 |
@@ -779,7 +784,7 @@ AppConfig — `mcle-svc-aws-appconfig` — spec `specs/aws/api/appconfig.json` (
 | `UpdateExperimentRun` | L0 | — | `appconfig:UpdateExperimentRun` | — | none | control |
 | `UpdateExtension` | L2 | ✔ | `appconfig:UpdateExtension` | custom | none | control |
 | `UpdateExtensionAssociation` | L2 | ✔ | `appconfig:UpdateExtensionAssociation` | custom | none | control |
-| `ValidateConfiguration` | L0 | — | `appconfig:ValidateConfiguration` | — | none | control |
+| `ValidateConfiguration` | L2 | ✔ | `appconfig:ValidateConfiguration` | custom | none | control |
 
 ### aws-appconfigdata
 
@@ -2761,6 +2766,29 @@ Database Migration Service — `mcle-svc-aws-dms` — spec `specs/aws/api/dms.js
 | `StopReplicationTask` | L0 | — | `dms:StopReplicationTask` | — | none | control |
 | `TestConnection` | L0 | — | `dms:TestConnection` | — | none | control |
 | `UpdateSubscriptionsToEventBridge` | L0 | — | `dms:UpdateSubscriptionsToEventBridge` | — | none | control |
+
+### aws-dsql
+
+Aurora DSQL — `mcle-svc-aws-dsql` — spec `specs/aws/api/dsql.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-05-10), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCluster` | L2 | ✔ | `dsql:CreateCluster` | custom | none | control |
+| `CreateStream` | L0 | — | `dsql:CreateStream` | — | none | control |
+| `DeleteCluster` | L2 | ✔ | `dsql:DeleteCluster` | custom | none | control |
+| `DeleteClusterPolicy` | L2 | ✔ | `dsql:DeleteClusterPolicy` | custom | none | control |
+| `DeleteStream` | L0 | — | `dsql:DeleteStream` | — | none | control |
+| `GetCluster` | L2 | ✔ | `dsql:GetCluster` | custom | none | control |
+| `GetClusterPolicy` | L2 | ✔ | `dsql:GetClusterPolicy` | custom | none | control |
+| `GetStream` | L0 | — | `dsql:GetStream` | — | none | control |
+| `GetVpcEndpointServiceName` | L2 | ✔ | `dsql:GetVpcEndpointServiceName` | custom | none | control |
+| `ListClusters` | L2 | ✔ | `dsql:ListClusters` | custom | none | control |
+| `ListStreams` | L0 | — | `dsql:ListStreams` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `dsql:ListTagsForResource` | custom | none | control |
+| `PutClusterPolicy` | L2 | ✔ | `dsql:PutClusterPolicy` | custom | none | control |
+| `TagResource` | L2 | ✔ | `dsql:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `dsql:UntagResource` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `dsql:UpdateCluster` | custom | none | control |
 
 ### aws-dynamodb
 
@@ -5074,7 +5102,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DeleteAuditSuppression` | L0 | — | `iot:DeleteAuditSuppression` | — | none | control |
 | `DeleteAuthorizer` | L0 | — | `iot:DeleteAuthorizer` | — | none | control |
 | `DeleteBillingGroup` | L2 | ✔ | `iot:DeleteBillingGroup` | custom | none | control |
-| `DeleteCACertificate` | L0 | — | `iot:DeleteCACertificate` | — | none | control |
+| `DeleteCACertificate` | L2 | ✔ | `iot:DeleteCACertificate` | custom | none | control |
 | `DeleteCertificate` | L2 | ✔ | `iot:DeleteCertificate` | custom | none | control |
 | `DeleteCertificateProvider` | L0 | — | `iot:DeleteCertificateProvider` | — | none | control |
 | `DeleteCommand` | L0 | — | `iot:DeleteCommand` | — | none | control |
@@ -5095,7 +5123,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DeletePolicyVersion` | L2 | ✔ | `iot:DeletePolicyVersion` | custom | none | control |
 | `DeleteProvisioningTemplate` | L0 | — | `iot:DeleteProvisioningTemplate` | — | none | control |
 | `DeleteProvisioningTemplateVersion` | L0 | — | `iot:DeleteProvisioningTemplateVersion` | — | none | control |
-| `DeleteRegistrationCode` | L0 | — | `iot:DeleteRegistrationCode` | — | none | control |
+| `DeleteRegistrationCode` | L2 | ✔ | `iot:DeleteRegistrationCode` | custom | none | control |
 | `DeleteRoleAlias` | L2 | ✔ | `iot:DeleteRoleAlias` | custom | none | control |
 | `DeleteScheduledAudit` | L0 | — | `iot:DeleteScheduledAudit` | — | none | control |
 | `DeleteSecurityProfile` | L0 | — | `iot:DeleteSecurityProfile` | — | none | control |
@@ -5114,7 +5142,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DescribeAuditTask` | L0 | — | `iot:DescribeAuditTask` | — | none | control |
 | `DescribeAuthorizer` | L0 | — | `iot:DescribeAuthorizer` | — | none | control |
 | `DescribeBillingGroup` | L2 | ✔ | `iot:DescribeBillingGroup` | custom | none | control |
-| `DescribeCACertificate` | L0 | — | `iot:DescribeCACertificate` | — | none | control |
+| `DescribeCACertificate` | L2 | ✔ | `iot:DescribeCACertificate` | custom | none | control |
 | `DescribeCertificate` | L2 | ✔ | `iot:DescribeCertificate` | custom | none | control |
 | `DescribeCertificateProvider` | L0 | — | `iot:DescribeCertificateProvider` | — | none | control |
 | `DescribeCustomMetric` | L0 | — | `iot:DescribeCustomMetric` | — | none | control |
@@ -5165,7 +5193,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `GetPercentiles` | L0 | — | `iot:GetPercentiles` | — | none | control |
 | `GetPolicy` | L2 | ✔ | `iot:GetPolicy` | custom | none | control |
 | `GetPolicyVersion` | L2 | ✔ | `iot:GetPolicyVersion` | custom | none | control |
-| `GetRegistrationCode` | L0 | — | `iot:GetRegistrationCode` | — | none | control |
+| `GetRegistrationCode` | L2 | ✔ | `iot:GetRegistrationCode` | custom | none | control |
 | `GetStatistics` | L0 | — | `iot:GetStatistics` | — | none | control |
 | `GetThingConnectivityData` | L0 | — | `iot:GetThingConnectivityData` | — | none | control |
 | `GetTopicRule` | L2 | ✔ | `iot:GetTopicRule` | custom | none | control |
@@ -5180,10 +5208,10 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `ListAuditTasks` | L0 | — | `iot:ListAuditTasks` | — | none | control |
 | `ListAuthorizers` | L0 | — | `iot:ListAuthorizers` | — | none | control |
 | `ListBillingGroups` | L2 | ✔ | `iot:ListBillingGroups` | custom | none | control |
-| `ListCACertificates` | L0 | — | `iot:ListCACertificates` | — | none | control |
+| `ListCACertificates` | L2 | ✔ | `iot:ListCACertificates` | custom | none | control |
 | `ListCertificateProviders` | L0 | — | `iot:ListCertificateProviders` | — | none | control |
 | `ListCertificates` | L2 | ✔ | `iot:ListCertificates` | custom | none | control |
-| `ListCertificatesByCA` | L0 | — | `iot:ListCertificatesByCA` | — | none | control |
+| `ListCertificatesByCA` | L2 | ✔ | `iot:ListCertificatesByCA` | custom | none | control |
 | `ListCommandExecutions` | L0 | — | `iot:ListCommandExecutions` | — | none | control |
 | `ListCommands` | L0 | — | `iot:ListCommands` | — | none | control |
 | `ListCustomMetrics` | L0 | — | `iot:ListCustomMetrics` | — | none | control |
@@ -5237,7 +5265,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `ListV2LoggingLevels` | L0 | — | `iot:ListV2LoggingLevels` | — | none | control |
 | `ListViolationEvents` | L0 | — | `iot:ListViolationEvents` | — | none | control |
 | `PutVerificationStateOnViolation` | L0 | — | `iot:PutVerificationStateOnViolation` | — | none | control |
-| `RegisterCACertificate` | L0 | — | `iot:RegisterCACertificate` | — | none | control |
+| `RegisterCACertificate` | L2 | ✔ | `iot:RegisterCACertificate` | custom | none | control |
 | `RegisterCertificate` | L2 | ✔ | `iot:RegisterCertificate` | custom | none | control |
 | `RegisterCertificateWithoutCA` | L2 | ✔ | `iot:RegisterCertificateWithoutCA` | custom | none | control |
 | `RegisterThing` | L0 | — | `iot:RegisterThing` | — | none | control |
@@ -5265,7 +5293,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `UpdateAuditSuppression` | L0 | — | `iot:UpdateAuditSuppression` | — | none | control |
 | `UpdateAuthorizer` | L0 | — | `iot:UpdateAuthorizer` | — | none | control |
 | `UpdateBillingGroup` | L2 | ✔ | `iot:UpdateBillingGroup` | custom | none | control |
-| `UpdateCACertificate` | L0 | — | `iot:UpdateCACertificate` | — | none | control |
+| `UpdateCACertificate` | L2 | ✔ | `iot:UpdateCACertificate` | custom | none | control |
 | `UpdateCertificate` | L2 | ✔ | `iot:UpdateCertificate` | custom | none | control |
 | `UpdateCertificateProvider` | L0 | — | `iot:UpdateCertificateProvider` | — | none | control |
 | `UpdateCommand` | L0 | — | `iot:UpdateCommand` | — | none | control |
@@ -5311,6 +5339,125 @@ IoT Data Plane — `mcle-svc-aws-iotdata` — spec `specs/aws/api/iotdata.json` 
 | `Publish` | L2 | ✔ | `iotdata:Publish` | custom | none | data |
 | `SendDirectMessage` | L0 | — | `iotdata:SendDirectMessage` | — | none | data |
 | `UpdateThingShadow` | L2 | ✔ | `iotdata:UpdateThingShadow` | custom | none | data |
+
+### aws-iotwireless
+
+IoT Wireless — `mcle-svc-aws-iotwireless` — spec `specs/aws/api/iotwireless.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2020-11-22), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateAwsAccountWithPartnerAccount` | L0 | — | `iotwireless:AssociateAwsAccountWithPartnerAccount` | — | none | control |
+| `AssociateMulticastGroupWithFuotaTask` | L0 | — | `iotwireless:AssociateMulticastGroupWithFuotaTask` | — | none | control |
+| `AssociateWirelessDeviceWithFuotaTask` | L0 | — | `iotwireless:AssociateWirelessDeviceWithFuotaTask` | — | none | control |
+| `AssociateWirelessDeviceWithMulticastGroup` | L0 | — | `iotwireless:AssociateWirelessDeviceWithMulticastGroup` | — | none | control |
+| `AssociateWirelessDeviceWithThing` | L2 | ✔ | `iotwireless:AssociateWirelessDeviceWithThing` | custom | none | control |
+| `AssociateWirelessGatewayWithCertificate` | L2 | ✔ | `iotwireless:AssociateWirelessGatewayWithCertificate` | custom | none | control |
+| `AssociateWirelessGatewayWithThing` | L2 | ✔ | `iotwireless:AssociateWirelessGatewayWithThing` | custom | none | control |
+| `CancelMulticastGroupSession` | L0 | — | `iotwireless:CancelMulticastGroupSession` | — | none | control |
+| `CreateDestination` | L2 | ✔ | `iotwireless:CreateDestination` | custom | none | control |
+| `CreateDeviceProfile` | L2 | ✔ | `iotwireless:CreateDeviceProfile` | custom | none | control |
+| `CreateFuotaTask` | L0 | — | `iotwireless:CreateFuotaTask` | — | none | control |
+| `CreateMulticastGroup` | L0 | — | `iotwireless:CreateMulticastGroup` | — | none | control |
+| `CreateNetworkAnalyzerConfiguration` | L0 | — | `iotwireless:CreateNetworkAnalyzerConfiguration` | — | none | control |
+| `CreateServiceProfile` | L2 | ✔ | `iotwireless:CreateServiceProfile` | custom | none | control |
+| `CreateWirelessDevice` | L2 | ✔ | `iotwireless:CreateWirelessDevice` | custom | none | control |
+| `CreateWirelessGateway` | L2 | ✔ | `iotwireless:CreateWirelessGateway` | custom | none | control |
+| `CreateWirelessGatewayTask` | L0 | — | `iotwireless:CreateWirelessGatewayTask` | — | none | control |
+| `CreateWirelessGatewayTaskDefinition` | L0 | — | `iotwireless:CreateWirelessGatewayTaskDefinition` | — | none | control |
+| `DeleteDestination` | L2 | ✔ | `iotwireless:DeleteDestination` | custom | none | control |
+| `DeleteDeviceProfile` | L2 | ✔ | `iotwireless:DeleteDeviceProfile` | custom | none | control |
+| `DeleteFuotaTask` | L0 | — | `iotwireless:DeleteFuotaTask` | — | none | control |
+| `DeleteMulticastGroup` | L0 | — | `iotwireless:DeleteMulticastGroup` | — | none | control |
+| `DeleteNetworkAnalyzerConfiguration` | L0 | — | `iotwireless:DeleteNetworkAnalyzerConfiguration` | — | none | control |
+| `DeleteQueuedMessages` | L0 | — | `iotwireless:DeleteQueuedMessages` | — | none | control |
+| `DeleteServiceProfile` | L2 | ✔ | `iotwireless:DeleteServiceProfile` | custom | none | control |
+| `DeleteWirelessDevice` | L2 | ✔ | `iotwireless:DeleteWirelessDevice` | custom | none | control |
+| `DeleteWirelessDeviceImportTask` | L0 | — | `iotwireless:DeleteWirelessDeviceImportTask` | — | none | control |
+| `DeleteWirelessGateway` | L2 | ✔ | `iotwireless:DeleteWirelessGateway` | custom | none | control |
+| `DeleteWirelessGatewayTask` | L0 | — | `iotwireless:DeleteWirelessGatewayTask` | — | none | control |
+| `DeleteWirelessGatewayTaskDefinition` | L0 | — | `iotwireless:DeleteWirelessGatewayTaskDefinition` | — | none | control |
+| `DeregisterWirelessDevice` | L0 | — | `iotwireless:DeregisterWirelessDevice` | — | none | control |
+| `DisassociateAwsAccountFromPartnerAccount` | L0 | — | `iotwireless:DisassociateAwsAccountFromPartnerAccount` | — | none | control |
+| `DisassociateMulticastGroupFromFuotaTask` | L0 | — | `iotwireless:DisassociateMulticastGroupFromFuotaTask` | — | none | control |
+| `DisassociateWirelessDeviceFromFuotaTask` | L0 | — | `iotwireless:DisassociateWirelessDeviceFromFuotaTask` | — | none | control |
+| `DisassociateWirelessDeviceFromMulticastGroup` | L0 | — | `iotwireless:DisassociateWirelessDeviceFromMulticastGroup` | — | none | control |
+| `DisassociateWirelessDeviceFromThing` | L2 | ✔ | `iotwireless:DisassociateWirelessDeviceFromThing` | custom | none | control |
+| `DisassociateWirelessGatewayFromCertificate` | L2 | ✔ | `iotwireless:DisassociateWirelessGatewayFromCertificate` | custom | none | control |
+| `DisassociateWirelessGatewayFromThing` | L2 | ✔ | `iotwireless:DisassociateWirelessGatewayFromThing` | custom | none | control |
+| `GetDestination` | L2 | ✔ | `iotwireless:GetDestination` | custom | none | control |
+| `GetDeviceProfile` | L2 | ✔ | `iotwireless:GetDeviceProfile` | custom | none | control |
+| `GetEventConfigurationByResourceTypes` | L0 | — | `iotwireless:GetEventConfigurationByResourceTypes` | — | none | control |
+| `GetFuotaTask` | L0 | — | `iotwireless:GetFuotaTask` | — | none | control |
+| `GetLogLevelsByResourceTypes` | L0 | — | `iotwireless:GetLogLevelsByResourceTypes` | — | none | control |
+| `GetMetricConfiguration` | L0 | — | `iotwireless:GetMetricConfiguration` | — | none | control |
+| `GetMetrics` | L0 | — | `iotwireless:GetMetrics` | — | none | control |
+| `GetMulticastGroup` | L0 | — | `iotwireless:GetMulticastGroup` | — | none | control |
+| `GetMulticastGroupSession` | L0 | — | `iotwireless:GetMulticastGroupSession` | — | none | control |
+| `GetNetworkAnalyzerConfiguration` | L0 | — | `iotwireless:GetNetworkAnalyzerConfiguration` | — | none | control |
+| `GetPartnerAccount` | L0 | — | `iotwireless:GetPartnerAccount` | — | none | control |
+| `GetPosition` | L0 | — | `iotwireless:GetPosition` | — | none | control |
+| `GetPositionConfiguration` | L0 | — | `iotwireless:GetPositionConfiguration` | — | none | control |
+| `GetPositionEstimate` | L0 | — | `iotwireless:GetPositionEstimate` | — | none | control |
+| `GetResourceEventConfiguration` | L0 | — | `iotwireless:GetResourceEventConfiguration` | — | none | control |
+| `GetResourceLogLevel` | L0 | — | `iotwireless:GetResourceLogLevel` | — | none | control |
+| `GetResourcePosition` | L0 | — | `iotwireless:GetResourcePosition` | — | none | control |
+| `GetServiceEndpoint` | L0 | — | `iotwireless:GetServiceEndpoint` | — | none | control |
+| `GetServiceProfile` | L2 | ✔ | `iotwireless:GetServiceProfile` | custom | none | control |
+| `GetWirelessDevice` | L2 | ✔ | `iotwireless:GetWirelessDevice` | custom | none | control |
+| `GetWirelessDeviceImportTask` | L0 | — | `iotwireless:GetWirelessDeviceImportTask` | — | none | control |
+| `GetWirelessDeviceStatistics` | L0 | — | `iotwireless:GetWirelessDeviceStatistics` | — | none | control |
+| `GetWirelessGateway` | L2 | ✔ | `iotwireless:GetWirelessGateway` | custom | none | control |
+| `GetWirelessGatewayCertificate` | L2 | ✔ | `iotwireless:GetWirelessGatewayCertificate` | custom | none | control |
+| `GetWirelessGatewayFirmwareInformation` | L0 | — | `iotwireless:GetWirelessGatewayFirmwareInformation` | — | none | control |
+| `GetWirelessGatewayStatistics` | L0 | — | `iotwireless:GetWirelessGatewayStatistics` | — | none | control |
+| `GetWirelessGatewayTask` | L0 | — | `iotwireless:GetWirelessGatewayTask` | — | none | control |
+| `GetWirelessGatewayTaskDefinition` | L0 | — | `iotwireless:GetWirelessGatewayTaskDefinition` | — | none | control |
+| `ListDestinations` | L2 | ✔ | `iotwireless:ListDestinations` | custom | none | control |
+| `ListDeviceProfiles` | L2 | ✔ | `iotwireless:ListDeviceProfiles` | custom | none | control |
+| `ListDevicesForWirelessDeviceImportTask` | L0 | — | `iotwireless:ListDevicesForWirelessDeviceImportTask` | — | none | control |
+| `ListEventConfigurations` | L0 | — | `iotwireless:ListEventConfigurations` | — | none | control |
+| `ListFuotaTasks` | L0 | — | `iotwireless:ListFuotaTasks` | — | none | control |
+| `ListMulticastGroups` | L0 | — | `iotwireless:ListMulticastGroups` | — | none | control |
+| `ListMulticastGroupsByFuotaTask` | L0 | — | `iotwireless:ListMulticastGroupsByFuotaTask` | — | none | control |
+| `ListNetworkAnalyzerConfigurations` | L0 | — | `iotwireless:ListNetworkAnalyzerConfigurations` | — | none | control |
+| `ListPartnerAccounts` | L0 | — | `iotwireless:ListPartnerAccounts` | — | none | control |
+| `ListPositionConfigurations` | L0 | — | `iotwireless:ListPositionConfigurations` | — | none | control |
+| `ListQueuedMessages` | L0 | — | `iotwireless:ListQueuedMessages` | — | none | control |
+| `ListServiceProfiles` | L2 | ✔ | `iotwireless:ListServiceProfiles` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `iotwireless:ListTagsForResource` | custom | none | control |
+| `ListWirelessDeviceImportTasks` | L0 | — | `iotwireless:ListWirelessDeviceImportTasks` | — | none | control |
+| `ListWirelessDevices` | L2 | ✔ | `iotwireless:ListWirelessDevices` | custom | none | control |
+| `ListWirelessGatewayTaskDefinitions` | L0 | — | `iotwireless:ListWirelessGatewayTaskDefinitions` | — | none | control |
+| `ListWirelessGateways` | L2 | ✔ | `iotwireless:ListWirelessGateways` | custom | none | control |
+| `PutPositionConfiguration` | L0 | — | `iotwireless:PutPositionConfiguration` | — | none | control |
+| `PutResourceLogLevel` | L0 | — | `iotwireless:PutResourceLogLevel` | — | none | control |
+| `ResetAllResourceLogLevels` | L0 | — | `iotwireless:ResetAllResourceLogLevels` | — | none | control |
+| `ResetResourceLogLevel` | L0 | — | `iotwireless:ResetResourceLogLevel` | — | none | control |
+| `SendDataToMulticastGroup` | L0 | — | `iotwireless:SendDataToMulticastGroup` | — | none | control |
+| `SendDataToWirelessDevice` | L0 | — | `iotwireless:SendDataToWirelessDevice` | — | none | control |
+| `StartBulkAssociateWirelessDeviceWithMulticastGroup` | L0 | — | `iotwireless:StartBulkAssociateWirelessDeviceWithMulticastGroup` | — | none | control |
+| `StartBulkDisassociateWirelessDeviceFromMulticastGroup` | L0 | — | `iotwireless:StartBulkDisassociateWirelessDeviceFromMulticastGroup` | — | none | control |
+| `StartFuotaTask` | L0 | — | `iotwireless:StartFuotaTask` | — | none | control |
+| `StartMulticastGroupSession` | L0 | — | `iotwireless:StartMulticastGroupSession` | — | none | control |
+| `StartSingleWirelessDeviceImportTask` | L0 | — | `iotwireless:StartSingleWirelessDeviceImportTask` | — | none | control |
+| `StartWirelessDeviceImportTask` | L0 | — | `iotwireless:StartWirelessDeviceImportTask` | — | none | control |
+| `TagResource` | L2 | ✔ | `iotwireless:TagResource` | custom | none | control |
+| `TestWirelessDevice` | L0 | — | `iotwireless:TestWirelessDevice` | — | none | control |
+| `UntagResource` | L2 | ✔ | `iotwireless:UntagResource` | custom | none | control |
+| `UpdateDestination` | L2 | ✔ | `iotwireless:UpdateDestination` | custom | none | control |
+| `UpdateEventConfigurationByResourceTypes` | L0 | — | `iotwireless:UpdateEventConfigurationByResourceTypes` | — | none | control |
+| `UpdateFuotaTask` | L0 | — | `iotwireless:UpdateFuotaTask` | — | none | control |
+| `UpdateLogLevelsByResourceTypes` | L0 | — | `iotwireless:UpdateLogLevelsByResourceTypes` | — | none | control |
+| `UpdateMetricConfiguration` | L0 | — | `iotwireless:UpdateMetricConfiguration` | — | none | control |
+| `UpdateMulticastGroup` | L0 | — | `iotwireless:UpdateMulticastGroup` | — | none | control |
+| `UpdateNetworkAnalyzerConfiguration` | L0 | — | `iotwireless:UpdateNetworkAnalyzerConfiguration` | — | none | control |
+| `UpdatePartnerAccount` | L0 | — | `iotwireless:UpdatePartnerAccount` | — | none | control |
+| `UpdatePosition` | L0 | — | `iotwireless:UpdatePosition` | — | none | control |
+| `UpdateResourceEventConfiguration` | L0 | — | `iotwireless:UpdateResourceEventConfiguration` | — | none | control |
+| `UpdateResourcePosition` | L0 | — | `iotwireless:UpdateResourcePosition` | — | none | control |
+| `UpdateWirelessDevice` | L2 | ✔ | `iotwireless:UpdateWirelessDevice` | custom | none | control |
+| `UpdateWirelessDeviceImportTask` | L0 | — | `iotwireless:UpdateWirelessDeviceImportTask` | — | none | control |
+| `UpdateWirelessGateway` | L2 | ✔ | `iotwireless:UpdateWirelessGateway` | custom | none | control |
 
 ### aws-kafka
 
@@ -5473,7 +5620,7 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 | `DeleteAlias` | L2 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
 | `DeleteCustomKeyStore` | L0 | — | `kms:DeleteCustomKeyStore` | — | none | control |
 | `DeleteImportedKeyMaterial` | L2 | ✔ | `kms:DeleteImportedKeyMaterial` | custom | none | control |
-| `DeriveSharedSecret` | L0 | — | `kms:DeriveSharedSecret` | — | none | control |
+| `DeriveSharedSecret` | L2 | ✔ | `kms:DeriveSharedSecret` | custom | none | data |
 | `DescribeCustomKeyStores` | L0 | — | `kms:DescribeCustomKeyStores` | — | none | control |
 | `DescribeKey` | L2 | ✔ | `kms:DescribeKey` | key:Read | none | control |
 | `DisableKey` | L2 | ✔ | `kms:DisableKey` | custom | none | control |
@@ -5504,7 +5651,7 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 | `ListRetirableGrants` | L2 | ✔ | `kms:ListRetirableGrants` | custom | none | control |
 | `PutKeyPolicy` | L2 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
 | `ReEncrypt` | L2 | ✔ | `kms:ReEncrypt` | custom | none | control |
-| `ReplicateKey` | L0 | — | `kms:ReplicateKey` | — | none | control |
+| `ReplicateKey` | L2 | ✔ | `kms:ReplicateKey` | custom | none | control |
 | `RetireGrant` | L2 | ✔ | `kms:RetireGrant` | custom | none | control |
 | `RevokeGrant` | L2 | ✔ | `kms:RevokeGrant` | custom | none | control |
 | `RotateKeyOnDemand` | L2 | ✔ | `kms:RotateKeyOnDemand` | custom | none | control |
@@ -5515,7 +5662,7 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 | `UpdateAlias` | L2 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
 | `UpdateCustomKeyStore` | L0 | — | `kms:UpdateCustomKeyStore` | — | none | control |
 | `UpdateKeyDescription` | L2 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
-| `UpdatePrimaryRegion` | L0 | — | `kms:UpdatePrimaryRegion` | — | none | control |
+| `UpdatePrimaryRegion` | L2 | ✔ | `kms:UpdatePrimaryRegion` | custom | none | control |
 | `Verify` | L2 | ✔ | `kms:Verify` | custom | none | control |
 | `VerifyMac` | L2 | ✔ | `kms:VerifyMac` | custom | none | control |
 
@@ -5827,6 +5974,81 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
+
+### aws-managedblockchain
+
+Managed Blockchain — `mcle-svc-aws-managedblockchain` — spec `specs/aws/api/managedblockchain.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-09-24), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAccessor` | L2 | ✔ | `managedblockchain:CreateAccessor` | custom | none | control |
+| `CreateMember` | L0 | — | `managedblockchain:CreateMember` | — | none | control |
+| `CreateNetwork` | L2 | ✔ | `managedblockchain:CreateNetwork` | custom | none | control |
+| `CreateNode` | L2 | ✔ | `managedblockchain:CreateNode` | custom | none | control |
+| `CreateProposal` | L0 | — | `managedblockchain:CreateProposal` | — | none | control |
+| `DeleteAccessor` | L2 | ✔ | `managedblockchain:DeleteAccessor` | custom | none | control |
+| `DeleteMember` | L2 | ✔ | `managedblockchain:DeleteMember` | custom | none | control |
+| `DeleteNode` | L2 | ✔ | `managedblockchain:DeleteNode` | custom | none | control |
+| `GetAccessor` | L2 | ✔ | `managedblockchain:GetAccessor` | custom | none | control |
+| `GetMember` | L2 | ✔ | `managedblockchain:GetMember` | custom | none | control |
+| `GetNetwork` | L2 | ✔ | `managedblockchain:GetNetwork` | custom | none | control |
+| `GetNode` | L2 | ✔ | `managedblockchain:GetNode` | custom | none | control |
+| `GetProposal` | L0 | — | `managedblockchain:GetProposal` | — | none | control |
+| `ListAccessors` | L2 | ✔ | `managedblockchain:ListAccessors` | custom | none | control |
+| `ListInvitations` | L0 | — | `managedblockchain:ListInvitations` | — | none | control |
+| `ListMembers` | L2 | ✔ | `managedblockchain:ListMembers` | custom | none | control |
+| `ListNetworks` | L2 | ✔ | `managedblockchain:ListNetworks` | custom | none | control |
+| `ListNodes` | L2 | ✔ | `managedblockchain:ListNodes` | custom | none | control |
+| `ListProposalVotes` | L0 | — | `managedblockchain:ListProposalVotes` | — | none | control |
+| `ListProposals` | L0 | — | `managedblockchain:ListProposals` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `managedblockchain:ListTagsForResource` | custom | none | control |
+| `RejectInvitation` | L0 | — | `managedblockchain:RejectInvitation` | — | none | control |
+| `TagResource` | L2 | ✔ | `managedblockchain:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `managedblockchain:UntagResource` | custom | none | control |
+| `UpdateMember` | L0 | — | `managedblockchain:UpdateMember` | — | none | control |
+| `UpdateNode` | L0 | — | `managedblockchain:UpdateNode` | — | none | control |
+| `VoteOnProposal` | L0 | — | `managedblockchain:VoteOnProposal` | — | none | control |
+
+### aws-mediaconvert
+
+Elemental MediaConvert — `mcle-svc-aws-mediaconvert` — spec `specs/aws/api/mediaconvert.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-08-29), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateCertificate` | L0 | — | `mediaconvert:AssociateCertificate` | — | none | control |
+| `CancelJob` | L0 | — | `mediaconvert:CancelJob` | — | none | control |
+| `CreateJob` | L0 | — | `mediaconvert:CreateJob` | — | none | control |
+| `CreateJobTemplate` | L2 | ✔ | `mediaconvert:CreateJobTemplate` | custom | none | control |
+| `CreatePreset` | L2 | ✔ | `mediaconvert:CreatePreset` | custom | none | control |
+| `CreateQueue` | L2 | ✔ | `mediaconvert:CreateQueue` | custom | none | control |
+| `CreateResourceShare` | L0 | — | `mediaconvert:CreateResourceShare` | — | none | control |
+| `DeleteJobTemplate` | L2 | ✔ | `mediaconvert:DeleteJobTemplate` | custom | none | control |
+| `DeletePolicy` | L2 | ✔ | `mediaconvert:DeletePolicy` | custom | none | control |
+| `DeletePreset` | L2 | ✔ | `mediaconvert:DeletePreset` | custom | none | control |
+| `DeleteQueue` | L2 | ✔ | `mediaconvert:DeleteQueue` | custom | none | control |
+| `DescribeEndpoints` | L2 | ✔ | `mediaconvert:DescribeEndpoints` | custom | none | control |
+| `DisassociateCertificate` | L0 | — | `mediaconvert:DisassociateCertificate` | — | none | control |
+| `GetJob` | L0 | — | `mediaconvert:GetJob` | — | none | control |
+| `GetJobTemplate` | L2 | ✔ | `mediaconvert:GetJobTemplate` | custom | none | control |
+| `GetJobsQueryResults` | L0 | — | `mediaconvert:GetJobsQueryResults` | — | none | control |
+| `GetPolicy` | L2 | ✔ | `mediaconvert:GetPolicy` | custom | none | control |
+| `GetPreset` | L2 | ✔ | `mediaconvert:GetPreset` | custom | none | control |
+| `GetQueue` | L2 | ✔ | `mediaconvert:GetQueue` | custom | none | control |
+| `ListJobTemplates` | L2 | ✔ | `mediaconvert:ListJobTemplates` | custom | none | control |
+| `ListJobs` | L0 | — | `mediaconvert:ListJobs` | — | none | control |
+| `ListPresets` | L2 | ✔ | `mediaconvert:ListPresets` | custom | none | control |
+| `ListQueues` | L2 | ✔ | `mediaconvert:ListQueues` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `mediaconvert:ListTagsForResource` | custom | none | control |
+| `ListVersions` | L0 | — | `mediaconvert:ListVersions` | — | none | control |
+| `Probe` | L0 | — | `mediaconvert:Probe` | — | none | control |
+| `PutPolicy` | L2 | ✔ | `mediaconvert:PutPolicy` | custom | none | control |
+| `SearchJobs` | L0 | — | `mediaconvert:SearchJobs` | — | none | control |
+| `StartJobsQuery` | L0 | — | `mediaconvert:StartJobsQuery` | — | none | control |
+| `TagResource` | L2 | ✔ | `mediaconvert:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `mediaconvert:UntagResource` | custom | none | control |
+| `UpdateJobTemplate` | L2 | ✔ | `mediaconvert:UpdateJobTemplate` | custom | none | control |
+| `UpdatePreset` | L2 | ✔ | `mediaconvert:UpdatePreset` | custom | none | control |
+| `UpdateQueue` | L2 | ✔ | `mediaconvert:UpdateQueue` | custom | none | control |
 
 ### aws-memorydb
 
@@ -6948,6 +7170,34 @@ S3 Control — `mcle-svc-aws-s3control` — spec `specs/aws/api/s3control.json` 
 | `UpdateJobPriority` | L0 | — | `s3:UpdateJobPriority` | — | none | control |
 | `UpdateJobStatus` | L0 | — | `s3:UpdateJobStatus` | — | none | control |
 | `UpdateStorageLensGroup` | L0 | — | `s3:UpdateStorageLensGroup` | — | none | control |
+
+### aws-s3files
+
+S3 Files — `mcle-svc-aws-s3files` — spec `specs/aws/api/s3files.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2025-05-05), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAccessPoint` | L2 | ✔ | `s3files:CreateAccessPoint` | custom | none | control |
+| `CreateFileSystem` | L2 | ✔ | `s3files:CreateFileSystem` | custom | none | control |
+| `CreateMountTarget` | L2 | ✔ | `s3files:CreateMountTarget` | custom | none | control |
+| `DeleteAccessPoint` | L2 | ✔ | `s3files:DeleteAccessPoint` | custom | none | control |
+| `DeleteFileSystem` | L2 | ✔ | `s3files:DeleteFileSystem` | custom | none | control |
+| `DeleteFileSystemPolicy` | L2 | ✔ | `s3files:DeleteFileSystemPolicy` | custom | none | control |
+| `DeleteMountTarget` | L2 | ✔ | `s3files:DeleteMountTarget` | custom | none | control |
+| `GetAccessPoint` | L2 | ✔ | `s3files:GetAccessPoint` | custom | none | control |
+| `GetFileSystem` | L2 | ✔ | `s3files:GetFileSystem` | custom | none | control |
+| `GetFileSystemPolicy` | L2 | ✔ | `s3files:GetFileSystemPolicy` | custom | none | control |
+| `GetMountTarget` | L2 | ✔ | `s3files:GetMountTarget` | custom | none | control |
+| `GetSynchronizationConfiguration` | L2 | ✔ | `s3files:GetSynchronizationConfiguration` | custom | none | control |
+| `ListAccessPoints` | L2 | ✔ | `s3files:ListAccessPoints` | custom | none | control |
+| `ListFileSystems` | L2 | ✔ | `s3files:ListFileSystems` | custom | none | control |
+| `ListMountTargets` | L2 | ✔ | `s3files:ListMountTargets` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `s3files:ListTagsForResource` | custom | none | control |
+| `PutFileSystemPolicy` | L2 | ✔ | `s3files:PutFileSystemPolicy` | custom | none | control |
+| `PutSynchronizationConfiguration` | L2 | ✔ | `s3files:PutSynchronizationConfiguration` | custom | none | control |
+| `TagResource` | L2 | ✔ | `s3files:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `s3files:UntagResource` | custom | none | control |
+| `UpdateMountTarget` | L2 | ✔ | `s3files:UpdateMountTarget` | custom | none | control |
 
 ### aws-s3tables
 
