@@ -169,6 +169,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "apigateway", "gcp-apigateway"),
     ("gcp", "apikeys", "gcp-apikeys"),
     ("gcp", "artifactregistry", "gcp-artifactregistry"),
+    ("gcp", "batch", "gcp-batch"),
     ("gcp", "bigquery", "gcp-bigquery"),
     ("gcp", "bigtable", "gcp-bigtable"),
     ("gcp", "certificatemanager", "gcp-certificatemanager"),
@@ -729,6 +730,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-artifactregistry")]
         p.services
             .push(mcle_svc_gcp_artifactregistry::facade(host, &*adapter));
+        #[cfg(feature = "gcp-batch")]
+        p.services.push(mcle_svc_gcp_batch::facade(host, &*adapter));
         #[cfg(feature = "gcp-bigquery")]
         p.services
             .push(mcle_svc_gcp_bigquery::facade(host, &*adapter));

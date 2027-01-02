@@ -3788,3 +3788,12 @@ ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/batch.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/batch/v1/batch-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"

@@ -219,6 +219,8 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "privateca.*.get",
             "privateca.*.list",
         ],
+        "roles/batch.jobsAdmin" | "roles/batch.jobsEditor" => &["batch.*"],
+        "roles/batch.jobsViewer" => &["batch.*.get", "batch.*.list"],
         "roles/file.editor" => &["file.*"],
         "roles/file.viewer" => &["file.*.get", "file.*.list"],
         "roles/servicedirectory.admin" => &["servicedirectory.*"],

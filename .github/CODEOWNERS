@@ -157,6 +157,7 @@
 /services/gcp/apigateway/ @mcle/gcp
 /services/gcp/apikeys/ @mcle/gcp
 /services/gcp/artifactregistry/ @mcle/gcp
+/services/gcp/batch/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp
 /services/gcp/bigtable/ @mcle/gcp
 /services/gcp/certificatemanager/ @mcle/gcp

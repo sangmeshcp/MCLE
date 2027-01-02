@@ -23,3 +23,19 @@ Jobs run only when MCLE is started with `--sidecars docker` (or `podman`). Witho
 
 Multi-node, EKS and ECS-properties jobs, unmanaged capacity (jobs stay `RUNNABLE`), secrets,
 volumes, privileged containers, GPUs, service jobs and consumable resources.
+
+## Google Batch
+
+`batch.googleapis.com` jobs run each task as a container, with `--sidecars` as above. A job has
+one task group and one container runnable.
+
+- `taskCount` (up to 1000), `parallelism` (up to 20 run at once), `IN_ORDER` scheduling and
+  per-task environments work, as do `maxRetryCount`, one lifecycle policy, `maxRunDuration`
+  and runnable timeouts (exit code 50005), `ignoreExitStatus`, cancel and delete.
+- Containers get `BATCH_TASK_INDEX`, `BATCH_TASK_COUNT`, `BATCH_TASK_RETRY_ATTEMPT` and
+  `GOOGLE_CLOUD_PROJECT`.
+- With `logsPolicy.destination: CLOUD_LOGGING`, output goes to the `batch_task_logs` log.
+- There are no VMs: `allocationPolicy` is recorded, and the containers get no service account
+  credentials.
+
+Script and barrier runnables, volumes, secrets, GPUs, notifications and priority are refused.
