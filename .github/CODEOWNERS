@@ -78,6 +78,7 @@
 /services/aws/mediaconvert/ @mcle/aws
 /services/aws/memorydb/ @mcle/aws
 /services/aws/mq/ @mcle/aws
+/services/aws/mwaa/ @mcle/aws
 /services/aws/opensearch/ @mcle/aws
 /services/aws/opensearchdata/ @mcle/aws
 /services/aws/organizations/ @mcle/aws
