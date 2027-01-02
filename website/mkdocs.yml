@@ -93,6 +93,7 @@ nav:
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
       - IoT Core: services/iot.md
+      - S3 Glacier: services/glacier.md
       - CodeCommit: services/codecommit.md
       - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md
