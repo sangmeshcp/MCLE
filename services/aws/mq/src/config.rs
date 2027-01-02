@@ -38,12 +38,12 @@ impl State {
         &self,
         ctx: &RequestContext,
         name: &str,
-        engine: &str,
         version: &str,
         tags: Value,
         owner: Option<&str>,
         spelled: &str,
     ) -> Result<String, CloudError> {
+        let engine = catalog::engine(spelled)?;
         if self
             .records(ctx, CONFIGURATION)
             .iter()
@@ -103,7 +103,7 @@ impl State {
         let tags = tags(&b["tags"], Map::new())?;
         let _guard = self.lock();
         let spelled = str_of(b, "engineType");
-        let id = self.new_configuration(ctx, name, engine, version, tags, None, spelled)?;
+        let id = self.new_configuration(ctx, name, version, tags, None, spelled)?;
         let mut out = public(self.configuration(ctx, &id)?.body);
         for k in ["engineType", "engineVersion", "tags"] {
             out.as_object_mut().and_then(|o| o.remove(k));

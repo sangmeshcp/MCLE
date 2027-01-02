@@ -360,7 +360,6 @@ impl State {
                 let made = self.new_configuration(
                     ctx,
                     &format!("{name}-{id}-configuration"),
-                    engine,
                     version,
                     json!({}),
                     Some(&id),
