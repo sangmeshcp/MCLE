@@ -596,6 +596,9 @@ impl Queries {
                 return Err("Bytes scanned limit was exceeded".into());
             }
             if next.is_none() {
+                if !found["stats"].is_object() {
+                    return Err("The answer is not Trino's: it has no statistics.".into());
+                }
                 return Ok(Some(answer));
             }
         }
