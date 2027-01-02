@@ -1,10 +1,12 @@
 #![forbid(unsafe_code)]
 //! The definitions Amazon Athena keeps: workgroups, data catalogs, named queries and prepared
-//! statements, and the Glue Data Catalog seen through Athena. There is no query engine, so
-//! `StartQueryExecution` is refused.
+//! statements, and the Glue Data Catalog seen through Athena. Queries run only on Trino, when
+//! the user turns that on; otherwise `StartQueryExecution` is refused.
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+
+mod queries;
 
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -190,6 +192,7 @@ struct Athena {
     /// Written by `glue`.
     glue: Store<Value>,
     changes: Mutex<()>,
+    queries: Arc<queries::Queries>,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -198,6 +201,7 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         records: Store::new(host.state.clone(), "athena"),
         glue: Store::new(host.state.clone(), "glue"),
         changes: Mutex::new(()),
+        queries: queries::Queries::new(host, Store::new(host.state.clone(), "athena")),
     })
 }
 
@@ -766,8 +770,8 @@ impl Athena {
             }
             "StartQueryExecution" => {
                 let mut e = CloudError::not_implemented("athena", op);
-                e.message = "MCLE has no query engine, so StartQueryExecution is not implemented; \
-                             no query results are made up."
+                e.message = "MCLE runs no query unless MCLE_ATHENA_QUERIES=trino and --sidecars \
+                             are set; no query results are made up."
                     .into();
                 Err(e)
             }
@@ -797,10 +801,20 @@ impl ServiceFacade for Athena {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        Ok(OpOutput::json(self.serve(
-            ctx,
-            meta.name,
-            &members(&input),
-        )?))
+        let body = members(&input);
+        let q = &self.queries;
+        Ok(OpOutput::json(match meta.name {
+            "StartQueryExecution" if queries::enabled() => {
+                let name = body["WorkGroup"].as_str().unwrap_or(PRIMARY);
+                let workgroup = self.workgroup(ctx, name)?;
+                q.start(ctx, &body, &workgroup).await?
+            }
+            "GetQueryExecution" if queries::enabled() => q.get(ctx, &body)?,
+            "BatchGetQueryExecution" if queries::enabled() => q.batch_get(ctx, &body)?,
+            "ListQueryExecutions" if queries::enabled() => q.list(ctx, &body)?,
+            "StopQueryExecution" if queries::enabled() => q.stop(ctx, &body)?,
+            "GetQueryResults" if queries::enabled() => q.results(ctx, &body)?,
+            name => self.serve(ctx, name, &body)?,
+        }))
     }
 }

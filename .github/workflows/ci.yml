@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      trino:
+        description: Also run Athena queries on the Trino image (over 1 GB)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -284,6 +290,8 @@ jobs:
       # EMR, Glue, Flink and MWAA on the Spark, Flink and Airflow images (decision 0098).
       - run: pytest tests/sdk/test_analytics_real.py -q
         timeout-minutes: 25
+        env:
+          MCLE_TEST_TRINO: ${{ inputs.trino && '1' || '' }}
 
   # A service built outside the workspace, against MCLE's conformance kit (DESIGN.md §19.3).
   external-plugin:

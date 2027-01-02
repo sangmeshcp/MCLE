@@ -230,6 +230,8 @@ def workload(image):
         return 0
     if "serve" in image:
         serve(int(os.environ["PORT"]))
+    if "trino" in image:
+        serve(int(os.environ["PORT"]), trino_handler)
     if "azure-functions" in image:
         serve(int(os.environ["ASPNETCORE_URLS"].rsplit(":", 1)[1]), functions_host)
     time.sleep(600)
@@ -250,10 +252,29 @@ def functions_host(request):
                  "worker": os.environ["FUNCTIONS_WORKER_RUNTIME"], "greeting": os.environ.get("GREETING")}
 
 
+def trino_handler(request):
+    """Trino's statement protocol: a query answers in two steps with one row; `SELECT bad` fails
+    and `SELECT slow` never ends."""
+    sql = request.sent
+    base = f"http://{request.headers.get('host')}/v1/statement"
+    if request.command == "DELETE":
+        return 200, {}
+    if request.command == "POST":
+        if "bad" in sql:
+            return 200, {"error": {"errorName": "SYNTAX_ERROR", "message": "line 1: bad"}}
+        return 200, {"nextUri": f"{base}/{'slow' if 'slow' in sql else 'q/1'}"}
+    if request.path.endswith("slow"):
+        time.sleep(0.05)
+        return 200, {"nextUri": f"{base}/slow"}
+    return 200, {"columns": [{"name": "n", "type": "bigint"}, {"name": "s", "type": "varchar(3)"}],
+                 "data": [[1, 'a"b'], [2, None]], "stats": {"processedBytes": 12}}
+
+
 def serve(port, handle_request=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def answer(self):
             body = self.rfile.read(int(self.headers.get("content-length") or 0)).decode()
+            self.sent = body
             status, found = 200, {"method": self.command, "path": self.path, "body": body,
                                   "host": self.headers.get("host"), "env": dict(os.environ)}
             if handle_request:

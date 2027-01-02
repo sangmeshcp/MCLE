@@ -4,6 +4,20 @@ AWS Glue, Amazon EMR, Amazon Athena and Amazon Redshift. Nothing here runs a cra
 queries run only in containers you ask for with `--sidecars`: otherwise MCLE refuses or keeps them
 waiting and does not make up results.
 
+## Athena queries on Trino
+
+Off unless you ask: set `MCLE_ATHENA_QUERIES=trino` and start with `--sidecars`. The first query
+then pulls the Trino image (over 1 GB; `MCLE_TRINO_IMAGE` replaces it) and starts one Trino for
+the caller, which reads the Glue Data Catalog and S3 through MCLE with a copy of the caller's
+credentials. `StartQueryExecution`, `GetQueryExecution`, `GetQueryResults`,
+`ListQueryExecutions`, `BatchGetQueryExecution` and `StopQueryExecution` work, and results are
+written as CSV to the output location.
+
+Trino only approximates Athena: Athena's Hive DDL (`CREATE EXTERNAL TABLE`), `UNLOAD`, query
+parameters and result reuse are refused or fail, and error messages differ. Define tables with the
+Glue API. No real Trino image has been run in MCLE's tests; `MCLE_TEST_TRINO=1` selects the test
+that does.
+
 ## Amazon EMR
 
 Clusters, steps, instance groups and fleets, security configurations, scaling and
@@ -57,8 +71,8 @@ script writes goes to CloudWatch Logs (`/aws-glue/jobs/output` or
 `/aws-glue/python-jobs/output`, stream named by the run). `GetJobRun`, `GetJobRuns`,
 `BatchStopJobRun`, retries, timeouts and concurrency limits work.
 
-AWS Glue's own Python library (`awsglue`) is **not** available: its licence limits it to use with
-AWS. A script that imports it ends `FAILED` and says so. Only plain Spark and Python run. As for
+AWS Glue's own Python library (`awsglue`) is **not** available.
+A script that imports it ends `FAILED` and says so. Only plain Spark and Python run. As for
 EMR steps, `s3://` paths inside a script need an image with `hadoop-aws`, and the plain image has
 no `boto3`.
 

@@ -3,12 +3,16 @@ cloud = "aws"
 name = "athena"
 display = "Athena"
 tier = "T2"
-engines = []
+engines = ["compute"]
 owners = ["@mcle/aws"]
 facade = "custom"
 signing_name = "athena"
 known_gaps = [
-  "There is no query engine: StartQueryExecution is refused with a not-implemented error, and query executions, results, notebooks, sessions and capacity reservations are not implemented",
+  "Queries are off by default: without MCLE_ATHENA_QUERIES=trino and --sidecars StartQueryExecution is refused and query executions and results are not implemented",
+  "With them, queries run on Trino (MCLE_TRINO_IMAGE), which only approximates Athena: Athena's Hive DDL, UNLOAD, parameters, result reuse and catalogs other than AwsDataCatalog are refused or fail; results are limited to 50000 rows. No real Trino image has been run in MCLE's tests",
+  "Trino reads data with a copy of the credentials of the caller that started it, one Trino per caller and at most two at once",
+  "Notebooks, sessions and capacity reservations are not implemented",
+  "A query execution is addressed by id, so under --iam enforce its reads and stops are judged on all resources, not on its workgroup",
   "Data catalogs are recorded; metadata is read only from Glue catalogs, and federated connectors are not run",
   "A named query is addressed by id, so under --iam enforce it is judged on all resources, not on its workgroup",
   "aws_athena_database and other resources that run SQL cannot be applied",
@@ -181,5 +185,30 @@ resource = "body:ResourceARN"
 
 [ops.StartQueryExecution]
 custom = true
-level = "L0"
+level = "L2"
 resource = "template:arn:aws:athena:{region}:{account}:workgroup/{WorkGroup}"
+
+[ops.GetQueryExecution]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetQueryResults]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListQueryExecutions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.StopQueryExecution]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.BatchGetQueryExecution]
+custom = true
+level = "L2"
+resource = "scope"
