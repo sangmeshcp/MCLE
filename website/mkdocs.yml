@@ -97,6 +97,7 @@ nav:
       - Transfer Family: services/transfer.md
       - Account and Shield: services/account-and-shield.md
       - Cost Explorer: services/cost-explorer.md
+      - AWS Support: services/support.md
       - CodeCommit: services/codecommit.md
       - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md
