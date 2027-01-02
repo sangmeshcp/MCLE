@@ -1844,6 +1844,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-pki"
+version = "0.3.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-engine-kms",
+ "mcle-sdk",
+ "rcgen",
+ "ring",
+ "time",
+]
+
+[[package]]
 name = "mcle-engine-pubsub"
 version = "0.3.0"
 dependencies = [
@@ -2133,6 +2146,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-kms",
+ "mcle-engine-pki",
  "mcle-sdk",
  "mcle-testkit",
  "rcgen",

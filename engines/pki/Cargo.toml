@@ -1,0 +1,21 @@
+[package]
+name = "mcle-engine-pki"
+description = "MCLE engine: certificate authority keys, X.509 certificates, signing requests and revocation lists."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+mcle-engine-kms.workspace = true
+rcgen.workspace = true
+ring.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+mcle-sdk.workspace = true
+
+[lints]
+workspace = true

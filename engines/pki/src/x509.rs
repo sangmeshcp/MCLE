@@ -13,6 +13,8 @@ const OCTET_STRING: u8 = 0x04;
 const EXTENSION_REQUEST: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x09, 0x0e];
 const SUBJECT_ALT_NAME: &[u8] = &[0x55, 0x1d, 0x11];
 const BASIC_CONSTRAINTS: &[u8] = &[0x55, 0x1d, 0x13];
+const SUBJECT_KEY_ID: &[u8] = &[0x55, 0x1d, 0x0e];
+const AUTHORITY_KEY_ID: &[u8] = &[0x55, 0x1d, 0x23];
 
 const RSA_SHA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01];
 const ECDSA_SHA: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03];
@@ -22,7 +24,7 @@ const P256: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07];
 const P384: &[u8] = &[0x2b, 0x81, 0x04, 0x00, 0x22];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum KeyType {
+pub enum KeyType {
     Rsa,
     P256,
     P384,
@@ -30,24 +32,44 @@ pub(crate) enum KeyType {
 
 /// One value of a distinguished name: the attribute's DER object identifier, the tag of its
 /// string type and its text.
-pub(crate) struct Attribute {
+pub struct Attribute {
     pub oid: Vec<u8>,
     pub tag: u8,
     pub value: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) enum AltName {
+pub enum AltName {
     Dns(String),
     Email(String),
     Uri(String),
     Ip(Vec<u8>),
 }
 
-pub(crate) struct PublicKey {
+pub struct PublicKey {
     pub kind: KeyType,
     /// The bits of the subject public key.
     pub bits: Vec<u8>,
+    /// The whole DER `SubjectPublicKeyInfo`.
+    pub spki: Vec<u8>,
+}
+
+impl PublicKey {
+    /// The size of the modulus or of the curve's field, in bits.
+    pub fn size_bits(&self) -> usize {
+        match self.kind {
+            KeyType::P256 => 256,
+            KeyType::P384 => 384,
+            KeyType::Rsa => read(&self.bits)
+                .and_then(|(key, _)| members(&key, SEQUENCE))
+                .and_then(|parts| {
+                    let n = parts.first()?.content;
+                    let n = n.strip_prefix(&[0]).unwrap_or(n);
+                    Some(n.len() * 8)
+                })
+                .unwrap_or(0),
+        }
+    }
 }
 
 /// What was signed, and how.
@@ -57,13 +79,16 @@ struct Signed {
     signature: Vec<u8>,
 }
 
-pub(crate) struct Request {
+pub struct Request {
     pub subject: Vec<Attribute>,
     pub key: PublicKey,
     pub alternative_names: Vec<AltName>,
+    /// The identifiers (DER content) of the other extensions the request asks for, except
+    /// basic constraints that say it is not an authority.
+    pub other_extensions: Vec<Vec<u8>>,
 }
 
-pub(crate) struct Certificate {
+pub struct Certificate {
     pub serial: Vec<u8>,
     pub subject: Vec<Attribute>,
     pub not_before: OffsetDateTime,
@@ -71,6 +96,8 @@ pub(crate) struct Certificate {
     pub key: PublicKey,
     /// Whether it is a certificate authority, and how many may follow it.
     pub authority: Option<Option<u8>>,
+    pub subject_key_id: Option<Vec<u8>>,
+    pub authority_key_id: Option<Vec<u8>>,
     signed: Signed,
 }
 
@@ -83,7 +110,7 @@ impl Certificate {
 
 /// The DER of each PEM block whose label is one of `labels`; `None` if a body is not base64 or
 /// there is other text.
-pub(crate) fn blocks(pem: &str, labels: &[&str]) -> Option<Vec<Vec<u8>>> {
+pub fn blocks(pem: &str, labels: &[&str]) -> Option<Vec<Vec<u8>>> {
     let mut out = Vec::new();
     let mut body: Option<String> = None;
     for line in pem.lines().map(str::trim) {
@@ -196,6 +223,7 @@ fn public_key(e: &Element) -> Option<PublicKey> {
     Some(PublicKey {
         kind,
         bits: bits(key)?,
+        spki: e.whole.to_vec(),
     })
 }
 
@@ -264,8 +292,23 @@ fn extensions<'a>(e: &Element<'a>) -> Option<Vec<(&'a [u8], &'a [u8])>> {
         .collect()
 }
 
+/// Whether a basic constraints value names an authority, and its path length.
+fn is_authority(value: &[u8]) -> Option<(bool, Option<u8>)> {
+    let (list, _) = read(value)?;
+    let parts = members(&list, SEQUENCE)?;
+    let authority = parts.first().is_some_and(|c| c.content != [0]);
+    let path = parts.get(1).and_then(|p| p.content.last().copied());
+    Some((authority, path))
+}
+
+/// A `SubjectPublicKeyInfo` of a key MCLE reads.
+pub fn subject_public_key(der: &[u8]) -> Option<PublicKey> {
+    let (element, rest) = read(der)?;
+    rest.is_empty().then(|| public_key(&element))?
+}
+
 /// A signing request whose signature its own key made.
-pub(crate) fn request(der: &[u8]) -> Option<Request> {
+pub fn request(der: &[u8]) -> Option<Request> {
     let (signature, info) = signed(der)?;
     let [_version, subject, key, rest @ ..] = info.as_slice() else {
         return None;
@@ -275,6 +318,7 @@ pub(crate) fn request(der: &[u8]) -> Option<Request> {
         return None;
     }
     let mut names = Vec::new();
+    let mut other = Vec::new();
     if let Some(attributes) = rest.first().filter(|a| a.tag == 0xa0) {
         for attribute in children(attributes.content)? {
             let parts = members(&attribute, SEQUENCE)?;
@@ -287,6 +331,8 @@ pub(crate) fn request(der: &[u8]) -> Option<Request> {
             for (id, value) in extensions(members(values, SET)?.first()?)? {
                 if id == SUBJECT_ALT_NAME {
                     names = alternative_names(value)?;
+                } else if !(id == BASIC_CONSTRAINTS && !is_authority(value)?.0) {
+                    other.push(id.to_vec());
                 }
             }
         }
@@ -295,6 +341,7 @@ pub(crate) fn request(der: &[u8]) -> Option<Request> {
         subject: name(subject)?,
         key,
         alternative_names: names,
+        other_extensions: other,
     })
 }
 
@@ -312,7 +359,7 @@ fn time_of(e: &Element) -> Option<OffsetDateTime> {
 }
 
 /// `YYYYMMDDHHMMSS` in UTC.
-pub(crate) fn timestamp(text: &str) -> Option<OffsetDateTime> {
+pub fn timestamp(text: &str) -> Option<OffsetDateTime> {
     if text.len() != 14 || !text.bytes().all(|b| b.is_ascii_digit()) {
         return None;
     }
@@ -332,7 +379,7 @@ pub(crate) fn timestamp(text: &str) -> Option<OffsetDateTime> {
     Some(PrimitiveDateTime::new(date, time).assume_utc())
 }
 
-pub(crate) fn certificate(der: &[u8]) -> Option<Certificate> {
+pub fn certificate(der: &[u8]) -> Option<Certificate> {
     let (signature, tbs) = signed(der)?;
     // The version is optional.
     let tbs = &tbs[usize::from(tbs.first()?.tag == 0xa0)..];
@@ -341,15 +388,21 @@ pub(crate) fn certificate(der: &[u8]) -> Option<Certificate> {
     };
     let validity = members(validity, SEQUENCE)?;
     let mut authority = None;
+    let mut subject_key_id = None;
+    let mut authority_key_id = None;
     for wrapper in rest.iter().filter(|e| e.tag == 0xa3) {
         for (id, value) in extensions(&read(wrapper.content)?.0)? {
             if id == BASIC_CONSTRAINTS {
+                let (ca, path) = is_authority(value)?;
+                authority = ca.then_some(path);
+            } else if id == SUBJECT_KEY_ID {
+                subject_key_id = Some(read(value)?.0.content.to_vec());
+            } else if id == AUTHORITY_KEY_ID {
                 let (list, _) = read(value)?;
-                let parts = members(&list, SEQUENCE)?;
-                if parts.first().is_some_and(|c| c.content != [0]) {
-                    let path = parts.get(1).and_then(|p| p.content.last().copied());
-                    authority = Some(path);
-                }
+                authority_key_id = members(&list, SEQUENCE)?
+                    .iter()
+                    .find(|e| e.tag == 0x80)
+                    .map(|e| e.content.to_vec());
             }
         }
     }
@@ -360,6 +413,8 @@ pub(crate) fn certificate(der: &[u8]) -> Option<Certificate> {
         not_after: time_of(validity.get(1)?)?,
         key: public_key(key)?,
         authority,
+        subject_key_id,
+        authority_key_id,
         signed: signature,
     })
 }
