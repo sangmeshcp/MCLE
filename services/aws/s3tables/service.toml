@@ -1,0 +1,154 @@
+[service]
+cloud = "aws"
+name = "s3tables"
+display = "S3 Tables"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "control plane only: no table data or Iceberg metadata is written, there is no Iceberg REST catalog, and CreateTable with `metadata` is refused",
+    "maintenance configurations are kept and reported, but no compaction or cleanup runs",
+    "table and table bucket resource policies, replication, metrics, logging, storage classes, record expiration and migrations are not implemented",
+    "GetTable is authorized on *, not on the table or bucket it names",
+]
+
+[service.api]
+source = "https://github.com/aws/api-models-aws"
+format = "smithy"
+spec = "specs/aws/api/s3tables.json"
+version = "2018-05-10"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateTableBucket]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTableBuckets]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTable]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTableBucket]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.DeleteTableBucket]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetTableBucketEncryption]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.PutTableBucketEncryption]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.DeleteTableBucketEncryption]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetTableBucketMaintenanceConfiguration]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.PutTableBucketMaintenanceConfiguration]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.CreateNamespace]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetNamespace]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.ListNamespaces]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.DeleteNamespace]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.CreateTable]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.ListTables]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.RenameTable]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.DeleteTable]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetTableEncryption]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetTableMetadataLocation]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.UpdateTableMetadataLocation]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.GetTableMaintenanceConfiguration]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.PutTableMaintenanceConfiguration]
+custom = true
+level = "L2"
+resource = "path:tableBucketARN"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"

@@ -1289,6 +1289,7 @@ dependencies = [
  "mcle-svc-aws-route53resolver",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
+ "mcle-svc-aws-s3tables",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-servicediscovery",
@@ -3017,6 +3018,20 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-s3",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-s3tables"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
