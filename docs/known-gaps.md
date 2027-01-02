@@ -13,7 +13,7 @@ This page cannot list everything that is missing:
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
 | AWS | 79 | 5918 | 2933 | 49 |
-| Azure | 50 | 2638 | 1416 | 90 |
+| Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 48 | 3531 | 2119 | 56 |
 | Oracle Cloud | 34 | 838 | 0 | 12 |
 | IBM Cloud | 31 | 791 | 0 | 15 |
@@ -815,6 +815,17 @@ This page cannot list everything that is missing:
 
 **L0** (6): `Blob_GetLayout`, `Blob_Query`, `Blob_SetExpiry`, `Container_CreateSession`, `Container_ListBlobFlatSegment_ApacheArrow`, `Container_ListBlobHierarchySegment_ApacheArrow`
 
+### Azure Front Door (control plane) (`azure/cdn`)
+
+**L0** (67): `AFDEndpoints_ListResourceUsage`, `AFDEndpoints_ValidateCustomDomain`, `AFDOriginGroups_ListResourceUsage`, `AFDProfiles_CheckEndpointNameAvailability`, `AFDProfiles_CheckHostNameAvailability`, `AFDProfiles_ListResourceUsage`, `AFDProfiles_Upgrade`, `AFDProfiles_ValidateSecret`, `CheckEndpointNameAvailability`, `CheckNameAvailability`, `CheckNameAvailabilityWithSubscription`, `CustomDomains_Create`, `CustomDomains_Delete`, `CustomDomains_DisableCustomHttps`, `CustomDomains_EnableCustomHttps`, `CustomDomains_Get`, `CustomDomains_ListByEndpoint`, `EdgeNodes_List`, `Endpoints_Create`, `Endpoints_Delete`, `Endpoints_Get`, `Endpoints_ListByProfile`, `Endpoints_ListResourceUsage`, `Endpoints_LoadContent`, `Endpoints_PurgeContent`, `Endpoints_Start`, `Endpoints_Stop`, `Endpoints_Update`, `Endpoints_ValidateCustomDomain`, `LogAnalytics_GetLogAnalyticsLocations`, `LogAnalytics_GetLogAnalyticsMetrics`, `LogAnalytics_GetLogAnalyticsRankings`, `LogAnalytics_GetLogAnalyticsResources`, `LogAnalytics_GetWafLogAnalyticsMetrics`, `LogAnalytics_GetWafLogAnalyticsRankings`, `Operations_List`, `OriginGroups_Create`, `OriginGroups_Delete`, `OriginGroups_Get`, `OriginGroups_ListByEndpoint`, `OriginGroups_Update`, `Origins_Create`, `Origins_Delete`, `Origins_Get`, `Origins_ListByEndpoint`, `Origins_Update`, `Profiles_CanMigrate`, `Profiles_CdnCanMigrateToAfd`, `Profiles_CdnMigrateToAfd`, `Profiles_GenerateSsoUri`, `Profiles_ListResourceUsage`, `Profiles_ListSupportedOptimizationTypes`, `Profiles_Migrate`, `Profiles_MigrationAbort`, `Profiles_MigrationCommit`, `ResourceUsage_List`, `RuleSets_ListResourceUsage`, `Secrets_Create`, `Secrets_Delete`, `Secrets_Get`, `Secrets_ListByProfile`, `SecurityPolicies_Create`, `SecurityPolicies_Delete`, `SecurityPolicies_Get`, `SecurityPolicies_ListByProfile`, `SecurityPolicies_Patch`, `ValidateProbe`
+
+**Known differences**
+
+- No request is served, cached, routed or probed; endpoint host names do not resolve
+- Custom domains stay Pending: ownership is not validated and no certificate is issued
+- Security policies, secrets, log analytics, usage and migration operations are not implemented
+- Classic CDN endpoints, origins and custom domains (Microsoft.Cdn/profiles/endpoints) are not implemented
+
 ### Cognitive Services accounts (control plane) (`azure/cognitiveservices`)
 
 **L0** (84): `AccountCapabilityHosts_CreateOrUpdate`, `AccountCapabilityHosts_Delete`, `AccountCapabilityHosts_Get`, `AccountCapabilityHosts_List`, `AccountConnections_Create`, `AccountConnections_Delete`, `AccountConnections_Get`, `AccountConnections_List`, `AccountConnections_Update`, `Accounts_List`, `Accounts_ListModels`, `Accounts_ListSkus`, `Accounts_ListUsages`, `CheckDomainAvailability`, `CheckSkuAvailability`, `CommitmentPlans_CreateOrUpdate`, `CommitmentPlans_CreateOrUpdateAssociation`, `CommitmentPlans_CreateOrUpdatePlan`, `CommitmentPlans_Delete`, `CommitmentPlans_DeleteAssociation`, `CommitmentPlans_DeletePlan`, `CommitmentPlans_Get`, `CommitmentPlans_GetAssociation`, `CommitmentPlans_GetPlan`, `CommitmentPlans_List`, `CommitmentPlans_ListAssociations`, `CommitmentPlans_ListPlansByResourceGroup`, `CommitmentPlans_ListPlansBySubscription`, `CommitmentPlans_UpdatePlan`, `CommitmentTiers_List`, `DefenderForAISettings_CreateOrUpdate`, `DefenderForAISettings_Get`, `DefenderForAISettings_List`, `DefenderForAISettings_Update`, `Deployments_ListSkus`, `EncryptionScopes_CreateOrUpdate`, `EncryptionScopes_Delete`, `EncryptionScopes_Get`, `EncryptionScopes_List`, `LocationBasedModelCapacities_List`, `ModelCapacities_List`, `Models_List`, `NetworkSecurityPerimeterConfigurations_Get`, `NetworkSecurityPerimeterConfigurations_List`, `NetworkSecurityPerimeterConfigurations_Reconcile`, `Operations_List`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateLinkResources_List`, `ProjectCapabilityHosts_CreateOrUpdate`, `ProjectCapabilityHosts_Delete`, `ProjectCapabilityHosts_Get`, `ProjectCapabilityHosts_List`, `ProjectConnections_Create`, `ProjectConnections_Delete`, `ProjectConnections_Get`, `ProjectConnections_List`, `ProjectConnections_Update`, `Projects_Create`, `Projects_Delete`, `Projects_Get`, `Projects_List`, `Projects_Update`, `RaiBlocklistItems_BatchAdd`, `RaiBlocklistItems_BatchDelete`, `RaiBlocklistItems_CreateOrUpdate`, `RaiBlocklistItems_Delete`, `RaiBlocklistItems_Get`, `RaiBlocklistItems_List`, `RaiBlocklists_CreateOrUpdate`, `RaiBlocklists_Delete`, `RaiBlocklists_Get`, `RaiBlocklists_List`, `RaiContentFilters_Get`, `RaiContentFilters_List`, `RaiPolicies_CreateOrUpdate`, `RaiPolicies_Delete`, `RaiPolicies_Get`, `RaiPolicies_List`, `ResourceSkus_List`, `Usages_List`, `calculateModelCapacity`
@@ -829,9 +840,14 @@ This page cannot list everything that is missing:
 - Email can be sent from any domain created in the sandbox, whether or not it is linked to the sending resource, and with any sender username
 - Sender usernames, suppression lists, SMTP usernames and domain verification operations are not implemented
 
-### Azure virtual machines and managed disks (control plane) (`azure/compute`)
+### Azure virtual machines, scale sets and managed disks (control plane) (`azure/compute`)
 
-**L0** (11): `Disks_GrantAccess`, `Disks_RevokeAccess`, `VirtualMachines_AssessPatches`, `VirtualMachines_Capture`, `VirtualMachines_ConvertToManagedDisks`, `VirtualMachines_Generalize`, `VirtualMachines_InstallPatches`, `VirtualMachines_PerformMaintenance`, `VirtualMachines_Reimage`, `VirtualMachines_RetrieveBootDiagnosticsData`, `VirtualMachines_SimulateEviction`
+**L0** (36): `Disks_GrantAccess`, `Disks_RevokeAccess`, `VirtualMachineScaleSetRollingUpgrades_Cancel`, `VirtualMachineScaleSetRollingUpgrades_GetLatest`, `VirtualMachineScaleSetRollingUpgrades_StartExtensionUpgrade`, `VirtualMachineScaleSetRollingUpgrades_StartOSUpgrade`, `VirtualMachineScaleSetVMExtensions_CreateOrUpdate`, `VirtualMachineScaleSetVMExtensions_Delete`, `VirtualMachineScaleSetVMExtensions_Get`, `VirtualMachineScaleSetVMExtensions_List`, `VirtualMachineScaleSetVMExtensions_Update`, `VirtualMachineScaleSetVMs_ApproveRollingUpgrade`, `VirtualMachineScaleSetVMs_AttachDetachDataDisks`, `VirtualMachineScaleSetVMs_PerformMaintenance`, `VirtualMachineScaleSetVMs_Reimage`, `VirtualMachineScaleSetVMs_ReimageAll`, `VirtualMachineScaleSetVMs_RetrieveBootDiagnosticsData`, `VirtualMachineScaleSetVMs_SimulateEviction`, `VirtualMachineScaleSetVMs_Update`, `VirtualMachineScaleSets_ApproveRollingUpgrade`, `VirtualMachineScaleSets_ConvertToSinglePlacementGroup`, `VirtualMachineScaleSets_ForceRecoveryServiceFabricPlatformUpdateDomainWalk`, `VirtualMachineScaleSets_GetOSUpgradeHistory`, `VirtualMachineScaleSets_PerformMaintenance`, `VirtualMachineScaleSets_Reimage`, `VirtualMachineScaleSets_ReimageAll`, `VirtualMachineScaleSets_SetOrchestrationServiceState`, `VirtualMachines_AssessPatches`, `VirtualMachines_Capture`, `VirtualMachines_ConvertToManagedDisks`, `VirtualMachines_Generalize`, `VirtualMachines_InstallPatches`, `VirtualMachines_PerformMaintenance`, `VirtualMachines_Reimage`, `VirtualMachines_RetrieveBootDiagnosticsData`, `VirtualMachines_SimulateEviction`
+
+**Known differences**
+
+- Scale sets: Uniform orchestration only; a Flexible set with a model or capacity is refused
+- Scale sets: no instance network interfaces or disks are listed, rolling upgrades and reimage are not implemented, and nothing autoscales
 
 ### Consumption budgets (`azure/consumption`)
 
@@ -911,6 +927,17 @@ This page cannot list everything that is missing:
 
 **L0** (11): `DisasterRecoveryConfigs_GetAuthorizationRule`, `DisasterRecoveryConfigs_ListAuthorizationRules`, `DisasterRecoveryConfigs_ListKeys`, `NetworkSecurityPerimeterConfiguration_List`, `NetworkSecurityPerimeterConfigurations_CreateOrUpdate`, `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateLinkResources_Get`
 
+### Azure Firewall and firewall policies (control plane) (`azure/firewall`)
+
+**L0** (15): `AzureFirewalls_ListLearnedPrefixes`, `AzureFirewalls_PacketCapture`, `FirewallPolicyDeployments_Deploy`, `FirewallPolicyDrafts_CreateOrUpdate`, `FirewallPolicyDrafts_Delete`, `FirewallPolicyDrafts_Get`, `FirewallPolicyIdpsSignaturesFilterValues_List`, `FirewallPolicyIdpsSignaturesOverrides_Get`, `FirewallPolicyIdpsSignaturesOverrides_List`, `FirewallPolicyIdpsSignaturesOverrides_Patch`, `FirewallPolicyIdpsSignaturesOverrides_Put`, `FirewallPolicyIdpsSignatures_List`, `FirewallPolicyRuleCollectionGroupDrafts_CreateOrUpdate`, `FirewallPolicyRuleCollectionGroupDrafts_Delete`, `FirewallPolicyRuleCollectionGroupDrafts_Get`
+
+**Known differences**
+
+- No traffic is filtered; a firewall and its rules are configuration only
+- Virtual hub firewalls are stored without hub addresses; the hub is not checked
+- IP groups and FQDN tags named by rules are not checked
+- Packet capture, learned prefixes, policy drafts, deployments and IDPS signatures are not implemented
+
 ### Azure Functions host: zip deploy and HTTP triggers (data plane) (`azure/functions`)
 
 **Known differences**
@@ -961,6 +988,19 @@ This page cannot list everything that is missing:
 - A definition is stored as given and not validated beyond being an object
 - Integration accounts and service environments are not implemented
 
+### Azure Monitor alerts, action groups and autoscale settings (`azure/monitor`)
+
+**L0** (1): `ActionGroups_EnableReceiver`
+
+**Known differences**
+
+- Metric alerts are evaluated only on Application Insights components (requests, dependencies, exceptions, traces and custom metrics); MCLE holds no metrics for other resources, so alerts on them never fire and report no status
+- Dynamic thresholds, web test criteria and multi-resource alert scopes are refused
+- Activity log alerts are stored and validated but never fire: there is no activity log
+- Autoscale settings are stored and validated but nothing is scaled
+- Action groups deliver to email, SMS, webhook, Logic App, Function and runbook URL receivers; other receiver types are stored and not delivered
+- ActionGroups_EnableReceiver is not implemented: a receiver is never disabled
+
 ### Managed identities (user-assigned identities, federated credentials) (`azure/msi`)
 
 **L0** (2): `Operations_List`, `SystemAssignedIdentities_GetByScope`
@@ -999,6 +1039,20 @@ This page cannot list everything that is missing:
 
 - Access policies and their assignments are recorded and do not restrict what a client may do on the cache
 - With a Redis data plane, the primary key is the server's password and cannot be regenerated
+
+### Resource Graph (queries over ARM resources) (`azure/resourcegraph`)
+
+**L1** (3): `McleCheckReadGroup`, `McleCheckReadResource`, `McleCheckReadSubscription`
+
+**L0** (1): `Operations_List`
+
+**Known differences**
+
+- The query language is a subset (docs/services/azure-resourcegraph.md): anything outside it is refused, never approximated
+- Only the Resources and ResourceContainers tables; join, union, mv-expand, let and every other table are refused
+- Management group scope and facets are refused
+- Properties a service computes only when a resource is read are absent, except the power state of virtual machines
+- Saved queries (Microsoft.ResourceGraph/queries) and resource history are not implemented
 
 ### Azure AI Search (management) (`azure/search`)
 

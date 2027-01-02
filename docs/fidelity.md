@@ -16,7 +16,7 @@ There is no single score. It would need weights for operations and services, and
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
 | AWS | 79 | 5918 | 2936 | 49% | 2936 | 0 | 237 |
-| Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
+| Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
 | IBM Cloud | 31 | 791 | 776 | 98% | 776 | 0 | 82 |
@@ -126,12 +126,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Application Insights components (control plane) | 21 | 14 | 66% | 14 | 2 |
 | Application Insights telemetry ingestion (data plane) | 2 | 1 | 50% | 1 | 0 |
 | Azure Application Gateway (control plane) | 29 | 13 | 44% | 13 | 1 |
-| Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 25 |
+| Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 23 |
 | Authorization (RBAC role assignments and definitions) | 33 | 25 | 75% | 25 | 3 |
 | Blob storage (data plane) | 73 | 67 | 91% | 67 | 1 |
+| Azure Front Door (control plane) | 109 | 42 | 38% | 42 | 1 |
 | Cognitive Services accounts (control plane) | 99 | 15 | 15% | 15 | 2 |
 | Communication Services and Email Communication Services (control plane) | 23 | 20 | 86% | 20 | 2 |
-| Azure virtual machines and managed disks (control plane) | 38 | 27 | 71% | 27 | 3 |
+| Azure virtual machines, scale sets and managed disks (control plane) | 94 | 58 | 61% | 58 | 4 |
 | Consumption budgets | 29 | 4 | 13% | 4 | 1 |
 | Container Apps and managed environments (control plane) | 46 | 25 | 54% | 25 | 1 |
 | Container Instances | 21 | 20 | 95% | 20 | 0 |
@@ -145,6 +146,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Event Grid (topics, domains and event subscriptions) | 170 | 60 | 35% | 60 | 0 |
 | Event Grid publishing (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Event Hubs (namespaces, event hubs, consumer groups) | 40 | 29 | 72% | 29 | 2 |
+| Azure Firewall and firewall policies (control plane) | 31 | 16 | 51% | 16 | 1 |
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
@@ -154,6 +156,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
 | Azure Logic Apps (workflows) | 106 | 0 | 0% | 0 | 1 |
 | Managed identity (IMDS and App Service) | 2 | 2 | 100% | 2 | 0 |
+| Azure Monitor alerts, action groups and autoscale settings | 29 | 28 | 96% | 28 | 3 |
 | Azure Monitor Logs Ingestion (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Managed identities (user-assigned identities, federated credentials) | 12 | 10 | 83% | 10 | 2 |
 | Azure Database for MySQL flexible servers | 64 | 23 | 35% | 23 | 0 |
@@ -162,6 +165,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Private DNS zones, record sets and virtual network links | 17 | 17 | 100% | 17 | 2 |
 | Queue storage (data plane) | 16 | 16 | 100% | 16 | 0 |
 | Azure Cache for Redis (control plane) | 41 | 25 | 60% | 25 | 1 |
+| Resource Graph (queries over ARM resources) | 5 | 1 | 20% | 1 | 0 |
 | Azure AI Search (management) | 28 | 0 | 0% | 0 | 1 |
 | Service Bus (namespaces, queues, topics, subscriptions) | 70 | 44 | 62% | 44 | 4 |
 | Communication Services SMS (data plane) | 5 | 0 | 0% | 0 | 0 |

@@ -98,9 +98,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 1 | 30 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 33 | 8 | 0 | 25 | 0 | 33/33 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 6 | 0 | 67 | 0 | 73/73 |
+| azure | [Azure Front Door (control plane)](#azure-cdn) | T1 | custom | 109 | 67 | 0 | 42 | 0 | 109/109 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
 | azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
-| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 11 | 0 | 27 | 0 | 38/38 |
+| azure | [Azure virtual machines, scale sets and managed disks (control plane)](#azure-compute) | T1 | custom | 94 | 36 | 0 | 58 | 0 | 94/94 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | custom | 29 | 25 | 0 | 4 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 46 | 20 | 1 | 25 | 0 | 46/46 |
 | azure | [Container Instances](#azure-containerinstance) | T1 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -114,6 +115,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Grid (topics, domains and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 110 | 0 | 60 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 11 | 0 | 29 | 0 | 40/40 |
+| azure | [Azure Firewall and firewall policies (control plane)](#azure-firewall) | T1 | custom | 31 | 15 | 0 | 16 | 0 | 31/31 |
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | azure | [Microsoft Graph (app registrations, users and groups)](#azure-graph) | T1 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
@@ -123,6 +125,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Azure Logic Apps (workflows)](#azure-logic) | T1 | custom | 106 | 98 | 8 | 0 | 0 | 106/106 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| azure | [Azure Monitor alerts, action groups and autoscale settings](#azure-monitor) | T1 | custom | 29 | 1 | 0 | 28 | 0 | 29/29 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | azure | [Azure Database for MySQL flexible servers](#azure-mysql) | T1 | custom | 64 | 41 | 0 | 23 | 0 | 64/64 |
@@ -131,6 +134,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 16 | 0 | 25 | 0 | 41/41 |
+| azure | [Resource Graph (queries over ARM resources)](#azure-resourcegraph) | T2 | custom | 5 | 1 | 3 | 1 | 0 | 5/5 |
 | azure | [Azure AI Search (management)](#azure-search) | T1 | custom | 28 | 16 | 12 | 0 | 0 | 28/28 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 26 | 0 | 44 | 0 | 70/70 |
 | azure | [Communication Services SMS (data plane)](#azure-smsdata) | T2 | custom | 5 | 4 | 1 | 0 | 0 | 5/5 |
@@ -7165,6 +7169,122 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Service_SetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_SubmitBatch` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 
+### azure-cdn
+
+Azure Front Door (control plane) — `mcle-svc-azure-cdn` — spec `specs/azure/api/cdn-profiles.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Cdn 2025-04-15) @ 2025-04-15), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AFDCustomDomains_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/write` | custom_domain:Upsert | create | control |
+| `AFDCustomDomains_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/delete` | custom_domain:Delete | delete | control |
+| `AFDCustomDomains_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/read` | custom_domain:Read | none | control |
+| `AFDCustomDomains_ListByProfile` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/read` | custom_domain:List | none | control |
+| `AFDCustomDomains_RefreshValidationToken` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/refreshValidationToken/action` | custom | action | control |
+| `AFDCustomDomains_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/customDomains/write` | custom_domain:Update | update | control |
+| `AFDEndpoints_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/write` | endpoint:Upsert | create | control |
+| `AFDEndpoints_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/delete` | endpoint:Delete | delete | control |
+| `AFDEndpoints_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/read` | endpoint:Read | none | control |
+| `AFDEndpoints_ListByProfile` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/read` | endpoint:List | none | control |
+| `AFDEndpoints_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/afdEndpoints/usages/action` | — | none | control |
+| `AFDEndpoints_PurgeContent` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/purge/action` | custom | action | control |
+| `AFDEndpoints_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/write` | endpoint:Update | update | control |
+| `AFDEndpoints_ValidateCustomDomain` | L0 | — | `Microsoft.Cdn/profiles/afdEndpoints/validateCustomDomain/action` | — | none | control |
+| `AFDOriginGroups_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/write` | origin_group:Upsert | create | control |
+| `AFDOriginGroups_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/delete` | origin_group:Delete | delete | control |
+| `AFDOriginGroups_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/read` | origin_group:Read | none | control |
+| `AFDOriginGroups_ListByProfile` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/read` | origin_group:List | none | control |
+| `AFDOriginGroups_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/originGroups/usages/action` | — | none | control |
+| `AFDOriginGroups_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/write` | origin_group:Update | update | control |
+| `AFDOrigins_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/origins/write` | origin:Upsert | create | control |
+| `AFDOrigins_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/origins/delete` | origin:Delete | delete | control |
+| `AFDOrigins_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/origins/read` | origin:Read | none | control |
+| `AFDOrigins_ListByOriginGroup` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/origins/read` | origin:List | none | control |
+| `AFDOrigins_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/originGroups/origins/write` | origin:Update | update | control |
+| `AFDProfiles_CheckEndpointNameAvailability` | L0 | — | `Microsoft.Cdn/profiles/checkEndpointNameAvailability/action` | — | none | control |
+| `AFDProfiles_CheckHostNameAvailability` | L0 | — | `Microsoft.Cdn/profiles/checkHostNameAvailability/action` | — | none | control |
+| `AFDProfiles_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/usages/action` | — | none | control |
+| `AFDProfiles_Upgrade` | L0 | — | `Microsoft.Cdn/profiles/upgrade/action` | — | action | control |
+| `AFDProfiles_ValidateSecret` | L0 | — | `Microsoft.Cdn/profiles/validateSecret/action` | — | none | control |
+| `CheckEndpointNameAvailability` | L0 | — | `Microsoft.Cdn/checkEndpointNameAvailability/action` | — | none | control |
+| `CheckNameAvailability` | L0 | — | `Microsoft.Cdn/checkNameAvailability/action` | — | none | control |
+| `CheckNameAvailabilityWithSubscription` | L0 | — | `Microsoft.Cdn/checkNameAvailability/action` | — | none | control |
+| `CustomDomains_Create` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/write` | — | create | control |
+| `CustomDomains_Delete` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/delete` | — | delete | control |
+| `CustomDomains_DisableCustomHttps` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/disableCustomHttps/action` | — | action | control |
+| `CustomDomains_EnableCustomHttps` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/enableCustomHttps/action` | — | action | control |
+| `CustomDomains_Get` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/read` | — | none | control |
+| `CustomDomains_ListByEndpoint` | L0 | — | `Microsoft.Cdn/profiles/endpoints/customDomains/read` | — | none | control |
+| `EdgeNodes_List` | L0 | — | `Microsoft.Cdn/edgenodes/read` | — | none | control |
+| `Endpoints_Create` | L0 | — | `Microsoft.Cdn/profiles/endpoints/write` | — | create | control |
+| `Endpoints_Delete` | L0 | — | `Microsoft.Cdn/profiles/endpoints/delete` | — | delete | control |
+| `Endpoints_Get` | L0 | — | `Microsoft.Cdn/profiles/endpoints/read` | — | none | control |
+| `Endpoints_ListByProfile` | L0 | — | `Microsoft.Cdn/profiles/endpoints/read` | — | none | control |
+| `Endpoints_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/endpoints/checkResourceUsage/action` | — | none | control |
+| `Endpoints_LoadContent` | L0 | — | `Microsoft.Cdn/profiles/endpoints/load/action` | — | action | control |
+| `Endpoints_PurgeContent` | L0 | — | `Microsoft.Cdn/profiles/endpoints/purge/action` | — | action | control |
+| `Endpoints_Start` | L0 | — | `Microsoft.Cdn/profiles/endpoints/start/action` | — | action | control |
+| `Endpoints_Stop` | L0 | — | `Microsoft.Cdn/profiles/endpoints/stop/action` | — | action | control |
+| `Endpoints_Update` | L0 | — | `Microsoft.Cdn/profiles/endpoints/write` | — | update | control |
+| `Endpoints_ValidateCustomDomain` | L0 | — | `Microsoft.Cdn/profiles/endpoints/validateCustomDomain/action` | — | none | control |
+| `LogAnalytics_GetLogAnalyticsLocations` | L0 | — | `Microsoft.Cdn/profiles/getLogAnalyticsLocations/read` | — | none | control |
+| `LogAnalytics_GetLogAnalyticsMetrics` | L0 | — | `Microsoft.Cdn/profiles/getLogAnalyticsMetrics/read` | — | none | control |
+| `LogAnalytics_GetLogAnalyticsRankings` | L0 | — | `Microsoft.Cdn/profiles/getLogAnalyticsRankings/read` | — | none | control |
+| `LogAnalytics_GetLogAnalyticsResources` | L0 | — | `Microsoft.Cdn/profiles/getLogAnalyticsResources/read` | — | none | control |
+| `LogAnalytics_GetWafLogAnalyticsMetrics` | L0 | — | `Microsoft.Cdn/profiles/getWafLogAnalyticsMetrics/read` | — | none | control |
+| `LogAnalytics_GetWafLogAnalyticsRankings` | L0 | — | `Microsoft.Cdn/profiles/getWafLogAnalyticsRankings/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.Cdn/operations/read` | — | none | control |
+| `OriginGroups_Create` | L0 | — | `Microsoft.Cdn/profiles/endpoints/originGroups/write` | — | create | control |
+| `OriginGroups_Delete` | L0 | — | `Microsoft.Cdn/profiles/endpoints/originGroups/delete` | — | delete | control |
+| `OriginGroups_Get` | L0 | — | `Microsoft.Cdn/profiles/endpoints/originGroups/read` | — | none | control |
+| `OriginGroups_ListByEndpoint` | L0 | — | `Microsoft.Cdn/profiles/endpoints/originGroups/read` | — | none | control |
+| `OriginGroups_Update` | L0 | — | `Microsoft.Cdn/profiles/endpoints/originGroups/write` | — | update | control |
+| `Origins_Create` | L0 | — | `Microsoft.Cdn/profiles/endpoints/origins/write` | — | create | control |
+| `Origins_Delete` | L0 | — | `Microsoft.Cdn/profiles/endpoints/origins/delete` | — | delete | control |
+| `Origins_Get` | L0 | — | `Microsoft.Cdn/profiles/endpoints/origins/read` | — | none | control |
+| `Origins_ListByEndpoint` | L0 | — | `Microsoft.Cdn/profiles/endpoints/origins/read` | — | none | control |
+| `Origins_Update` | L0 | — | `Microsoft.Cdn/profiles/endpoints/origins/write` | — | update | control |
+| `Profiles_CanMigrate` | L0 | — | `Microsoft.Cdn/canMigrate/action` | — | action | control |
+| `Profiles_CdnCanMigrateToAfd` | L0 | — | `Microsoft.Cdn/profiles/cdnCanMigrateToAfd/action` | — | action | control |
+| `Profiles_CdnMigrateToAfd` | L0 | — | `Microsoft.Cdn/profiles/cdnMigrateToAfd/action` | — | action | control |
+| `Profiles_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/write` | profile:Upsert | create | control |
+| `Profiles_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/delete` | profile:Delete | delete | control |
+| `Profiles_GenerateSsoUri` | L0 | — | `Microsoft.Cdn/profiles/generateSsoUri/action` | — | none | control |
+| `Profiles_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/read` | profile:Read | none | control |
+| `Profiles_List` | L2 | ✔ | `Microsoft.Cdn/profiles/read` | profile:List | none | control |
+| `Profiles_ListByResourceGroup` | L2 | ✔ | `Microsoft.Cdn/profiles/read` | profile:List | none | control |
+| `Profiles_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/checkResourceUsage/action` | — | none | control |
+| `Profiles_ListSupportedOptimizationTypes` | L0 | — | `Microsoft.Cdn/profiles/getSupportedOptimizationTypes/action` | — | none | control |
+| `Profiles_Migrate` | L0 | — | `Microsoft.Cdn/migrate/action` | — | action | control |
+| `Profiles_MigrationAbort` | L0 | — | `Microsoft.Cdn/profiles/migrationAbort/action` | — | action | control |
+| `Profiles_MigrationCommit` | L0 | — | `Microsoft.Cdn/profiles/migrationCommit/action` | — | action | control |
+| `Profiles_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/write` | profile:Update | update | control |
+| `ResourceUsage_List` | L0 | — | `Microsoft.Cdn/checkResourceUsage/action` | — | none | control |
+| `Routes_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/routes/write` | route:Upsert | create | control |
+| `Routes_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/routes/delete` | route:Delete | delete | control |
+| `Routes_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/routes/read` | route:Read | none | control |
+| `Routes_ListByEndpoint` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/routes/read` | route:List | none | control |
+| `Routes_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/afdEndpoints/routes/write` | route:Update | update | control |
+| `RuleSets_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/write` | rule_set:Upsert | none | control |
+| `RuleSets_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/delete` | rule_set:Delete | delete | control |
+| `RuleSets_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/read` | rule_set:Read | none | control |
+| `RuleSets_ListByProfile` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/read` | rule_set:List | none | control |
+| `RuleSets_ListResourceUsage` | L0 | — | `Microsoft.Cdn/profiles/ruleSets/usages/action` | — | none | control |
+| `Rules_Create` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/rules/write` | rule:Upsert | create | control |
+| `Rules_Delete` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/rules/delete` | rule:Delete | delete | control |
+| `Rules_Get` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/rules/read` | rule:Read | none | control |
+| `Rules_ListByRuleSet` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/rules/read` | rule:List | none | control |
+| `Rules_Update` | L2 | ✔ | `Microsoft.Cdn/profiles/ruleSets/rules/write` | rule:Update | update | control |
+| `Secrets_Create` | L0 | — | `Microsoft.Cdn/profiles/secrets/write` | — | create | control |
+| `Secrets_Delete` | L0 | — | `Microsoft.Cdn/profiles/secrets/delete` | — | delete | control |
+| `Secrets_Get` | L0 | — | `Microsoft.Cdn/profiles/secrets/read` | — | none | control |
+| `Secrets_ListByProfile` | L0 | — | `Microsoft.Cdn/profiles/secrets/read` | — | none | control |
+| `SecurityPolicies_Create` | L0 | — | `Microsoft.Cdn/profiles/securityPolicies/write` | — | create | control |
+| `SecurityPolicies_Delete` | L0 | — | `Microsoft.Cdn/profiles/securityPolicies/delete` | — | delete | control |
+| `SecurityPolicies_Get` | L0 | — | `Microsoft.Cdn/profiles/securityPolicies/read` | — | none | control |
+| `SecurityPolicies_ListByProfile` | L0 | — | `Microsoft.Cdn/profiles/securityPolicies/read` | — | none | control |
+| `SecurityPolicies_Patch` | L0 | — | `Microsoft.Cdn/profiles/securityPolicies/write` | — | update | control |
+| `ValidateProbe` | L0 | — | `Microsoft.Cdn/validateProbe/action` | — | none | control |
+
 ### azure-cognitiveservices
 
 Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservices` — spec `specs/azure/api/cognitiveservices.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.CognitiveServices 2025-06-01) @ 2025-06-01), protocol `arm`
@@ -7303,7 +7423,7 @@ Communication Services and Email Communication Services (control plane) — `mcl
 
 ### azure-compute
 
-Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
+Azure virtual machines, scale sets and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7320,6 +7440,62 @@ Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-com
 | `VirtualMachineExtensions_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
 | `VirtualMachineExtensions_List` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
 | `VirtualMachineExtensions_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
+| `VirtualMachineScaleSetExtensions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/extensions/write` | custom | create | control |
+| `VirtualMachineScaleSetExtensions_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/extensions/delete` | custom | delete | control |
+| `VirtualMachineScaleSetExtensions_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/extensions/read` | custom | none | control |
+| `VirtualMachineScaleSetExtensions_List` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/extensions/read` | custom | none | control |
+| `VirtualMachineScaleSetExtensions_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/extensions/write` | custom | update | control |
+| `VirtualMachineScaleSetRollingUpgrades_Cancel` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/rollingUpgrades/action` | — | action | control |
+| `VirtualMachineScaleSetRollingUpgrades_GetLatest` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/rollingUpgrades/read` | — | none | control |
+| `VirtualMachineScaleSetRollingUpgrades_StartExtensionUpgrade` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/extensionRollingUpgrade/action` | — | action | control |
+| `VirtualMachineScaleSetRollingUpgrades_StartOSUpgrade` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/osRollingUpgrade/action` | — | action | control |
+| `VirtualMachineScaleSetVMExtensions_CreateOrUpdate` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions/write` | — | create | control |
+| `VirtualMachineScaleSetVMExtensions_Delete` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions/delete` | — | delete | control |
+| `VirtualMachineScaleSetVMExtensions_Get` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions/read` | — | none | control |
+| `VirtualMachineScaleSetVMExtensions_List` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions/read` | — | none | control |
+| `VirtualMachineScaleSetVMExtensions_Update` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions/write` | — | update | control |
+| `VirtualMachineScaleSetVMs_ApproveRollingUpgrade` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/approveRollingUpgrade/action` | — | action | control |
+| `VirtualMachineScaleSetVMs_AttachDetachDataDisks` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/attachDetachDataDisks/action` | — | action | control |
+| `VirtualMachineScaleSetVMs_Deallocate` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/deallocate/action` | custom | action | control |
+| `VirtualMachineScaleSetVMs_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/delete` | custom | delete | control |
+| `VirtualMachineScaleSetVMs_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read` | custom | none | control |
+| `VirtualMachineScaleSetVMs_GetInstanceView` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/instanceView/read` | custom | none | control |
+| `VirtualMachineScaleSetVMs_List` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read` | custom | none | control |
+| `VirtualMachineScaleSetVMs_PerformMaintenance` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/performMaintenance/action` | — | action | control |
+| `VirtualMachineScaleSetVMs_PowerOff` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/poweroff/action` | custom | action | control |
+| `VirtualMachineScaleSetVMs_Redeploy` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/redeploy/action` | custom | action | control |
+| `VirtualMachineScaleSetVMs_Reimage` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/reimage/action` | — | action | control |
+| `VirtualMachineScaleSetVMs_ReimageAll` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/reimageall/action` | — | action | control |
+| `VirtualMachineScaleSetVMs_Restart` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/restart/action` | custom | action | control |
+| `VirtualMachineScaleSetVMs_RetrieveBootDiagnosticsData` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/retrieveBootDiagnosticsData/action` | — | none | control |
+| `VirtualMachineScaleSetVMs_SimulateEviction` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/simulateEviction/action` | — | none | control |
+| `VirtualMachineScaleSetVMs_Start` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/virtualmachines/start/action` | custom | action | control |
+| `VirtualMachineScaleSetVMs_Update` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/write` | — | create | control |
+| `VirtualMachineScaleSets_ApproveRollingUpgrade` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/approveRollingUpgrade/action` | — | action | control |
+| `VirtualMachineScaleSets_ConvertToSinglePlacementGroup` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/convertToSinglePlacementGroup/action` | — | none | control |
+| `VirtualMachineScaleSets_CreateOrUpdate` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/write` | scale_set:Upsert | create | control |
+| `VirtualMachineScaleSets_Deallocate` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/deallocate/action` | custom | action | control |
+| `VirtualMachineScaleSets_Delete` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/delete` | scale_set:Delete | delete | control |
+| `VirtualMachineScaleSets_DeleteInstances` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/delete/action` | custom | action | control |
+| `VirtualMachineScaleSets_ForceRecoveryServiceFabricPlatformUpdateDomainWalk` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/forceRecoveryServiceFabricPlatformUpdateDomainWalk/action` | — | none | control |
+| `VirtualMachineScaleSets_Get` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/read` | scale_set:Read | none | control |
+| `VirtualMachineScaleSets_GetInstanceView` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/instanceView/read` | custom | none | control |
+| `VirtualMachineScaleSets_GetOSUpgradeHistory` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/osUpgradeHistory/read` | — | none | control |
+| `VirtualMachineScaleSets_List` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/read` | scale_set:List | none | control |
+| `VirtualMachineScaleSets_ListAll` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/read` | scale_set:List | none | control |
+| `VirtualMachineScaleSets_ListByLocation` | L2 | ✔ | `Microsoft.Compute/locations/virtualMachineScaleSets/read` | custom | none | control |
+| `VirtualMachineScaleSets_ListSkus` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/skus/read` | custom | none | control |
+| `VirtualMachineScaleSets_PerformMaintenance` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/performMaintenance/action` | — | action | control |
+| `VirtualMachineScaleSets_PowerOff` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/poweroff/action` | custom | action | control |
+| `VirtualMachineScaleSets_Reapply` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/reapply/action` | custom | action | control |
+| `VirtualMachineScaleSets_Redeploy` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/redeploy/action` | custom | action | control |
+| `VirtualMachineScaleSets_Reimage` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/reimage/action` | — | action | control |
+| `VirtualMachineScaleSets_ReimageAll` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/reimageall/action` | — | action | control |
+| `VirtualMachineScaleSets_Restart` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/restart/action` | custom | action | control |
+| `VirtualMachineScaleSets_SetOrchestrationServiceState` | L0 | — | `Microsoft.Compute/virtualMachineScaleSets/setOrchestrationServiceState/action` | — | action | control |
+| `VirtualMachineScaleSets_Start` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/start/action` | custom | action | control |
+| `VirtualMachineScaleSets_Update` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/write` | scale_set:Update | update | control |
+| `VirtualMachineScaleSets_UpdateInstances` | L2 | ✔ | `Microsoft.Compute/virtualMachineScaleSets/manualupgrade/action` | custom | action | control |
 | `VirtualMachines_AssessPatches` | L0 | — | `Microsoft.Compute/virtualMachines/assessPatches/action` | — | action | control |
 | `VirtualMachines_AttachDetachDataDisks` | L2 | ✔ | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | custom | action | control |
 | `VirtualMachines_Capture` | L0 | — | `Microsoft.Compute/virtualMachines/capture/action` | — | action | control |
@@ -8087,6 +8263,44 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
 
+### azure-firewall
+
+Azure Firewall and firewall policies (control plane) — `mcle-svc-azure-firewall` — spec `specs/azure/api/firewall.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2024-07-01) @ 2024-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AzureFirewalls_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/azureFirewalls/write` | firewall:Upsert | create | control |
+| `AzureFirewalls_Delete` | L2 | ✔ | `Microsoft.Network/azureFirewalls/delete` | firewall:Delete | delete | control |
+| `AzureFirewalls_Get` | L2 | ✔ | `Microsoft.Network/azureFirewalls/read` | firewall:Read | none | control |
+| `AzureFirewalls_List` | L2 | ✔ | `Microsoft.Network/azureFirewalls/read` | firewall:List | none | control |
+| `AzureFirewalls_ListAll` | L2 | ✔ | `Microsoft.Network/azureFirewalls/read` | firewall:List | none | control |
+| `AzureFirewalls_ListLearnedPrefixes` | L0 | — | `Microsoft.Network/azureFirewalls/learnedIPPrefixes/action` | — | action | control |
+| `AzureFirewalls_PacketCapture` | L0 | — | `Microsoft.Network/azureFirewalls/packetCapture/action` | — | action | control |
+| `AzureFirewalls_UpdateTags` | L2 | ✔ | `Microsoft.Network/azureFirewalls/write` | firewall:Update | update | control |
+| `FirewallPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/firewallPolicies/write` | policy:Upsert | create | control |
+| `FirewallPolicies_Delete` | L2 | ✔ | `Microsoft.Network/firewallPolicies/delete` | policy:Delete | delete | control |
+| `FirewallPolicies_Get` | L2 | ✔ | `Microsoft.Network/firewallPolicies/read` | policy:Read | none | control |
+| `FirewallPolicies_List` | L2 | ✔ | `Microsoft.Network/firewallPolicies/read` | policy:List | none | control |
+| `FirewallPolicies_ListAll` | L2 | ✔ | `Microsoft.Network/firewallPolicies/read` | policy:List | none | control |
+| `FirewallPolicies_UpdateTags` | L2 | ✔ | `Microsoft.Network/firewallPolicies/write` | policy:Update | none | control |
+| `FirewallPolicyDeployments_Deploy` | L0 | — | `Microsoft.Network/firewallPolicies/deploy/action` | — | action | control |
+| `FirewallPolicyDrafts_CreateOrUpdate` | L0 | — | `Microsoft.Network/firewallPolicies/firewallPolicyDrafts/write` | — | none | control |
+| `FirewallPolicyDrafts_Delete` | L0 | — | `Microsoft.Network/firewallPolicies/firewallPolicyDrafts/delete` | — | none | control |
+| `FirewallPolicyDrafts_Get` | L0 | — | `Microsoft.Network/firewallPolicies/firewallPolicyDrafts/read` | — | none | control |
+| `FirewallPolicyIdpsSignaturesFilterValues_List` | L0 | — | `Microsoft.Network/firewallPolicies/listIdpsFilterOptions/action` | — | none | control |
+| `FirewallPolicyIdpsSignaturesOverrides_Get` | L0 | — | `Microsoft.Network/firewallPolicies/signatureOverrides/read` | — | none | control |
+| `FirewallPolicyIdpsSignaturesOverrides_List` | L0 | — | `Microsoft.Network/firewallPolicies/signatureOverrides/read` | — | none | control |
+| `FirewallPolicyIdpsSignaturesOverrides_Patch` | L0 | — | `Microsoft.Network/firewallPolicies/signatureOverrides/write` | — | none | control |
+| `FirewallPolicyIdpsSignaturesOverrides_Put` | L0 | — | `Microsoft.Network/firewallPolicies/signatureOverrides/write` | — | none | control |
+| `FirewallPolicyIdpsSignatures_List` | L0 | — | `Microsoft.Network/firewallPolicies/listIdpsSignatures/action` | — | none | control |
+| `FirewallPolicyRuleCollectionGroupDrafts_CreateOrUpdate` | L0 | — | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/ruleCollectionGroupDrafts/write` | — | none | control |
+| `FirewallPolicyRuleCollectionGroupDrafts_Delete` | L0 | — | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/ruleCollectionGroupDrafts/delete` | — | none | control |
+| `FirewallPolicyRuleCollectionGroupDrafts_Get` | L0 | — | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/ruleCollectionGroupDrafts/read` | — | none | control |
+| `FirewallPolicyRuleCollectionGroups_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/write` | rule_group:Upsert | create | control |
+| `FirewallPolicyRuleCollectionGroups_Delete` | L2 | ✔ | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/delete` | rule_group:Delete | delete | control |
+| `FirewallPolicyRuleCollectionGroups_Get` | L2 | ✔ | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/read` | rule_group:Read | none | control |
+| `FirewallPolicyRuleCollectionGroups_List` | L2 | ✔ | `Microsoft.Network/firewallPolicies/ruleCollectionGroups/read` | rule_group:List | none | control |
+
 ### azure-functions
 
 Azure Functions host: zip deploy and HTTP triggers (data plane) — `mcle-svc-azure-functions` — spec `specs/azure/api/functions-endpoints.json` (openapi, MCLE-authored excerpt (Kudu and Functions host endpoints) @ 2023-01-01), protocol `rest`
@@ -8535,6 +8749,42 @@ Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` —
 | `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### azure-monitor
+
+Azure Monitor alerts, action groups and autoscale settings — `mcle-svc-azure-monitor` — spec `specs/azure/api/monitor-metricalerts.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights metricAlerts 2018-03-01, actionGroups 2023-01-01, activityLogAlerts 2020-10-01, autoscalesettings 2015-04-01) @ 2018-03-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ActionGroups_CreateNotificationsAtActionGroupResourceLevel` | L2 | ✔ | `Microsoft.Insights/actionGroups/createNotifications/action` | custom | action | control |
+| `ActionGroups_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/actionGroups/write` | action_group:Upsert | none | control |
+| `ActionGroups_Delete` | L2 | ✔ | `Microsoft.Insights/actionGroups/delete` | action_group:Delete | none | control |
+| `ActionGroups_EnableReceiver` | L0 | — | `Microsoft.Insights/actionGroups/subscribe/action` | — | none | control |
+| `ActionGroups_Get` | L2 | ✔ | `Microsoft.Insights/actionGroups/read` | action_group:Read | none | control |
+| `ActionGroups_GetTestNotificationsAtActionGroupResourceLevel` | L2 | ✔ | `Microsoft.Insights/actionGroups/notificationStatus/read` | custom | none | control |
+| `ActionGroups_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/actionGroups/read` | action_group:List | none | control |
+| `ActionGroups_ListBySubscriptionId` | L2 | ✔ | `Microsoft.Insights/actionGroups/read` | action_group:List | none | control |
+| `ActionGroups_Update` | L2 | ✔ | `Microsoft.Insights/actionGroups/write` | action_group:Update | none | control |
+| `ActivityLogAlerts_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/write` | activity_log_alert:Upsert | none | control |
+| `ActivityLogAlerts_Delete` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/delete` | activity_log_alert:Delete | none | control |
+| `ActivityLogAlerts_Get` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/read` | activity_log_alert:Read | none | control |
+| `ActivityLogAlerts_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/read` | activity_log_alert:List | none | control |
+| `ActivityLogAlerts_ListBySubscriptionId` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/read` | activity_log_alert:List | none | control |
+| `ActivityLogAlerts_Update` | L2 | ✔ | `Microsoft.Insights/activityLogAlerts/write` | activity_log_alert:Update | none | control |
+| `AutoscaleSettings_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/write` | autoscale:Upsert | none | control |
+| `AutoscaleSettings_Delete` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/delete` | autoscale:Delete | none | control |
+| `AutoscaleSettings_Get` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/read` | autoscale:Read | none | control |
+| `AutoscaleSettings_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/read` | autoscale:List | none | control |
+| `AutoscaleSettings_ListBySubscription` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/read` | autoscale:List | none | control |
+| `AutoscaleSettings_Update` | L2 | ✔ | `Microsoft.Insights/autoscalesettings/write` | autoscale:Update | none | control |
+| `MetricAlertsStatus_List` | L2 | ✔ | `Microsoft.Insights/metricAlerts/status/read` | custom | none | control |
+| `MetricAlertsStatus_ListByName` | L2 | ✔ | `Microsoft.Insights/metricAlerts/status/read` | custom | none | control |
+| `MetricAlerts_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/metricAlerts/write` | metric_alert:Upsert | none | control |
+| `MetricAlerts_Delete` | L2 | ✔ | `Microsoft.Insights/metricAlerts/delete` | metric_alert:Delete | none | control |
+| `MetricAlerts_Get` | L2 | ✔ | `Microsoft.Insights/metricAlerts/read` | metric_alert:Read | none | control |
+| `MetricAlerts_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/metricAlerts/read` | metric_alert:List | none | control |
+| `MetricAlerts_ListBySubscription` | L2 | ✔ | `Microsoft.Insights/metricAlerts/read` | metric_alert:List | none | control |
+| `MetricAlerts_Update` | L2 | ✔ | `Microsoft.Insights/metricAlerts/write` | metric_alert:Update | none | control |
+
 ### azure-monitoringestion
 
 Azure Monitor Logs Ingestion (data plane) — `mcle-svc-azure-monitoringestion` — spec `specs/azure/api/monitoringestion.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Logs Ingestion 2023-01-01) @ 2023-01-01), protocol `rest`
@@ -8821,6 +9071,18 @@ Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs
 | `Redis_ListUpgradeNotifications` | L0 | — | `Microsoft.Cache/redis/listUpgradeNotifications/read` | — | none | control |
 | `Redis_RegenerateKey` | L2 | ✔ | `Microsoft.Cache/redis/regenerateKey/action` | custom | none | control |
 | `Redis_Update` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
+
+### azure-resourcegraph
+
+Resource Graph (queries over ARM resources) — `mcle-svc-azure-resourcegraph` — spec `specs/azure/api/resourcegraph.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ResourceGraph 2024-04-01) @ 2024-04-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `McleCheckReadGroup` | L1 | ✔ | `Microsoft.Resources/subscriptions/resourceGroups/read` | custom | none | control |
+| `McleCheckReadResource` | L1 | ✔ | `{resourceType}/read` | custom | none | control |
+| `McleCheckReadSubscription` | L1 | ✔ | `Microsoft.Resources/subscriptions/read` | custom | none | control |
+| `Operations_List` | L0 | — | `Microsoft.ResourceGraph/operations/read` | — | none | control |
+| `Resources` | L2 | ✔ | `Microsoft.ResourceGraph/resources/read` | custom | none | control |
 
 ### azure-search
 

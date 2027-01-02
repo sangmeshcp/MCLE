@@ -77,6 +77,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
   without a version is 7.10, not 1.5.
 
+### Azure
+
+- Resource Graph: query resources with a documented subset of KQL. Callers see only what they can read.
+- Monitor: metric alerts evaluated on Application Insights metrics, action groups that notify by mail
+  and webhook, and stored activity log alerts and autoscale settings.
+- Virtual machine scale sets: instances, scaling, extensions and power states.
+- Front Door Standard and Premium, and Azure Firewall with policies and rule collection groups: the
+  control plane. They serve and filter no traffic.
+
 ## [0.3.0] - 2027-01-01
 
 ### New services on every cloud
