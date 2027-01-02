@@ -63,7 +63,8 @@ pub fn parse(body: &str) -> Result<Map<String, Value>, StackError> {
         serde_json::from_str(body)
             .map_err(|e| format(format_args!("JSON not well-formed. ({e})")))?
     } else {
-        crate::yaml::parse(body).map_err(|e| format(format_args!("YAML not well-formed. ({e})")))?
+        mcle_cloud_aws::template_yaml::parse(body)
+            .map_err(|e| format(format_args!("YAML not well-formed. ({e})")))?
     };
     if nests_deeper(&v, MAX_VALUE_DEPTH) {
         return Err(format("the template is nested too deeply"));

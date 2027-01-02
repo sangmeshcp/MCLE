@@ -32,6 +32,7 @@ pub mod shaper;
 pub mod streams;
 pub mod targets;
 pub mod template;
+pub mod template_yaml;
 pub mod verify;
 pub mod websocket;
 pub mod xml;

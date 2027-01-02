@@ -14,7 +14,6 @@ mod sam;
 mod stacksets;
 mod template;
 pub mod types;
-mod yaml;
 
 use mcle_engine_stack::{Loader, Stack, StackEngine, StackError, Template};
 use mcle_sdk::{

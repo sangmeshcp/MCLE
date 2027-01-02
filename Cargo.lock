@@ -1307,6 +1307,7 @@ dependencies = [
  "mcle-svc-aws-s3tables",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-serverlessrepo",
  "mcle-svc-aws-servicediscovery",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
@@ -2414,7 +2415,6 @@ dependencies = [
  "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
- "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -3328,6 +3328,20 @@ dependencies = [
  "mcle-sdk",
  "mcle-testkit",
  "ring",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-serverlessrepo"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
  "serde",
  "serde_json",
  "time",

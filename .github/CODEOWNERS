@@ -83,6 +83,7 @@
 /services/aws/s3tables/ @mcle/aws
 /services/aws/scheduler/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
+/services/aws/serverlessrepo/ @mcle/aws
 /services/aws/servicediscovery/ @mcle/aws
 /services/aws/ses/ @mcle/aws
 /services/aws/sesv2/ @mcle/aws

@@ -110,6 +110,7 @@ nav:
       - Verified Permissions: services/verifiedpermissions.md
       - Lake Formation: services/lakeformation.md
       - Fault Injection Service: services/fis.md
+      - Serverless Application Repository: services/serverlessrepo.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
