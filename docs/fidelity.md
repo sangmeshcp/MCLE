@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 78 | 5910 | 2927 | 49% | 2927 | 0 | 237 |
+| AWS | 79 | 5918 | 2936 | 49% | 2936 | 0 | 237 |
 | Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
@@ -36,7 +36,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
-| Certificate Manager | 55 | 15 | 27% | 15 | 1 |
+| Certificate Manager | 55 | 16 | 29% | 16 | 1 |
 | Private CA | 23 | 18 | 78% | 18 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
@@ -53,6 +53,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Batch | 48 | 24 | 50% | 24 | 4 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
+| Cloud Control API | 8 | 8 | 100% | 8 | 0 |
 | CloudFormation | 96 | 36 | 37% | 36 | 1 |
 | CloudFront | 181 | 89 | 49% | 89 | 9 |
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |

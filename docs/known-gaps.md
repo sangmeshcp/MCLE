@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 78 | 5910 | 2934 | 49 |
+| AWS | 79 | 5918 | 2933 | 49 |
 | Azure | 50 | 2638 | 1416 | 90 |
 | Google Cloud | 48 | 3531 | 2119 | 56 |
 | Oracle Cloud | 34 | 838 | 0 | 12 |
@@ -22,7 +22,13 @@ This page cannot list everything that is missing:
 
 ### Certificate Manager (`aws/acm`)
 
-**L0** (40): `CreateAcmeDomainValidation`, `CreateAcmeEndpoint`, `CreateAcmeExternalAccountBinding`, `DeleteAcmeDomainValidation`, `DeleteAcmeEndpoint`, `DeleteAcmeExternalAccountBinding`, `DeleteMemberCertificate`, `DeleteMemberCertificateAuthority`, `DescribeAcmeAccount`, `DescribeAcmeDomainValidation`, `DescribeAcmeEndpoint`, `DescribeAcmeExternalAccountBinding`, `ExportCertificate`, `GetAcmeExternalAccountBindingCredentials`, `GetInventoryConfiguration`, `GetInventoryInsights`, `ListAcmeAccounts`, `ListAcmeDomainValidations`, `ListAcmeEndpoints`, `ListAcmeExternalAccountBindings`, `ListCertificateDomainValidations`, `ListInventoryFindings`, `ListInventoryRelatedResources`, `ListInventoryUsages`, `PutInventoryConfiguration`, `RenewCertificate`, `RenewMemberCertificate`, `ResendValidationEmail`, `RestoreMemberCertificateAuthority`, `RevokeAcmeAccount`, `RevokeAcmeExternalAccountBinding`, `RevokeCertificate`, `RevokeMemberCertificate`, `RevokeMemberIssuedCertificate`, `SearchCertificates`, `SearchInventory`, `UpdateAcmeDomainValidation`, `UpdateAcmeEndpoint`, `UpdateMemberCertificateAuthority`, `UpdateMemberCertificateOptions`
+**L0** (39): `CreateAcmeDomainValidation`, `CreateAcmeEndpoint`, `CreateAcmeExternalAccountBinding`, `DeleteAcmeDomainValidation`, `DeleteAcmeEndpoint`, `DeleteAcmeExternalAccountBinding`, `DeleteMemberCertificate`, `DeleteMemberCertificateAuthority`, `DescribeAcmeAccount`, `DescribeAcmeDomainValidation`, `DescribeAcmeEndpoint`, `DescribeAcmeExternalAccountBinding`, `GetAcmeExternalAccountBindingCredentials`, `GetInventoryConfiguration`, `GetInventoryInsights`, `ListAcmeAccounts`, `ListAcmeDomainValidations`, `ListAcmeEndpoints`, `ListAcmeExternalAccountBindings`, `ListCertificateDomainValidations`, `ListInventoryFindings`, `ListInventoryRelatedResources`, `ListInventoryUsages`, `PutInventoryConfiguration`, `RenewCertificate`, `RenewMemberCertificate`, `ResendValidationEmail`, `RestoreMemberCertificateAuthority`, `RevokeAcmeAccount`, `RevokeAcmeExternalAccountBinding`, `RevokeCertificate`, `RevokeMemberCertificate`, `RevokeMemberIssuedCertificate`, `SearchCertificates`, `SearchInventory`, `UpdateAcmeDomainValidation`, `UpdateAcmeEndpoint`, `UpdateMemberCertificateAuthority`, `UpdateMemberCertificateOptions`
+
+**Known differences**
+
+- public certificates are not really issued: GetCertificate has PEM only for private and imported certificates
+- Private CA is called as the requester, who therefore needs acm-pca:DescribeCertificateAuthority, IssueCertificate and GetCertificate
+- private certificates are not renewed, and only they can be exported
 
 ### Private CA (`aws/acm-pca`)
 
@@ -34,7 +40,6 @@ This page cannot list everything that is missing:
 - only the V1 root, subordinate, end-entity, code-signing and OCSP-signing templates; passthrough templates, ApiPassthrough and CsrExtensions are refused
 - CustomAttributes in a subject, repeated subject attributes and SM2 and ML-DSA keys are refused
 - audit reports and resource policies are not implemented
-- ACM does not issue from a private CA here
 
 ### API Gateway REST APIs (`aws/apigateway`)
 
@@ -164,6 +169,16 @@ This page cannot list everything that is missing:
 - Images, documents, video, guardrails, reasoning settings, prompt caching and async invocations are rejected
 - `InvokeModel` accepts the Anthropic, Amazon Titan and Nova, Meta Llama, Mistral 7B and Cohere embedding bodies; other families only through `Converse`
 - A call through an inference profile is judged on the profile and on its foundation model in the request's region only, not in the other regions AWS may route it to
+
+### Cloud Control API (`aws/cloudcontrol`)
+
+**Known differences**
+
+- only S3 buckets, SQS queues, SNS topics, DynamoDB tables, Lambda functions, IAM roles and managed policies, log groups, SSM String and StringList parameters, secrets, KMS keys, EventBridge rules and ECR repositories; other types answer UnsupportedActionException
+- properties are those the CloudFormation handlers of MCLE take; settings they cannot express are left out of GetResource
+- RoleArn, TypeVersionId and the ResourceModel filter of ListResources are refused
+- permissions are checked for the cloudformation action of the operation and then by each service call made as the requester
+- no hooks; a request interrupted by a restart is reported FAILED
 
 ### CloudFormation (`aws/cloudformation`)
 

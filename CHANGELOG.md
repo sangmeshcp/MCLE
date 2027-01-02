@@ -27,6 +27,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Verified Permissions: policy stores, schemas, policies, templates and authorization over a documented
   subset of Cedar.
 - Private CA: certificate authorities that issue and revoke real X.509 certificates.
+- ACM certificates can be issued by a private CA and exported with an encrypted private key.
+- Cloud Control API for 13 CloudFormation resource types, among them S3 buckets, SQS queues, DynamoDB
+  tables, Lambda functions and IAM roles.
 - S3 Tables: the control plane for table buckets, namespaces and tables.
 - Requests whose `X-Amz-Target` carries a fully qualified namespace reach their service.
 - EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,

@@ -10,7 +10,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
-| aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 40 | 0 | 15 | 0 | 55/55 |
+| aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 39 | 0 | 16 | 0 | 55/55 |
 | aws | [Private CA](#aws-acm-pca) | T2 | custom | 23 | 5 | 0 | 18 | 0 | 23/23 |
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 12 | 0 | 112 | 0 | 124/124 |
 | aws | [API Gateway WebSocket connections](#aws-apigatewaymanagementapi) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -27,6 +27,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Batch](#aws-batch) | T2 | custom | 48 | 24 | 0 | 24 | 0 | 48/48 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
+| aws | [Cloud Control API](#aws-cloudcontrol) | T2 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 96 | 52 | 8 | 36 | 0 | 96/96 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 181 | 92 | 0 | 89 | 0 | 181/181 |
 | aws | [CloudFront KeyValueStore](#aws-cloudfrontkeyvaluestore) | T2 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
@@ -281,7 +282,7 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `DescribeAcmeEndpoint` | L0 | — | `acm:DescribeAcmeEndpoint` | — | none | control |
 | `DescribeAcmeExternalAccountBinding` | L0 | — | `acm:DescribeAcmeExternalAccountBinding` | — | none | control |
 | `DescribeCertificate` | L2 | ✔ | `acm:DescribeCertificate` | certificate:Read | none | control |
-| `ExportCertificate` | L0 | — | `acm:ExportCertificate` | — | none | control |
+| `ExportCertificate` | L2 | ✔ | `acm:ExportCertificate` | custom | none | control |
 | `GetAccountConfiguration` | L2 | ✔ | `acm:GetAccountConfiguration` | custom | none | control |
 | `GetAcmeExternalAccountBindingCredentials` | L0 | — | `acm:GetAcmeExternalAccountBindingCredentials` | — | none | control |
 | `GetCertificate` | L2 | ✔ | `acm:GetCertificate` | certificate:Read | none | control |
@@ -1323,6 +1324,21 @@ Bedrock Runtime — `mcle-svc-aws-bedrockruntime` — spec `specs/aws/api/bedroc
 | `InvokeModelWithResponseStream` | L2 | ✔ | `bedrock:InvokeModelWithResponseStream` | custom | none | data |
 | `ListAsyncInvokes` | L0 | — | `bedrock:ListAsyncInvokes` | — | none | data |
 | `StartAsyncInvoke` | L0 | — | `bedrock:StartAsyncInvoke` | — | none | data |
+
+### aws-cloudcontrol
+
+Cloud Control API — `mcle-svc-aws-cloudcontrol` — spec `specs/aws/api/cloudcontrol.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2021-09-30), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelResourceRequest` | L2 | ✔ | `cloudformation:CancelResourceRequest` | custom | none | control |
+| `CreateResource` | L2 | ✔ | `cloudformation:CreateResource` | custom | none | control |
+| `DeleteResource` | L2 | ✔ | `cloudformation:DeleteResource` | custom | none | control |
+| `GetResource` | L2 | ✔ | `cloudformation:GetResource` | custom | none | control |
+| `GetResourceRequestStatus` | L2 | ✔ | `cloudformation:GetResourceRequestStatus` | custom | none | control |
+| `ListResourceRequests` | L2 | ✔ | `cloudformation:ListResourceRequests` | custom | none | control |
+| `ListResources` | L2 | ✔ | `cloudformation:ListResources` | custom | none | control |
+| `UpdateResource` | L2 | ✔ | `cloudformation:UpdateResource` | custom | none | control |
 
 ### aws-cloudformation
 
