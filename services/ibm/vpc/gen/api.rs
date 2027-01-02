@@ -957,6 +957,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_virtual_network_interface(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_volume(
         &self,
         ctx: &RequestContext,
@@ -1336,6 +1343,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_subnets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_virtual_network_interfaces(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -2649,6 +2663,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_VIRTUAL_NETWORK_INTERFACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_virtual_network_interface(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_volume(ctx, Request { body, raw: input }).await?)
@@ -3012,6 +3033,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_SUBNETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_subnets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_VIRTUAL_NETWORK_INTERFACES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_virtual_network_interfaces(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_VOLUME_PROFILES => {
             let body: serde_json::Value = decode(&input.body)?;

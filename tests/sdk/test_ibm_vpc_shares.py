@@ -1,5 +1,6 @@
 # verifies(L2): ibm/vpc: create_share, list_shares, get_share, update_share, delete_share
 # verifies(L2): ibm/vpc: create_share_mount_target, list_share_mount_targets, get_share_mount_target, update_share_mount_target, delete_share_mount_target
+# verifies(L2): ibm/vpc: get_virtual_network_interface, list_virtual_network_interfaces
 # verifies(L2): ibm/vpc: create_share_snapshot, list_share_snapshots, get_share_snapshot, update_share_snapshot, delete_share_snapshot
 """VPC file shares with the IBM VPC SDK."""
 import pytest
@@ -14,7 +15,8 @@ def test_share_lifecycle(world):  # noqa: F811
     v = vpc_client(world, world.admin)
     vpc, _ = network(v, "shares")
 
-    share = v.create_share({**SHARE, "mount_targets": [{"name": "first", "vpc": {"id": vpc["id"]}}]}).get_result()
+    share = v.create_share({**SHARE, "access_control_mode": "vpc",
+                            "mount_targets": [{"name": "first", "vpc": {"id": vpc["id"]}}]}).get_result()
     sid = share["id"]
     assert (share["size"], share["iops"], share["lifecycle_state"]) == (100, 100, "stable")
     assert [t["name"] for t in share["mount_targets"]] == ["first"]
@@ -48,3 +50,29 @@ def test_share_lifecycle(world):  # noqa: F811
     assert v.delete_share(sid).get_status_code() == 202
     with pytest.raises(Exception):
         v.get_share(sid)
+
+
+def test_security_group_mount_target(world):  # noqa: F811
+    v = vpc_client(world, world.admin)
+    vpc, subnet = network(v, "secured")
+    share = v.create_share({**SHARE, "name": "secured"}).get_result()
+    sid = share["id"]
+    assert share["access_control_mode"] == "security_group"
+    assert status(lambda: v.create_share_mount_target(sid, {"vpc": {"id": vpc["id"]}})) == 400
+
+    interface = {"name": "files-nic", "subnet": {"id": subnet["id"]}}
+    target = v.create_share_mount_target(sid, {"name": "t", "virtual_network_interface": interface}).get_result()
+    assert target["vpc"]["id"] == vpc["id"] and target["subnet"]["id"] == subnet["id"]
+    nic = v.get_virtual_network_interface(target["virtual_network_interface"]["id"]).get_result()
+    assert (nic["name"], nic["primary_ip"]) == ("files-nic", target["primary_ip"])
+    assert [g["id"] for g in nic["security_groups"]] == [vpc["default_security_group"]["id"]]
+    listed = v.list_virtual_network_interfaces().get_result()["virtual_network_interfaces"]
+    assert nic["id"] in [x["id"] for x in listed]
+    held = v.get_subnet_reserved_ip(subnet["id"], nic["primary_ip"]["id"]).get_result()
+    assert held["address"] == target["primary_ip"]["address"]
+    assert status(lambda: v.delete_subnet(subnet["id"])) == 409
+
+    v.delete_share_mount_target(sid, target["id"])
+    assert status(lambda: v.get_virtual_network_interface(nic["id"])) == 404
+    v.delete_share(sid)
+    v.delete_subnet(subnet["id"])

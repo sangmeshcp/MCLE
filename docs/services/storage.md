@@ -103,7 +103,8 @@ LDAP or Kerberos are refused or not implemented.
 
 ## IBM VPC file storage
 
-Shares, mount targets and share snapshots of the `dp2` profile, in `access_control_mode` vpc.
+Shares, mount targets and share snapshots of the `dp2` profile. In the default
+`access_control_mode`, security_group, a mount target makes a virtual network interface with an
+address of its subnet; in the deprecated vpc mode it names a VPC.
 A share with mount targets, and a VPC a mount target uses, cannot be deleted. Nothing is served
-over NFS, so no mount path is reported; replication, accessor bindings, security group mount
-targets and creating a share from a snapshot are refused or not implemented.
+over NFS, so no mount path is reported; replication, accessor bindings and creating a share from a snapshot are refused or not implemented.

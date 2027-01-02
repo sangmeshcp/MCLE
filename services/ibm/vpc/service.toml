@@ -10,7 +10,8 @@ protocol = "ibmRest"
 signing_name = "iaas"
 known_gaps = [
   "File shares are control plane only: nothing is served over NFS and no mount path is reported",
-  "File shares take the dp2 profile and access_control_mode vpc only (no security group mount targets), and iops defaults to 100",
+  "File shares take the dp2 profile only; iops defaults to 100, which is unconfirmed (docs/decisions/0068)",
+  "Virtual network interfaces are made by share mount targets only, with default settings, and are read with get and list",
   "Share replication, accessor bindings, share profiles and creating a share from a snapshot are not implemented",
 ]
 
@@ -1006,5 +1007,13 @@ custom = true
 level = "L2"
 
 [ops.delete_share_snapshot]
+custom = true
+level = "L2"
+
+[ops.get_virtual_network_interface]
+custom = true
+level = "L2"
+
+[ops.list_virtual_network_interfaces]
 custom = true
 level = "L2"

@@ -152,120 +152,122 @@ pub mod op {
     pub const GET_SNAPSHOT: OpId = OpId(132);
     pub const GET_SUBNET: OpId = OpId(133);
     pub const GET_SUBNET_RESERVED_IP: OpId = OpId(134);
-    pub const GET_VOLUME: OpId = OpId(135);
-    pub const GET_VPC: OpId = OpId(136);
-    pub const GET_VPC_ADDRESS_PREFIX: OpId = OpId(137);
-    pub const GET_VPC_DEFAULT_NETWORK_ACL: OpId = OpId(138);
-    pub const GET_VPC_DEFAULT_ROUTING_TABLE: OpId = OpId(139);
-    pub const GET_VPC_DEFAULT_SECURITY_GROUP: OpId = OpId(140);
-    pub const GET_VPC_ROUTING_TABLE: OpId = OpId(141);
-    pub const GET_VPN_GATEWAY: OpId = OpId(142);
-    pub const GET_VPN_GATEWAY_CONNECTION: OpId = OpId(143);
-    pub const LIST_DEDICATED_HOST_GROUPS: OpId = OpId(144);
-    pub const LIST_DEDICATED_HOST_PROFILES: OpId = OpId(145);
-    pub const LIST_DEDICATED_HOSTS: OpId = OpId(146);
-    pub const LIST_ENDPOINT_GATEWAY_IPS: OpId = OpId(147);
-    pub const LIST_ENDPOINT_GATEWAYS: OpId = OpId(148);
-    pub const LIST_FLOATING_IPS: OpId = OpId(149);
-    pub const LIST_FLOW_LOG_COLLECTORS: OpId = OpId(150);
-    pub const LIST_IKE_POLICIES: OpId = OpId(151);
-    pub const LIST_IKE_POLICY_CONNECTIONS: OpId = OpId(152);
-    pub const LIST_IMAGES: OpId = OpId(153);
-    pub const LIST_INSTANCE_GROUP_MANAGER_ACTIONS: OpId = OpId(154);
-    pub const LIST_INSTANCE_GROUP_MANAGER_POLICIES: OpId = OpId(155);
-    pub const LIST_INSTANCE_GROUP_MANAGERS: OpId = OpId(156);
-    pub const LIST_INSTANCE_GROUP_MEMBERSHIPS: OpId = OpId(157);
-    pub const LIST_INSTANCE_GROUPS: OpId = OpId(158);
-    pub const LIST_INSTANCE_NETWORK_INTERFACES: OpId = OpId(159);
-    pub const LIST_INSTANCE_PROFILES: OpId = OpId(160);
-    pub const LIST_INSTANCE_TEMPLATES: OpId = OpId(161);
-    pub const LIST_INSTANCE_VOLUME_ATTACHMENTS: OpId = OpId(162);
-    pub const LIST_INSTANCES: OpId = OpId(163);
-    pub const LIST_IPSEC_POLICIES: OpId = OpId(164);
-    pub const LIST_IPSEC_POLICY_CONNECTIONS: OpId = OpId(165);
-    pub const LIST_KEYS: OpId = OpId(166);
-    pub const LIST_LOAD_BALANCER_LISTENER_POLICIES: OpId = OpId(167);
-    pub const LIST_LOAD_BALANCER_LISTENER_POLICY_RULES: OpId = OpId(168);
-    pub const LIST_LOAD_BALANCER_LISTENERS: OpId = OpId(169);
-    pub const LIST_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(170);
-    pub const LIST_LOAD_BALANCER_POOLS: OpId = OpId(171);
-    pub const LIST_LOAD_BALANCER_PROFILES: OpId = OpId(172);
-    pub const LIST_LOAD_BALANCERS: OpId = OpId(173);
-    pub const LIST_NETWORK_ACL_RULES: OpId = OpId(174);
-    pub const LIST_NETWORK_ACLS: OpId = OpId(175);
-    pub const LIST_PLACEMENT_GROUPS: OpId = OpId(176);
-    pub const LIST_PUBLIC_ADDRESS_RANGES: OpId = OpId(177);
-    pub const LIST_PUBLIC_GATEWAYS: OpId = OpId(178);
-    pub const LIST_REGION_ZONES: OpId = OpId(179);
-    pub const LIST_REGIONS: OpId = OpId(180);
-    pub const LIST_SECURITY_GROUP_RULES: OpId = OpId(181);
-    pub const LIST_SECURITY_GROUP_TARGETS: OpId = OpId(182);
-    pub const LIST_SECURITY_GROUPS: OpId = OpId(183);
-    pub const LIST_SHARE_MOUNT_TARGETS: OpId = OpId(184);
-    pub const LIST_SHARE_SNAPSHOTS: OpId = OpId(185);
-    pub const LIST_SHARES: OpId = OpId(186);
-    pub const LIST_SNAPSHOTS: OpId = OpId(187);
-    pub const LIST_SUBNET_RESERVED_IPS: OpId = OpId(188);
-    pub const LIST_SUBNETS: OpId = OpId(189);
-    pub const LIST_VOLUME_PROFILES: OpId = OpId(190);
-    pub const LIST_VOLUMES: OpId = OpId(191);
-    pub const LIST_VPC_ADDRESS_PREFIXES: OpId = OpId(192);
-    pub const LIST_VPC_ROUTING_TABLES: OpId = OpId(193);
-    pub const LIST_VPCS: OpId = OpId(194);
-    pub const LIST_VPN_GATEWAY_CONNECTIONS: OpId = OpId(195);
-    pub const LIST_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDRS: OpId = OpId(196);
-    pub const LIST_VPN_GATEWAY_CONNECTIONS_PEER_CIDRS: OpId = OpId(197);
-    pub const LIST_VPN_GATEWAYS: OpId = OpId(198);
-    pub const REMOVE_ENDPOINT_GATEWAY_IP: OpId = OpId(199);
-    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR: OpId = OpId(200);
-    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_PEER_CIDR: OpId = OpId(201);
-    pub const REPLACE_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(202);
-    pub const SET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(203);
-    pub const UNSET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(204);
-    pub const UPDATE_DEDICATED_HOST: OpId = OpId(205);
-    pub const UPDATE_DEDICATED_HOST_GROUP: OpId = OpId(206);
-    pub const UPDATE_ENDPOINT_GATEWAY: OpId = OpId(207);
-    pub const UPDATE_FLOATING_IP: OpId = OpId(208);
-    pub const UPDATE_FLOW_LOG_COLLECTOR: OpId = OpId(209);
-    pub const UPDATE_IKE_POLICY: OpId = OpId(210);
-    pub const UPDATE_IMAGE: OpId = OpId(211);
-    pub const UPDATE_INSTANCE: OpId = OpId(212);
-    pub const UPDATE_INSTANCE_GROUP: OpId = OpId(213);
-    pub const UPDATE_INSTANCE_GROUP_MANAGER: OpId = OpId(214);
-    pub const UPDATE_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(215);
-    pub const UPDATE_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(216);
-    pub const UPDATE_INSTANCE_GROUP_MEMBERSHIP: OpId = OpId(217);
-    pub const UPDATE_INSTANCE_TEMPLATE: OpId = OpId(218);
-    pub const UPDATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(219);
-    pub const UPDATE_IPSEC_POLICY: OpId = OpId(220);
-    pub const UPDATE_KEY: OpId = OpId(221);
-    pub const UPDATE_LOAD_BALANCER: OpId = OpId(222);
-    pub const UPDATE_LOAD_BALANCER_LISTENER: OpId = OpId(223);
-    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(224);
-    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(225);
-    pub const UPDATE_LOAD_BALANCER_POOL: OpId = OpId(226);
-    pub const UPDATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(227);
-    pub const UPDATE_NETWORK_ACL: OpId = OpId(228);
-    pub const UPDATE_NETWORK_ACL_RULE: OpId = OpId(229);
-    pub const UPDATE_PLACEMENT_GROUP: OpId = OpId(230);
-    pub const UPDATE_PUBLIC_ADDRESS_RANGE: OpId = OpId(231);
-    pub const UPDATE_PUBLIC_GATEWAY: OpId = OpId(232);
-    pub const UPDATE_SECURITY_GROUP: OpId = OpId(233);
-    pub const UPDATE_SECURITY_GROUP_RULE: OpId = OpId(234);
-    pub const UPDATE_SHARE: OpId = OpId(235);
-    pub const UPDATE_SHARE_MOUNT_TARGET: OpId = OpId(236);
-    pub const UPDATE_SHARE_SNAPSHOT: OpId = OpId(237);
-    pub const UPDATE_SNAPSHOT: OpId = OpId(238);
-    pub const UPDATE_SUBNET: OpId = OpId(239);
-    pub const UPDATE_SUBNET_RESERVED_IP: OpId = OpId(240);
-    pub const UPDATE_VOLUME: OpId = OpId(241);
-    pub const UPDATE_VPC: OpId = OpId(242);
-    pub const UPDATE_VPC_ROUTING_TABLE: OpId = OpId(243);
-    pub const UPDATE_VPN_GATEWAY: OpId = OpId(244);
-    pub const UPDATE_VPN_GATEWAY_CONNECTION: OpId = OpId(245);
+    pub const GET_VIRTUAL_NETWORK_INTERFACE: OpId = OpId(135);
+    pub const GET_VOLUME: OpId = OpId(136);
+    pub const GET_VPC: OpId = OpId(137);
+    pub const GET_VPC_ADDRESS_PREFIX: OpId = OpId(138);
+    pub const GET_VPC_DEFAULT_NETWORK_ACL: OpId = OpId(139);
+    pub const GET_VPC_DEFAULT_ROUTING_TABLE: OpId = OpId(140);
+    pub const GET_VPC_DEFAULT_SECURITY_GROUP: OpId = OpId(141);
+    pub const GET_VPC_ROUTING_TABLE: OpId = OpId(142);
+    pub const GET_VPN_GATEWAY: OpId = OpId(143);
+    pub const GET_VPN_GATEWAY_CONNECTION: OpId = OpId(144);
+    pub const LIST_DEDICATED_HOST_GROUPS: OpId = OpId(145);
+    pub const LIST_DEDICATED_HOST_PROFILES: OpId = OpId(146);
+    pub const LIST_DEDICATED_HOSTS: OpId = OpId(147);
+    pub const LIST_ENDPOINT_GATEWAY_IPS: OpId = OpId(148);
+    pub const LIST_ENDPOINT_GATEWAYS: OpId = OpId(149);
+    pub const LIST_FLOATING_IPS: OpId = OpId(150);
+    pub const LIST_FLOW_LOG_COLLECTORS: OpId = OpId(151);
+    pub const LIST_IKE_POLICIES: OpId = OpId(152);
+    pub const LIST_IKE_POLICY_CONNECTIONS: OpId = OpId(153);
+    pub const LIST_IMAGES: OpId = OpId(154);
+    pub const LIST_INSTANCE_GROUP_MANAGER_ACTIONS: OpId = OpId(155);
+    pub const LIST_INSTANCE_GROUP_MANAGER_POLICIES: OpId = OpId(156);
+    pub const LIST_INSTANCE_GROUP_MANAGERS: OpId = OpId(157);
+    pub const LIST_INSTANCE_GROUP_MEMBERSHIPS: OpId = OpId(158);
+    pub const LIST_INSTANCE_GROUPS: OpId = OpId(159);
+    pub const LIST_INSTANCE_NETWORK_INTERFACES: OpId = OpId(160);
+    pub const LIST_INSTANCE_PROFILES: OpId = OpId(161);
+    pub const LIST_INSTANCE_TEMPLATES: OpId = OpId(162);
+    pub const LIST_INSTANCE_VOLUME_ATTACHMENTS: OpId = OpId(163);
+    pub const LIST_INSTANCES: OpId = OpId(164);
+    pub const LIST_IPSEC_POLICIES: OpId = OpId(165);
+    pub const LIST_IPSEC_POLICY_CONNECTIONS: OpId = OpId(166);
+    pub const LIST_KEYS: OpId = OpId(167);
+    pub const LIST_LOAD_BALANCER_LISTENER_POLICIES: OpId = OpId(168);
+    pub const LIST_LOAD_BALANCER_LISTENER_POLICY_RULES: OpId = OpId(169);
+    pub const LIST_LOAD_BALANCER_LISTENERS: OpId = OpId(170);
+    pub const LIST_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(171);
+    pub const LIST_LOAD_BALANCER_POOLS: OpId = OpId(172);
+    pub const LIST_LOAD_BALANCER_PROFILES: OpId = OpId(173);
+    pub const LIST_LOAD_BALANCERS: OpId = OpId(174);
+    pub const LIST_NETWORK_ACL_RULES: OpId = OpId(175);
+    pub const LIST_NETWORK_ACLS: OpId = OpId(176);
+    pub const LIST_PLACEMENT_GROUPS: OpId = OpId(177);
+    pub const LIST_PUBLIC_ADDRESS_RANGES: OpId = OpId(178);
+    pub const LIST_PUBLIC_GATEWAYS: OpId = OpId(179);
+    pub const LIST_REGION_ZONES: OpId = OpId(180);
+    pub const LIST_REGIONS: OpId = OpId(181);
+    pub const LIST_SECURITY_GROUP_RULES: OpId = OpId(182);
+    pub const LIST_SECURITY_GROUP_TARGETS: OpId = OpId(183);
+    pub const LIST_SECURITY_GROUPS: OpId = OpId(184);
+    pub const LIST_SHARE_MOUNT_TARGETS: OpId = OpId(185);
+    pub const LIST_SHARE_SNAPSHOTS: OpId = OpId(186);
+    pub const LIST_SHARES: OpId = OpId(187);
+    pub const LIST_SNAPSHOTS: OpId = OpId(188);
+    pub const LIST_SUBNET_RESERVED_IPS: OpId = OpId(189);
+    pub const LIST_SUBNETS: OpId = OpId(190);
+    pub const LIST_VIRTUAL_NETWORK_INTERFACES: OpId = OpId(191);
+    pub const LIST_VOLUME_PROFILES: OpId = OpId(192);
+    pub const LIST_VOLUMES: OpId = OpId(193);
+    pub const LIST_VPC_ADDRESS_PREFIXES: OpId = OpId(194);
+    pub const LIST_VPC_ROUTING_TABLES: OpId = OpId(195);
+    pub const LIST_VPCS: OpId = OpId(196);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS: OpId = OpId(197);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDRS: OpId = OpId(198);
+    pub const LIST_VPN_GATEWAY_CONNECTIONS_PEER_CIDRS: OpId = OpId(199);
+    pub const LIST_VPN_GATEWAYS: OpId = OpId(200);
+    pub const REMOVE_ENDPOINT_GATEWAY_IP: OpId = OpId(201);
+    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_LOCAL_CIDR: OpId = OpId(202);
+    pub const REMOVE_VPN_GATEWAY_CONNECTIONS_PEER_CIDR: OpId = OpId(203);
+    pub const REPLACE_LOAD_BALANCER_POOL_MEMBERS: OpId = OpId(204);
+    pub const SET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(205);
+    pub const UNSET_SUBNET_PUBLIC_GATEWAY: OpId = OpId(206);
+    pub const UPDATE_DEDICATED_HOST: OpId = OpId(207);
+    pub const UPDATE_DEDICATED_HOST_GROUP: OpId = OpId(208);
+    pub const UPDATE_ENDPOINT_GATEWAY: OpId = OpId(209);
+    pub const UPDATE_FLOATING_IP: OpId = OpId(210);
+    pub const UPDATE_FLOW_LOG_COLLECTOR: OpId = OpId(211);
+    pub const UPDATE_IKE_POLICY: OpId = OpId(212);
+    pub const UPDATE_IMAGE: OpId = OpId(213);
+    pub const UPDATE_INSTANCE: OpId = OpId(214);
+    pub const UPDATE_INSTANCE_GROUP: OpId = OpId(215);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER: OpId = OpId(216);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER_ACTION: OpId = OpId(217);
+    pub const UPDATE_INSTANCE_GROUP_MANAGER_POLICY: OpId = OpId(218);
+    pub const UPDATE_INSTANCE_GROUP_MEMBERSHIP: OpId = OpId(219);
+    pub const UPDATE_INSTANCE_TEMPLATE: OpId = OpId(220);
+    pub const UPDATE_INSTANCE_VOLUME_ATTACHMENT: OpId = OpId(221);
+    pub const UPDATE_IPSEC_POLICY: OpId = OpId(222);
+    pub const UPDATE_KEY: OpId = OpId(223);
+    pub const UPDATE_LOAD_BALANCER: OpId = OpId(224);
+    pub const UPDATE_LOAD_BALANCER_LISTENER: OpId = OpId(225);
+    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY: OpId = OpId(226);
+    pub const UPDATE_LOAD_BALANCER_LISTENER_POLICY_RULE: OpId = OpId(227);
+    pub const UPDATE_LOAD_BALANCER_POOL: OpId = OpId(228);
+    pub const UPDATE_LOAD_BALANCER_POOL_MEMBER: OpId = OpId(229);
+    pub const UPDATE_NETWORK_ACL: OpId = OpId(230);
+    pub const UPDATE_NETWORK_ACL_RULE: OpId = OpId(231);
+    pub const UPDATE_PLACEMENT_GROUP: OpId = OpId(232);
+    pub const UPDATE_PUBLIC_ADDRESS_RANGE: OpId = OpId(233);
+    pub const UPDATE_PUBLIC_GATEWAY: OpId = OpId(234);
+    pub const UPDATE_SECURITY_GROUP: OpId = OpId(235);
+    pub const UPDATE_SECURITY_GROUP_RULE: OpId = OpId(236);
+    pub const UPDATE_SHARE: OpId = OpId(237);
+    pub const UPDATE_SHARE_MOUNT_TARGET: OpId = OpId(238);
+    pub const UPDATE_SHARE_SNAPSHOT: OpId = OpId(239);
+    pub const UPDATE_SNAPSHOT: OpId = OpId(240);
+    pub const UPDATE_SUBNET: OpId = OpId(241);
+    pub const UPDATE_SUBNET_RESERVED_IP: OpId = OpId(242);
+    pub const UPDATE_VOLUME: OpId = OpId(243);
+    pub const UPDATE_VPC: OpId = OpId(244);
+    pub const UPDATE_VPC_ROUTING_TABLE: OpId = OpId(245);
+    pub const UPDATE_VPN_GATEWAY: OpId = OpId(246);
+    pub const UPDATE_VPN_GATEWAY_CONNECTION: OpId = OpId(247);
 }
 
-pub static OPS: [OpMeta; 246] = [
+pub static OPS: [OpMeta; 248] = [
     OpMeta {
         name: "add_endpoint_gateway_ip",
         iam_action: IamAction("is.endpoint-gateway.update"),
@@ -1887,6 +1889,18 @@ pub static OPS: [OpMeta; 246] = [
         permissions: &[],
     },
     OpMeta {
+        name: "get_virtual_network_interface",
+        iam_action: IamAction("is.virtual-network-interface.read"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "get_volume",
         iam_action: IamAction("is.volume.read"),
         resource: ResourceExtractor::PathParam("id"),
@@ -2537,6 +2551,18 @@ pub static OPS: [OpMeta; 246] = [
     OpMeta {
         name: "list_subnets",
         iam_action: IamAction("is.subnet.read"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "list_virtual_network_interfaces",
+        iam_action: IamAction("is.virtual-network-interface.read"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -3356,117 +3382,119 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(132), matcher: RouteMatch::Rest { method: "GET", path: "/v1/snapshots/{id}", query: &[] } },
     Route { op: OpId(133), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{id}", query: &[] } },
     Route { op: OpId(134), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
-    Route { op: OpId(135), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes/{id}", query: &[] } },
-    Route { op: OpId(136), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}", query: &[] } },
-    Route { op: OpId(137), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}", query: &[] } },
-    Route { op: OpId(138), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_network_acl", query: &[] } },
-    Route { op: OpId(139), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_routing_table", query: &[] } },
-    Route { op: OpId(140), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_security_group", query: &[] } },
-    Route { op: OpId(141), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
-    Route { op: OpId(142), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{id}", query: &[] } },
-    Route { op: OpId(143), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
-    Route { op: OpId(144), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/groups", query: &[] } },
-    Route { op: OpId(145), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/profiles", query: &[] } },
-    Route { op: OpId(146), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_hosts", query: &[] } },
-    Route { op: OpId(147), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips", query: &[] } },
-    Route { op: OpId(148), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways", query: &[] } },
-    Route { op: OpId(149), matcher: RouteMatch::Rest { method: "GET", path: "/v1/floating_ips", query: &[] } },
-    Route { op: OpId(150), matcher: RouteMatch::Rest { method: "GET", path: "/v1/flow_log_collectors", query: &[] } },
-    Route { op: OpId(151), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies", query: &[] } },
-    Route { op: OpId(152), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies/{id}/connections", query: &[] } },
-    Route { op: OpId(153), matcher: RouteMatch::Rest { method: "GET", path: "/v1/images", query: &[] } },
-    Route { op: OpId(154), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions", query: &[] } },
-    Route { op: OpId(155), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies", query: &[] } },
-    Route { op: OpId(156), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers", query: &[] } },
-    Route { op: OpId(157), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/memberships", query: &[] } },
-    Route { op: OpId(158), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups", query: &[] } },
-    Route { op: OpId(159), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/network_interfaces", query: &[] } },
-    Route { op: OpId(160), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/profiles", query: &[] } },
-    Route { op: OpId(161), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/templates", query: &[] } },
-    Route { op: OpId(162), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/volume_attachments", query: &[] } },
-    Route { op: OpId(163), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances", query: &[] } },
-    Route { op: OpId(164), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies", query: &[] } },
-    Route { op: OpId(165), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies/{id}/connections", query: &[] } },
-    Route { op: OpId(166), matcher: RouteMatch::Rest { method: "GET", path: "/v1/keys", query: &[] } },
-    Route { op: OpId(167), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies", query: &[] } },
-    Route { op: OpId(168), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules", query: &[] } },
-    Route { op: OpId(169), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners", query: &[] } },
-    Route { op: OpId(170), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
-    Route { op: OpId(171), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools", query: &[] } },
-    Route { op: OpId(172), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancer/profiles", query: &[] } },
-    Route { op: OpId(173), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers", query: &[] } },
-    Route { op: OpId(174), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls/{network_acl_id}/rules", query: &[] } },
-    Route { op: OpId(175), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls", query: &[] } },
-    Route { op: OpId(176), matcher: RouteMatch::Rest { method: "GET", path: "/v1/placement_groups", query: &[] } },
-    Route { op: OpId(177), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_address_ranges", query: &[] } },
-    Route { op: OpId(178), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_gateways", query: &[] } },
-    Route { op: OpId(179), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions/{region_name}/zones", query: &[] } },
-    Route { op: OpId(180), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions", query: &[] } },
-    Route { op: OpId(181), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/rules", query: &[] } },
-    Route { op: OpId(182), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/targets", query: &[] } },
-    Route { op: OpId(183), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups", query: &[] } },
-    Route { op: OpId(184), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares/{share_id}/mount_targets", query: &[] } },
-    Route { op: OpId(185), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares/{share_id}/snapshots", query: &[] } },
-    Route { op: OpId(186), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares", query: &[] } },
-    Route { op: OpId(187), matcher: RouteMatch::Rest { method: "GET", path: "/v1/snapshots", query: &[] } },
-    Route { op: OpId(188), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{subnet_id}/reserved_ips", query: &[] } },
-    Route { op: OpId(189), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets", query: &[] } },
-    Route { op: OpId(190), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volume/profiles", query: &[] } },
-    Route { op: OpId(191), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes", query: &[] } },
-    Route { op: OpId(192), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes", query: &[] } },
-    Route { op: OpId(193), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables", query: &[] } },
-    Route { op: OpId(194), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs", query: &[] } },
-    Route { op: OpId(195), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections", query: &[] } },
-    Route { op: OpId(196), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs", query: &[] } },
-    Route { op: OpId(197), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs", query: &[] } },
-    Route { op: OpId(198), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways", query: &[] } },
-    Route { op: OpId(199), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}", query: &[] } },
-    Route { op: OpId(200), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}", query: &[] } },
-    Route { op: OpId(201), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}", query: &[] } },
-    Route { op: OpId(202), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
-    Route { op: OpId(203), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
-    Route { op: OpId(204), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
-    Route { op: OpId(205), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_hosts/{id}", query: &[] } },
-    Route { op: OpId(206), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_host/groups/{id}", query: &[] } },
-    Route { op: OpId(207), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/endpoint_gateways/{id}", query: &[] } },
-    Route { op: OpId(208), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/floating_ips/{id}", query: &[] } },
-    Route { op: OpId(209), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/flow_log_collectors/{id}", query: &[] } },
-    Route { op: OpId(210), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ike_policies/{id}", query: &[] } },
-    Route { op: OpId(211), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/images/{id}", query: &[] } },
-    Route { op: OpId(212), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{id}", query: &[] } },
-    Route { op: OpId(213), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{id}", query: &[] } },
-    Route { op: OpId(214), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{id}", query: &[] } },
-    Route { op: OpId(215), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}", query: &[] } },
-    Route { op: OpId(216), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}", query: &[] } },
-    Route { op: OpId(217), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/memberships/{id}", query: &[] } },
-    Route { op: OpId(218), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance/templates/{id}", query: &[] } },
-    Route { op: OpId(219), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/volume_attachments/{id}", query: &[] } },
-    Route { op: OpId(220), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ipsec_policies/{id}", query: &[] } },
-    Route { op: OpId(221), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/keys/{id}", query: &[] } },
-    Route { op: OpId(222), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{id}", query: &[] } },
-    Route { op: OpId(223), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}", query: &[] } },
-    Route { op: OpId(224), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}", query: &[] } },
-    Route { op: OpId(225), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}", query: &[] } },
-    Route { op: OpId(226), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{id}", query: &[] } },
-    Route { op: OpId(227), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}", query: &[] } },
-    Route { op: OpId(228), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{id}", query: &[] } },
-    Route { op: OpId(229), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{network_acl_id}/rules/{id}", query: &[] } },
-    Route { op: OpId(230), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/placement_groups/{id}", query: &[] } },
-    Route { op: OpId(231), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_address_ranges/{id}", query: &[] } },
-    Route { op: OpId(232), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_gateways/{id}", query: &[] } },
-    Route { op: OpId(233), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{id}", query: &[] } },
-    Route { op: OpId(234), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{security_group_id}/rules/{id}", query: &[] } },
-    Route { op: OpId(235), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{id}", query: &[] } },
-    Route { op: OpId(236), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{share_id}/mount_targets/{id}", query: &[] } },
-    Route { op: OpId(237), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{share_id}/snapshots/{id}", query: &[] } },
-    Route { op: OpId(238), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/snapshots/{id}", query: &[] } },
-    Route { op: OpId(239), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{id}", query: &[] } },
-    Route { op: OpId(240), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
-    Route { op: OpId(241), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/volumes/{id}", query: &[] } },
-    Route { op: OpId(242), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{id}", query: &[] } },
-    Route { op: OpId(243), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
-    Route { op: OpId(244), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{id}", query: &[] } },
-    Route { op: OpId(245), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
+    Route { op: OpId(135), matcher: RouteMatch::Rest { method: "GET", path: "/v1/virtual_network_interfaces/{id}", query: &[] } },
+    Route { op: OpId(136), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes/{id}", query: &[] } },
+    Route { op: OpId(137), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}", query: &[] } },
+    Route { op: OpId(138), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes/{id}", query: &[] } },
+    Route { op: OpId(139), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_network_acl", query: &[] } },
+    Route { op: OpId(140), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_routing_table", query: &[] } },
+    Route { op: OpId(141), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{id}/default_security_group", query: &[] } },
+    Route { op: OpId(142), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
+    Route { op: OpId(143), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{id}", query: &[] } },
+    Route { op: OpId(144), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
+    Route { op: OpId(145), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/groups", query: &[] } },
+    Route { op: OpId(146), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_host/profiles", query: &[] } },
+    Route { op: OpId(147), matcher: RouteMatch::Rest { method: "GET", path: "/v1/dedicated_hosts", query: &[] } },
+    Route { op: OpId(148), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips", query: &[] } },
+    Route { op: OpId(149), matcher: RouteMatch::Rest { method: "GET", path: "/v1/endpoint_gateways", query: &[] } },
+    Route { op: OpId(150), matcher: RouteMatch::Rest { method: "GET", path: "/v1/floating_ips", query: &[] } },
+    Route { op: OpId(151), matcher: RouteMatch::Rest { method: "GET", path: "/v1/flow_log_collectors", query: &[] } },
+    Route { op: OpId(152), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies", query: &[] } },
+    Route { op: OpId(153), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ike_policies/{id}/connections", query: &[] } },
+    Route { op: OpId(154), matcher: RouteMatch::Rest { method: "GET", path: "/v1/images", query: &[] } },
+    Route { op: OpId(155), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions", query: &[] } },
+    Route { op: OpId(156), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies", query: &[] } },
+    Route { op: OpId(157), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/managers", query: &[] } },
+    Route { op: OpId(158), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups/{instance_group_id}/memberships", query: &[] } },
+    Route { op: OpId(159), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance_groups", query: &[] } },
+    Route { op: OpId(160), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/network_interfaces", query: &[] } },
+    Route { op: OpId(161), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/profiles", query: &[] } },
+    Route { op: OpId(162), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instance/templates", query: &[] } },
+    Route { op: OpId(163), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances/{instance_id}/volume_attachments", query: &[] } },
+    Route { op: OpId(164), matcher: RouteMatch::Rest { method: "GET", path: "/v1/instances", query: &[] } },
+    Route { op: OpId(165), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies", query: &[] } },
+    Route { op: OpId(166), matcher: RouteMatch::Rest { method: "GET", path: "/v1/ipsec_policies/{id}/connections", query: &[] } },
+    Route { op: OpId(167), matcher: RouteMatch::Rest { method: "GET", path: "/v1/keys", query: &[] } },
+    Route { op: OpId(168), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies", query: &[] } },
+    Route { op: OpId(169), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules", query: &[] } },
+    Route { op: OpId(170), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/listeners", query: &[] } },
+    Route { op: OpId(171), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
+    Route { op: OpId(172), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers/{load_balancer_id}/pools", query: &[] } },
+    Route { op: OpId(173), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancer/profiles", query: &[] } },
+    Route { op: OpId(174), matcher: RouteMatch::Rest { method: "GET", path: "/v1/load_balancers", query: &[] } },
+    Route { op: OpId(175), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls/{network_acl_id}/rules", query: &[] } },
+    Route { op: OpId(176), matcher: RouteMatch::Rest { method: "GET", path: "/v1/network_acls", query: &[] } },
+    Route { op: OpId(177), matcher: RouteMatch::Rest { method: "GET", path: "/v1/placement_groups", query: &[] } },
+    Route { op: OpId(178), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_address_ranges", query: &[] } },
+    Route { op: OpId(179), matcher: RouteMatch::Rest { method: "GET", path: "/v1/public_gateways", query: &[] } },
+    Route { op: OpId(180), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions/{region_name}/zones", query: &[] } },
+    Route { op: OpId(181), matcher: RouteMatch::Rest { method: "GET", path: "/v1/regions", query: &[] } },
+    Route { op: OpId(182), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/rules", query: &[] } },
+    Route { op: OpId(183), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups/{security_group_id}/targets", query: &[] } },
+    Route { op: OpId(184), matcher: RouteMatch::Rest { method: "GET", path: "/v1/security_groups", query: &[] } },
+    Route { op: OpId(185), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares/{share_id}/mount_targets", query: &[] } },
+    Route { op: OpId(186), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares/{share_id}/snapshots", query: &[] } },
+    Route { op: OpId(187), matcher: RouteMatch::Rest { method: "GET", path: "/v1/shares", query: &[] } },
+    Route { op: OpId(188), matcher: RouteMatch::Rest { method: "GET", path: "/v1/snapshots", query: &[] } },
+    Route { op: OpId(189), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets/{subnet_id}/reserved_ips", query: &[] } },
+    Route { op: OpId(190), matcher: RouteMatch::Rest { method: "GET", path: "/v1/subnets", query: &[] } },
+    Route { op: OpId(191), matcher: RouteMatch::Rest { method: "GET", path: "/v1/virtual_network_interfaces", query: &[] } },
+    Route { op: OpId(192), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volume/profiles", query: &[] } },
+    Route { op: OpId(193), matcher: RouteMatch::Rest { method: "GET", path: "/v1/volumes", query: &[] } },
+    Route { op: OpId(194), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/address_prefixes", query: &[] } },
+    Route { op: OpId(195), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs/{vpc_id}/routing_tables", query: &[] } },
+    Route { op: OpId(196), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpcs", query: &[] } },
+    Route { op: OpId(197), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections", query: &[] } },
+    Route { op: OpId(198), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs", query: &[] } },
+    Route { op: OpId(199), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs", query: &[] } },
+    Route { op: OpId(200), matcher: RouteMatch::Rest { method: "GET", path: "/v1/vpn_gateways", query: &[] } },
+    Route { op: OpId(201), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/endpoint_gateways/{endpoint_gateway_id}/ips/{id}", query: &[] } },
+    Route { op: OpId(202), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/local/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(203), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}/peer/cidrs/{cidr}", query: &[] } },
+    Route { op: OpId(204), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members", query: &[] } },
+    Route { op: OpId(205), matcher: RouteMatch::Rest { method: "PUT", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
+    Route { op: OpId(206), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/subnets/{id}/public_gateway", query: &[] } },
+    Route { op: OpId(207), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_hosts/{id}", query: &[] } },
+    Route { op: OpId(208), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/dedicated_host/groups/{id}", query: &[] } },
+    Route { op: OpId(209), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/endpoint_gateways/{id}", query: &[] } },
+    Route { op: OpId(210), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/floating_ips/{id}", query: &[] } },
+    Route { op: OpId(211), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/flow_log_collectors/{id}", query: &[] } },
+    Route { op: OpId(212), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ike_policies/{id}", query: &[] } },
+    Route { op: OpId(213), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/images/{id}", query: &[] } },
+    Route { op: OpId(214), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{id}", query: &[] } },
+    Route { op: OpId(215), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{id}", query: &[] } },
+    Route { op: OpId(216), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{id}", query: &[] } },
+    Route { op: OpId(217), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/actions/{id}", query: &[] } },
+    Route { op: OpId(218), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/managers/{instance_group_manager_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(219), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance_groups/{instance_group_id}/memberships/{id}", query: &[] } },
+    Route { op: OpId(220), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instance/templates/{id}", query: &[] } },
+    Route { op: OpId(221), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/instances/{instance_id}/volume_attachments/{id}", query: &[] } },
+    Route { op: OpId(222), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/ipsec_policies/{id}", query: &[] } },
+    Route { op: OpId(223), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/keys/{id}", query: &[] } },
+    Route { op: OpId(224), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{id}", query: &[] } },
+    Route { op: OpId(225), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{id}", query: &[] } },
+    Route { op: OpId(226), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{id}", query: &[] } },
+    Route { op: OpId(227), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/listeners/{listener_id}/policies/{policy_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(228), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{id}", query: &[] } },
+    Route { op: OpId(229), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}", query: &[] } },
+    Route { op: OpId(230), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{id}", query: &[] } },
+    Route { op: OpId(231), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/network_acls/{network_acl_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(232), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/placement_groups/{id}", query: &[] } },
+    Route { op: OpId(233), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_address_ranges/{id}", query: &[] } },
+    Route { op: OpId(234), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/public_gateways/{id}", query: &[] } },
+    Route { op: OpId(235), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{id}", query: &[] } },
+    Route { op: OpId(236), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/security_groups/{security_group_id}/rules/{id}", query: &[] } },
+    Route { op: OpId(237), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{id}", query: &[] } },
+    Route { op: OpId(238), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{share_id}/mount_targets/{id}", query: &[] } },
+    Route { op: OpId(239), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/shares/{share_id}/snapshots/{id}", query: &[] } },
+    Route { op: OpId(240), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/snapshots/{id}", query: &[] } },
+    Route { op: OpId(241), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{id}", query: &[] } },
+    Route { op: OpId(242), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/subnets/{subnet_id}/reserved_ips/{id}", query: &[] } },
+    Route { op: OpId(243), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/volumes/{id}", query: &[] } },
+    Route { op: OpId(244), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{id}", query: &[] } },
+    Route { op: OpId(245), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpcs/{vpc_id}/routing_tables/{id}", query: &[] } },
+    Route { op: OpId(246), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{id}", query: &[] } },
+    Route { op: OpId(247), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/vpn_gateways/{vpn_gateway_id}/connections/{id}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

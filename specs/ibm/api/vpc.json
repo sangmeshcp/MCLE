@@ -1211,6 +1211,18 @@
         "operationId": "delete_share_snapshot",
         "x-mcle-iam-action": "is.share.update"
       }
+    },
+    "/v1/virtual_network_interfaces": {
+      "get": {
+        "operationId": "list_virtual_network_interfaces",
+        "x-mcle-iam-action": "is.virtual-network-interface.read"
+      }
+    },
+    "/v1/virtual_network_interfaces/{id}": {
+      "get": {
+        "operationId": "get_virtual_network_interface",
+        "x-mcle-iam-action": "is.virtual-network-interface.read"
+      }
     }
   }
 }

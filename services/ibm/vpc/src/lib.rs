@@ -457,7 +457,18 @@ pub(crate) static SHARE_SNAPSHOT: Kind = kind!(
     true
 );
 
-static KINDS: [&Kind; 39] = [
+pub(crate) static VNI: Kind = kind!(
+    "virtual_network_interface",
+    "Virtual network interface",
+    "virtual_network_interfaces",
+    "virtual_network_interfaces",
+    "virtual_network_interface",
+    None,
+    Some(("lifecycle_state", "stable")),
+    true
+);
+
+static KINDS: [&Kind; 40] = [
     &VPC,
     &PREFIX,
     &TABLE,
@@ -497,6 +508,7 @@ static KINDS: [&Kind; 39] = [
     &SHARE,
     &SHARE_TARGET,
     &SHARE_SNAPSHOT,
+    &VNI,
 ];
 
 /// Fields whose value is a reference to another resource, and the kind it names.
@@ -1073,6 +1085,7 @@ impl Vpc {
                 (&INSTANCE, "_subnets"),
                 (&LB, "_subnets"),
                 (&VPN_GATEWAY, "subnet"),
+                (&VNI, "subnet"),
             ],
             "vpc.public_gateway" => vec![(&SUBNET, "public_gateway")],
             "vpc.network_acl" => vec![(&SUBNET, "network_acl")],
