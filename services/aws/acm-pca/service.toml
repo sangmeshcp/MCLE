@@ -1,0 +1,115 @@
+[service]
+cloud = "aws"
+name = "acm-pca"
+display = "Private CA"
+tier = "T2"
+engines = ["kms"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "CRL distribution and OCSP are refused: a revocation is recorded, but nothing publishes it",
+    "only the V1 root, subordinate, end-entity, code-signing and OCSP-signing templates; passthrough templates, ApiPassthrough and CsrExtensions are refused",
+    "CustomAttributes in a subject, repeated subject attributes and SM2 and ML-DSA keys are refused",
+    "audit reports and resource policies are not implemented",
+    "ACM does not issue from a private CA here",
+]
+
+[service.api]
+source = "https://github.com/aws/api-models-aws"
+format = "smithy"
+spec = "specs/aws/api/acm-pca.json"
+version = "2017-08-22"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCertificateAuthority]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListCertificateAuthorities]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.UpdateCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.DeleteCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.RestoreCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.TagCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.UntagCertificateAuthority]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.CreatePermission]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.DeletePermission]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.ListPermissions]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.GetCertificateAuthorityCsr]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.GetCertificateAuthorityCertificate]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.ImportCertificateAuthorityCertificate]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.IssueCertificate]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.GetCertificate]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"
+
+[ops.RevokeCertificate]
+custom = true
+level = "L2"
+resource = "template:{CertificateAuthorityArn}"

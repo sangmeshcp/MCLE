@@ -95,6 +95,7 @@ nav:
       - Workflows: services/workflows.md
       - AppSync: services/appsync.md
       - Batch: services/batch.md
+      - Private CA: services/acm-pca.md
       - Verified Permissions: services/verifiedpermissions.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
