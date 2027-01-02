@@ -9,8 +9,17 @@ facade = "custom"
 known_gaps = [
     "Flow logs are records: no traffic is logged. Network ACLs, peering connections and prefix lists carry no traffic either.",
     "Public images are a small synthetic catalog (Amazon Linux, Ubuntu, Windows) with made-up ids. RunInstances accepts any ImageId, known or not. Registered images are not visible to other accounts, whatever their launch permissions say.",
-    "Volumes and snapshots are records only: they hold no data, and creating, attaching and modifying complete at once. CopySnapshot, CreateSnapshots and snapshot sharing are not implemented.",
+    "Volumes and snapshots are records only: they hold no data, and creating, attaching, modifying and copying complete at once. Shared snapshots are not visible to other accounts. ImportImage and ImportVolume are not implemented.",
     "CreateKeyPair returns pem only. RunInstances creates the volumes of BlockDeviceMapping but holds no instance store (VirtualName).",
+    "VPN connections are records: both tunnels stay DOWN, the device configuration is a cut-down XML, and no routes are learned over them. Pre-shared keys cannot be kept in Secrets Manager.",
+    "Transit gateway and VPC routes carry no traffic. VPN attachments propagate no routes; peering attachments take static routes only, and a peering within one region shares one attachment id for both sides. Multicast, Connect and route table announcements are not implemented.",
+    "Amazon-provided IPv6 blocks are made up. BYOIP pools, IPAM, IPv6-only subnets and IPv4/IPv6 prefix delegation are refused.",
+    "IAM instance profiles are not checked against IAM: any name or ARN can be associated.",
+    "VPC endpoint services do not check their load balancers, connect no endpoints and support no private DNS name.",
+    "Spot instances are never interrupted. A request is filled when its price reaches a made-up market price; persistent requests and maintained fleets replace lost instances when they are next described. Fleets hold at most 100 instances, take no attribute-based instance selection, no launch template with an instance profile, and attach to no load balancer. EC2 Fleet capacity is counted in units of weight.",
+    "Dedicated hosts hold any number of instances; only instances that name HostId are placed on one. Reserved Instance offerings and prices are made up and change no billing.",
+    "No machine runs behind an instance: console output, Windows password data and UEFI data are empty, and metadata options are stored but not enforced.",
+    "EC2-Classic is retired: the ClassicLink calls that would enable it are refused.",
 ]
 
 [service.api]
@@ -25,7 +34,7 @@ plane = "control"
 
 [crud.resources.vpc]
 display = "EC2"
-xml_ops = "DescribeTags,DescribeVpcAttribute"
+xml_ops = "DescribeTags,DescribeVpcAttribute,AssociateVpcCidrBlock,DisassociateVpcCidrBlock,CreateDefaultVpc,ModifyVpcTenancy,DescribeVpcClassicLink,DescribeVpcClassicLinkDnsSupport,EnableVpcClassicLink,DisableVpcClassicLink,EnableVpcClassicLinkDnsSupport,DisableVpcClassicLinkDnsSupport"
 id_template = "vpc-{rand17}"
 id_output = "VpcId"
 id_field = "VpcId"
@@ -45,7 +54,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.route_table]
 display = "EC2"
-xml_ops = "AssociateRouteTable"
+xml_ops = "AssociateRouteTable,ReplaceRouteTableAssociation"
 id_template = "rtb-{rand17}"
 id_output = "RouteTableId"
 id_field = "RouteTableId"
@@ -85,7 +94,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.security_group]
 display = "EC2"
-xml_ops = "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress"
+xml_ops = "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress,GetSecurityGroupsForVpc"
 id_template = "sg-{rand17}"
 id_output = "GroupId"
 id_field = "GroupId"
@@ -107,6 +116,7 @@ generate = "OwnerId={account},SecurityGroupArn=arn:{partition}:ec2:{region}:{acc
 
 [crud.resources.subnet]
 display = "EC2"
+xml_ops = "AssociateSubnetCidrBlock,DisassociateSubnetCidrBlock,CreateDefaultSubnet"
 id_template = "subnet-{rand17}"
 id_output = "SubnetId"
 id_field = "SubnetId"
@@ -185,7 +195,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.transit_gateway]
 display = "EC2"
-xml_ops = "CreateTransitGateway,DeleteTransitGateway,ModifyTransitGateway,GetTransitGatewayRouteTableAssociations,GetTransitGatewayRouteTablePropagations"
+xml_ops = "CreateTransitGateway,DeleteTransitGateway,ModifyTransitGateway"
 id_template = "tgw-{rand17}"
 id_output = "TransitGatewayId"
 id_field = "TransitGatewayId"
@@ -221,7 +231,7 @@ generate = "VpcOwnerId={account}"
 
 [crud.resources.network_interface]
 display = "EC2"
-xml_ops = "CreateNetworkInterface,DeleteNetworkInterface,AttachNetworkInterface,DetachNetworkInterface,ModifyNetworkInterfaceAttribute,DescribeNetworkInterfaceAttribute"
+xml_ops = "CreateNetworkInterface,DeleteNetworkInterface,AttachNetworkInterface,DetachNetworkInterface,ModifyNetworkInterfaceAttribute,DescribeNetworkInterfaceAttribute,AssignPrivateIpAddresses,UnassignPrivateIpAddresses,AssignIpv6Addresses,UnassignIpv6Addresses,ResetNetworkInterfaceAttribute"
 id_template = "eni-{rand17}"
 id_output = "NetworkInterfaceId"
 id_field = "NetworkInterfaceId"
@@ -241,6 +251,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.security_group_rule]
 display = "EC2"
+xml_ops = "ModifySecurityGroupRules,UpdateSecurityGroupRuleDescriptionsIngress,UpdateSecurityGroupRuleDescriptionsEgress"
 id_template = "sgr-{rand17}"
 id_output = "SecurityGroupRuleId"
 id_field = "SecurityGroupRuleId"
@@ -275,7 +286,7 @@ not_found_code = "InvalidInstanceID.NotFound"
 
 [crud.resources.volume]
 display = "EC2"
-xml_ops = "CreateVolume,DeleteVolume,ModifyVolume,AttachVolume,DetachVolume,DescribeVolumesModifications"
+xml_ops = "CreateVolume,DeleteVolume,ModifyVolume,AttachVolume,DetachVolume,DescribeVolumesModifications,ModifyVolumeAttribute,EnableVolumeIO"
 id_template = "vol-{rand17}"
 id_output = "VolumeId"
 id_field = "VolumeId"
@@ -291,7 +302,7 @@ not_found_code = "InvalidVolume.NotFound"
 
 [crud.resources.snapshot]
 display = "EC2"
-xml_ops = "CreateSnapshot,DescribeSnapshots,DeleteSnapshot"
+xml_ops = "CreateSnapshot,DescribeSnapshots,DeleteSnapshot,DescribeSnapshotAttribute,ModifySnapshotAttribute,ResetSnapshotAttribute,CopySnapshot"
 id_template = "snap-{rand17}"
 id_output = "SnapshotId"
 id_field = "SnapshotId"
@@ -335,7 +346,7 @@ not_found_code = "InvalidVpcEndpointId.NotFound"
 
 [crud.resources.launch_template]
 display = "EC2"
-xml_ops = "CreateLaunchTemplate,CreateLaunchTemplateVersion,ModifyLaunchTemplate,DescribeLaunchTemplates,DescribeLaunchTemplateVersions,DeleteLaunchTemplateVersions,DeleteLaunchTemplate"
+xml_ops = "CreateLaunchTemplate,CreateLaunchTemplateVersion,ModifyLaunchTemplate,DescribeLaunchTemplates,DescribeLaunchTemplateVersions,DeleteLaunchTemplateVersions,DeleteLaunchTemplate,GetLaunchTemplateData"
 id_template = "lt-{rand17}"
 id_output = "LaunchTemplateId"
 id_field = "LaunchTemplateId"
@@ -349,7 +360,7 @@ not_found_code = "InvalidLaunchTemplateId.NotFound"
 
 [crud.resources.image]
 display = "EC2"
-xml_ops = "DescribeImages,CreateImage,RegisterImage,DeregisterImage,CopyImage,ModifyImageAttribute,DescribeImageAttribute,EnableImageDeprecation,DisableImageDeprecation"
+xml_ops = "DescribeImages,CreateImage,RegisterImage,DeregisterImage,CopyImage,ModifyImageAttribute,DescribeImageAttribute,EnableImageDeprecation,DisableImageDeprecation,ResetImageAttribute"
 id_template = "ami-{rand17}"
 id_output = "ImageId"
 id_field = "ImageId"
@@ -441,6 +452,241 @@ name_output = ""
 returns = "record"
 list_field = "AccountAttributes"
 not_found_code = "InvalidParameterValue"
+
+[crud.resources.vpn_gateway]
+display = "EC2"
+xml_ops = "CreateVpnGateway,DescribeVpnGateways,DeleteVpnGateway,AttachVpnGateway,DetachVpnGateway"
+id_template = "vgw-{rand17}"
+id_output = "VpnGatewayId"
+id_field = "VpnGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpn-gateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "VpnGateways"
+not_found_code = "InvalidVpnGatewayID.NotFound"
+
+[crud.resources.customer_gateway]
+display = "EC2"
+xml_ops = "CreateCustomerGateway,DescribeCustomerGateways,DeleteCustomerGateway"
+id_template = "cgw-{rand17}"
+id_output = "CustomerGatewayId"
+id_field = "CustomerGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:customer-gateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "CustomerGateways"
+not_found_code = "InvalidCustomerGatewayID.NotFound"
+
+[crud.resources.vpn_connection]
+display = "EC2"
+xml_ops = "CreateVpnConnection,DescribeVpnConnections,DeleteVpnConnection"
+id_template = "vpn-{rand17}"
+id_output = "VpnConnectionId"
+id_field = "VpnConnectionId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpn-connection/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "VpnConnections"
+not_found_code = "InvalidVpnConnectionID.NotFound"
+
+[crud.resources.transit_gateway_attachment]
+display = "EC2"
+xml_ops = "DescribeTransitGatewayAttachments,CreateTransitGatewayPeeringAttachment,DescribeTransitGatewayPeeringAttachments,AcceptTransitGatewayPeeringAttachment,RejectTransitGatewayPeeringAttachment,DeleteTransitGatewayPeeringAttachment"
+id_template = "tgw-attach-{rand17}"
+id_output = "TransitGatewayAttachmentId"
+id_field = "TransitGatewayAttachmentId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:transit-gateway-attachment/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "TransitGatewayAttachments"
+not_found_code = "InvalidTransitGatewayAttachmentID.NotFound"
+
+[crud.resources.transit_gateway_route_table]
+display = "EC2"
+xml_ops = "CreateTransitGatewayRouteTable,DescribeTransitGatewayRouteTables,DeleteTransitGatewayRouteTable,AssociateTransitGatewayRouteTable,DisassociateTransitGatewayRouteTable,EnableTransitGatewayRouteTablePropagation,DisableTransitGatewayRouteTablePropagation,GetTransitGatewayRouteTableAssociations,GetTransitGatewayRouteTablePropagations,CreateTransitGatewayRoute,DeleteTransitGatewayRoute,SearchTransitGatewayRoutes"
+id_template = "tgw-rtb-{rand17}"
+id_output = "TransitGatewayRouteTableId"
+id_field = "TransitGatewayRouteTableId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:transit-gateway-route-table/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "TransitGatewayRouteTables"
+not_found_code = "InvalidRouteTableID.NotFound"
+
+[crud.resources.subnet_cidr_reservation]
+display = "EC2"
+xml_ops = "CreateSubnetCidrReservation,GetSubnetCidrReservations,DeleteSubnetCidrReservation"
+id_template = "scr-{rand17}"
+id_output = "SubnetCidrReservationId"
+id_field = "SubnetCidrReservationId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:subnet-cidr-reservation/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "SubnetCidrReservations"
+not_found_code = "InvalidSubnetCidrReservationID.NotFound"
+
+[crud.resources.spot_instances_request]
+display = "EC2"
+xml_ops = "RequestSpotInstances,DescribeSpotInstanceRequests,CancelSpotInstanceRequests,DescribeSpotPriceHistory"
+id_template = "sir-{rand17}"
+id_output = "SpotInstanceRequestId"
+id_field = "SpotInstanceRequestId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:spot-instances-request/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "SpotInstanceRequests"
+not_found_code = "InvalidSpotInstanceRequestID.NotFound"
+
+[crud.resources.spot_fleet_request]
+"xml.name.FleetTags" = "Tag"
+display = "EC2"
+xml_ops = "RequestSpotFleet,DescribeSpotFleetRequests,DescribeSpotFleetInstances,ModifySpotFleetRequest,CancelSpotFleetRequests"
+id_template = "sfr-{uuid}"
+id_output = "SpotFleetRequestId"
+id_field = "SpotFleetRequestId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:spot-fleet-request/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "SpotFleetRequestConfigs"
+not_found_code = "InvalidSpotFleetRequestId.NotFound"
+
+[crud.resources.fleet]
+display = "EC2"
+xml_ops = "CreateFleet,DescribeFleets,DescribeFleetInstances,DeleteFleets"
+id_template = "fleet-{uuid}"
+id_output = "FleetId"
+id_field = "FleetId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:fleet/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Fleets"
+not_found_code = "InvalidFleetId.NotFound"
+
+[crud.resources.spot_datafeed]
+display = "EC2"
+xml_ops = "CreateSpotDatafeedSubscription,DescribeSpotDatafeedSubscription,DeleteSpotDatafeedSubscription"
+id_template = "datafeed-{rand17}"
+id_output = "Bucket"
+id_field = "Bucket"
+arn_template = "arn:{partition}:ec2:{region}:{account}:spot-datafeed/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Datafeeds"
+not_found_code = "InvalidSpotDatafeed.NotFound"
+
+[crud.resources.vpc_endpoint_service]
+display = "EC2"
+xml_ops = "CreateVpcEndpointServiceConfiguration,DescribeVpcEndpointServiceConfigurations,ModifyVpcEndpointServiceConfiguration,DeleteVpcEndpointServiceConfigurations,DescribeVpcEndpointServicePermissions,ModifyVpcEndpointServicePermissions,DescribeVpcEndpointServices"
+id_template = "vpce-svc-{rand17}"
+id_output = "ServiceId"
+id_field = "ServiceId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpc-endpoint-service/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "ServiceConfigurations"
+not_found_code = "InvalidVpcEndpointServiceId.NotFound"
+
+[crud.resources.dedicated_host]
+display = "EC2"
+xml_ops = "AllocateHosts,DescribeHosts,ModifyHosts,ReleaseHosts"
+id_template = "h-{rand17}"
+id_output = "HostId"
+id_field = "HostId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:dedicated-host/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Hosts"
+not_found_code = "InvalidHostID.NotFound"
+
+[crud.resources.carrier_gateway]
+display = "EC2"
+xml_ops = "CreateCarrierGateway,DeleteCarrierGateway,DescribeCarrierGateways"
+id_template = "cagw-{rand17}"
+id_output = "CarrierGatewayId"
+id_field = "CarrierGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:carrier-gateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "CarrierGateways"
+not_found_code = "InvalidCarrierGatewayID.NotFound"
+
+[crud.resources.reserved_instances]
+display = "EC2"
+xml_ops = "DescribeReservedInstances,DescribeReservedInstancesOfferings,PurchaseReservedInstancesOffering"
+id_template = "{uuid}"
+id_output = "ReservedInstancesId"
+id_field = "ReservedInstancesId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:reserved-instances/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "ReservedInstances"
+not_found_code = "InvalidReservedInstancesId"
+
+[crud.resources.ebs_setting]
+display = "EC2"
+xml_ops = "GetEbsEncryptionByDefault,EnableEbsEncryptionByDefault,DisableEbsEncryptionByDefault,ModifyEbsDefaultKmsKeyId,GetManagedResourceVisibility"
+id_template = "ebs-{rand17}"
+id_output = "Name"
+id_field = "Name"
+arn_template = "arn:{partition}:ec2:{region}:{account}:ebs-setting/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Settings"
+not_found_code = "InvalidParameterValue"
+
+[crud.resources.iam_instance_profile_association]
+display = "EC2"
+xml_ops = "AssociateIamInstanceProfile,DisassociateIamInstanceProfile,ReplaceIamInstanceProfileAssociation,DescribeIamInstanceProfileAssociations"
+id_template = "iip-assoc-{rand17}"
+id_output = "AssociationId"
+id_field = "AssociationId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:iam-instance-profile-association/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "IamInstanceProfileAssociations"
+not_found_code = "InvalidAssociationID.NotFound"
+
+[crud.resources.snapshot_set]
+display = "EC2"
+xml_ops = "CreateSnapshots"
+id_template = "snapset-{rand17}"
+id_output = "SnapshotId"
+id_field = "SnapshotId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:snapshot-set/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Snapshots"
+not_found_code = "InvalidSnapshot.NotFound"
+
+[crud.resources.instance_setting]
+display = "EC2"
+xml_ops = "MonitorInstances,UnmonitorInstances,GetConsoleOutput,GetPasswordData,GetInstanceUefiData,ModifyInstanceMetadataOptions"
+id_template = "is-{rand17}"
+id_output = "InstanceId"
+id_field = "InstanceId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:instance-setting/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "InstanceSettings"
+not_found_code = "InvalidInstanceID.NotFound"
 
 [ops.CreateVpc]
 resource = "template:*"
@@ -813,6 +1059,8 @@ custom = true
 level = "L2"
 
 [ops.AssociateIamInstanceProfile]
+custom = true
+level = "L2"
 resource = "template:*"
 permissions = [
   { action = "ec2:AssociateIamInstanceProfile" },
@@ -821,6 +1069,8 @@ permissions = [
 ]
 
 [ops.ReplaceIamInstanceProfileAssociation]
+custom = true
+level = "L2"
 resource = "template:*"
 permissions = [
   { action = "ec2:ReplaceIamInstanceProfileAssociation" },
@@ -1147,5 +1397,556 @@ level = "L2"
 
 [ops.DeleteManagedPrefixList]
 resource = "template:prefix-list/{PrefixListId}"
+custom = true
+level = "L2"
+
+[ops.CreateVpnGateway]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeVpnGateways]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteVpnGateway]
+resource = "template:vpn-gateway/{VpnGatewayId}"
+custom = true
+level = "L2"
+
+[ops.AttachVpnGateway]
+resource = "template:vpn-gateway/{VpnGatewayId}"
+custom = true
+level = "L2"
+
+[ops.DetachVpnGateway]
+resource = "template:vpn-gateway/{VpnGatewayId}"
+custom = true
+level = "L2"
+
+[ops.CreateCustomerGateway]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeCustomerGateways]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteCustomerGateway]
+resource = "template:customer-gateway/{CustomerGatewayId}"
+custom = true
+level = "L2"
+
+[ops.CreateVpnConnection]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeVpnConnections]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteVpnConnection]
+resource = "template:vpn-connection/{VpnConnectionId}"
+custom = true
+level = "L2"
+
+[ops.CreateTransitGatewayRouteTable]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeTransitGatewayRouteTables]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteTransitGatewayRouteTable]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.AssociateTransitGatewayRouteTable]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.DisassociateTransitGatewayRouteTable]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.EnableTransitGatewayRouteTablePropagation]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.DisableTransitGatewayRouteTablePropagation]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.CreateTransitGatewayRoute]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.DeleteTransitGatewayRoute]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.SearchTransitGatewayRoutes]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
+custom = true
+level = "L2"
+
+[ops.DescribeTransitGatewayAttachments]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateTransitGatewayPeeringAttachment]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeTransitGatewayPeeringAttachments]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.AcceptTransitGatewayPeeringAttachment]
+resource = "template:transit-gateway-attachment/{TransitGatewayAttachmentId}"
+custom = true
+level = "L2"
+
+[ops.RejectTransitGatewayPeeringAttachment]
+resource = "template:transit-gateway-attachment/{TransitGatewayAttachmentId}"
+custom = true
+level = "L2"
+
+[ops.DeleteTransitGatewayPeeringAttachment]
+resource = "template:transit-gateway-attachment/{TransitGatewayAttachmentId}"
+custom = true
+level = "L2"
+
+[ops.AssociateVpcCidrBlock]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.DisassociateVpcCidrBlock]
+resource = "template:vpc/*"
+custom = true
+level = "L2"
+
+[ops.AssociateSubnetCidrBlock]
+resource = "template:subnet/{SubnetId}"
+custom = true
+level = "L2"
+
+[ops.DisassociateSubnetCidrBlock]
+resource = "template:subnet/*"
+custom = true
+level = "L2"
+
+[ops.CreateSubnetCidrReservation]
+resource = "template:subnet/{SubnetId}"
+custom = true
+level = "L2"
+
+[ops.GetSubnetCidrReservations]
+resource = "template:subnet/{SubnetId}"
+custom = true
+level = "L2"
+
+[ops.DeleteSubnetCidrReservation]
+resource = "template:subnet-cidr-reservation/{SubnetCidrReservationId}"
+custom = true
+level = "L2"
+
+[ops.AssignPrivateIpAddresses]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.UnassignPrivateIpAddresses]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.AssignIpv6Addresses]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.UnassignIpv6Addresses]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.ModifyVpcTenancy]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.CreateDefaultVpc]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateDefaultSubnet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.RequestSpotInstances]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:RequestSpotInstances" },
+  { action = "iam:PassRole", resource = "{LaunchSpecification.IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{LaunchSpecification.IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+]
+
+[ops.DescribeSpotInstanceRequests]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CancelSpotInstanceRequests]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeSpotPriceHistory]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.CreateSpotDatafeedSubscription]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeSpotDatafeedSubscription]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DeleteSpotDatafeedSubscription]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.RequestSpotFleet]
+resource = "template:*"
+custom = true
+level = "L2"
+permissions = [
+  { action = "ec2:RequestSpotFleet" },
+  { action = "iam:PassRole", resource = "{SpotFleetRequestConfig.LaunchSpecifications[].IamInstanceProfile.Arn}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "arn:aws:iam::{account}:instance-profile/{SpotFleetRequestConfig.LaunchSpecifications[].IamInstanceProfile.Name}", check = "if-sent", context = { "iam:PassedToService" = "ec2.amazonaws.com", "mcle:instance-profile" = "true" } },
+  { action = "iam:PassRole", resource = "{SpotFleetRequestConfig.IamFleetRole}", check = "if-sent", context = { "iam:PassedToService" = "spotfleet.amazonaws.com" } },
+]
+
+[ops.DescribeSpotFleetRequests]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeSpotFleetInstances]
+resource = "template:spot-fleet-request/{SpotFleetRequestId}"
+custom = true
+level = "L2"
+
+[ops.ModifySpotFleetRequest]
+resource = "template:spot-fleet-request/{SpotFleetRequestId}"
+custom = true
+level = "L2"
+
+[ops.CancelSpotFleetRequests]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateFleet]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeFleets]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeFleetInstances]
+resource = "template:fleet/{FleetId}"
+custom = true
+level = "L2"
+
+[ops.DeleteFleets]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateVpcEndpointServiceConfiguration]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeVpcEndpointServiceConfigurations]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ModifyVpcEndpointServiceConfiguration]
+resource = "template:vpc-endpoint-service/{ServiceId}"
+custom = true
+level = "L2"
+
+[ops.DeleteVpcEndpointServiceConfigurations]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeVpcEndpointServicePermissions]
+resource = "template:vpc-endpoint-service/{ServiceId}"
+custom = true
+level = "L2"
+
+[ops.ModifyVpcEndpointServicePermissions]
+resource = "template:vpc-endpoint-service/{ServiceId}"
+custom = true
+level = "L2"
+
+[ops.DescribeVpcEndpointServices]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.GetEbsEncryptionByDefault]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.EnableEbsEncryptionByDefault]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DisableEbsEncryptionByDefault]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ModifyEbsDefaultKmsKeyId]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeSnapshotAttribute]
+resource = "template:snapshot/{SnapshotId}"
+custom = true
+level = "L2"
+
+[ops.ModifySnapshotAttribute]
+resource = "template:snapshot/{SnapshotId}"
+custom = true
+level = "L2"
+
+[ops.ResetSnapshotAttribute]
+resource = "template:snapshot/{SnapshotId}"
+custom = true
+level = "L2"
+
+[ops.CopySnapshot]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.CreateSnapshots]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DisassociateIamInstanceProfile]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+
+[ops.DescribeIamInstanceProfileAssociations]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.AllocateHosts]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DescribeHosts]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.ModifyHosts]
+resource = "template:dedicated-host/*"
+custom = true
+level = "L2"
+
+[ops.ReleaseHosts]
+resource = "template:dedicated-host/*"
+custom = true
+level = "L2"
+
+[ops.CreateCarrierGateway]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.DeleteCarrierGateway]
+resource = "template:carrier-gateway/{CarrierGatewayId}"
+custom = true
+level = "L2"
+
+[ops.DescribeCarrierGateways]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeReservedInstances]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeReservedInstancesOfferings]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.PurchaseReservedInstancesOffering]
+resource = "template:*"
+custom = true
+level = "L2"
+
+[ops.GetConsoleOutput]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.GetPasswordData]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.GetInstanceUefiData]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.GetLaunchTemplateData]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.ModifyInstanceMetadataOptions]
+resource = "template:instance/{InstanceId}"
+custom = true
+level = "L2"
+
+[ops.MonitorInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+
+[ops.UnmonitorInstances]
+resource = "template:instance/*"
+custom = true
+level = "L2"
+
+[ops.ModifySecurityGroupRules]
+resource = "template:security-group/{GroupId}"
+custom = true
+level = "L2"
+
+[ops.UpdateSecurityGroupRuleDescriptionsIngress]
+resource = "template:security-group/*"
+custom = true
+level = "L2"
+
+[ops.UpdateSecurityGroupRuleDescriptionsEgress]
+resource = "template:security-group/*"
+custom = true
+level = "L2"
+
+[ops.ReplaceRouteTableAssociation]
+resource = "template:route-table/{RouteTableId}"
+custom = true
+level = "L2"
+
+[ops.ModifyVolumeAttribute]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.EnableVolumeIO]
+resource = "template:volume/{VolumeId}"
+custom = true
+level = "L2"
+
+[ops.ResetImageAttribute]
+resource = "template:image/{ImageId}"
+custom = true
+level = "L2"
+
+[ops.ResetNetworkInterfaceAttribute]
+resource = "template:network-interface/{NetworkInterfaceId}"
+custom = true
+level = "L2"
+
+[ops.GetSecurityGroupsForVpc]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.GetManagedResourceVisibility]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeVpcClassicLink]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.DescribeVpcClassicLinkDnsSupport]
+resource = "scope"
+custom = true
+level = "L2"
+
+[ops.EnableVpcClassicLink]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.DisableVpcClassicLink]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.EnableVpcClassicLinkDnsSupport]
+resource = "template:vpc/{VpcId}"
+custom = true
+level = "L2"
+
+[ops.DisableVpcClassicLinkDnsSupport]
+resource = "template:vpc/{VpcId}"
 custom = true
 level = "L2"

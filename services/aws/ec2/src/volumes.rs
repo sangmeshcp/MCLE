@@ -256,6 +256,15 @@ impl Ec2 {
                 out.push(d);
             }
         }
+        let (encrypt, key) = self.ebs_default(ctx);
+        if encrypt {
+            for d in &mut out {
+                d.volume["Encrypted"] = json!(true);
+                if d.volume["KmsKeyId"].is_null() {
+                    d.volume["KmsKeyId"] = json!(key);
+                }
+            }
+        }
         Ok(out)
     }
 
@@ -332,6 +341,13 @@ impl Ec2 {
                 if let Some(k) = b["KmsKeyId"].as_str() {
                     v["KmsKeyId"] = json!(k);
                     v["Encrypted"] = json!(true);
+                }
+                let (encrypt, key) = self.ebs_default(ctx);
+                if encrypt {
+                    v["Encrypted"] = json!(true);
+                    if v["KmsKeyId"].is_null() {
+                        v["KmsKeyId"] = json!(key);
+                    }
                 }
                 self.create(ctx, "volume", &id, v.clone())?;
                 Ok(self.render(ctx, "volume", &v))
@@ -595,7 +611,7 @@ impl Ec2 {
                     .list(&ctx.sandbox, "snapshot", &parent)
                     .into_iter()
                     .filter(|r| ids.is_empty() || ids.contains(&r.name))
-                    .map(|r| r.body)
+                    .map(|r| crate::common::shown(r.body))
                     .filter(|_| {
                         owners.is_empty() || owners.iter().any(|o| o == "self" || o == &account)
                     })

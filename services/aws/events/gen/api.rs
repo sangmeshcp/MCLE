@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn cancel_replay(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelReplayRequest>,
+    ) -> Result<CancelReplayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_api_destination(
@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn create_archive(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateArchiveRequest>,
+    ) -> Result<CreateArchiveResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_connection(
@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn delete_archive(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteArchiveRequest>,
+    ) -> Result<DeleteArchiveResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_connection(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn describe_archive(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeArchiveRequest>,
+    ) -> Result<DescribeArchiveResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_connection(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn describe_replay(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReplayRequest>,
+    ) -> Result<DescribeReplayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_rule(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn list_archives(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListArchivesRequest>,
+    ) -> Result<ListArchivesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_connections(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn list_replays(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListReplaysRequest>,
+    ) -> Result<ListReplaysResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_rule_names_by_target(
@@ -358,8 +358,8 @@ pub trait Api: Send + Sync {
     async fn start_replay(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartReplayRequest>,
+    ) -> Result<StartReplayResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn update_archive(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateArchiveRequest>,
+    ) -> Result<UpdateArchiveResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_connection(
@@ -450,7 +450,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CANCEL_REPLAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelReplayRequest = decode(&input.body)?;
             encode(api.cancel_replay(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_API_DESTINATION => {
@@ -461,7 +461,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ARCHIVE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateArchiveRequest = decode(&input.body)?;
             encode(
                 api.create_archive(ctx, Request { body, raw: input })
                     .await?,
@@ -517,7 +517,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ARCHIVE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteArchiveRequest = decode(&input.body)?;
             encode(
                 api.delete_archive(ctx, Request { body, raw: input })
                     .await?,
@@ -563,7 +563,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ARCHIVE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeArchiveRequest = decode(&input.body)?;
             encode(
                 api.describe_archive(ctx, Request { body, raw: input })
                     .await?,
@@ -605,7 +605,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_REPLAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReplayRequest = decode(&input.body)?;
             encode(
                 api.describe_replay(ctx, Request { body, raw: input })
                     .await?,
@@ -638,7 +638,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ARCHIVES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListArchivesRequest = decode(&input.body)?;
             encode(api.list_archives(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CONNECTIONS => {
@@ -684,7 +684,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_REPLAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListReplaysRequest = decode(&input.body)?;
             encode(api.list_replays(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_RULE_NAMES_BY_TARGET => {
@@ -753,7 +753,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_REPLAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartReplayRequest = decode(&input.body)?;
             encode(api.start_replay(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_RESOURCE => {
@@ -782,7 +782,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ARCHIVE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateArchiveRequest = decode(&input.body)?;
             encode(
                 api.update_archive(ctx, Request { body, raw: input })
                     .await?,

@@ -2372,6 +2372,34 @@ pub struct SplunkRetryOptions {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct StartDeliveryStreamEncryptionInput {
+    #[serde(
+        rename = "DeliveryStreamEncryptionConfigurationInput",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_stream_encryption_configuration_input:
+        Option<Box<DeliveryStreamEncryptionConfigurationInput>>,
+    #[serde(rename = "DeliveryStreamName", skip_serializing_if = "Option::is_none")]
+    pub delivery_stream_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartDeliveryStreamEncryptionOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StopDeliveryStreamEncryptionInput {
+    #[serde(rename = "DeliveryStreamName", skip_serializing_if = "Option::is_none")]
+    pub delivery_stream_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StopDeliveryStreamEncryptionOutput {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TableCreationConfiguration {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,

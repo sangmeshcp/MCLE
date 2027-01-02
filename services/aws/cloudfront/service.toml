@@ -11,11 +11,23 @@ facade = "custom"
 source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
 format = "smithy"
 spec = "specs/aws/api/cloudfront.json"
+extra_specs = ["specs/aws/api/cloudfront-viewer.json"]
 version = "2020-05-31"
 
 known_gaps = [
-  "Signed URLs and cookies are not verified, as distributions serve no traffic",
-  "Field-level encryption, realtime logs, VPC origins, continuous deployment, distribution tenants and `TestFunction` are not implemented",
+  "Signed URLs and cookies are not verified: a behaviour with trusted key groups or signers answers 403",
+  "Distributions do not use web ACLs, compression, access logs, price classes, certificates or HTTP versions; one edge location, and no Origin Shield",
+  "Origins are MCLE S3 buckets and loopback or MCLE endpoints; S3 website endpoints and other hosts answer 502, SSE-KMS with origin access control is not checked, and only GET and HEAD reach an S3 origin",
+  "Viewer requests and origin responses are buffered, at most 10 MB from a custom origin; no streaming, WebSocket or gRPC",
+  "A request whose path looks like another cloud's API may be routed there instead when it is sent to an alias that is not a CloudFront domain name",
+  "An alias in a sandbox other than the default is found only when the request carries `x-mcle-sandbox`",
+  "Error pages, header casing in Lambda@Edge events and the status of a failed edge function follow the documentation and are not verified against AWS",
+  "Lambda@Edge logs stay with the function; they are not written to the region of an edge location",
+  "Field-level encryption, realtime logs, VPC origins, continuous deployment and distribution tenants are not implemented",
+  "CloudFront Functions run in Node.js, not in the CloudFront engine: only `const`, `let`, `async`, `await` and `import` are refused in cloudfront-js-1.0, so other syntax and built-ins that the real runtimes lack still run",
+  "`ComputeUtilization` is measured here and is not comparable with AWS; a function is stopped after 1 s instead of at the CloudFront compute limit, and the 2 MB memory limit is not enforced",
+  "The `cloudfront` module has `kvs`, `updateRequestOrigin`, `selectRequestOriginById` and `createRequestOriginGroup`; the other helpers and the `media-quality-score` selection are not available",
+  "`TestFunction` shows an origin change made by a helper as `origin` in `FunctionOutput`; how AWS reports it there has not been verified",
 ]
 
 [defaults]
@@ -207,6 +219,11 @@ level = "L2"
 custom = true
 level = "L2"
 
+[ops.TestFunction]
+resource = "template:function/{Name}"
+custom = true
+level = "L2"
+
 [ops.CreateKeyValueStore]
 resource = "template:key-value-store/{Name}"
 custom = true
@@ -317,3 +334,87 @@ level = "L2"
 resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"
+
+[ops.ViewerGetRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerHeadRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPostRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPutRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPatchRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerDeleteRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerOptionsRoot]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerGetPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerHeadPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPostPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPutPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerPatchPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerDeletePath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ViewerOptionsPath]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"

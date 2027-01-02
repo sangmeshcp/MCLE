@@ -541,3 +541,13 @@ iam_action = "none:access-token"
 custom = true
 level = "L2"
 iam_action = "none:access-token"
+
+[ops.DeleteUserAttributes]
+custom = true
+level = "L2"
+iam_action = "none:access-token"
+
+[ops.GetTokensFromRefreshToken]
+custom = true
+level = "L2"
+iam_action = "none:unauthenticated"

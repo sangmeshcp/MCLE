@@ -503,6 +503,144 @@ impl Elbv2 {
         }
     }
 
+    fn listener_attributes(
+        &self,
+        ctx: &RequestContext,
+        body: &Value,
+    ) -> Result<OpOutput, CloudError> {
+        let arn = body["ListenerArn"].as_str().unwrap_or_default();
+        let rec = self
+            .by_arn(ctx, arn)
+            .filter(|r| r.resource_type == "listener")
+            .ok_or_else(|| err("ListenerNotFound", "Listener not found"))?;
+        let given = list(body, "Attributes");
+        if given.is_empty() {
+            return Err(err("ValidationError", "Attributes is required"));
+        }
+        let mut held = rec.body["Attributes"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        for a in given {
+            let (key, value) = (
+                a["Key"].as_str().unwrap_or_default(),
+                a["Value"].as_str().unwrap_or_default(),
+            );
+            let valid = match key {
+                "tcp.idle_timeout.seconds" => {
+                    value.parse::<u32>().is_ok_and(|n| (60..=6000).contains(&n))
+                }
+                "routing.http.response.server.enabled" => matches!(value, "true" | "false"),
+                k => {
+                    k.starts_with("routing.http.request.")
+                        || k.starts_with("routing.http.response.")
+                }
+            };
+            if !valid {
+                return Err(err(
+                    "InvalidConfigurationRequest",
+                    "The listener attribute or its value is not valid",
+                ));
+            }
+            held.retain(|h| h["Key"] != key);
+            held.push(json!({"Key": key, "Value": value}));
+        }
+        let mut record = rec.body.clone();
+        record["Attributes"] = json!(held);
+        self.generic.engine().replace(&ctx.sandbox, rec, record)?;
+        Ok(self.render(ctx, &json!({ "Attributes": held })))
+    }
+
+    /// Load balancer capacity reservations, which are recorded and provision nothing.
+    fn capacity(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        body: &Value,
+    ) -> Result<OpOutput, CloudError> {
+        let arn = body["LoadBalancerArn"].as_str().unwrap_or_default();
+        let rec = self
+            .by_arn(ctx, arn)
+            .filter(|r| r.resource_type == "load_balancer")
+            .ok_or_else(|| err("LoadBalancerNotFound", "Load balancer not found"))?;
+        let mut held = rec.body["_Capacity"].clone();
+        if op == "ModifyCapacityReservation" {
+            if rec.body["Type"] == "gateway" {
+                return Err(err(
+                    "OperationNotPermitted",
+                    "Gateway Load Balancers take no capacity reservation",
+                ));
+            }
+            let reset = matches!(&body["ResetCapacityReservation"], Value::Bool(true))
+                || body["ResetCapacityReservation"] == "true";
+            let units = &body["MinimumLoadBalancerCapacity"]["CapacityUnits"];
+            let units = units
+                .as_u64()
+                .or_else(|| units.as_str().and_then(|u| u.parse().ok()));
+            if reset == units.is_some() {
+                return Err(err(
+                    "InvalidConfigurationRequest",
+                    "Give MinimumLoadBalancerCapacity or ResetCapacityReservation",
+                ));
+            }
+            if units == Some(0) {
+                return Err(err("ValidationError", "CapacityUnits must be positive"));
+            }
+            let now = self.host.clock.now();
+            let today = now.date().to_string();
+            let mut decreases = match held["day"] == today.as_str() {
+                true => held["decreases"].as_u64().unwrap_or(0),
+                false => 0,
+            };
+            if units.unwrap_or(0) < held["units"].as_u64().unwrap_or(0) {
+                if decreases >= 2 {
+                    return Err(err(
+                        "CapacityDecreaseRequestLimitExceeded",
+                        "Capacity can be decreased twice a day",
+                    ));
+                }
+                decreases += 1;
+            }
+            let modified = now
+                .format(&time::format_description::well_known::Rfc3339)
+                .unwrap_or_default();
+            held =
+                json!({"units": units, "day": today, "decreases": decreases, "modified": modified});
+            let mut record = rec.body.clone();
+            record["_Capacity"] = held.clone();
+            self.generic
+                .engine()
+                .replace(&ctx.sandbox, rec.clone(), record)?;
+        }
+        let today = self.host.clock.now().date().to_string();
+        let used = match held["day"] == today.as_str() {
+            true => held["decreases"].as_u64().unwrap_or(0),
+            false => 0,
+        };
+        let mut out = json!({
+            "DecreaseRequestsRemaining": 2 - used.min(2),
+            "CapacityReservationState": [],
+        });
+        if !held["modified"].is_null() {
+            out["LastModifiedTime"] = held["modified"].clone();
+        }
+        if let Some(units) = held["units"].as_u64() {
+            out["MinimumLoadBalancerCapacity"] = json!({ "CapacityUnits": units });
+            let zones = rec.body["AvailabilityZones"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default();
+            let count = zones.len().max(1) as f64;
+            out["CapacityReservationState"] =
+                json!(zones
+                .iter()
+                .map(|z| json!({"State": {"Code": "provisioned"}, "AvailabilityZone": z["ZoneName"],
+                    "EffectiveCapacityUnits": units as f64 / count}))
+                .collect::<Vec<_>>());
+        }
+        Ok(self.render(ctx, &out))
+    }
+
     /// `None` when `op` is not one of these.
     pub(crate) fn extra(
         &self,
@@ -515,6 +653,10 @@ impl Elbv2 {
             "ModifyListener" => self.modify(ctx, "listener", body),
             "ModifyTargetGroup" => self.modify(ctx, "target_group", body),
             "ModifyRule" => self.modify(ctx, "rule", body),
+            "ModifyListenerAttributes" => self.listener_attributes(ctx, body),
+            "DescribeCapacityReservation" | "ModifyCapacityReservation" => {
+                self.capacity(ctx, op, body)
+            }
             "SetRulePriorities" => self.priorities(ctx, body),
             "SetSecurityGroups" | "SetSubnets" | "SetIpAddressType" => self.network(ctx, op, body),
             "AddListenerCertificates"

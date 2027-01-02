@@ -1242,6 +1242,7 @@ dependencies = [
  "mcle-svc-aws-bedrockruntime",
  "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
+ "mcle-svc-aws-cloudfrontkeyvaluestore",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
@@ -1253,6 +1254,7 @@ dependencies = [
  "mcle-svc-aws-ecs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
+ "mcle-svc-aws-elb",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
@@ -1518,6 +1520,7 @@ dependencies = [
  "mcle-sdk",
  "quick-xml",
  "ring",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
@@ -2069,8 +2072,10 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-sdk",
+ "rcgen",
  "serde",
  "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -2242,13 +2247,29 @@ version = "0.3.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudfrontkeyvaluestore"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
- "time",
  "tokio",
 ]
 
@@ -2438,6 +2459,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-elb"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-elbv2"
 version = "0.3.0"
 dependencies = [
@@ -2448,6 +2484,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2515,6 +2552,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2544,6 +2582,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-directory",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2660,6 +2699,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2752,6 +2792,7 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-engine-dbserver",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2771,6 +2812,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2816,10 +2858,12 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2955,6 +2999,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "time",
  "tokio",
 ]

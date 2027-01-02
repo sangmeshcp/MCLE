@@ -734,7 +734,7 @@ impl Ssm {
 
     fn tags(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Option<Value>, CloudError> {
         if s(b, "ResourceType") != Some("Parameter") {
-            return Ok(None);
+            return self.resource_tags(ctx, op, b).map(Some);
         }
         let name = s(b, "ResourceId").unwrap_or_default();
         self.item(ctx, name).ok_or_else(|| {

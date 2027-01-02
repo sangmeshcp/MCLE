@@ -9,7 +9,9 @@ pub mod gen;
 mod api;
 mod dynamic;
 mod pattern;
+mod registry;
 mod sam;
+mod stacksets;
 mod template;
 pub mod types;
 mod yaml;
@@ -171,6 +173,27 @@ impl ServiceFacade for CloudFormation {
             "ListChangeSets" => r.list_change_sets()?,
             "ListExports" => r.list_exports()?,
             "ListImports" => r.list_imports()?,
+            "CreateStackSet" => r.create_stack_set().await?,
+            "UpdateStackSet" => r.update_stack_set().await?,
+            "DeleteStackSet" => r.delete_stack_set()?,
+            "DescribeStackSet" => r.describe_stack_set()?,
+            "ListStackSets" => r.list_stack_sets()?,
+            "CreateStackInstances" => r.stack_instances(false).await?,
+            "UpdateStackInstances" => r.stack_instances(true).await?,
+            "DeleteStackInstances" => r.delete_stack_instances().await?,
+            "DescribeStackInstance" => r.describe_stack_instance()?,
+            "ListStackInstances" => r.list_stack_instances()?,
+            "DescribeStackSetOperation" => r.describe_stack_set_operation()?,
+            "ListStackSetOperations" => r.list_stack_set_operations()?,
+            "ListStackSetOperationResults" => r.list_stack_set_operation_results()?,
+            "RegisterType" => r.register_type()?,
+            "DeregisterType" => r.deregister_type()?,
+            "DescribeType" => r.describe_type()?,
+            "DescribeTypeRegistration" => r.describe_type_registration()?,
+            "ListTypeRegistrations" => r.list_type_registrations()?,
+            "ListTypeVersions" => r.list_type_versions()?,
+            "ListTypes" => r.list_types()?,
+            "SetTypeDefaultVersion" => r.set_type_default_version()?,
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         };
         Ok(mcle_cloud_aws::query::render(

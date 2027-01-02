@@ -3,10 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod mobile;
+mod protection;
 mod publish;
 mod sms;
 mod topics;
 
+use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_mail::MailEngine;
 use mcle_engine_pubsub::Pusher;
@@ -75,7 +78,7 @@ impl ServiceFacade for Sns {
         &gen::OPS
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
-        Some(&self.mail)
+        Some(self)
     }
 
     fn restored(&self, sandboxes: &[SandboxId]) {
@@ -94,6 +97,23 @@ impl ServiceFacade for Sns {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.name.contains("Platform") || meta.name.contains("Endpoint") {
+            let out = self.mobile_op(ctx, meta.name, &input)?;
+            // The query protocol writes these maps as entry lists.
+            let style = xml::Style {
+                default_item: "member",
+                hint: &|k| (k == "xml.map.Attributes").then_some("true"),
+                rename: xml::same,
+                wire: false,
+            };
+            return Ok(query::render_with(
+                meta.name,
+                "",
+                &ctx.request_id,
+                &out,
+                &style,
+            ));
+        }
         if meta.crud.is_none()
             || matches!(
                 meta.name,

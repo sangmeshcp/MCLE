@@ -7,7 +7,10 @@ engines = ["crud", "object", "queue", "pubsub"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
-    "Layers are supported on python and nodejs runtimes, within one account; their files are laid out in the function's directory, not in /opt. Layer permissions are not implemented.",
+    "Layers are supported on python and nodejs runtimes, within one account; their files are laid out in the function's directory, not in /opt. Layer version permissions are kept but nothing reads a layer across accounts.",
+    "Provisioned concurrency is recorded and reported READY; no environments are initialised ahead of invocations.",
+    "Code is never signed: an enforcing code signing configuration refuses every deployment.",
+    "Durable executions, capacity providers, network connectors and function scaling configurations are not implemented.",
 ]
 
 [service.api]
@@ -41,8 +44,6 @@ generate = "RevisionId={uuid}"
 "from.TagResource" = "Tags"
 "merge.TagResource" = "1"
 "returns.TagResource" = "empty"
-"field.GetFunctionCodeSigningConfig" = "_CodeSigningConfig"
-"default.GetFunctionCodeSigningConfig" = '{"CodeSigningConfigArn":""}'
 "field.GetRuntimeManagementConfig" = "_RuntimeManagement"
 "default.GetRuntimeManagementConfig" = '{"UpdateRuntimeOn":"Auto"}'
 "field.GetFunctionRecursionConfig" = "_Recursion"
@@ -126,9 +127,6 @@ level = "L2"
 crud = "function:update"
 level = "L2"
 
-[ops.GetFunctionCodeSigningConfig]
-level = "L2"
-crud = "function:read"
 
 [ops.GetFunctionConcurrency]
 custom = true
@@ -280,5 +278,98 @@ custom = true
 level = "L2"
 
 [ops.PutFunctionRecursionConfig]
+custom = true
+level = "L2"
+
+[ops.GetFunctionCodeSigningConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.PutFunctionCodeSigningConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.DeleteFunctionCodeSigningConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.CreateCodeSigningConfig]
+custom = true
+level = "L2"
+
+[ops.ListCodeSigningConfigs]
+custom = true
+level = "L2"
+
+[ops.GetCodeSigningConfig]
+resource = "template:{CodeSigningConfigArn}"
+custom = true
+level = "L2"
+
+[ops.UpdateCodeSigningConfig]
+resource = "template:{CodeSigningConfigArn}"
+custom = true
+level = "L2"
+
+[ops.DeleteCodeSigningConfig]
+resource = "template:{CodeSigningConfigArn}"
+custom = true
+level = "L2"
+
+[ops.ListFunctionsByCodeSigningConfig]
+resource = "template:{CodeSigningConfigArn}"
+custom = true
+level = "L2"
+
+[ops.PutProvisionedConcurrencyConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.GetProvisionedConcurrencyConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.DeleteProvisionedConcurrencyConfig]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.ListProvisionedConcurrencyConfigs]
+resource = "template:{FunctionName}"
+custom = true
+level = "L2"
+
+[ops.AddLayerVersionPermission]
+resource = "template:layer:{LayerName}:{VersionNumber}"
+custom = true
+level = "L2"
+
+[ops.RemoveLayerVersionPermission]
+resource = "template:layer:{LayerName}:{VersionNumber}"
+custom = true
+level = "L2"
+
+[ops.GetLayerVersionPolicy]
+resource = "template:layer:{LayerName}:{VersionNumber}"
+custom = true
+level = "L2"
+
+[ops.PutResourcePolicy]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L2"
+
+[ops.GetResourcePolicy]
+resource = "template:{ResourceArn}"
+custom = true
+level = "L2"
+
+[ops.DeleteResourcePolicy]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"

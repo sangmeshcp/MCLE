@@ -828,8 +828,8 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "UpdateConfigurationSetReputationMetricsEnabled",
         iam_action: IamAction("ses:UpdateConfigurationSetReputationMetricsEnabled"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("configuration-set/{ConfigurationSetName}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

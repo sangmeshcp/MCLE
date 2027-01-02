@@ -1012,6 +1012,24 @@ impl Cognito {
         Ok(json!({}))
     }
 
+    pub(crate) fn delete_attributes(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
+        let (pool, mut user, _) = self.token_user(ctx, body)?;
+        let names = body["UserAttributeNames"]
+            .as_array()
+            .ok_or_else(|| invalid("UserAttributeNames is required"))?;
+        for name in names.iter().filter_map(Value::as_str) {
+            let declared = declared(&pool, name);
+            if name == "sub"
+                || declared.is_some_and(|d| d["Mutable"] == false || d["Required"] == true)
+            {
+                return Err(invalid(format!("Cannot delete the attribute {name}")));
+            }
+            user.attributes.remove(name);
+        }
+        self.save(ctx, &pool, &user)?;
+        Ok(json!({}))
+    }
+
     pub(crate) fn delete_user(&self, ctx: &RequestContext, body: &Value) -> Result<Value> {
         let (pool, user, _) = self.token_user(ctx, body)?;
         self.dir

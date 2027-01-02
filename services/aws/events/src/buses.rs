@@ -60,7 +60,11 @@ impl Events {
     }
 
     /// The record of a bus. The default bus exists without one.
-    fn find_bus(&self, ctx: &RequestContext, name: &str) -> Result<CrudRecord, CloudError> {
+    pub(crate) fn find_bus(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+    ) -> Result<CrudRecord, CloudError> {
         let engine = self.buses();
         if let Some(r) = engine.get(&ctx.sandbox, BUS, &id(ctx, name)) {
             return Ok(r);

@@ -2788,6 +2788,47 @@ pub struct TenantConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TestFunctionRequest {
+    #[serde(rename = "EventObject", skip_serializing_if = "Option::is_none")]
+    pub event_object: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Stage", skip_serializing_if = "Option::is_none")]
+    pub stage: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestFunctionResult {
+    #[serde(rename = "TestResult", skip_serializing_if = "Option::is_none")]
+    pub test_result: Option<Box<TestResult>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestResult {
+    #[serde(rename = "ComputeUtilization", skip_serializing_if = "Option::is_none")]
+    pub compute_utilization: Option<String>,
+    #[serde(
+        rename = "FunctionErrorMessage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub function_error_message: Option<String>,
+    #[serde(
+        rename = "FunctionExecutionLogs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub function_execution_logs: Option<Vec<String>>,
+    #[serde(rename = "FunctionOutput", skip_serializing_if = "Option::is_none")]
+    pub function_output: Option<String>,
+    #[serde(rename = "FunctionSummary", skip_serializing_if = "Option::is_none")]
+    pub function_summary: Option<Box<FunctionSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TrustStoreConfig {
     #[serde(
         rename = "AdvertiseTrustStoreCaNames",
@@ -3093,6 +3134,22 @@ pub struct ViewerMtlsConfig {
     pub mode: Option<String>,
     #[serde(rename = "TrustStoreConfig", skip_serializing_if = "Option::is_none")]
     pub trust_store_config: Option<Box<TrustStoreConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewerPathRequest {
+    #[serde(rename = "Host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    #[serde(rename = "Path", skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewerRootRequest {
+    #[serde(rename = "Host", skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

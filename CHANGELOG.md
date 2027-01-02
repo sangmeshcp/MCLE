@@ -7,6 +7,59 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Testing and tools
+
+- `mcle tf deps` reads the Terraform states of applied services and reports circular dependencies
+  between them, resources managed twice, missing dependencies, and dependencies that the configuration
+  no longer declares ([Terraform](docs/terraform.md#check-dependencies-between-states)).
+
+### AWS
+
+- EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,
+  instance profile associations, VPC endpoint services, Spot requests and fleets, dedicated hosts,
+  snapshots and subnet CIDR reservations.
+- New service: Classic Elastic Load Balancing (control plane only; no traffic is carried).
+- Systems Manager: documents, Run Command, maintenance windows and patch baselines. Commands do not
+  run, as no instance has an agent.
+- ECS: container instances, attributes, `StartTask` and task sets. ECR: registry policy and scanning
+  settings, lifecycle policy previews and `UntagResource`. ELBv2: listener attributes and capacity
+  reservations.
+- S3: object lock retention and legal holds (also enforced by lifecycle), object ACLs,
+  `GetObjectAttributes`, `RestoreObject`, `RenameObject` on directory buckets and bucket policy status.
+  Archived objects answer `InvalidObjectState` until they are restored.
+- S3 Control: access points that serve requests, multi-region access points and Storage Lens.
+- Lambda: provisioned concurrency, code signing configurations, layer version permissions, and function
+  resource policies that IAM enforces.
+- EventBridge: archives and replays. SNS: mobile push, captured in the mailbox.
+- Secrets Manager: rotation with its four Lambda steps, replication and `ValidateResourcePolicy`.
+- Kinesis: `SubscribeToShard` (ends after the records available), account and stream settings.
+- DynamoDB: Kinesis streaming destinations, 2017 global tables, limits and contributor insights.
+- API Gateway: OpenAPI import and export for REST and HTTP APIs, gateway responses, documentation,
+  client certificates, usage and `TestInvokeMethod`.
+- IAM and STS: password change, service-specific credentials, credential report, authorization details
+  and federation tokens.
+- Smaller additions in Organizations, Cognito, MSK, Firehose, AppConfig, Route 53, SES and Auto Scaling.
+- RDS: proxies, option groups, global clusters, cluster endpoints, event subscriptions, IAM roles and
+  certificates.
+- CloudWatch Logs: Logs Insights queries, `ListLogGroups`, KMS key association, destinations and data
+  protection policies (stored; nothing is masked). `DescribeLogGroups` now applies its name, class and
+  `limit` filters.
+- CloudFormation: stack sets and stack instances that deploy stacks, and the type registry (stored).
+- Glue: partition indexes, user-defined functions, column statistics, the schema registry (AVRO and
+  JSON), classifiers, security configurations, triggers and workflows.
+- Redshift: security groups, snapshot copy and grants, audit logging settings, default parameters and
+  temporary credentials. `DescribeClusterSnapshots` refuses filters it does not support.
+- Athena: work group, data catalog, named query and prepared statement inputs are validated.
+- CloudFront: `TestFunction` runs CloudFront Functions (`cloudfront-js-1.0` and `2.0`) in Node.js, with
+  key value stores and the origin helpers, so edge code can be tested without AWS's request limits.
+- CloudFront distributions answer requests on their domain name and aliases, from S3 or local origins,
+  with caching, failover, error pages, response headers policies and invalidation. Lambda@Edge functions
+  run on all four events ([CloudFront](docs/services/cloudfront.md)).
+- New service: CloudFront KeyValueStore.
+- CloudFront has eight more AWS managed policies, and those that name headers now return the names.
+- The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
+  without a version is 7.10, not 1.5.
+
 ## [0.3.0] - 2027-01-01
 
 ### New services on every cloud

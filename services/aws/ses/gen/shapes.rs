@@ -1241,6 +1241,18 @@ pub struct UpdateConfigurationSetEventDestinationResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UpdateConfigurationSetReputationMetricsEnabledRequest {
+    #[serde(
+        rename = "ConfigurationSetName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_set_name: Option<String>,
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateConfigurationSetSendingEnabledRequest {
     #[serde(
         rename = "ConfigurationSetName",

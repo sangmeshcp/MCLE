@@ -903,6 +903,22 @@ pub struct ListTagsForResourceResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListTagsForResourcesRequest {
+    #[serde(rename = "ResourceIds", skip_serializing_if = "Option::is_none")]
+    pub resource_ids: Option<Vec<String>>,
+    #[serde(rename = "ResourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTagsForResourcesResponse {
+    #[serde(rename = "ResourceTagSets", skip_serializing_if = "Option::is_none")]
+    pub resource_tag_sets: Option<Vec<ResourceTagSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct QueryLoggingConfig {
     #[serde(
         rename = "CloudWatchLogsLogGroupArn",

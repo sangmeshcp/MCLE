@@ -89,8 +89,8 @@ async fn coverage_report_and_strict_violations() {
     s.request(
         "POST",
         "/",
-        &[("x-amz-target", "secretsmanager.RotateSecret"), JSON11],
-        r#"{"SecretId":"a"}"#,
+        &[("x-amz-target", "TrentService.ReplicateKey"), JSON11],
+        r#"{"KeyId":"a"}"#,
     )
     .await;
     assert_eq!(s.report().await["calls"], 2);
@@ -100,7 +100,7 @@ async fn coverage_report_and_strict_violations() {
         .json();
     assert_eq!(
         strict["violations"],
-        json!(["aws/secretsmanager/RotateSecret: fidelity L0"])
+        json!(["aws/kms/ReplicateKey: fidelity L0"])
     );
     let junit = s
         .request("GET", "/_mcle/report?format=junit&strict=L2", &[], "")
@@ -150,8 +150,12 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     let form = [("authorization", auth.as_str()), FORM];
     let classic = "Action=DescribeLoadBalancers&Version=2012-06-01";
     let r = s.request("POST", "/", &form, classic).await;
-    assert_eq!(r.status, 501);
-    assert!(r.text().contains("<Code>NotImplementedException</Code>"));
+    assert_eq!(r.status, 200);
+    assert!(
+        r.text().contains("LoadBalancerDescriptions"),
+        "{}",
+        r.text()
+    );
     let v2 = "Action=DescribeLoadBalancers&Version=2015-12-01";
     assert_eq!(s.request("POST", "/", &form, v2).await.status, 200);
     let r = s
@@ -165,7 +169,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     assert_eq!(r.json()["error"]["status"], "UNIMPLEMENTED");
     let calls = recorded(&s).await;
     assert_eq!(calls[0], "aws/appsync/<unknown> L0");
-    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L0");
+    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L2");
     assert!(calls[2].starts_with("aws/elbv2/"));
     assert_eq!(calls[3], "gcp/datastream/<unknown> L0");
 }
@@ -430,7 +434,7 @@ fn run_strict_fails_on_l0_call() {
     if Command::new("curl").arg("--version").output().is_err() {
         return;
     }
-    let script = r#"curl -s -o /dev/null -X POST "$MCLE_ENDPOINT/" -H 'x-amz-target: secretsmanager.RotateSecret' -H 'content-type: application/x-amz-json-1.1' -d '{"SecretId":"x"}'"#;
+    let script = r#"curl -s -o /dev/null -X POST "$MCLE_ENDPOINT/" -H 'x-amz-target: TrentService.ReplicateKey' -H 'content-type: application/x-amz-json-1.1' -d '{"KeyId":"x"}'"#;
     let dir = std::env::temp_dir().join(format!("mcle-artifacts-{}", std::process::id()));
     let st = mcle()
         .args(["run", "--strict=L1", "--artifacts-dir"])
@@ -441,7 +445,7 @@ fn run_strict_fails_on_l0_call() {
     assert_eq!(st.code(), Some(10));
     assert!(std::fs::read_to_string(dir.join("report.md"))
         .unwrap()
-        .contains("RotateSecret"));
+        .contains("ReplicateKey"));
     assert!(dir.join("state.json").exists() && dir.join("report.xml").exists());
     std::fs::remove_dir_all(dir).ok();
 }

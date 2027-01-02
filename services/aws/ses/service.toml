@@ -313,3 +313,8 @@ level = "L2"
 resource = "template:configuration-set/{ConfigurationSetName}"
 custom = true
 level = "L2"
+
+[ops.UpdateConfigurationSetReputationMetricsEnabled]
+resource = "template:configuration-set/{ConfigurationSetName}"
+custom = true
+level = "L2"

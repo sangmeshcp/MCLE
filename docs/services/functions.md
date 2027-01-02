@@ -25,6 +25,12 @@ To reach a function's own hostname, route it to MCLE (for example with `mcle tf`
 the [DNS server](networking.md#dns)), or send the request to MCLE with the hostname in the
 `Host` header.
 
+Provisioned concurrency is recorded against versions and aliases and reported `READY`;
+nothing is started early. Code signing configurations can be bound to functions: MCLE signs
+nothing, so an enforcing one refuses deployments. A function's resource policy, set with
+`AddPermission` or `PutResourcePolicy`, is judged by IAM. Durable executions are not
+implemented.
+
 ## Containers
 
 `mcle start --sidecars docker` (or `podman`, or `MCLE_SIDECARS`) lets functions run in

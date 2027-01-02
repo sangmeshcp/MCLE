@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn get_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetConfigurationRequest>,
+    ) -> Result<Configuration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_configuration_profile(
@@ -555,7 +555,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_configuration(ctx, Request { body, raw: input })
                     .await?,

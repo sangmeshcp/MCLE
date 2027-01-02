@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn create_stack_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateStackInstancesInput>,
+    ) -> Result<CreateStackInstancesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_stack_refactor(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn create_stack_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateStackSetInput>,
+    ) -> Result<CreateStackSetOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn custom_resource_response(
@@ -134,15 +134,15 @@ pub trait Api: Send + Sync {
     async fn delete_stack_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteStackInstancesInput>,
+    ) -> Result<DeleteStackInstancesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_stack_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteStackSetInput>,
+    ) -> Result<DeleteStackSetOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_type_policy(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn deregister_type(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterTypeInput>,
+    ) -> Result<DeregisterTypeOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_limits(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn describe_stack_instance(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeStackInstanceInput>,
+    ) -> Result<DescribeStackInstanceOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_stack_refactor(
@@ -267,15 +267,15 @@ pub trait Api: Send + Sync {
     async fn describe_stack_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeStackSetInput>,
+    ) -> Result<DescribeStackSetOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_stack_set_operation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeStackSetOperationInput>,
+    ) -> Result<DescribeStackSetOperationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_stacks(
@@ -288,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn describe_type(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTypeInput>,
+    ) -> Result<DescribeTypeOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_type_registration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTypeRegistrationInput>,
+    ) -> Result<DescribeTypeRegistrationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detect_stack_drift(
@@ -456,8 +456,8 @@ pub trait Api: Send + Sync {
     async fn list_stack_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListStackInstancesInput>,
+    ) -> Result<ListStackInstancesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_stack_refactor_actions(
@@ -491,22 +491,22 @@ pub trait Api: Send + Sync {
     async fn list_stack_set_operation_results(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListStackSetOperationResultsInput>,
+    ) -> Result<ListStackSetOperationResultsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_stack_set_operations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListStackSetOperationsInput>,
+    ) -> Result<ListStackSetOperationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_stack_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListStackSetsInput>,
+    ) -> Result<ListStackSetsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_stacks(
@@ -519,22 +519,22 @@ pub trait Api: Send + Sync {
     async fn list_type_registrations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTypeRegistrationsInput>,
+    ) -> Result<ListTypeRegistrationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_type_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTypeVersionsInput>,
+    ) -> Result<ListTypeVersionsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_types(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTypesInput>,
+    ) -> Result<ListTypesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish_type(
@@ -568,8 +568,8 @@ pub trait Api: Send + Sync {
     async fn register_type(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterTypeInput>,
+    ) -> Result<RegisterTypeOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_alias(
@@ -610,8 +610,8 @@ pub trait Api: Send + Sync {
     async fn set_type_default_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetTypeDefaultVersionInput>,
+    ) -> Result<SetTypeDefaultVersionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn signal_resource(
@@ -659,15 +659,15 @@ pub trait Api: Send + Sync {
     async fn update_stack_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateStackInstancesInput>,
+    ) -> Result<UpdateStackInstancesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_stack_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateStackSetInput>,
+    ) -> Result<UpdateStackSetOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_termination_protection(
@@ -759,7 +759,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_stack(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_STACK_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateStackInstancesInput = decode(&input.body)?;
             encode(
                 api.create_stack_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -773,7 +773,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_STACK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateStackSetInput = decode(&input.body)?;
             encode(
                 api.create_stack_set(ctx, Request { body, raw: input })
                     .await?,
@@ -819,14 +819,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_stack(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_STACK_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteStackInstancesInput = decode(&input.body)?;
             encode(
                 api.delete_stack_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_STACK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteStackSetInput = decode(&input.body)?;
             encode(
                 api.delete_stack_set(ctx, Request { body, raw: input })
                     .await?,
@@ -840,7 +840,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_TYPE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterTypeInput = decode(&input.body)?;
             encode(
                 api.deregister_type(ctx, Request { body, raw: input })
                     .await?,
@@ -917,7 +917,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_STACK_INSTANCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeStackInstanceInput = decode(&input.body)?;
             encode(
                 api.describe_stack_instance(ctx, Request { body, raw: input })
                     .await?,
@@ -952,14 +952,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_STACK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeStackSetInput = decode(&input.body)?;
             encode(
                 api.describe_stack_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_STACK_SET_OPERATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeStackSetOperationInput = decode(&input.body)?;
             encode(
                 api.describe_stack_set_operation(ctx, Request { body, raw: input })
                     .await?,
@@ -973,11 +973,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TYPE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTypeInput = decode(&input.body)?;
             encode(api.describe_type(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_TYPE_REGISTRATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTypeRegistrationInput = decode(&input.body)?;
             encode(
                 api.describe_type_registration(ctx, Request { body, raw: input })
                     .await?,
@@ -1129,7 +1129,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_STACK_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListStackInstancesInput = decode(&input.body)?;
             encode(
                 api.list_stack_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -1164,21 +1164,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_STACK_SET_OPERATION_RESULTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListStackSetOperationResultsInput = decode(&input.body)?;
             encode(
                 api.list_stack_set_operation_results(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_STACK_SET_OPERATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListStackSetOperationsInput = decode(&input.body)?;
             encode(
                 api.list_stack_set_operations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_STACK_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListStackSetsInput = decode(&input.body)?;
             encode(
                 api.list_stack_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -1189,21 +1189,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_stacks(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_TYPE_REGISTRATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTypeRegistrationsInput = decode(&input.body)?;
             encode(
                 api.list_type_registrations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_TYPE_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTypeVersionsInput = decode(&input.body)?;
             encode(
                 api.list_type_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_TYPES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTypesInput = decode(&input.body)?;
             encode(api.list_types(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUBLISH_TYPE => {
@@ -1232,7 +1232,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_TYPE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterTypeInput = decode(&input.body)?;
             encode(api.register_type(ctx, Request { body, raw: input }).await?)
         }
         super::op::REMOVE_ALIAS => {
@@ -1265,7 +1265,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_TYPE_DEFAULT_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetTypeDefaultVersionInput = decode(&input.body)?;
             encode(
                 api.set_type_default_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1308,14 +1308,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_stack(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_STACK_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateStackInstancesInput = decode(&input.body)?;
             encode(
                 api.update_stack_instances(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_STACK_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateStackSetInput = decode(&input.body)?;
             encode(
                 api.update_stack_set(ctx, Request { body, raw: input })
                     .await?,

@@ -6,6 +6,11 @@ tier = "T0"
 engines = ["crud", "secrets"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "A rotation runs once: a step that fails is not retried, and the rotation function's resource policy is not checked.",
+    "Scheduled rotations run when the secret is next read, not at a set time; cron() schedules are refused.",
+    "A replica's values are the primary's own; replication never lags or fails for reasons of KMS.",
+]
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -29,7 +34,7 @@ list_field = "SecretList"
 created_field = "CreatedDate"
 updated_field = "LastChangedDate"
 deleted_field = "DeletionDate"
-redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret"
+redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret,AddReplicaRegions,BlockPublicPolicy,_pending"
 "returns.TagResource" = "empty"
 "returns.UntagResource" = "empty"
 "list_upsert.TagResource" = "Tags:Key"
@@ -131,4 +136,38 @@ level = "L2"
 
 [ops.ListSecrets]
 crud = "secret:list"
+level = "L2"
+
+[ops.RotateSecret]
+resource = "template:{SecretId}"
+custom = true
+level = "L2"
+permissions = [
+  { action = "secretsmanager:RotateSecret" },
+  { action = "lambda:InvokeFunction", resource = "{RotationLambdaARN}", check = "if-sent" },
+]
+
+[ops.CancelRotateSecret]
+resource = "template:{SecretId}"
+custom = true
+level = "L2"
+
+[ops.ReplicateSecretToRegions]
+resource = "template:{SecretId}"
+custom = true
+level = "L2"
+
+[ops.RemoveRegionsFromReplication]
+resource = "template:{SecretId}"
+custom = true
+level = "L2"
+
+[ops.StopReplicationToReplica]
+resource = "template:{SecretId}"
+custom = true
+level = "L2"
+
+[ops.ValidateResourcePolicy]
+resource = "template:{SecretId}"
+custom = true
 level = "L2"

@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn describe_account_settings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAccountSettingsInput>,
+    ) -> Result<DescribeAccountSettingsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_channel(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn subscribe_to_shard(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SubscribeToShardInput>,
+    ) -> Result<SubscribeToShardOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
@@ -344,8 +344,8 @@ pub trait Api: Send + Sync {
     async fn update_account_settings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateAccountSettingsInput>,
+    ) -> Result<UpdateAccountSettingsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_channel(
@@ -365,7 +365,7 @@ pub trait Api: Send + Sync {
     async fn update_max_record_size(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateMaxRecordSizeInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -400,15 +400,15 @@ pub trait Api: Send + Sync {
     async fn update_stream_record_distribution_strategy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateStreamRecordDistributionStrategyInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_stream_warm_throughput(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateStreamWarmThroughputInput>,
+    ) -> Result<UpdateStreamWarmThroughputOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -508,7 +508,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ACCOUNT_SETTINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAccountSettingsInput = decode(&input.body)?;
             encode(
                 api.describe_account_settings(ctx, Request { body, raw: input })
                     .await?,
@@ -705,7 +705,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SUBSCRIBE_TO_SHARD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SubscribeToShardInput = decode(&input.body)?;
             encode(
                 api.subscribe_to_shard(ctx, Request { body, raw: input })
                     .await?,
@@ -723,7 +723,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ACCOUNT_SETTINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAccountSettingsInput = decode(&input.body)?;
             encode(
                 api.update_account_settings(ctx, Request { body, raw: input })
                     .await?,
@@ -744,7 +744,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_MAX_RECORD_SIZE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMaxRecordSizeInput = decode(&input.body)?;
             encode(
                 api.update_max_record_size(ctx, Request { body, raw: input })
                     .await?,
@@ -776,14 +776,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_STREAM_RECORD_DISTRIBUTION_STRATEGY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateStreamRecordDistributionStrategyInput = decode(&input.body)?;
             encode(
                 api.update_stream_record_distribution_strategy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_STREAM_WARM_THROUGHPUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateStreamWarmThroughputInput = decode(&input.body)?;
             encode(
                 api.update_stream_warm_throughput(ctx, Request { body, raw: input })
                     .await?,

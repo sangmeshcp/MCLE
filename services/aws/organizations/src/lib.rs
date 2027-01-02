@@ -667,6 +667,16 @@ impl Organizations {
                         "You can't remove the management account from an organization.",
                     ));
                 }
+                if org["delegated"][id]
+                    .as_object()
+                    .is_some_and(|d| !d.is_empty())
+                {
+                    return Err(err(
+                        "ConstraintViolationException",
+                        400,
+                        "Deregister the delegated administrator before removing the account.",
+                    ));
+                }
                 for kind in ["accounts", "attachments"] {
                     if let Some(m) = org[kind].as_object_mut() {
                         m.remove(id);
@@ -674,6 +684,92 @@ impl Organizations {
                 }
                 self.save(sb, &org)?;
                 json!({})
+            }
+            "RegisterDelegatedAdministrator" | "DeregisterDelegatedAdministrator" => {
+                let id = required(input, "AccountId")?;
+                let service = required(input, "ServicePrincipal")?;
+                if org["accounts"][id].is_null() {
+                    return Err(err(
+                        "AccountNotFoundException",
+                        400,
+                        "You specified an account that doesn't exist.",
+                    ));
+                }
+                let registered = !org["delegated"][id][service].is_null();
+                if op.starts_with("Register") {
+                    if org["org"]["MasterAccountId"] == id {
+                        return Err(err(
+                            "ConstraintViolationException",
+                            400,
+                            "The management account can't be a delegated administrator.",
+                        ));
+                    }
+                    if registered {
+                        return Err(err(
+                            "AccountAlreadyRegisteredException",
+                            400,
+                            "The account is already a delegated administrator for the service.",
+                        ));
+                    }
+                    org["delegated"][id][service] = json!(self.now());
+                } else {
+                    if !registered {
+                        return Err(err(
+                            "AccountNotRegisteredException",
+                            400,
+                            "The account isn't a delegated administrator for the service.",
+                        ));
+                    }
+                    if let Some(s) = org["delegated"][id].as_object_mut() {
+                        s.remove(service);
+                    }
+                }
+                self.save(sb, &org)?;
+                json!({})
+            }
+            "ListDelegatedAdministrators" => {
+                let service = input.body_str("ServicePrincipal");
+                let items: Vec<Value> = org["delegated"]
+                    .as_object()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|(id, services)| {
+                        let since = match service {
+                            Some(s) => services.get(s),
+                            None => services.as_object().and_then(|o| o.values().next()),
+                        }?;
+                        let mut account = public(&org["accounts"][id]);
+                        account["DelegationEnabledDate"] = since.clone();
+                        Some(account)
+                    })
+                    .collect();
+                delegation_page(input, "DelegatedAdministrators", items)?
+            }
+            "ListDelegatedServicesForAccount" => {
+                let id = required(input, "AccountId")?;
+                if org["accounts"][id].is_null() {
+                    return Err(err(
+                        "AccountNotFoundException",
+                        400,
+                        "You specified an account that doesn't exist.",
+                    ));
+                }
+                let items: Vec<Value> = org["delegated"][id]
+                    .as_object()
+                    .into_iter()
+                    .flatten()
+                    .map(
+                        |(s, since)| json!({"ServicePrincipal": s, "DelegationEnabledDate": since}),
+                    )
+                    .collect();
+                if items.is_empty() {
+                    return Err(err(
+                        "AccountNotRegisteredException",
+                        400,
+                        "The account isn't a delegated administrator.",
+                    ));
+                }
+                delegation_page(input, "DelegatedServices", items)?
             }
             "ListAWSServiceAccessForOrganization" => {
                 let items: Vec<Value> = org["services"]
@@ -701,6 +797,25 @@ impl Organizations {
         };
         Ok(out)
     }
+}
+
+fn delegation_page(input: &OpInput, member: &str, items: Vec<Value>) -> Result<Value, CloudError> {
+    let number = |k: &str, or: usize| match &input.body[k] {
+        Value::Null => Ok(or),
+        v => v
+            .as_u64()
+            .map(|n| n as usize)
+            .or_else(|| v.as_str().and_then(|s| s.parse().ok()))
+            .ok_or_else(|| err("InvalidInputException", 400, "Invalid pagination value")),
+    };
+    let start = number("NextToken", 0)?;
+    let size = number("MaxResults", 20)?.clamp(1, 20);
+    let page: Vec<Value> = items.iter().skip(start).take(size).cloned().collect();
+    let mut out = json!({ member: page });
+    if start + size < items.len() {
+        out["NextToken"] = json!((start + size).to_string());
+    }
+    Ok(out)
 }
 
 /// A record without MCLE's bookkeeping fields.

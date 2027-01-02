@@ -5,7 +5,10 @@ pub mod gen;
 
 mod delivery;
 mod events;
+mod groups;
+mod insights;
 pub mod pattern;
+mod query;
 mod saved;
 
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
@@ -232,6 +235,26 @@ impl ServiceFacade for Logs {
             return self.delivery_tags(ctx, meta.name, b).map(OpOutput::json);
         }
         match meta.name {
+            "StartQuery" | "GetQueryResults" | "StopQuery" | "DescribeQueries" => {
+                self.query_op(ctx, meta.name, b).map(OpOutput::json)
+            }
+            "ListLogGroups" => self.list_groups(ctx, b).map(OpOutput::json),
+            "DescribeLogGroups" => {
+                let all = self.generic.serve_now(ctx, meta, input.clone())?;
+                Self::select_groups(all, b)
+            }
+            "AssociateKmsKey" | "DisassociateKmsKey" => {
+                self.kms_key(ctx, meta.name, b).map(OpOutput::json)
+            }
+            "PutDataProtectionPolicy"
+            | "GetDataProtectionPolicy"
+            | "DeleteDataProtectionPolicy" => {
+                self.data_protection(ctx, meta.name, b).map(OpOutput::json)
+            }
+            "PutDestination"
+            | "PutDestinationPolicy"
+            | "DeleteDestination"
+            | "DescribeDestinations" => self.destinations(ctx, meta.name, b).map(OpOutput::json),
             "PutResourcePolicy"
             | "DescribeResourcePolicies"
             | "DeleteResourcePolicy"
@@ -283,6 +306,7 @@ impl ServiceFacade for Logs {
                 let out = self.generic.serve_now(ctx, meta, input)?;
                 self.telemetry
                     .delete_group(&ctx.sandbox, &Self::scoped(ctx, &group));
+                self.drop_group_policies(ctx, &group);
                 for ty in [METRIC_FILTER, SUBSCRIPTION_FILTER] {
                     for r in self.engine.list(&ctx.sandbox, ty, &parent(ctx)) {
                         if r.body["logGroupName"] == group.as_str() {

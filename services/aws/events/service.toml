@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/aws"]
 known_gaps = [
+    "Archives add no managed rule to their bus, and KMS keys for them are refused. A replay delivers all its events at once, after about half a second.",
     "A rule on a custom event bus is authorised as rule/<name>, without the bus name in its ARN.",
     "Bus resource policies are stored and not judged; a rule cannot deliver to another event bus, and partner event sources are refused.",
     "API destinations reach only loopback addresses, localhost names and MCLE's own endpoints.",
@@ -231,3 +232,46 @@ level = "L2"
 custom = true
 plane = "data"
 resource = "body:ApiDestinationArn"
+
+[ops.CreateArchive]
+resource = "template:archive/{ArchiveName}"
+custom = true
+level = "L2"
+
+[ops.DescribeArchive]
+resource = "template:archive/{ArchiveName}"
+custom = true
+level = "L2"
+
+[ops.UpdateArchive]
+resource = "template:archive/{ArchiveName}"
+custom = true
+level = "L2"
+
+[ops.DeleteArchive]
+resource = "template:archive/{ArchiveName}"
+custom = true
+level = "L2"
+
+[ops.ListArchives]
+custom = true
+level = "L2"
+
+[ops.StartReplay]
+resource = "template:replay/{ReplayName}"
+custom = true
+level = "L2"
+
+[ops.DescribeReplay]
+resource = "template:replay/{ReplayName}"
+custom = true
+level = "L2"
+
+[ops.CancelReplay]
+resource = "template:replay/{ReplayName}"
+custom = true
+level = "L2"
+
+[ops.ListReplays]
+custom = true
+level = "L2"

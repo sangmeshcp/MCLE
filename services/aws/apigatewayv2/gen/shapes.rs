@@ -653,6 +653,36 @@ pub struct CreateRouteResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateRoutingRuleRequest {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DomainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateRoutingRuleResponse {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "routingRuleArn", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_arn: Option<String>,
+    #[serde(rename = "routingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateStageRequest {
     #[serde(rename = "accessLogSettings", skip_serializing_if = "Option::is_none")]
     pub access_log_settings: Option<Box<AccessLogSettings>>,
@@ -844,6 +874,17 @@ pub struct DeleteRouteResponseRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteRoutingRuleRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DomainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "RoutingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteStageRequest {
     #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
@@ -947,6 +988,30 @@ pub struct DomainNameConfiguration {
     pub ownership_verification_certificate_arn: Option<String>,
     #[serde(rename = "securityPolicy", skip_serializing_if = "Option::is_none")]
     pub security_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExportApiRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "ExportVersion", skip_serializing_if = "Option::is_none")]
+    pub export_version: Option<String>,
+    #[serde(rename = "IncludeExtensions", skip_serializing_if = "Option::is_none")]
+    pub include_extensions: Option<bool>,
+    #[serde(rename = "OutputType", skip_serializing_if = "Option::is_none")]
+    pub output_type: Option<String>,
+    #[serde(rename = "Specification", skip_serializing_if = "Option::is_none")]
+    pub specification: Option<String>,
+    #[serde(rename = "StageName", skip_serializing_if = "Option::is_none")]
+    pub stage_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExportApiResponse {
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1452,6 +1517,32 @@ pub struct GetRoutesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetRoutingRuleRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DomainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "RoutingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetRoutingRuleResponse {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "routingRuleArn", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_arn: Option<String>,
+    #[serde(rename = "routingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetStageRequest {
     #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
@@ -1588,6 +1679,68 @@ pub struct GetVpcLinksResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ImportApiRequest {
+    #[serde(rename = "Basepath", skip_serializing_if = "Option::is_none")]
+    pub basepath: Option<String>,
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "FailOnWarnings", skip_serializing_if = "Option::is_none")]
+    pub fail_on_warnings: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportApiResponse {
+    #[serde(rename = "apiEndpoint", skip_serializing_if = "Option::is_none")]
+    pub api_endpoint: Option<String>,
+    #[serde(rename = "apiGatewayManaged", skip_serializing_if = "Option::is_none")]
+    pub api_gateway_managed: Option<bool>,
+    #[serde(rename = "apiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(
+        rename = "apiKeySelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_key_selection_expression: Option<String>,
+    #[serde(rename = "corsConfiguration", skip_serializing_if = "Option::is_none")]
+    pub cors_configuration: Option<Box<Cors>>,
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "disableExecuteApiEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_execute_api_endpoint: Option<bool>,
+    #[serde(
+        rename = "disableSchemaValidation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_schema_validation: Option<bool>,
+    #[serde(rename = "importInfo", skip_serializing_if = "Option::is_none")]
+    pub import_info: Option<Vec<String>>,
+    #[serde(rename = "ipAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protocolType", skip_serializing_if = "Option::is_none")]
+    pub protocol_type: Option<String>,
+    #[serde(
+        rename = "routeSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub route_selection_expression: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Integration {
     #[serde(rename = "apiGatewayManaged", skip_serializing_if = "Option::is_none")]
     pub api_gateway_managed: Option<bool>,
@@ -1658,6 +1811,28 @@ pub struct JWTConfiguration {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListRoutingRulesRequest {
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DomainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListRoutingRulesResponse {
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "routingRules", skip_serializing_if = "Option::is_none")]
+    pub routing_rules: Option<Vec<RoutingRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MutualTlsAuthentication {
     #[serde(rename = "truststoreUri", skip_serializing_if = "Option::is_none")]
     pub truststore_uri: Option<String>,
@@ -1681,6 +1856,102 @@ pub struct MutualTlsAuthenticationInput {
 pub struct ParameterConstraints {
     #[serde(rename = "required", skip_serializing_if = "Option::is_none")]
     pub required: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutRoutingRuleRequest {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "DomainName", skip_serializing_if = "Option::is_none")]
+    pub domain_name: Option<String>,
+    #[serde(rename = "DomainNameId", skip_serializing_if = "Option::is_none")]
+    pub domain_name_id: Option<String>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "RoutingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutRoutingRuleResponse {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "routingRuleArn", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_arn: Option<String>,
+    #[serde(rename = "routingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReimportApiRequest {
+    #[serde(rename = "ApiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "Basepath", skip_serializing_if = "Option::is_none")]
+    pub basepath: Option<String>,
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "FailOnWarnings", skip_serializing_if = "Option::is_none")]
+    pub fail_on_warnings: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReimportApiResponse {
+    #[serde(rename = "apiEndpoint", skip_serializing_if = "Option::is_none")]
+    pub api_endpoint: Option<String>,
+    #[serde(rename = "apiGatewayManaged", skip_serializing_if = "Option::is_none")]
+    pub api_gateway_managed: Option<bool>,
+    #[serde(rename = "apiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(
+        rename = "apiKeySelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub api_key_selection_expression: Option<String>,
+    #[serde(rename = "corsConfiguration", skip_serializing_if = "Option::is_none")]
+    pub cors_configuration: Option<Box<Cors>>,
+    #[serde(rename = "createdDate", skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<serde_json::Value>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "disableExecuteApiEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_execute_api_endpoint: Option<bool>,
+    #[serde(
+        rename = "disableSchemaValidation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_schema_validation: Option<bool>,
+    #[serde(rename = "importInfo", skip_serializing_if = "Option::is_none")]
+    pub import_info: Option<Vec<String>>,
+    #[serde(rename = "ipAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protocolType", skip_serializing_if = "Option::is_none")]
+    pub protocol_type: Option<String>,
+    #[serde(
+        rename = "routeSelectionExpression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub route_selection_expression: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1763,6 +2034,71 @@ pub struct RouteSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub throttling_rate_limit: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRule {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<RoutingRuleAction>>,
+    #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
+    pub conditions: Option<Vec<RoutingRuleCondition>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<i64>,
+    #[serde(rename = "routingRuleArn", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_arn: Option<String>,
+    #[serde(rename = "routingRuleId", skip_serializing_if = "Option::is_none")]
+    pub routing_rule_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleAction {
+    #[serde(rename = "invokeApi", skip_serializing_if = "Option::is_none")]
+    pub invoke_api: Option<Box<RoutingRuleActionInvokeApi>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleActionInvokeApi {
+    #[serde(rename = "apiId", skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+    #[serde(rename = "stage", skip_serializing_if = "Option::is_none")]
+    pub stage: Option<String>,
+    #[serde(rename = "stripBasePath", skip_serializing_if = "Option::is_none")]
+    pub strip_base_path: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleCondition {
+    #[serde(rename = "matchBasePaths", skip_serializing_if = "Option::is_none")]
+    pub match_base_paths: Option<Box<RoutingRuleMatchBasePaths>>,
+    #[serde(rename = "matchHeaders", skip_serializing_if = "Option::is_none")]
+    pub match_headers: Option<Box<RoutingRuleMatchHeaders>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleMatchBasePaths {
+    #[serde(rename = "anyOf", skip_serializing_if = "Option::is_none")]
+    pub any_of: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleMatchHeaderValue {
+    #[serde(rename = "header", skip_serializing_if = "Option::is_none")]
+    pub header: Option<String>,
+    #[serde(rename = "valueGlob", skip_serializing_if = "Option::is_none")]
+    pub value_glob: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutingRuleMatchHeaders {
+    #[serde(rename = "anyOf", skip_serializing_if = "Option::is_none")]
+    pub any_of: Option<Vec<RoutingRuleMatchHeaderValue>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

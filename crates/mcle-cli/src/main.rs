@@ -14,6 +14,7 @@ mod seed;
 mod services;
 mod tf;
 mod tf_check;
+mod tf_deps;
 
 use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
@@ -1029,7 +1030,7 @@ async fn run_tf_check(
             }
             if let Err(e) = std::fs::write(
                 dir.join("tf-check.xml"),
-                tf_check::render_junit(&outcome.report),
+                tf_check::render_junit("mcle-tf-check", "mcle.tf.check", &outcome.report.steps),
             ) {
                 eprintln!("mcle: writing tf-check.xml: {e}");
             }
@@ -1228,6 +1229,23 @@ async fn main() -> ExitCode {
                     args,
                 )
                 .await;
+            }
+            if args.first().map(String::as_str) == Some("deps") {
+                let opts = match tf_deps::DepsArgs::try_parse_from(&args) {
+                    Ok(o) => o,
+                    Err(e) => {
+                        let _ = e.print();
+                        let code = if e.use_stderr() { EXIT_CONFIG } else { 0 };
+                        return ExitCode::from(code);
+                    }
+                };
+                let mut opts = opts;
+                opts.artifacts_dir = opts.artifacts_dir.or(artifacts_dir);
+                let terraform = opts.terraform.clone().unwrap_or(terraform);
+                return match tf_deps::run(&opts, &terraform) {
+                    Ok(code) => ExitCode::from(code),
+                    Err(e) => failure_code(Failure::Config(e)),
+                };
             }
             let mut server = server;
             if server.state_import.is_none() && state.exists() {

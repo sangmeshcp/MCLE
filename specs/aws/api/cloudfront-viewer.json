@@ -1,0 +1,324 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "com.amazonaws.cloudfrontedge#ViewerRootRequest": {
+      "type": "structure",
+      "members": {
+        "Host": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerGetRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerHeadRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "HEAD",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPostRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPutRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "PUT",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPatchRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "PATCH",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerDeleteRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "DELETE",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerOptionsRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerRootRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "OPTIONS",
+          "uri": "/_aws-cloudfront/{Host}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPathRequest": {
+      "type": "structure",
+      "members": {
+        "Host": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        },
+        "Path": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpLabel": {},
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerGetPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "GET",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerHeadPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "HEAD",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPostPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "POST",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPutPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "PUT",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerPatchPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "PATCH",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerDeletePath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "DELETE",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#ViewerOptionsPath": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.cloudfrontedge#ViewerPathRequest"
+      },
+      "output": {
+        "target": "smithy.api#Unit"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "method": "OPTIONS",
+          "uri": "/_aws-cloudfront/{Host}/{Path+}",
+          "code": 200
+        }
+      }
+    },
+    "com.amazonaws.cloudfrontedge#CloudFrontViewer": {
+      "type": "service",
+      "version": "2020-05-31",
+      "operations": [
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerGetRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerHeadRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPostRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPutRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPatchRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerDeleteRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerOptionsRoot"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerGetPath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerHeadPath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPostPath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPutPath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerPatchPath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerDeletePath"
+        },
+        {
+          "target": "com.amazonaws.cloudfrontedge#ViewerOptionsPath"
+        }
+      ],
+      "traits": {
+        "aws.protocols#restXml": {},
+        "aws.api#service": {
+          "arnNamespace": "cloudfront"
+        },
+        "aws.auth#sigv4": {
+          "name": "cloudfront"
+        },
+        "smithy.api#documentation": "MCLE-authored: requests to a distribution's domain name or alias. The AWS adapter moves the host into a /_aws-cloudfront/{Host} prefix."
+      }
+    }
+  }
+}

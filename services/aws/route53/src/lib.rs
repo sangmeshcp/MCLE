@@ -471,6 +471,58 @@ impl Route53 {
         Ok(respond(200, "ListResourceRecordSetsResponse", &out))
     }
 
+    /// `ListTagsForResources`: the tag sets of up to ten zones or health checks.
+    fn tag_sets(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let ty = input.param("ResourceType").unwrap_or_default().to_string();
+        let req = input
+            .body
+            .get("ListTagsForResourcesRequest")
+            .unwrap_or(&input.body);
+        let ids = items(req.get("ResourceIds"), "ResourceId");
+        if ids.is_empty() || ids.len() > 10 {
+            return Err(err(
+                ErrorKind::InvalidArgument,
+                "InvalidInput",
+                "Between 1 and 10 resource ids are required",
+            ));
+        }
+        let mut sets = Vec::new();
+        for id in ids.iter().filter_map(Value::as_str) {
+            let found = match ty.as_str() {
+                "healthcheck" => {
+                    let (checks, account) = self.owned(ctx, "aws-route53-healthchecks");
+                    checks
+                        .get(&ctx.sandbox, &format!("{account}{id}"))
+                        .ok_or_else(|| {
+                            err(
+                                ErrorKind::NotFound,
+                                "NoSuchHealthCheck",
+                                format!("No health check found with ID: {id}"),
+                            )
+                        })?
+                }
+                "hostedzone" => self.zone(ctx, id)?,
+                _ => {
+                    return Err(err(
+                        ErrorKind::InvalidArgument,
+                        "InvalidInput",
+                        format!("Tagging resource type `{ty}` is not supported"),
+                    ))
+                }
+            };
+            sets.push(json!({
+                "ResourceType": ty,
+                "ResourceId": strip_id(id),
+                "Tags": { "Tag": found["Tags"].as_array().cloned().unwrap_or_default() },
+            }));
+        }
+        Ok(respond(
+            200,
+            "ListTagsForResourcesResponse",
+            &json!({ "ResourceTagSets": { "ResourceTagSet": sets } }),
+        ))
+    }
+
     fn tags(
         &self,
         ctx: &RequestContext,
@@ -669,6 +721,7 @@ impl Route53 {
             "ListResourceRecordSets" => self.list_records(ctx, id, input),
             "ChangeTagsForResource" => self.tags(ctx, input, true),
             "ListTagsForResource" => self.tags(ctx, input, false),
+            "ListTagsForResources" => self.tag_sets(ctx, input),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

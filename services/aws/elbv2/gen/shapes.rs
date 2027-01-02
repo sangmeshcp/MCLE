@@ -177,6 +177,15 @@ pub struct AvailabilityZone {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CapacityReservationStatus {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Certificate {
     #[serde(rename = "CertificateArn", skip_serializing_if = "Option::is_none")]
     pub certificate_arn: Option<String>,
@@ -486,6 +495,35 @@ pub struct DescribeAccountLimitsOutput {
     pub limits: Option<Vec<Limit>>,
     #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
     pub next_marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeCapacityReservationInput {
+    #[serde(rename = "LoadBalancerArn", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeCapacityReservationOutput {
+    #[serde(
+        rename = "CapacityReservationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_state: Option<Vec<ZonalCapacityReservationState>>,
+    #[serde(
+        rename = "DecreaseRequestsRemaining",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub decrease_requests_remaining: Option<i64>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "MinimumLoadBalancerCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_load_balancer_capacity: Option<Box<MinimumLoadBalancerCapacity>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -959,6 +997,68 @@ pub struct Matcher {
     pub grpc_code: Option<String>,
     #[serde(rename = "HttpCode", skip_serializing_if = "Option::is_none")]
     pub http_code: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MinimumLoadBalancerCapacity {
+    #[serde(rename = "CapacityUnits", skip_serializing_if = "Option::is_none")]
+    pub capacity_units: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyCapacityReservationInput {
+    #[serde(rename = "LoadBalancerArn", skip_serializing_if = "Option::is_none")]
+    pub load_balancer_arn: Option<String>,
+    #[serde(
+        rename = "MinimumLoadBalancerCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_load_balancer_capacity: Option<Box<MinimumLoadBalancerCapacity>>,
+    #[serde(
+        rename = "ResetCapacityReservation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reset_capacity_reservation: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyCapacityReservationOutput {
+    #[serde(
+        rename = "CapacityReservationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_state: Option<Vec<ZonalCapacityReservationState>>,
+    #[serde(
+        rename = "DecreaseRequestsRemaining",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub decrease_requests_remaining: Option<i64>,
+    #[serde(rename = "LastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "MinimumLoadBalancerCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_load_balancer_capacity: Option<Box<MinimumLoadBalancerCapacity>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyListenerAttributesInput {
+    #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<Vec<ListenerAttribute>>,
+    #[serde(rename = "ListenerArn", skip_serializing_if = "Option::is_none")]
+    pub listener_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyListenerAttributesOutput {
+    #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<Vec<ListenerAttribute>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1629,4 +1729,18 @@ pub struct TrustStoreAssociation {
 pub struct UrlRewriteConfig {
     #[serde(rename = "Rewrites", skip_serializing_if = "Option::is_none")]
     pub rewrites: Option<Vec<RewriteConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ZonalCapacityReservationState {
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(
+        rename = "EffectiveCapacityUnits",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effective_capacity_units: Option<f64>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<Box<CapacityReservationStatus>>,
 }

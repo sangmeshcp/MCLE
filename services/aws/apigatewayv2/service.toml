@@ -8,6 +8,12 @@ owners = ["@mcle/aws"]
 facade = "custom"
 signing_name = "apigateway"
 
+known_gaps = [
+  "Routing rules are recorded; requests are not routed by custom domain names",
+  "Integration responses, route request parameters and models are not implemented",
+  "ExportApi answers YAML requests with JSON, which is valid YAML",
+]
+
 [service.api]
 source = "aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07"
 format = "smithy"
@@ -365,3 +371,51 @@ custom = true
 level = "L2"
 iam_action = "apigateway:DELETE"
 resource = "template:arn:aws:apigateway:{region}::/vpclinks/{VpcLinkId}"
+
+[ops.ImportApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/apis"
+
+[ops.ReimportApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
+
+[ops.ExportApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/exports/{Specification}"
+
+[ops.CreateRoutingRule]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/routingrules"
+
+[ops.ListRoutingRules]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/routingrules"
+
+[ops.GetRoutingRule]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/routingrules/{RoutingRuleId}"
+
+[ops.PutRoutingRule]
+custom = true
+level = "L2"
+iam_action = "apigateway:PUT"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/routingrules/{RoutingRuleId}"
+
+[ops.DeleteRoutingRule]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/domainnames/{DomainName}/routingrules/{RoutingRuleId}"

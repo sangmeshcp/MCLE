@@ -2,7 +2,7 @@ use crate::Events;
 use mcle_cloud_aws::targets::{self, TargetParams};
 use mcle_engine_pubsub::filter;
 use mcle_engine_queue::NewMessage;
-use mcle_sdk::{CloudError, OpInput, RequestContext, Scope};
+use mcle_sdk::{CloudError, CrudRecord, OpInput, RequestContext, Scope};
 use serde_json::{json, Value};
 use std::time::Duration;
 use time::format_description::well_known::Rfc3339;
@@ -192,32 +192,55 @@ impl Events {
                 account: owner.clone(),
                 region: at.clone(),
             };
-            for r in &rules {
-                let rb = &r.body;
-                let same_scope = r.id.starts_with(&format!("{owner}/{at}/"));
-                if !same_scope
-                    || rb["State"].as_str() != Some("ENABLED")
-                    || bus_name(rb["EventBusName"].as_str()) != bus
-                {
-                    continue;
-                }
-                let Some(pattern) = rb["EventPattern"]
-                    .as_str()
-                    .and_then(|p| serde_json::from_str::<Value>(p).ok())
-                else {
-                    continue;
-                };
-                if !filter::matches(&pattern, &event) {
-                    continue;
-                }
-                let rule = crate::buses::short(rb["Name"].as_str().unwrap_or(&r.name));
-                for t in rb["Targets"].as_array().into_iter().flatten() {
-                    self.deliver(&there, t, &event, rule, &id);
-                }
-            }
+            self.archive(&there, bus, &event);
+            self.route(&there, &rules, bus, &event, None, &id);
             results.push(json!({"EventId": id}));
         }
         Ok(json!({"FailedEntryCount": failures, "Entries": results}))
+    }
+
+    /// Delivers `event` to the targets of the rules of `ctx`'s scope on `bus` that match it,
+    /// of those named by `only` if given.
+    pub(crate) fn route(
+        &self,
+        ctx: &RequestContext,
+        rules: &[CrudRecord],
+        bus: &str,
+        event: &Value,
+        only: Option<&[String]>,
+        id: &str,
+    ) {
+        let (owner, at) = scope(ctx);
+        let prefix = format!("{owner}/{at}/");
+        for r in rules {
+            let rb = &r.body;
+            if !r.id.starts_with(&prefix)
+                || rb["State"].as_str() != Some("ENABLED")
+                || bus_name(rb["EventBusName"].as_str()) != bus
+            {
+                continue;
+            }
+            let rule = crate::buses::short(rb["Name"].as_str().unwrap_or(&r.name));
+            let path = match bus {
+                "default" => rule.to_string(),
+                _ => format!("{bus}/{rule}"),
+            };
+            if only.is_some_and(|arns| !arns.contains(&rule_arn(ctx, &path))) {
+                continue;
+            }
+            let Some(pattern) = rb["EventPattern"]
+                .as_str()
+                .and_then(|p| serde_json::from_str::<Value>(p).ok())
+            else {
+                continue;
+            };
+            if !filter::matches(&pattern, event) {
+                continue;
+            }
+            for t in rb["Targets"].as_array().into_iter().flatten() {
+                self.deliver(ctx, t, event, rule, id);
+            }
+        }
     }
 
     /// SQS queues, Lambda functions and API destinations are delivered to; other target types are accepted and

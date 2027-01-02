@@ -3,10 +3,12 @@
 //! `mcle_cloud_aws::apigw` describes, which the invoke URL facade reads.
 
 mod domains;
+mod extras;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod keys;
 mod models;
+mod openapi;
 mod patch;
 mod validate;
 
@@ -573,7 +575,8 @@ impl ApiGateway {
             d["description"] = desc.clone();
         }
         let mut stored = d.clone();
-        stored["config"] = json!({"resources": resources, "authorizers": doc["authorizers"]});
+        stored["config"] = json!({"resources": resources, "authorizers": doc["authorizers"],
+            "gatewayResponses": doc["gatewayResponses"]});
         doc["deployments"][&id] = stored;
         if let Some(stage) = b
             .get("stageName")
@@ -916,11 +919,23 @@ impl ApiGateway {
         })
     }
 
+    pub(crate) fn lock(&self) -> std::sync::MutexGuard<'_, ()> {
+        self.write.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
     fn run(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let _guard = self.write.lock().unwrap_or_else(PoisonError::into_inner);
+        let _guard = self.lock();
         let op = ctx.op.as_str();
         match op {
             "GetTags" | "TagResource" | "UntagResource" => self.tags(ctx, op, input),
+            "ImportRestApi" | "PutRestApi" => self.import_op(ctx, op, input),
+            "GetExport" => self.export(ctx, input),
+            "GetAccount" | "UpdateAccount" => self.account_settings(ctx, op, input),
+            "GetUsage" => self.usage(ctx, input),
+            "ImportApiKeys" => self.import_keys(ctx, input),
+            _ if op.contains("Documentation") => self.documentation_op(ctx, op, input),
+            _ if op.contains("GatewayResponse") => self.gateway_response_op(ctx, op, input),
+            _ if op.contains("ClientCertificate") => self.certificate_op(ctx, op, input),
             _ if op.contains("BasePathMapping") => self.mapping_op(ctx, op, input),
             _ if op.contains("DomainName") => self.domain_op(ctx, op, input),
             _ if op.contains("VpcLink") => self.vpc_link_op(ctx, op, input),
@@ -975,6 +990,9 @@ impl ServiceFacade for ApiGateway {
             .any(|o| o.name == ctx.op && o.level == FidelityLevel::L0)
         {
             return Err(CloudError::not_implemented(&ctx.service, &ctx.op));
+        }
+        if ctx.op == "TestInvokeMethod" {
+            return self.test_invoke(ctx, &input).await;
         }
         self.run(ctx, &input)
     }

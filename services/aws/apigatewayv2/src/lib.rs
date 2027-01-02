@@ -5,6 +5,8 @@
 mod domains;
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod openapi;
+mod rules;
 mod validate;
 
 use mcle_cloud_aws::apigw::{self, NS};
@@ -560,6 +562,9 @@ impl ApiGatewayV2 {
         let op = ctx.op.as_str();
         let api_id = input.param("ApiId").unwrap_or_default();
         Ok(match op {
+            "ImportApi" | "ReimportApi" => self.import_op(ctx, input)?,
+            "ExportApi" => self.export(ctx, input)?,
+            _ if op.contains("RoutingRule") => self.rule_op(ctx, input)?,
             _ if op.contains("ApiMapping") => self.mapping_op(ctx, input)?,
             _ if op.contains("DomainName") => self.domain_op(ctx, input)?,
             _ if op.contains("VpcLink") => self.vpc_link_op(ctx, input)?,

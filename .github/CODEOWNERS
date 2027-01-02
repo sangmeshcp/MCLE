@@ -18,6 +18,7 @@
 /services/aws/bedrockruntime/ @mcle/aws
 /services/aws/cloudformation/ @mcle/aws
 /services/aws/cloudfront/ @mcle/aws
+/services/aws/cloudfrontkeyvaluestore/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
 /services/aws/cognitoidentity/ @mcle/aws
 /services/aws/cognitoidp/ @mcle/aws
@@ -29,6 +30,7 @@
 /services/aws/ecs/ @mcle/aws
 /services/aws/eks/ @mcle/aws
 /services/aws/elasticache/ @mcle/aws
+/services/aws/elb/ @mcle/aws
 /services/aws/elbv2/ @mcle/aws
 /services/aws/events/ @mcle/aws
 /services/aws/executeapi/ @mcle/aws

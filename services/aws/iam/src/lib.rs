@@ -6,6 +6,7 @@ pub mod gen;
 mod credentials;
 mod more;
 mod pem;
+mod remainders;
 
 use mcle_cloud_aws::{authz, keys, query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -305,10 +306,6 @@ impl Iam {
                     }
                 }
                 json!({"PolicyRoles": roles, "PolicyUsers": users, "PolicyGroups": groups, "IsTruncated": false})
-            }
-            "ListServiceSpecificCredentials" => {
-                self.load(ctx, "user", required(input, "UserName")?)?;
-                json!({"ServiceSpecificCredentials": []})
             }
             "GetInstanceProfile" => {
                 let name = required(input, "InstanceProfileName")?;

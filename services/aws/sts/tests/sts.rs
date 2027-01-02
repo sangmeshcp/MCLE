@@ -36,7 +36,7 @@ async fn query_protocol_envelopes() {
             "POST",
             "/",
             &[FORM],
-            "Action=GetFederationToken&Version=2011-06-15&Name=n",
+            "Action=GetWebIdentityToken&Version=2011-06-15",
         )
         .await;
     assert_eq!(l0.status, 501);

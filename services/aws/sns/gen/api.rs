@@ -36,15 +36,15 @@ pub trait Api: Send + Sync {
     async fn create_platform_application(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePlatformApplicationInput>,
+    ) -> Result<CreatePlatformApplicationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_platform_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePlatformEndpointInput>,
+    ) -> Result<CreateEndpointResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_sms_sandbox_phone_number(
@@ -64,14 +64,14 @@ pub trait Api: Send + Sync {
     async fn delete_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteEndpointInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_platform_application(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeletePlatformApplicationInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -92,22 +92,22 @@ pub trait Api: Send + Sync {
     async fn get_data_protection_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDataProtectionPolicyInput>,
+    ) -> Result<GetDataProtectionPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_endpoint_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetEndpointAttributesInput>,
+    ) -> Result<GetEndpointAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_platform_application_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPlatformApplicationAttributesInput>,
+    ) -> Result<GetPlatformApplicationAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_sms_attributes(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn list_endpoints_by_platform_application(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListEndpointsByPlatformApplicationInput>,
+    ) -> Result<ListEndpointsByPlatformApplicationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_origination_numbers(
@@ -155,15 +155,15 @@ pub trait Api: Send + Sync {
     async fn list_phone_numbers_opted_out(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPhoneNumbersOptedOutInput>,
+    ) -> Result<ListPhoneNumbersOptedOutResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_platform_applications(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPlatformApplicationsInput>,
+    ) -> Result<ListPlatformApplicationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_sms_sandbox_phone_numbers(
@@ -225,7 +225,7 @@ pub trait Api: Send + Sync {
     async fn put_data_protection_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutDataProtectionPolicyInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -239,14 +239,14 @@ pub trait Api: Send + Sync {
     async fn set_endpoint_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetEndpointAttributesInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_platform_application_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetPlatformApplicationAttributesInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -352,14 +352,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_PLATFORM_APPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePlatformApplicationInput = decode(&input.body)?;
             encode(
                 api.create_platform_application(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_PLATFORM_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePlatformEndpointInput = decode(&input.body)?;
             encode(
                 api.create_platform_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -377,14 +377,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_topic(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteEndpointInput = decode(&input.body)?;
             encode(
                 api.delete_endpoint(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_PLATFORM_APPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePlatformApplicationInput = decode(&input.body)?;
             encode(
                 api.delete_platform_application(ctx, Request { body, raw: input })
                     .await?,
@@ -402,21 +402,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_topic(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_DATA_PROTECTION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDataProtectionPolicyInput = decode(&input.body)?;
             encode(
                 api.get_data_protection_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ENDPOINT_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetEndpointAttributesInput = decode(&input.body)?;
             encode(
                 api.get_endpoint_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PLATFORM_APPLICATION_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPlatformApplicationAttributesInput = decode(&input.body)?;
             encode(
                 api.get_platform_application_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -451,7 +451,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ENDPOINTS_BY_PLATFORM_APPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListEndpointsByPlatformApplicationInput = decode(&input.body)?;
             encode(
                 api.list_endpoints_by_platform_application(ctx, Request { body, raw: input })
                     .await?,
@@ -465,14 +465,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_PHONE_NUMBERS_OPTED_OUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPhoneNumbersOptedOutInput = decode(&input.body)?;
             encode(
                 api.list_phone_numbers_opted_out(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_PLATFORM_APPLICATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPlatformApplicationsInput = decode(&input.body)?;
             encode(
                 api.list_platform_applications(ctx, Request { body, raw: input })
                     .await?,
@@ -526,7 +526,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.publish_batch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_DATA_PROTECTION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDataProtectionPolicyInput = decode(&input.body)?;
             encode(
                 api.put_data_protection_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -540,14 +540,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_ENDPOINT_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetEndpointAttributesInput = decode(&input.body)?;
             encode(
                 api.set_endpoint_attributes(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SET_PLATFORM_APPLICATION_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetPlatformApplicationAttributesInput = decode(&input.body)?;
             encode(
                 api.set_platform_application_attributes(ctx, Request { body, raw: input })
                     .await?,

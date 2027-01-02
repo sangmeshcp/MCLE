@@ -6,6 +6,12 @@ tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "Access point scopes, directory bucket access points and Object Lambda access points are not implemented.",
+    "A multi-region access point serves from its bucket in the request region, else its first; nothing replicates.",
+    "Requests with a VPC network origin are always denied: none comes from inside a VPC.",
+    "Storage Lens configurations are stored; no metrics are computed, and data export is refused.",
+]
 
 [service.api]
 source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
@@ -30,5 +36,114 @@ level = "L2"
 
 [ops.UntagResource]
 resource = "template:{ResourceArn}"
+custom = true
+level = "L2"
+
+
+[ops.CreateAccessPoint]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetAccessPoint]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.DeleteAccessPoint]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.PutAccessPointPolicy]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetAccessPointPolicy]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.DeleteAccessPointPolicy]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetAccessPointPolicyStatus]
+resource = "template:arn:aws:s3:{region}:{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.ListAccessPoints]
+custom = true
+level = "L2"
+
+[ops.GetMultiRegionAccessPoint]
+resource = "template:arn:aws:s3::{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetMultiRegionAccessPointPolicy]
+resource = "template:arn:aws:s3::{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.GetMultiRegionAccessPointPolicyStatus]
+resource = "template:arn:aws:s3::{account}:accesspoint/{Name}"
+custom = true
+level = "L2"
+
+[ops.CreateMultiRegionAccessPoint]
+custom = true
+level = "L2"
+
+[ops.DeleteMultiRegionAccessPoint]
+custom = true
+level = "L2"
+
+[ops.PutMultiRegionAccessPointPolicy]
+custom = true
+level = "L2"
+
+[ops.DescribeMultiRegionAccessPointOperation]
+custom = true
+level = "L2"
+
+[ops.ListMultiRegionAccessPoints]
+custom = true
+level = "L2"
+
+[ops.ListStorageLensConfigurations]
+custom = true
+level = "L2"
+
+[ops.PutStorageLensConfiguration]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
+custom = true
+level = "L2"
+
+[ops.GetStorageLensConfiguration]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
+custom = true
+level = "L2"
+
+[ops.DeleteStorageLensConfiguration]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
+custom = true
+level = "L2"
+
+[ops.GetStorageLensConfigurationTagging]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
+custom = true
+level = "L2"
+
+[ops.PutStorageLensConfigurationTagging]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
+custom = true
+level = "L2"
+
+[ops.DeleteStorageLensConfigurationTagging]
+resource = "template:arn:aws:s3:{region}:{account}:storage-lens/{ConfigId}"
 custom = true
 level = "L2"

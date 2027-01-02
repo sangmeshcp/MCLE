@@ -7,11 +7,14 @@ pub mod chunked;
 pub mod lifecycle;
 pub mod md5;
 mod objects;
+pub mod points;
+pub mod protect;
 
 use mcle_engine_object::{ObjectEngine, Versioning};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
-use mcle_sdk::{CloudError, Host, OpOutput, RequestContext};
+use mcle_sdk::Clock;
+use mcle_sdk::{CloudError, Host, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Value};
 use std::sync::Arc;
 
@@ -39,6 +42,20 @@ pub trait Buckets: Send + Sync {
     fn encryption(&self, _ctx: &RequestContext, _bucket: &str) -> Option<Encryption> {
         None
     }
+    /// Adds the facade's own fields to a new version's meta, or refuses the request.
+    fn new_object(
+        &self,
+        _ctx: &RequestContext,
+        _bucket: &str,
+        _input: &OpInput,
+        _meta: &mut Value,
+    ) -> Result<(), CloudError> {
+        Ok(())
+    }
+    /// Whether archived versions must be restored before they are read.
+    fn enforces_archive(&self) -> bool {
+        false
+    }
     /// Objects created, removed or retagged by a request or by lifecycle expiration.
     fn changed(&self, _ctx: &RequestContext, _bucket: &str, _changes: Vec<Change>) {}
 }
@@ -55,6 +72,7 @@ pub struct Change {
 }
 
 pub struct S3Objects {
+    clock: Arc<dyn Clock>,
     objects: ObjectEngine,
     buckets: Arc<dyn Buckets>,
 }
@@ -62,6 +80,7 @@ pub struct S3Objects {
 impl S3Objects {
     pub fn new(host: &Host, buckets: Arc<dyn Buckets>) -> Self {
         S3Objects {
+            clock: host.clock.clone(),
             objects: ObjectEngine::new(host),
             buckets,
         }

@@ -215,6 +215,56 @@ impl AppConfig {
             })
     }
 
+    /// `GetConfiguration`, the retired data plane: the latest completed deployment, with no
+    /// content when the caller already has that version.
+    fn configuration(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        if input.query("client_id").is_none_or(str::is_empty) {
+            return Err(bad("ClientId is required."));
+        }
+        let named = |ty, parent: &str, param, what| {
+            let ident = input.param(param).unwrap_or_default();
+            resolve(self.crud(), ctx, ty, parent, ident).ok_or_else(|| missing(what, ident))
+        };
+        let app = named(APP, &Self::base(ctx), "Application", "Application")?;
+        let env = named(ENV, &app.id, "Environment", "Environment")?;
+        let profile = named(PROFILE, &app.id, "Configuration", "Configuration profile")?;
+        let deployed = self
+            .crud()
+            .list(&ctx.sandbox, DEPLOYMENT, &env.id)
+            .into_iter()
+            .filter(|r| {
+                r.parent == env.id
+                    && r.body["ConfigurationProfileId"] == profile.body["Id"]
+                    && r.body["State"] == "COMPLETE"
+            })
+            .max_by_key(|r| r.body["DeploymentNumber"].as_u64().unwrap_or(0))
+            .ok_or_else(|| missing("Deployment", "of the configuration"))?;
+        let text = |k: &str| deployed.body[k].as_str().unwrap_or_default();
+        let version = text("ConfigurationVersion");
+        let mut content_type = match text("_content_type") {
+            "" => "application/octet-stream".to_string(),
+            t => t.to_string(),
+        };
+        let mut data = Vec::new();
+        if input.query("client_configuration_version") != Some(version) {
+            data = base64::engine::general_purpose::STANDARD
+                .decode(text("_content"))
+                .unwrap_or_default();
+            if profile.body["Type"] == "AWS.AppConfig.FeatureFlags" {
+                data = mcle_cloud_aws::appconfig::flag_values(&data);
+                content_type = "application/json".into();
+            }
+        }
+        Ok(OpOutput {
+            status: 200,
+            headers: vec![("Configuration-Version".into(), version.to_string())],
+            body: mcle_sdk::Body::Bytes {
+                content_type,
+                data: data.into(),
+            },
+        })
+    }
+
     fn app(&self, ctx: &RequestContext, input: &OpInput) -> Result<CrudRecord, CloudError> {
         let id = input.param("ApplicationId").unwrap_or_default();
         self.crud()
@@ -835,6 +885,7 @@ impl AppConfig {
                 ok(page(input, items)?)
             }
             "StartDeployment" => self.start_deployment(ctx, input, None),
+            "GetConfiguration" => self.configuration(ctx, input),
             "CreateExtension"
             | "GetExtension"
             | "ListExtensions"

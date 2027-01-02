@@ -134,7 +134,8 @@ pub fn sweep(
     }
     let mut out: Vec<Change> = engine
         .expire(sb, bucket, versioning, |c| {
-            rules.iter().any(|r| expires(r, c))
+            (c.current || !crate::protect::locked(c.version, c.now, false))
+                && rules.iter().any(|r| expires(r, c))
         })
         .unwrap_or_default()
         .into_iter()

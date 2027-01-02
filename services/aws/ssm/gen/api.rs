@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn cancel_command(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelCommandRequest>,
+    ) -> Result<CancelCommandResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_maintenance_window_execution(
@@ -71,15 +71,15 @@ pub trait Api: Send + Sync {
     async fn create_document(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDocumentRequest>,
+    ) -> Result<CreateDocumentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateMaintenanceWindowRequest>,
+    ) -> Result<CreateMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_ops_item(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn create_patch_baseline(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePatchBaselineRequest>,
+    ) -> Result<CreatePatchBaselineResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_resource_data_sync(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn delete_document(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDocumentRequest>,
+    ) -> Result<DeleteDocumentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_inventory(
@@ -148,8 +148,8 @@ pub trait Api: Send + Sync {
     async fn delete_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteMaintenanceWindowRequest>,
+    ) -> Result<DeleteMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_ops_item(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn delete_patch_baseline(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeletePatchBaselineRequest>,
+    ) -> Result<DeletePatchBaselineResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_data_sync(
@@ -218,22 +218,22 @@ pub trait Api: Send + Sync {
     async fn deregister_patch_baseline_for_patch_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterPatchBaselineForPatchGroupRequest>,
+    ) -> Result<DeregisterPatchBaselineForPatchGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_target_from_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterTargetFromMaintenanceWindowRequest>,
+    ) -> Result<DeregisterTargetFromMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_task_from_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterTaskFromMaintenanceWindowRequest>,
+    ) -> Result<DeregisterTaskFromMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_activations(
@@ -288,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn describe_document(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDocumentRequest>,
+    ) -> Result<DescribeDocumentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_document_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDocumentPermissionRequest>,
+    ) -> Result<DescribeDocumentPermissionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_effective_instance_associations(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_information(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceInformationRequest>,
+    ) -> Result<DescribeInstanceInformationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_patch_states(
@@ -393,22 +393,22 @@ pub trait Api: Send + Sync {
     async fn describe_maintenance_window_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMaintenanceWindowTargetsRequest>,
+    ) -> Result<DescribeMaintenanceWindowTargetsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_maintenance_window_tasks(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMaintenanceWindowTasksRequest>,
+    ) -> Result<DescribeMaintenanceWindowTasksResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_maintenance_windows(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMaintenanceWindowsRequest>,
+    ) -> Result<DescribeMaintenanceWindowsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_maintenance_windows_for_target(
@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn describe_patch_baselines(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribePatchBaselinesRequest>,
+    ) -> Result<DescribePatchBaselinesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_patch_group_state(
@@ -505,8 +505,8 @@ pub trait Api: Send + Sync {
     async fn get_command_invocation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCommandInvocationRequest>,
+    ) -> Result<GetCommandInvocationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_connection_status(
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn get_document(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDocumentRequest>,
+    ) -> Result<GetDocumentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_execution_preview(
@@ -561,8 +561,8 @@ pub trait Api: Send + Sync {
     async fn get_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMaintenanceWindowRequest>,
+    ) -> Result<GetMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_maintenance_window_execution(
@@ -645,15 +645,15 @@ pub trait Api: Send + Sync {
     async fn get_patch_baseline(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPatchBaselineRequest>,
+    ) -> Result<GetPatchBaselineResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_patch_baseline_for_patch_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPatchBaselineForPatchGroupRequest>,
+    ) -> Result<GetPatchBaselineForPatchGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policies(
@@ -701,15 +701,15 @@ pub trait Api: Send + Sync {
     async fn list_command_invocations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCommandInvocationsRequest>,
+    ) -> Result<ListCommandInvocationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_commands(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCommandsRequest>,
+    ) -> Result<ListCommandsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_compliance_items(
@@ -743,8 +743,8 @@ pub trait Api: Send + Sync {
     async fn list_documents(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDocumentsRequest>,
+    ) -> Result<ListDocumentsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_inventory_entries(
@@ -813,8 +813,8 @@ pub trait Api: Send + Sync {
     async fn modify_document_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyDocumentPermissionRequest>,
+    ) -> Result<ModifyDocumentPermissionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_compliance_items(
@@ -862,22 +862,22 @@ pub trait Api: Send + Sync {
     async fn register_patch_baseline_for_patch_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterPatchBaselineForPatchGroupRequest>,
+    ) -> Result<RegisterPatchBaselineForPatchGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_target_with_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterTargetWithMaintenanceWindowRequest>,
+    ) -> Result<RegisterTargetWithMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_task_with_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterTaskWithMaintenanceWindowRequest>,
+    ) -> Result<RegisterTaskWithMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_tags_from_resource(
@@ -911,8 +911,8 @@ pub trait Api: Send + Sync {
     async fn send_command(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SendCommandRequest>,
+    ) -> Result<SendCommandResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_access_request(
@@ -1002,15 +1002,15 @@ pub trait Api: Send + Sync {
     async fn update_document(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDocumentRequest>,
+    ) -> Result<UpdateDocumentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_document_default_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDocumentDefaultVersionRequest>,
+    ) -> Result<UpdateDocumentDefaultVersionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_document_metadata(
@@ -1023,22 +1023,22 @@ pub trait Api: Send + Sync {
     async fn update_maintenance_window(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateMaintenanceWindowRequest>,
+    ) -> Result<UpdateMaintenanceWindowResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_maintenance_window_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateMaintenanceWindowTargetRequest>,
+    ) -> Result<UpdateMaintenanceWindowTargetResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_maintenance_window_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateMaintenanceWindowTaskRequest>,
+    ) -> Result<UpdateMaintenanceWindowTaskResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_managed_instance_role(
@@ -1065,8 +1065,8 @@ pub trait Api: Send + Sync {
     async fn update_patch_baseline(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdatePatchBaselineRequest>,
+    ) -> Result<UpdatePatchBaselineResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_resource_data_sync(
@@ -1129,7 +1129,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CANCEL_COMMAND => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelCommandRequest = decode(&input.body)?;
             encode(
                 api.cancel_command(ctx, Request { body, raw: input })
                     .await?,
@@ -1171,14 +1171,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DOCUMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDocumentRequest = decode(&input.body)?;
             encode(
                 api.create_document(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.create_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
@@ -1199,7 +1199,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_PATCH_BASELINE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePatchBaselineRequest = decode(&input.body)?;
             encode(
                 api.create_patch_baseline(ctx, Request { body, raw: input })
                     .await?,
@@ -1234,7 +1234,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DOCUMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDocumentRequest = decode(&input.body)?;
             encode(
                 api.delete_document(ctx, Request { body, raw: input })
                     .await?,
@@ -1248,7 +1248,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.delete_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
@@ -1283,7 +1283,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PATCH_BASELINE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePatchBaselineRequest = decode(&input.body)?;
             encode(
                 api.delete_patch_baseline(ctx, Request { body, raw: input })
                     .await?,
@@ -1321,21 +1321,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_PATCH_BASELINE_FOR_PATCH_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterPatchBaselineForPatchGroupRequest = decode(&input.body)?;
             encode(
                 api.deregister_patch_baseline_for_patch_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEREGISTER_TARGET_FROM_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterTargetFromMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.deregister_target_from_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEREGISTER_TASK_FROM_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterTaskFromMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.deregister_task_from_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
@@ -1391,14 +1391,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DOCUMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDocumentRequest = decode(&input.body)?;
             encode(
                 api.describe_document(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DOCUMENT_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDocumentPermissionRequest = decode(&input.body)?;
             encode(
                 api.describe_document_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -1429,7 +1429,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_INFORMATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceInformationRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_information(ctx, Request { body, raw: input })
                     .await?,
@@ -1505,21 +1505,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_MAINTENANCE_WINDOW_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMaintenanceWindowTargetsRequest = decode(&input.body)?;
             encode(
                 api.describe_maintenance_window_targets(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_MAINTENANCE_WINDOW_TASKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMaintenanceWindowTasksRequest = decode(&input.body)?;
             encode(
                 api.describe_maintenance_window_tasks(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_MAINTENANCE_WINDOWS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMaintenanceWindowsRequest = decode(&input.body)?;
             encode(
                 api.describe_maintenance_windows(ctx, Request { body, raw: input })
                     .await?,
@@ -1547,7 +1547,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_PATCH_BASELINES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribePatchBaselinesRequest = decode(&input.body)?;
             encode(
                 api.describe_patch_baselines(ctx, Request { body, raw: input })
                     .await?,
@@ -1617,7 +1617,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_COMMAND_INVOCATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCommandInvocationRequest = decode(&input.body)?;
             encode(
                 api.get_command_invocation(ctx, Request { body, raw: input })
                     .await?,
@@ -1645,7 +1645,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DOCUMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDocumentRequest = decode(&input.body)?;
             encode(api.get_document(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_EXECUTION_PREVIEW => {
@@ -1667,7 +1667,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.get_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
@@ -1748,14 +1748,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_PATCH_BASELINE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPatchBaselineRequest = decode(&input.body)?;
             encode(
                 api.get_patch_baseline(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PATCH_BASELINE_FOR_PATCH_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPatchBaselineForPatchGroupRequest = decode(&input.body)?;
             encode(
                 api.get_patch_baseline_for_patch_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1804,14 +1804,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_COMMAND_INVOCATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCommandInvocationsRequest = decode(&input.body)?;
             encode(
                 api.list_command_invocations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_COMMANDS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCommandsRequest = decode(&input.body)?;
             encode(api.list_commands(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_COMPLIANCE_ITEMS => {
@@ -1843,7 +1843,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DOCUMENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDocumentsRequest = decode(&input.body)?;
             encode(
                 api.list_documents(ctx, Request { body, raw: input })
                     .await?,
@@ -1910,7 +1910,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_DOCUMENT_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyDocumentPermissionRequest = decode(&input.body)?;
             encode(
                 api.modify_document_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -1956,21 +1956,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_PATCH_BASELINE_FOR_PATCH_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterPatchBaselineForPatchGroupRequest = decode(&input.body)?;
             encode(
                 api.register_patch_baseline_for_patch_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REGISTER_TARGET_WITH_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterTargetWithMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.register_target_with_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REGISTER_TASK_WITH_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterTaskWithMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.register_task_with_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
@@ -2005,7 +2005,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SEND_COMMAND => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SendCommandRequest = decode(&input.body)?;
             encode(api.send_command(ctx, Request { body, raw: input }).await?)
         }
         super::op::START_ACCESS_REQUEST => {
@@ -2090,14 +2090,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DOCUMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDocumentRequest = decode(&input.body)?;
             encode(
                 api.update_document(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_DOCUMENT_DEFAULT_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDocumentDefaultVersionRequest = decode(&input.body)?;
             encode(
                 api.update_document_default_version(ctx, Request { body, raw: input })
                     .await?,
@@ -2111,21 +2111,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_MAINTENANCE_WINDOW => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMaintenanceWindowRequest = decode(&input.body)?;
             encode(
                 api.update_maintenance_window(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_MAINTENANCE_WINDOW_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMaintenanceWindowTargetRequest = decode(&input.body)?;
             encode(
                 api.update_maintenance_window_target(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_MAINTENANCE_WINDOW_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateMaintenanceWindowTaskRequest = decode(&input.body)?;
             encode(
                 api.update_maintenance_window_task(ctx, Request { body, raw: input })
                     .await?,
@@ -2153,7 +2153,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_PATCH_BASELINE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdatePatchBaselineRequest = decode(&input.body)?;
             encode(
                 api.update_patch_baseline(ctx, Request { body, raw: input })
                     .await?,

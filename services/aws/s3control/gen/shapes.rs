@@ -4,6 +4,608 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AccessPoint {
+    #[serde(rename = "AccessPointArn", skip_serializing_if = "Option::is_none")]
+    pub access_point_arn: Option<String>,
+    #[serde(rename = "Alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketAccountId", skip_serializing_if = "Option::is_none")]
+    pub bucket_account_id: Option<String>,
+    #[serde(rename = "DataSourceId", skip_serializing_if = "Option::is_none")]
+    pub data_source_id: Option<String>,
+    #[serde(rename = "DataSourceType", skip_serializing_if = "Option::is_none")]
+    pub data_source_type: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NetworkOrigin", skip_serializing_if = "Option::is_none")]
+    pub network_origin: Option<String>,
+    #[serde(rename = "VpcConfiguration", skip_serializing_if = "Option::is_none")]
+    pub vpc_configuration: Option<Box<VpcConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AccountLevel {
+    #[serde(rename = "ActivityMetrics", skip_serializing_if = "Option::is_none")]
+    pub activity_metrics: Option<Box<ActivityMetrics>>,
+    #[serde(
+        rename = "AdvancedCostOptimizationMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_cost_optimization_metrics: Option<Box<AdvancedCostOptimizationMetrics>>,
+    #[serde(
+        rename = "AdvancedDataProtectionMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_data_protection_metrics: Option<Box<AdvancedDataProtectionMetrics>>,
+    #[serde(
+        rename = "AdvancedPerformanceMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_performance_metrics: Option<Box<AdvancedPerformanceMetrics>>,
+    #[serde(rename = "BucketLevel", skip_serializing_if = "Option::is_none")]
+    pub bucket_level: Option<Box<BucketLevel>>,
+    #[serde(
+        rename = "DetailedStatusCodesMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detailed_status_codes_metrics: Option<Box<DetailedStatusCodesMetrics>>,
+    #[serde(
+        rename = "StorageLensGroupLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_group_level: Option<Box<StorageLensGroupLevel>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ActivityMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdvancedCostOptimizationMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdvancedDataProtectionMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AdvancedPerformanceMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsyncErrorDetails {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "RequestId", skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+    #[serde(rename = "Resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsyncOperation {
+    #[serde(rename = "CreationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<serde_json::Value>,
+    #[serde(rename = "Operation", skip_serializing_if = "Option::is_none")]
+    pub operation: Option<String>,
+    #[serde(rename = "RequestParameters", skip_serializing_if = "Option::is_none")]
+    pub request_parameters: Option<Box<AsyncRequestParameters>>,
+    #[serde(rename = "RequestStatus", skip_serializing_if = "Option::is_none")]
+    pub request_status: Option<String>,
+    #[serde(rename = "RequestTokenARN", skip_serializing_if = "Option::is_none")]
+    pub request_token_arn: Option<String>,
+    #[serde(rename = "ResponseDetails", skip_serializing_if = "Option::is_none")]
+    pub response_details: Option<Box<AsyncResponseDetails>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsyncRequestParameters {
+    #[serde(
+        rename = "CreateMultiRegionAccessPointRequest",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub create_multi_region_access_point_request: Option<Box<CreateMultiRegionAccessPointInput>>,
+    #[serde(
+        rename = "DeleteMultiRegionAccessPointRequest",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_multi_region_access_point_request: Option<Box<DeleteMultiRegionAccessPointInput>>,
+    #[serde(
+        rename = "PutMultiRegionAccessPointPolicyRequest",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub put_multi_region_access_point_policy_request:
+        Option<Box<PutMultiRegionAccessPointPolicyInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsyncResponseDetails {
+    #[serde(rename = "ErrorDetails", skip_serializing_if = "Option::is_none")]
+    pub error_details: Option<Box<AsyncErrorDetails>>,
+    #[serde(
+        rename = "MultiRegionAccessPointDetails",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_region_access_point_details: Option<Box<MultiRegionAccessPointsAsyncResponse>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BucketLevel {
+    #[serde(rename = "ActivityMetrics", skip_serializing_if = "Option::is_none")]
+    pub activity_metrics: Option<Box<ActivityMetrics>>,
+    #[serde(
+        rename = "AdvancedCostOptimizationMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_cost_optimization_metrics: Option<Box<AdvancedCostOptimizationMetrics>>,
+    #[serde(
+        rename = "AdvancedDataProtectionMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_data_protection_metrics: Option<Box<AdvancedDataProtectionMetrics>>,
+    #[serde(
+        rename = "AdvancedPerformanceMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub advanced_performance_metrics: Option<Box<AdvancedPerformanceMetrics>>,
+    #[serde(
+        rename = "DetailedStatusCodesMetrics",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detailed_status_codes_metrics: Option<Box<DetailedStatusCodesMetrics>>,
+    #[serde(rename = "PrefixLevel", skip_serializing_if = "Option::is_none")]
+    pub prefix_level: Option<Box<PrefixLevel>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CloudWatchMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketAccountId", skip_serializing_if = "Option::is_none")]
+    pub bucket_account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "PublicAccessBlockConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_access_block_configuration: Option<Box<PublicAccessBlockConfiguration>>,
+    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<Box<Scope>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "VpcConfiguration", skip_serializing_if = "Option::is_none")]
+    pub vpc_configuration: Option<Box<VpcConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateAccessPointResult {
+    #[serde(rename = "AccessPointArn", skip_serializing_if = "Option::is_none")]
+    pub access_point_arn: Option<String>,
+    #[serde(rename = "Alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMultiRegionAccessPointInput {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "PublicAccessBlock", skip_serializing_if = "Option::is_none")]
+    pub public_access_block: Option<Box<PublicAccessBlockConfiguration>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<Region>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMultiRegionAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Box<CreateMultiRegionAccessPointInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateMultiRegionAccessPointResult {
+    #[serde(rename = "RequestTokenARN", skip_serializing_if = "Option::is_none")]
+    pub request_token_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteAccessPointPolicyRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMultiRegionAccessPointInput {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMultiRegionAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Box<DeleteMultiRegionAccessPointInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMultiRegionAccessPointResult {
+    #[serde(rename = "RequestTokenARN", skip_serializing_if = "Option::is_none")]
+    pub request_token_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStorageLensConfigurationRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStorageLensConfigurationTaggingRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteStorageLensConfigurationTaggingResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMultiRegionAccessPointOperationRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "RequestTokenARN", skip_serializing_if = "Option::is_none")]
+    pub request_token_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeMultiRegionAccessPointOperationResult {
+    #[serde(rename = "AsyncOperation", skip_serializing_if = "Option::is_none")]
+    pub async_operation: Option<Box<AsyncOperation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DetailedStatusCodesMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EstablishedMultiRegionAccessPointPolicy {
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Exclude {
+    #[serde(rename = "Buckets", skip_serializing_if = "Option::is_none")]
+    pub buckets: Option<Vec<String>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointPolicyRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointPolicyResult {
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointPolicyStatusRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointPolicyStatusResult {
+    #[serde(rename = "PolicyStatus", skip_serializing_if = "Option::is_none")]
+    pub policy_status: Option<Box<PolicyStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAccessPointResult {
+    #[serde(rename = "AccessPointArn", skip_serializing_if = "Option::is_none")]
+    pub access_point_arn: Option<String>,
+    #[serde(rename = "Alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketAccountId", skip_serializing_if = "Option::is_none")]
+    pub bucket_account_id: Option<String>,
+    #[serde(rename = "CreationDate", skip_serializing_if = "Option::is_none")]
+    pub creation_date: Option<serde_json::Value>,
+    #[serde(rename = "DataSourceId", skip_serializing_if = "Option::is_none")]
+    pub data_source_id: Option<String>,
+    #[serde(rename = "DataSourceType", skip_serializing_if = "Option::is_none")]
+    pub data_source_type: Option<String>,
+    #[serde(rename = "Endpoints", skip_serializing_if = "Option::is_none")]
+    pub endpoints: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NetworkOrigin", skip_serializing_if = "Option::is_none")]
+    pub network_origin: Option<String>,
+    #[serde(
+        rename = "PublicAccessBlockConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_access_block_configuration: Option<Box<PublicAccessBlockConfiguration>>,
+    #[serde(rename = "VpcConfiguration", skip_serializing_if = "Option::is_none")]
+    pub vpc_configuration: Option<Box<VpcConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointPolicyRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointPolicyResult {
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<MultiRegionAccessPointPolicyDocument>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointPolicyStatusRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointPolicyStatusResult {
+    #[serde(rename = "Established", skip_serializing_if = "Option::is_none")]
+    pub established: Option<Box<PolicyStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetMultiRegionAccessPointResult {
+    #[serde(rename = "AccessPoint", skip_serializing_if = "Option::is_none")]
+    pub access_point: Option<Box<MultiRegionAccessPointReport>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetStorageLensConfigurationRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetStorageLensConfigurationResult {
+    #[serde(
+        rename = "StorageLensConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_configuration: Option<Box<StorageLensConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetStorageLensConfigurationTaggingRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetStorageLensConfigurationTaggingResult {
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<StorageLensTag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Include {
+    #[serde(rename = "Buckets", skip_serializing_if = "Option::is_none")]
+    pub buckets: Option<Vec<String>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IntAccessTiers {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListAccessPointsRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "DataSourceId", skip_serializing_if = "Option::is_none")]
+    pub data_source_id: Option<String>,
+    #[serde(rename = "DataSourceType", skip_serializing_if = "Option::is_none")]
+    pub data_source_type: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListAccessPointsResult {
+    #[serde(rename = "AccessPointList", skip_serializing_if = "Option::is_none")]
+    pub access_point_list: Option<Vec<AccessPoint>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMultiRegionAccessPointsRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMultiRegionAccessPointsResult {
+    #[serde(rename = "AccessPoints", skip_serializing_if = "Option::is_none")]
+    pub access_points: Option<Vec<MultiRegionAccessPointReport>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStorageLensConfigurationEntry {
+    #[serde(rename = "HomeRegion", skip_serializing_if = "Option::is_none")]
+    pub home_region: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+    #[serde(rename = "StorageLensArn", skip_serializing_if = "Option::is_none")]
+    pub storage_lens_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStorageLensConfigurationsRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListStorageLensConfigurationsResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(
+        rename = "StorageLensConfigurationList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_configuration_list: Option<Vec<ListStorageLensConfigurationEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTagsForResourceRequest {
     #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
@@ -16,6 +618,379 @@ pub struct ListTagsForResourceRequest {
 pub struct ListTagsForResourceResult {
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiRegionAccessPointPolicyDocument {
+    #[serde(rename = "Established", skip_serializing_if = "Option::is_none")]
+    pub established: Option<Box<EstablishedMultiRegionAccessPointPolicy>>,
+    #[serde(rename = "Proposed", skip_serializing_if = "Option::is_none")]
+    pub proposed: Option<Box<ProposedMultiRegionAccessPointPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiRegionAccessPointRegionalResponse {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "RequestStatus", skip_serializing_if = "Option::is_none")]
+    pub request_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiRegionAccessPointReport {
+    #[serde(rename = "Alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+    #[serde(rename = "CreatedAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<serde_json::Value>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "PublicAccessBlock", skip_serializing_if = "Option::is_none")]
+    pub public_access_block: Option<Box<PublicAccessBlockConfiguration>>,
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<RegionReport>>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MultiRegionAccessPointsAsyncResponse {
+    #[serde(rename = "Regions", skip_serializing_if = "Option::is_none")]
+    pub regions: Option<Vec<MultiRegionAccessPointRegionalResponse>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PolicyStatus {
+    #[serde(rename = "IsPublic", skip_serializing_if = "Option::is_none")]
+    pub is_public: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PrefixLevel {
+    #[serde(rename = "StorageMetrics", skip_serializing_if = "Option::is_none")]
+    pub storage_metrics: Option<Box<PrefixLevelStorageMetrics>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PrefixLevelStorageMetrics {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+    #[serde(rename = "SelectionCriteria", skip_serializing_if = "Option::is_none")]
+    pub selection_criteria: Option<Box<SelectionCriteria>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProposedMultiRegionAccessPointPolicy {
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublicAccessBlockConfiguration {
+    #[serde(rename = "BlockPublicAcls", skip_serializing_if = "Option::is_none")]
+    pub block_public_acls: Option<bool>,
+    #[serde(rename = "BlockPublicPolicy", skip_serializing_if = "Option::is_none")]
+    pub block_public_policy: Option<bool>,
+    #[serde(rename = "IgnorePublicAcls", skip_serializing_if = "Option::is_none")]
+    pub ignore_public_acls: Option<bool>,
+    #[serde(
+        rename = "RestrictPublicBuckets",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restrict_public_buckets: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutAccessPointPolicyRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutMultiRegionAccessPointPolicyInput {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutMultiRegionAccessPointPolicyRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "Details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Box<PutMultiRegionAccessPointPolicyInput>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutMultiRegionAccessPointPolicyResult {
+    #[serde(rename = "RequestTokenARN", skip_serializing_if = "Option::is_none")]
+    pub request_token_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutStorageLensConfigurationRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+    #[serde(
+        rename = "StorageLensConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_configuration: Option<Box<StorageLensConfiguration>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<StorageLensTag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutStorageLensConfigurationTaggingRequest {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "ConfigId", skip_serializing_if = "Option::is_none")]
+    pub config_id: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<StorageLensTag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutStorageLensConfigurationTaggingResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Region {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketAccountId", skip_serializing_if = "Option::is_none")]
+    pub bucket_account_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RegionReport {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketAccountId", skip_serializing_if = "Option::is_none")]
+    pub bucket_account_id: Option<String>,
+    #[serde(rename = "Region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct S3BucketDestination {
+    #[serde(rename = "AccountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Encryption", skip_serializing_if = "Option::is_none")]
+    pub encryption: Option<Box<StorageLensDataExportEncryption>>,
+    #[serde(rename = "Format", skip_serializing_if = "Option::is_none")]
+    pub format: Option<String>,
+    #[serde(
+        rename = "OutputSchemaVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output_schema_version: Option<String>,
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SSEKMS {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SSES3 {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Scope {
+    #[serde(rename = "Permissions", skip_serializing_if = "Option::is_none")]
+    pub permissions: Option<Vec<String>>,
+    #[serde(rename = "Prefixes", skip_serializing_if = "Option::is_none")]
+    pub prefixes: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SelectionCriteria {
+    #[serde(rename = "Delimiter", skip_serializing_if = "Option::is_none")]
+    pub delimiter: Option<String>,
+    #[serde(rename = "MaxDepth", skip_serializing_if = "Option::is_none")]
+    pub max_depth: Option<i64>,
+    #[serde(
+        rename = "MinStorageBytesPercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_storage_bytes_percentage: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensAwsOrg {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensConfiguration {
+    #[serde(rename = "AccountLevel", skip_serializing_if = "Option::is_none")]
+    pub account_level: Option<Box<AccountLevel>>,
+    #[serde(rename = "AwsOrg", skip_serializing_if = "Option::is_none")]
+    pub aws_org: Option<Box<StorageLensAwsOrg>>,
+    #[serde(
+        rename = "CostAndUsageReportsPublish",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cost_and_usage_reports_publish: Option<Box<StorageLensCostAndUsageReportsPublish>>,
+    #[serde(rename = "DataExport", skip_serializing_if = "Option::is_none")]
+    pub data_export: Option<Box<StorageLensDataExport>>,
+    #[serde(rename = "Exclude", skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<Box<Exclude>>,
+    #[serde(
+        rename = "ExpandedPrefixesDataExport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expanded_prefixes_data_export: Option<Box<StorageLensExpandedPrefixesDataExport>>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "Include", skip_serializing_if = "Option::is_none")]
+    pub include: Option<Box<Include>>,
+    #[serde(rename = "IntAccessTiers", skip_serializing_if = "Option::is_none")]
+    pub int_access_tiers: Option<Box<IntAccessTiers>>,
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+    #[serde(rename = "PrefixDelimiter", skip_serializing_if = "Option::is_none")]
+    pub prefix_delimiter: Option<String>,
+    #[serde(rename = "StorageLensArn", skip_serializing_if = "Option::is_none")]
+    pub storage_lens_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensCostAndUsageReportsPrefixLevel {
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+    #[serde(rename = "SelectionCriteria", skip_serializing_if = "Option::is_none")]
+    pub selection_criteria: Option<Box<StorageLensCostAndUsageReportsSelectionCriteria>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensCostAndUsageReportsPublish {
+    #[serde(rename = "PrefixLevel", skip_serializing_if = "Option::is_none")]
+    pub prefix_level: Option<Box<StorageLensCostAndUsageReportsPrefixLevel>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensCostAndUsageReportsSelectionCriteria {
+    #[serde(rename = "MaxDepth", skip_serializing_if = "Option::is_none")]
+    pub max_depth: Option<i64>,
+    #[serde(rename = "MinDepth", skip_serializing_if = "Option::is_none")]
+    pub min_depth: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensDataExport {
+    #[serde(rename = "CloudWatchMetrics", skip_serializing_if = "Option::is_none")]
+    pub cloud_watch_metrics: Option<Box<CloudWatchMetrics>>,
+    #[serde(
+        rename = "S3BucketDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub s3_bucket_destination: Option<Box<S3BucketDestination>>,
+    #[serde(
+        rename = "StorageLensTableDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_table_destination: Option<Box<StorageLensTableDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensDataExportEncryption {
+    #[serde(rename = "SSEKMS", skip_serializing_if = "Option::is_none")]
+    pub ssekms: Option<Box<SSEKMS>>,
+    #[serde(rename = "SSES3", skip_serializing_if = "Option::is_none")]
+    pub sses3: Option<Box<SSES3>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensExpandedPrefixesDataExport {
+    #[serde(
+        rename = "S3BucketDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub s3_bucket_destination: Option<Box<S3BucketDestination>>,
+    #[serde(
+        rename = "StorageLensTableDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_lens_table_destination: Option<Box<StorageLensTableDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensGroupLevel {
+    #[serde(rename = "SelectionCriteria", skip_serializing_if = "Option::is_none")]
+    pub selection_criteria: Option<Box<StorageLensGroupLevelSelectionCriteria>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensGroupLevelSelectionCriteria {
+    #[serde(rename = "Exclude", skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<Vec<String>>,
+    #[serde(rename = "Include", skip_serializing_if = "Option::is_none")]
+    pub include: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensTableDestination {
+    #[serde(rename = "Encryption", skip_serializing_if = "Option::is_none")]
+    pub encryption: Option<Box<StorageLensDataExportEncryption>>,
+    #[serde(rename = "IsEnabled", skip_serializing_if = "Option::is_none")]
+    pub is_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StorageLensTag {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -56,3 +1031,10 @@ pub struct UntagResourceRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UntagResourceResult {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VpcConfiguration {
+    #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
+    pub vpc_id: Option<String>,
+}

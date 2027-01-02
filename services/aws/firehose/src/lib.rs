@@ -40,6 +40,9 @@ pub(crate) struct Stream {
     pub created_ms: i64,
     pub modified_ms: i64,
     pub version: u64,
+    /// `(KeyType, KeyARN)` while server-side encryption is on.
+    #[serde(default)]
+    pub encryption: Option<(String, Option<String>)>,
 }
 
 /// What a stream holds and has read; the records themselves are stored one by one.
@@ -124,6 +127,8 @@ impl ServiceFacade for Service {
             "PutRecord" => s.put_one(ctx, b),
             "PutRecordBatch" => s.put_batch(ctx, b),
             "TagDeliveryStream" => s.tag(ctx, b),
+            "StartDeliveryStreamEncryption" => s.encrypt(ctx, b, true),
+            "StopDeliveryStreamEncryption" => s.encrypt(ctx, b, false),
             "UntagDeliveryStream" => s.untag(ctx, b),
             "ListTagsForDeliveryStream" => s.list_tags(ctx, b),
             name => Err(CloudError::not_implemented("firehose", name)),
@@ -131,6 +136,17 @@ impl ServiceFacade for Service {
         s.watch(&ctx.sandbox);
         Ok(OpOutput::json(out))
     }
+}
+
+fn encryption_view(s: &Stream) -> Value {
+    let Some((kind, arn)) = &s.encryption else {
+        return json!({"Status": "DISABLED"});
+    };
+    let mut out = json!({"Status": "ENABLED", "KeyType": kind});
+    if let Some(arn) = arn {
+        out["KeyARN"] = json!(arn);
+    }
+    out
 }
 
 pub(crate) fn invalid(message: impl Into<String>) -> CloudError {
@@ -283,6 +299,7 @@ impl Firehose {
             created_ms: now,
             modified_ms: now,
             version: 1,
+            encryption: None,
         };
         add_tags(&mut stream.tags, &b["Tags"])?;
         let _guard = self.lock();
@@ -345,7 +362,7 @@ impl Firehose {
             "VersionId": s.version.to_string(),
             "CreateTimestamp": seconds(s.created_ms),
             "LastUpdateTimestamp": seconds(s.modified_ms),
-            "DeliveryStreamEncryptionConfiguration": {"Status": "DISABLED"},
+            "DeliveryStreamEncryptionConfiguration": encryption_view(&s),
             "Destinations": [{
                 "DestinationId": DESTINATION_ID,
                 "S3DestinationDescription": s.s3.describe(false),
@@ -489,6 +506,37 @@ impl Firehose {
         let ids = self.put(ctx, b, &records)?;
         let responses: Vec<Value> = ids.iter().map(|id| json!({"RecordId": id})).collect();
         Ok(json!({"FailedPutCount": 0, "Encrypted": false, "RequestResponses": responses}))
+    }
+
+    /// `Start`/`StopDeliveryStreamEncryption`. Records are not kept on a disk to encrypt, so
+    /// the setting is only reported.
+    fn encrypt(&self, ctx: &RequestContext, b: &Value, on: bool) -> Result<Value, CloudError> {
+        let _guard = self.lock();
+        let (k, mut s) = self.load(ctx, b)?;
+        if s.source.is_some() {
+            return Err(invalid(
+                "Encryption applies to delivery streams of type DirectPut only",
+            ));
+        }
+        s.encryption = None;
+        if on {
+            let given = &b["DeliveryStreamEncryptionConfigurationInput"];
+            let kind = given["KeyType"].as_str().unwrap_or("AWS_OWNED_CMK");
+            let arn = given["KeyARN"].as_str().map(str::to_string);
+            let fits = match kind {
+                "AWS_OWNED_CMK" => arn.is_none(),
+                "CUSTOMER_MANAGED_CMK" => arn.as_deref().is_some_and(|a| a.contains(":key/")),
+                _ => false,
+            };
+            if !fits {
+                return Err(invalid(
+                    "KeyType must be AWS_OWNED_CMK, or CUSTOMER_MANAGED_CMK with a KeyARN",
+                ));
+            }
+            s.encryption = Some((kind.into(), arn));
+        }
+        self.streams.put(&ctx.sandbox, &k, &s)?;
+        Ok(json!({}))
     }
 
     fn tag(&self, ctx: &RequestContext, b: &Value) -> Result<Value, CloudError> {

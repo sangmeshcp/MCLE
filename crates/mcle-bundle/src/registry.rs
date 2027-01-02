@@ -26,6 +26,11 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "bedrockruntime", "aws-bedrockruntime"),
     ("aws", "cloudformation", "aws-cloudformation"),
     ("aws", "cloudfront", "aws-cloudfront"),
+    (
+        "aws",
+        "cloudfrontkeyvaluestore",
+        "aws-cloudfrontkeyvaluestore",
+    ),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
@@ -37,6 +42,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ecs", "aws-ecs"),
     ("aws", "eks", "aws-eks"),
     ("aws", "elasticache", "aws-elasticache"),
+    ("aws", "elb", "aws-elb"),
     ("aws", "elbv2", "aws-elbv2"),
     ("aws", "events", "aws-events"),
     ("aws", "executeapi", "aws-executeapi"),
@@ -289,6 +295,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-cloudfront")]
         p.services
             .push(mcle_svc_aws_cloudfront::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudfrontkeyvaluestore")]
+        p.services
+            .push(mcle_svc_aws_cloudfrontkeyvaluestore::facade(
+                host, &*adapter,
+            ));
         #[cfg(feature = "aws-cloudwatch")]
         p.services
             .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
@@ -317,6 +328,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-elasticache")]
         p.services
             .push(mcle_svc_aws_elasticache::facade(host, &*adapter));
+        #[cfg(feature = "aws-elb")]
+        p.services.push(mcle_svc_aws_elb::facade(host, &*adapter));
         #[cfg(feature = "aws-elbv2")]
         p.services.push(mcle_svc_aws_elbv2::facade(host, &*adapter));
         #[cfg(feature = "aws-events")]

@@ -200,6 +200,52 @@ impl Kafka {
                     json!(size);
                 "UPDATE_BROKER_STORAGE"
             }
+            "UpdateStorage" => {
+                if let Some(size) = body["volumeSizeGB"].as_u64() {
+                    settings["brokerNodeGroupInfo"]["storageInfo"]["ebsStorageInfo"]
+                        ["volumeSize"] = json!(size);
+                }
+                if let Some(mode) = body["storageMode"].as_str() {
+                    if !matches!(mode, "LOCAL" | "TIERED") {
+                        return Err(bad("storageMode must be LOCAL or TIERED"));
+                    }
+                    settings["storageMode"] = json!(mode);
+                }
+                if !body["provisionedThroughput"].is_null() {
+                    return Err(bad("MCLE does not support provisionedThroughput"));
+                }
+                "UPDATE_STORAGE"
+            }
+            "UpdateMonitoring" => {
+                crate::no_listener_change(body, &["openMonitoring", "loggingInfo"])?;
+                for k in ["enhancedMonitoring", "openMonitoring", "loggingInfo"] {
+                    if !body[k].is_null() {
+                        settings[k] = body[k].clone();
+                    }
+                }
+                "UPDATE_MONITORING"
+            }
+            "UpdateSecurity" => {
+                crate::no_listener_change(body, &["clientAuthentication"])?;
+                for k in ["clientAuthentication", "encryptionInfo"] {
+                    if !body[k].is_null() {
+                        settings[k] = body[k].clone();
+                    }
+                }
+                "UPDATE_SECURITY"
+            }
+            "UpdateConnectivity" => {
+                let info = &body["connectivityInfo"];
+                let public = info["publicAccess"]["type"].as_str();
+                if public.is_some_and(|t| t != "DISABLED") {
+                    return Err(bad("MCLE does not support public access on a cluster"));
+                }
+                crate::no_listener_change(body, &["connectivityInfo"])?;
+                if !info.is_null() {
+                    settings["brokerNodeGroupInfo"]["connectivityInfo"] = info.clone();
+                }
+                "UPDATE_CONNECTIVITY"
+            }
             _ => {
                 let version = body["targetKafkaVersion"].as_str().unwrap_or_default();
                 if !VERSIONS.iter().any(|v| v.0 == version) || !body["configurationInfo"].is_null()
@@ -303,7 +349,11 @@ impl Kafka {
             "UpdateBrokerCount"
             | "UpdateBrokerType"
             | "UpdateBrokerStorage"
-            | "UpdateClusterKafkaVersion" => self.update(ctx, op, input),
+            | "UpdateClusterKafkaVersion"
+            | "UpdateStorage"
+            | "UpdateMonitoring"
+            | "UpdateSecurity"
+            | "UpdateConnectivity" => self.update(ctx, op, input),
             "DescribeClusterOperation"
             | "DescribeClusterOperationV2"
             | "ListClusterOperations"

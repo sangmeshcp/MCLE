@@ -32,6 +32,9 @@ pub struct Session {
     /// The role ARN the session was asked for. A role of that name at another path is not it.
     #[serde(default)]
     pub role_arn: Option<String>,
+    /// For a federation token, the user or root whose permissions it narrows.
+    #[serde(default)]
+    pub parent: Option<String>,
     /// When `GetSessionToken` checked an MFA code for these credentials, in Unix seconds.
     #[serde(default)]
     pub mfa_at: Option<i64>,
@@ -62,6 +65,7 @@ pub fn mint(host: &Host, account: &str, arn: &str, user_id: &str, duration_secs:
         tags: vec![],
         sandbox: None,
         role_arn: None,
+        parent: None,
         mfa_at: None,
     };
     save(host, &s);
