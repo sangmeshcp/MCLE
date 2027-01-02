@@ -117,6 +117,7 @@
 /services/azure/loganalyticsdata/ @mcle/azure
 /services/azure/logic/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/azure/monitor/ @mcle/azure
 /services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
 /services/azure/mysql/ @mcle/azure

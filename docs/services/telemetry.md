@@ -65,6 +65,27 @@ observability services.
   the `*_over_time` functions, `sum`, `avg`, `min`, `max` and `count` with `by` or `without`,
   and arithmetic and comparisons. Range functions do not extrapolate to the window edges.
 
+## Azure Monitor alerts, action groups and autoscale
+
+Metric alerts, action groups, activity log alerts and autoscale settings are validated Azure
+Resource Manager resources.
+
+- **Metric alerts** are evaluated when their scope is an Application Insights component: the
+  standard metrics `requests/count`, `requests/failed`, `requests/duration`,
+  `dependencies/count`, `dependencies/failed`, `dependencies/duration`, `exceptions/count` and
+  `traces/count`, and custom metrics in the `Azure.ApplicationInsights` namespace with dimension
+  filters. Evaluation runs every `evaluationFrequency` on the MCLE clock, over `windowSize`, so
+  `POST /_mcle/clock/advance` triggers it. `metricAlerts/{name}/status` shows the result.
+- **Other scopes** can be watched, but MCLE holds no metrics for them: their alerts never fire
+  and report no status. Dynamic thresholds, web test criteria and several scopes in one alert
+  are refused.
+- **Action groups** notify email and SMS receivers through the mailbox (`/_mcle/mailbox`) and
+  post to webhook, Logic App, Function and runbook URLs, in the common alert schema when the
+  receiver asks for it. `createNotifications` sends a test and reports each receiver. Other
+  receiver types are stored only.
+- **Activity log alerts** never fire: MCLE keeps no activity log.
+- **Autoscale settings** are stored; nothing is scaled.
+
 With `--otlp-endpoint http://collector:4318`, everything ingested is also posted to `/v1/logs`,
 `/v1/metrics` and `/v1/traces` in OTLP JSON. The log group or metric namespace is the
 `service.name` and the account and region are `cloud.scope`. Export is best effort: a full

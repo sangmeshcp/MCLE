@@ -129,6 +129,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
     ("azure", "logic", "azure-logic"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "monitor", "azure-monitor"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
     ("azure", "mysql", "azure-mysql"),
@@ -587,6 +588,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-monitor")]
+        p.services
+            .push(mcle_svc_azure_monitor::facade(host, &*adapter));
         #[cfg(feature = "azure-monitoringestion")]
         p.services
             .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));

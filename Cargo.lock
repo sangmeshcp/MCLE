@@ -1341,6 +1341,7 @@ dependencies = [
  "mcle-svc-azure-loganalyticsdata",
  "mcle-svc-azure-logic",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-azure-monitor",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
  "mcle-svc-azure-mysql",
@@ -3830,6 +3831,25 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-monitor"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-mail",
+ "mcle-engine-pubsub",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "uuid",
 ]
 
 [[package]]
