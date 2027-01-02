@@ -229,6 +229,9 @@ impl Batch {
                     .unwrap_or(0);
                 let mut holding: HashSet<&str> = shares.keys().map(String::as_str).collect();
                 holding.insert(text(&job["shareIdentifier"]));
+                if !self.can_take(place, &job) {
+                    continue;
+                }
                 let Some(environment) = environments.iter().find_map(|e| {
                     let arn = text(&e["computeEnvironment"]);
                     let name = short(arn, "compute-environment");
@@ -255,6 +258,7 @@ impl Batch {
                 job["status"] = json!("STARTING");
                 job["_environment"] = json!(environment);
                 let _ = self.save_job(place, &job);
+                self.consume(place, &job, false);
                 if let Some(j) = jobs.iter_mut().find(|j| j["jobId"] == job["jobId"]) {
                     *j = job.clone();
                 }
@@ -318,6 +322,7 @@ impl Batch {
                 if current["status"] == "STARTING" {
                     current["status"] = json!("RUNNABLE");
                     current["statusReason"] = json!(e.message);
+                    self.consume(place, &current, true);
                 }
             }
         }

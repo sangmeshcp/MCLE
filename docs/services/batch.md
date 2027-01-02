@@ -13,7 +13,9 @@ Jobs run only when MCLE is started with `--sidecars docker` (or `podman`). Witho
 - Queues are served by priority. A queue with a scheduling policy shares capacity by
   `weightFactor` and `computeReservation`.
 - Dependencies, array jobs (up to 1000 children, including `SEQUENTIAL` and `N_TO_N`), retry
-  strategies with `evaluateOnExit`, attempt timeouts, `CancelJob` and `TerminateJob` work.
+  strategies with `evaluateOnExit`, attempt timeouts, `CancelJob` and `TerminateJob` (and their bulk forms) work.
+- Consumable resources limit what runs at once: a job starts only when the quantities it asks for
+  are free, and a `NON_REPLENISHABLE` resource stays used.
 - The container gets the `AWS_BATCH_*` variables, the credentials of `jobRoleArn`, and an
   `AWS_ENDPOINT_URL` for MCLE.
 - Output goes to CloudWatch Logs, in `/aws/batch/job` unless the definition's `awslogs` options

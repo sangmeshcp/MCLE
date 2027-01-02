@@ -120,6 +120,35 @@ pub struct CancelJobResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CancelJobsErrorDetail {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "job", skip_serializing_if = "Option::is_none")]
+    pub job: Option<String>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelJobsRequest {
+    #[serde(rename = "jobs", skip_serializing_if = "Option::is_none")]
+    pub jobs: Option<Vec<String>>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelJobsResponse {
+    #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<CancelJobsErrorDetail>>,
+    #[serde(rename = "successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CapacityReservationRequest {
     #[serde(
         rename = "reservationGroupArn",
@@ -316,6 +345,27 @@ pub struct ConsumableResourceRequirement {
     pub consumable_resource: Option<String>,
     #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
     pub quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConsumableResourceSummary {
+    #[serde(
+        rename = "consumableResourceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_arn: Option<String>,
+    #[serde(
+        rename = "consumableResourceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_name: Option<String>,
+    #[serde(rename = "inUseQuantity", skip_serializing_if = "Option::is_none")]
+    pub in_use_quantity: Option<i64>,
+    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "totalQuantity", skip_serializing_if = "Option::is_none")]
+    pub total_quantity: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -549,6 +599,37 @@ pub struct CreateComputeEnvironmentResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateConsumableResourceRequest {
+    #[serde(
+        rename = "consumableResourceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_name: Option<String>,
+    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "totalQuantity", skip_serializing_if = "Option::is_none")]
+    pub total_quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateConsumableResourceResponse {
+    #[serde(
+        rename = "consumableResourceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_arn: Option<String>,
+    #[serde(
+        rename = "consumableResourceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateJobQueueRequest {
     #[serde(
         rename = "computeEnvironmentOrder",
@@ -626,6 +707,17 @@ pub struct DeleteComputeEnvironmentResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteConsumableResourceRequest {
+    #[serde(rename = "consumableResource", skip_serializing_if = "Option::is_none")]
+    pub consumable_resource: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteConsumableResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteJobQueueRequest {
     #[serde(rename = "jobQueue", skip_serializing_if = "Option::is_none")]
     pub job_queue: Option<String>,
@@ -681,6 +773,40 @@ pub struct DescribeComputeEnvironmentsResponse {
     pub compute_environments: Option<Vec<ComputeEnvironmentDetail>>,
     #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
     pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConsumableResourceRequest {
+    #[serde(rename = "consumableResource", skip_serializing_if = "Option::is_none")]
+    pub consumable_resource: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeConsumableResourceResponse {
+    #[serde(rename = "availableQuantity", skip_serializing_if = "Option::is_none")]
+    pub available_quantity: Option<i64>,
+    #[serde(
+        rename = "consumableResourceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_arn: Option<String>,
+    #[serde(
+        rename = "consumableResourceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_name: Option<String>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<i64>,
+    #[serde(rename = "inUseQuantity", skip_serializing_if = "Option::is_none")]
+    pub in_use_quantity: Option<i64>,
+    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "totalQuantity", skip_serializing_if = "Option::is_none")]
+    pub total_quantity: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1777,6 +1903,81 @@ pub struct LinuxParameters {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListConsumableResourcesRequest {
+    #[serde(rename = "filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<KeyValuesPair>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListConsumableResourcesResponse {
+    #[serde(
+        rename = "consumableResources",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resources: Option<Vec<ConsumableResourceSummary>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListJobsByConsumableResourceRequest {
+    #[serde(rename = "consumableResource", skip_serializing_if = "Option::is_none")]
+    pub consumable_resource: Option<String>,
+    #[serde(rename = "filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<KeyValuesPair>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListJobsByConsumableResourceResponse {
+    #[serde(rename = "jobs", skip_serializing_if = "Option::is_none")]
+    pub jobs: Option<Vec<ListJobsByConsumableResourceSummary>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListJobsByConsumableResourceSummary {
+    #[serde(
+        rename = "consumableResourceProperties",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_properties: Option<Box<ConsumableResourceProperties>>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<i64>,
+    #[serde(rename = "jobArn", skip_serializing_if = "Option::is_none")]
+    pub job_arn: Option<String>,
+    #[serde(rename = "jobDefinitionArn", skip_serializing_if = "Option::is_none")]
+    pub job_definition_arn: Option<String>,
+    #[serde(rename = "jobName", skip_serializing_if = "Option::is_none")]
+    pub job_name: Option<String>,
+    #[serde(rename = "jobQueueArn", skip_serializing_if = "Option::is_none")]
+    pub job_queue_arn: Option<String>,
+    #[serde(rename = "jobStatus", skip_serializing_if = "Option::is_none")]
+    pub job_status: Option<String>,
+    #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
+    #[serde(rename = "shareIdentifier", skip_serializing_if = "Option::is_none")]
+    pub share_identifier: Option<String>,
+    #[serde(rename = "startedAt", skip_serializing_if = "Option::is_none")]
+    pub started_at: Option<i64>,
+    #[serde(rename = "statusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListJobsRequest {
     #[serde(rename = "arrayJobId", skip_serializing_if = "Option::is_none")]
     pub array_job_id: Option<String>,
@@ -2420,6 +2621,35 @@ pub struct TerminateJobResponse {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TerminateJobsErrorDetail {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "job", skip_serializing_if = "Option::is_none")]
+    pub job: Option<String>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TerminateJobsRequest {
+    #[serde(rename = "jobs", skip_serializing_if = "Option::is_none")]
+    pub jobs: Option<Vec<String>>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TerminateJobsResponse {
+    #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<TerminateJobsErrorDetail>>,
+    #[serde(rename = "successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tmpfs {
     #[serde(rename = "containerPath", skip_serializing_if = "Option::is_none")]
     pub container_path: Option<String>,
@@ -2489,6 +2719,36 @@ pub struct UpdateComputeEnvironmentResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub compute_environment_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConsumableResourceRequest {
+    #[serde(rename = "clientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "consumableResource", skip_serializing_if = "Option::is_none")]
+    pub consumable_resource: Option<String>,
+    #[serde(rename = "operation", skip_serializing_if = "Option::is_none")]
+    pub operation: Option<String>,
+    #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateConsumableResourceResponse {
+    #[serde(
+        rename = "consumableResourceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_arn: Option<String>,
+    #[serde(
+        rename = "consumableResourceName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumable_resource_name: Option<String>,
+    #[serde(rename = "totalQuantity", skip_serializing_if = "Option::is_none")]
+    pub total_quantity: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
