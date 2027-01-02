@@ -64,6 +64,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "events", "aws-events"),
     ("aws", "executeapi", "aws-executeapi"),
     ("aws", "firehose", "aws-firehose"),
+    ("aws", "fis", "aws-fis"),
     ("aws", "glacier", "aws-glacier"),
     ("aws", "glue", "aws-glue"),
     ("aws", "httpendpoints", "aws-httpendpoints"),
@@ -432,6 +433,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-firehose")]
         p.services
             .push(mcle_svc_aws_firehose::facade(host, &*adapter));
+        #[cfg(feature = "aws-fis")]
+        p.services.push(mcle_svc_aws_fis::facade(host, &*adapter));
         #[cfg(feature = "aws-glacier")]
         p.services
             .push(mcle_svc_aws_glacier::facade(host, &*adapter));

@@ -793,6 +793,7 @@ dependencies = [
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
  "mcle-svc-aws-firehose",
+ "mcle-svc-aws-fis",
  "mcle-svc-aws-glacier",
  "mcle-svc-aws-glue",
  "mcle-svc-aws-httpendpoints",
@@ -1911,6 +1912,18 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-fis"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

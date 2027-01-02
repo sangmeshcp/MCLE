@@ -52,6 +52,7 @@
 /services/aws/events/ @mcle/aws
 /services/aws/executeapi/ @mcle/aws
 /services/aws/firehose/ @mcle/aws
+/services/aws/fis/ @mcle/aws
 /services/aws/glacier/ @mcle/aws
 /services/aws/glue/ @mcle/aws
 /services/aws/httpendpoints/ @mcle/aws

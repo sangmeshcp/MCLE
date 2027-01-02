@@ -109,6 +109,7 @@ nav:
       - S3 Tables: services/s3tables.md
       - Verified Permissions: services/verifiedpermissions.md
       - Lake Formation: services/lakeformation.md
+      - Fault Injection Service: services/fis.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

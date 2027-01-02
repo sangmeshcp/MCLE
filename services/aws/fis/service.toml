@@ -1,0 +1,83 @@
+[service]
+cloud = "aws"
+name = "fis"
+display = "Fault Injection Service"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "The actions are aws:fis:wait, aws:ec2:stop-instances, reboot-instances, terminate-instances and aws:ecs:stop-task; others are refused when the template is written.",
+    "Targets are resource ARNs, or EC2 instances by tag: target filters and parameters are refused.",
+    "Experiment logs and reports, multi-account experiments, safety levers and target account configurations are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/fis.json"
+version = "2020-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateExperimentTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateExperimentTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:fis:{region}:{account}:experiment-template/{id}"
+
+[ops.GetExperimentTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:fis:{region}:{account}:experiment-template/{id}"
+
+[ops.DeleteExperimentTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:fis:{region}:{account}:experiment-template/{id}"
+
+[ops.ListExperimentTemplates]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.StartExperiment]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetExperiment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:fis:{region}:{account}:experiment/{id}"
+
+[ops.StopExperiment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:fis:{region}:{account}:experiment/{id}"
+
+[ops.ListExperiments]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
