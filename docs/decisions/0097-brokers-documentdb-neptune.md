@@ -38,6 +38,8 @@ Taken from each project's own sources.
   loopback-only local database and is not a secret.
 - ActiveMQ users are written by a script sent on standard input to `exec`, so passwords are
   never on a command line. The broker then restarts on the same host ports.
+- The 5.19 image listens for OpenWire alone. The same script replaces its connector list with the
+  five protocols Amazon MQ serves.
 - Amazon MQ applies ActiveMQ user changes at reboot, so MCLE has to keep broker user passwords
   in its state. Responses never include them.
 - Broker configurations are Amazon MQ's XML or Cuttlefish text and are not what these images
@@ -45,12 +47,13 @@ Taken from each project's own sources.
 
 ## Unconfirmed
 
-- [VERIFY] documentdb-local accepts a plain connection in `allowTLS` mode, and any username
-  MCLE accepts as a master user.
-- [VERIFY] the ActiveMQ image has `awk`, and its web console accepts the users written to
-  `users.properties` and `groups.properties`.
-- [VERIFY] the ArcadeDB image ships the Gremlin and Bolt modules, and `graph[root]` creates the
-  database with that user.
+The `sidecars` CI job first ran these images on 2027-01-02. It confirmed that documentdb-local
+answers plain connections, that ArcadeDB has the database, openCypher and Gremlin, and that RabbitMQ
+takes its user.
+
+- [VERIFY] documentdb-local accepts any username MCLE accepts as a master user: no test signs in.
+- [VERIFY] the ActiveMQ web console accepts the users written to `users.properties` and
+  `groups.properties`, and ArcadeDB's Gremlin and Bolt ports accept clients.
 - [VERIFY] the engine versions MCLE lists for Amazon MQ and Neptune match the services' current
   ones, and the Gremlin version of Neptune is close enough to ArcadeDB's for clients.
 

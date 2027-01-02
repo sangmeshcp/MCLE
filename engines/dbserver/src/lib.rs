@@ -1105,8 +1105,24 @@ fn xml_attribute(v: &str) -> String {
         .replace('"', "&quot;")
 }
 
-/// Writes the broker's users into its configuration, starting from the image's own files.
+/// Writes the broker's users and connectors into its configuration, starting from the image's own
+/// files. The image listens for OpenWire alone; Amazon MQ serves these protocols.
 fn activemq_script(users: &[BrokerUser]) -> Result<String, String> {
+    let connectors: String = [
+        ("openwire", "tcp", 61616),
+        ("amqp", "amqp", 5672),
+        ("stomp", "stomp", 61613),
+        ("mqtt", "mqtt", 1883),
+        ("ws", "ws", 61614),
+    ]
+    .iter()
+    .map(|(name, scheme, port)| {
+        format!(
+            "<transportConnector name=\"{name}\" uri=\"{scheme}://0.0.0.0:{port}\
+             ?maximumConnections=1000&amp;wireFormat.maxFrameSize=104857600\"/>\n"
+        )
+    })
+    .collect();
     let mut xml = String::from("<plugins><simpleAuthenticationPlugin><users>\n");
     let (mut properties, mut admins) = (String::new(), Vec::new());
     for u in users {
@@ -1141,7 +1157,12 @@ fn activemq_script(users: &[BrokerUser]) -> Result<String, String> {
          cat > mcle-users.xml <<'MCLE_END'\n{xml}MCLE_END\n\
          cat > users.properties <<'MCLE_END'\n{properties}MCLE_END\n\
          cat > groups.properties <<'MCLE_END'\nadmins={}\nMCLE_END\n\
-         awk '/<\\/broker>/ {{ while ((getline line < \"mcle-users.xml\") > 0) print line }} {{ print }}' \
+         cat > mcle-connectors.xml <<'MCLE_END'\n{connectors}MCLE_END\n\
+         awk 'function add(f) {{ while ((getline line < f) > 0) print line }}\n\
+         /<\\/transportConnectors>/ {{ skip = 0 }}\n\
+         /<\\/broker>/ {{ add(\"mcle-users.xml\") }}\n\
+         !skip {{ print }}\n\
+         /<transportConnectors>/ {{ add(\"mcle-connectors.xml\"); skip = 1 }}' \
          activemq.xml.mcle > activemq.xml\n",
         admins.join(",")
     ))
@@ -1823,6 +1844,7 @@ mod tests {
             "{script}"
         );
         assert!(script.contains("admins=app\n"));
+        assert!(script.contains("uri=\"stomp://0.0.0.0:61613?"), "{script}");
         assert!(activemq_script(&[user("x${y}")]).is_err());
         assert!(activemq_script(&[user("x\ny")]).is_err());
     }

@@ -288,7 +288,8 @@ jobs:
       - run: pytest tests/sdk/test_kubernetes_real.py -q
         timeout-minutes: 15
       # EMR, Glue, Flink and MWAA on the Spark, Flink and Airflow images (decision 0098).
-      - run: pytest tests/sdk/test_analytics_real.py -q
+      - if: ${{ !cancelled() }}
+        run: pytest tests/sdk/test_analytics_real.py -q
         timeout-minutes: 25
         env:
           MCLE_TEST_TRINO: ${{ inputs.trino && '1' || '' }}
