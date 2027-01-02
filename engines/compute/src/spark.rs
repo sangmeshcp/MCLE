@@ -210,12 +210,7 @@ pub fn application(
     let mut container = app::container(
         "spark",
         reference,
-        vec![
-            "/bin/sh".into(),
-            "-c".into(),
-            script,
-            "spark-submit".into(),
-        ],
+        vec!["/bin/sh".into(), "-c".into(), script, "spark-submit".into()],
         args,
         env,
         app::limits(u64::from(memory_mb) << 20, 0.0),
@@ -231,6 +226,9 @@ pub fn hint(output: &str) -> Option<&'static str> {
             "The Spark image has no Hadoop S3 connector, so the application cannot read or write \
              s3:// paths. Set MCLE_SPARK_IMAGE to an image that has hadoop-aws.",
         );
+    }
+    if output.contains("No module named 'boto3'") {
+        return Some("The Spark image has no boto3. Set MCLE_SPARK_IMAGE to an image that has it.");
     }
     if output.contains("No module named 'awsglue'") {
         return Some(

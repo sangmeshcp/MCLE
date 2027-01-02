@@ -1,7 +1,8 @@
 # Analytics
 
-The control planes of AWS Glue, Amazon Athena and Amazon Redshift. Nothing here runs a query,
-a crawl or a job: MCLE refuses those calls and does not make up results.
+AWS Glue, Amazon EMR, Amazon Athena and Amazon Redshift. Nothing here runs a crawl, and code and
+queries run only in containers you ask for with `--sidecars`: otherwise MCLE refuses or keeps them
+waiting and does not make up results.
 
 ## Amazon EMR
 
@@ -43,8 +44,23 @@ pass. Compatibility is not checked for JSON, which needs `NONE` or `DISABLED`, a
 refused.
 
 Crawlers, jobs, connections, classifiers, security configurations, triggers and workflows are
-definitions that can be created, read, updated and deleted. Nothing runs: `StartCrawler`,
-`StartJobRun` and `StartTrigger` answer `NotImplementedException`, and run lists are empty.
+definitions that can be created, read, updated and deleted. `StartCrawler` and `StartTrigger`
+answer `NotImplementedException`.
+
+### Job runs
+
+Without `--sidecars`, `StartJobRun` answers `NotImplementedException`. With it, a `glueetl` job
+runs with `spark-submit` and a `pythonshell` job with `python3`, each in a container of the plain
+Apache Spark image (`MCLE_SPARK_IMAGE`). MCLE reads the script, `--extra-py-files`,
+`--extra-jars` and `--extra-files` from its S3 as the job's role and mounts them, and what the
+script writes goes to CloudWatch Logs (`/aws-glue/jobs/output` or
+`/aws-glue/python-jobs/output`, stream named by the run). `GetJobRun`, `GetJobRuns`,
+`BatchStopJobRun`, retries, timeouts and concurrency limits work.
+
+AWS Glue's own Python library (`awsglue`) is **not** available: its licence limits it to use with
+AWS. A script that imports it ends `FAILED` and says so. Only plain Spark and Python run. As for
+EMR steps, `s3://` paths inside a script need an image with `hadoop-aws`, and the plain image has
+no `boto3`.
 
 ## Amazon Athena
 

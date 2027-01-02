@@ -1,7 +1,7 @@
 //! Definitions that nothing executes: classifiers, security configurations, triggers and
 //! workflows, and the runs of jobs and crawlers, of which there are none.
 
-use crate::{copy, invalid, key, missing, page, text, Glue, CRAWLER, JOB};
+use crate::{copy, invalid, key, page, text, Glue, CRAWLER, JOB};
 use mcle_sdk::{CloudError, RequestContext};
 use serde_json::{json, Value};
 
@@ -309,17 +309,7 @@ impl Glue {
             | "StopTrigger" | "DeleteTrigger" => self.triggers(ctx, op, body),
             "CreateWorkflow" | "UpdateWorkflow" | "GetWorkflow" | "ListWorkflows"
             | "DeleteWorkflow" => self.workflows(ctx, op, body),
-            // No run can be started, so a job has none and a crawler has made no crawl.
-            "GetJobRuns" => {
-                let name = required(body, "JobName")?;
-                self.job(ctx, name)?;
-                Ok(json!({"JobRuns": []}))
-            }
-            "GetJobRun" => {
-                let name = required(body, "JobName")?;
-                self.job(ctx, name)?;
-                Err(missing(&format!("Job run {}", text(body, "RunId"))))
-            }
+            // No crawl is ever made.
             "ListCrawls" => {
                 self.crawler(ctx, required(body, "CrawlerName")?)?;
                 Ok(json!({"Crawls": []}))
