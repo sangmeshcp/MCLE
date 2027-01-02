@@ -67,3 +67,8 @@ compartment the caller may not list is left out. A structured query is
 `query <types|all> resources [where <condition> && ...]`, with `=`, `!=` or `=~` on
 `compartmentId`, `displayName`, `lifecycleState`, `identifier` and `freeformTags.key` or
 `.value`. `||`, sorting and other resource types are refused.
+
+## OCI Budgets
+
+Budgets in the root compartment and their alert rules, as records: nothing is metered, so no
+spend is reported and no alert is sent.

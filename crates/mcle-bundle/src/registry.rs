@@ -284,6 +284,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "redis", "oci-redis"),
     ("oci", "secrets", "oci-secrets"),
     ("oci", "streaming", "oci-streaming"),
+    ("oci", "usage", "oci-usage"),
     ("oci", "vault", "oci-vault"),
     ("oci", "workrequests", "oci-workrequests"),
 ];
@@ -1065,6 +1066,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "oci-streaming")]
         p.services
             .push(mcle_svc_oci_streaming::facade(host, &*adapter));
+        #[cfg(feature = "oci-usage")]
+        p.services.push(mcle_svc_oci_usage::facade(host, &*adapter));
         #[cfg(feature = "oci-vault")]
         p.services.push(mcle_svc_oci_vault::facade(host, &*adapter));
         #[cfg(feature = "oci-workrequests")]

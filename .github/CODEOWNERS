@@ -272,5 +272,6 @@
 /services/oci/redis/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci
+/services/oci/usage/ @mcle/oci
 /services/oci/vault/ @mcle/oci
 /services/oci/workrequests/ @mcle/oci

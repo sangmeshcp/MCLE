@@ -1,0 +1,53 @@
+[service]
+cloud = "oci"
+name = "usage"
+display = "Budgets"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "Nothing is metered: budgets report no actual or forecast spend, and alert rules never fire",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Budgets API 20190111)"
+format = "openapi"
+spec = "specs/oci/api/usage.json"
+version = "20190111"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateBudget]
+custom = true
+resource = "scope"
+
+[ops.ListBudgets]
+custom = true
+
+[ops.GetBudget]
+custom = true
+
+[ops.UpdateBudget]
+custom = true
+
+[ops.DeleteBudget]
+custom = true
+
+[ops.CreateAlertRule]
+custom = true
+
+[ops.ListAlertRules]
+custom = true
+
+[ops.GetAlertRule]
+custom = true
+
+[ops.UpdateAlertRule]
+custom = true
+
+[ops.DeleteAlertRule]
+custom = true

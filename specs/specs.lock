@@ -3842,3 +3842,12 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/oci/api/usage.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
