@@ -223,6 +223,10 @@ pub fn rows(
             continue;
         }
         let ty = ty.to_ascii_lowercase();
+        // Scale set instances are not in the `Resources` table.
+        if ty == "microsoft.compute/virtualmachinescalesets/virtualmachines" {
+            continue;
+        }
         let mut body = r.body.clone();
         if !body["properties"].is_object() {
             body["properties"] = json!({});

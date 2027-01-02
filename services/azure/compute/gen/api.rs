@@ -103,6 +103,398 @@ pub trait Api: Send + Sync {
     ) -> Result<VirtualMachineExtension, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn virtual_machine_scale_set_extensions_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetExtension>,
+    ) -> Result<VirtualMachineScaleSetExtension, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_extensions_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_extensions_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetExtension, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_extensions_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetExtensionListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_extensions_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetExtensionUpdate>,
+    ) -> Result<VirtualMachineScaleSetExtension, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_rolling_upgrades_cancel(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_rolling_upgrades_get_latest(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_rolling_upgrades_start_extension_upgrade(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_rolling_upgrades_start_os_upgrade(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_vm_extensions_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_vm_extensions_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_vm_extensions_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_vm_extensions_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_vm_extensions_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_approve_rolling_upgrade(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_attach_detach_data_disks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_deallocate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetVM, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_get_instance_view(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetVMInstanceView, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetVMListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_perform_maintenance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_power_off(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_redeploy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_reimage(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_reimage_all(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_restart(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_retrieve_boot_diagnostics_data(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_simulate_eviction(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_start(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_set_v_ms_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_approve_rolling_upgrade(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_convert_to_single_placement_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSet>,
+    ) -> Result<VirtualMachineScaleSet, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_deallocate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_delete_instances(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceRequiredIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_force_recovery_service_fabric_platform_update_domain_walk(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSet, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_get_instance_view(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetInstanceView, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_get_os_upgrade_history(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_list_all(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetListWithLinkResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_list_by_location(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_list_skus(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<VirtualMachineScaleSetListSkusResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_perform_maintenance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_power_off(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_reapply(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_redeploy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_reimage(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_reimage_all(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_restart(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_set_orchestration_service_state(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_start(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetUpdate>,
+    ) -> Result<VirtualMachineScaleSet, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn virtual_machine_scale_sets_update_instances(
+        &self,
+        ctx: &RequestContext,
+        req: Request<VirtualMachineScaleSetVMInstanceRequiredIDs>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn virtual_machines_assess_patches(
         &self,
         ctx: &RequestContext,
@@ -304,10 +696,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     match op {
         super::op::DISKS_CREATE_OR_UPDATE => {
             let body: Disk = decode(&input.body)?;
-            encode(
-                api.disks_create_or_update(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.disks_create_or_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISKS_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -319,10 +708,7 @@ pub async fn dispatch<A: Api + ?Sized>(
         }
         super::op::DISKS_GRANT_ACCESS => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.disks_grant_access(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.disks_grant_access(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISKS_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -330,17 +716,11 @@ pub async fn dispatch<A: Api + ?Sized>(
         }
         super::op::DISKS_LIST_BY_RESOURCE_GROUP => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.disks_list_by_resource_group(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.disks_list_by_resource_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISKS_REVOKE_ACCESS => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.disks_revoke_access(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.disks_revoke_access(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISKS_UPDATE => {
             let body: DiskUpdate = decode(&input.body)?;
@@ -348,216 +728,347 @@ pub async fn dispatch<A: Api + ?Sized>(
         }
         super::op::VIRTUAL_MACHINE_EXTENSIONS_CREATE_OR_UPDATE => {
             let body: VirtualMachineExtension = decode(&input.body)?;
-            encode(
-                api.virtual_machine_extensions_create_or_update(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machine_extensions_create_or_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINE_EXTENSIONS_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machine_extensions_delete(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machine_extensions_delete(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINE_EXTENSIONS_GET => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machine_extensions_get(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machine_extensions_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINE_EXTENSIONS_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machine_extensions_list(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machine_extensions_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINE_EXTENSIONS_UPDATE => {
             let body: VirtualMachineExtensionUpdate = decode(&input.body)?;
-            encode(
-                api.virtual_machine_extensions_update(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machine_extensions_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_CREATE_OR_UPDATE => {
+            let body: VirtualMachineScaleSetExtension = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_extensions_create_or_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_extensions_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_extensions_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_extensions_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_EXTENSIONS_UPDATE => {
+            let body: VirtualMachineScaleSetExtensionUpdate = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_extensions_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_ROLLING_UPGRADES_CANCEL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_rolling_upgrades_cancel(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_ROLLING_UPGRADES_GET_LATEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_rolling_upgrades_get_latest(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_ROLLING_UPGRADES_START_EXTENSION_UPGRADE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_rolling_upgrades_start_extension_upgrade(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_ROLLING_UPGRADES_START_OS_UPGRADE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_rolling_upgrades_start_os_upgrade(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_CREATE_OR_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_vm_extensions_create_or_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_vm_extensions_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_vm_extensions_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_vm_extensions_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_VM_EXTENSIONS_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_vm_extensions_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_APPROVE_ROLLING_UPGRADE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_approve_rolling_upgrade(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_ATTACH_DETACH_DATA_DISKS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_attach_detach_data_disks(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_DEALLOCATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_deallocate(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_GET_INSTANCE_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_get_instance_view(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_PERFORM_MAINTENANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_perform_maintenance(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_POWER_OFF => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_power_off(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_REDEPLOY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_redeploy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_REIMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_reimage(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_REIMAGE_ALL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_reimage_all(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_RESTART => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_restart(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_RETRIEVE_BOOT_DIAGNOSTICS_DATA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_retrieve_boot_diagnostics_data(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_SIMULATE_EVICTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_simulate_eviction(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_START => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_start(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SET_V_MS_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_set_v_ms_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_APPROVE_ROLLING_UPGRADE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_approve_rolling_upgrade(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_CONVERT_TO_SINGLE_PLACEMENT_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_convert_to_single_placement_group(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_CREATE_OR_UPDATE => {
+            let body: VirtualMachineScaleSet = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_create_or_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_DEALLOCATE => {
+            let body: VirtualMachineScaleSetVMInstanceIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_deallocate(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_DELETE_INSTANCES => {
+            let body: VirtualMachineScaleSetVMInstanceRequiredIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_delete_instances(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_FORCE_RECOVERY_SERVICE_FABRIC_PLATFORM_UPDATE_DOMAIN_WALK => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_force_recovery_service_fabric_platform_update_domain_walk(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_GET_INSTANCE_VIEW => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_get_instance_view(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_GET_OS_UPGRADE_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_get_os_upgrade_history(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_LIST_ALL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_list_all(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_LIST_BY_LOCATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_list_by_location(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_LIST_SKUS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_list_skus(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_PERFORM_MAINTENANCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_perform_maintenance(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_POWER_OFF => {
+            let body: VirtualMachineScaleSetVMInstanceIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_power_off(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_REAPPLY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_reapply(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_REDEPLOY => {
+            let body: VirtualMachineScaleSetVMInstanceIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_redeploy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_REIMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_reimage(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_REIMAGE_ALL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_reimage_all(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_RESTART => {
+            let body: VirtualMachineScaleSetVMInstanceIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_restart(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_SET_ORCHESTRATION_SERVICE_STATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_set_orchestration_service_state(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_START => {
+            let body: VirtualMachineScaleSetVMInstanceIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_start(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_UPDATE => {
+            let body: VirtualMachineScaleSetUpdate = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_update(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VIRTUAL_MACHINE_SCALE_SETS_UPDATE_INSTANCES => {
+            let body: VirtualMachineScaleSetVMInstanceRequiredIDs = decode(&input.body)?;
+            encode(api.virtual_machine_scale_sets_update_instances(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_ASSESS_PATCHES => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_assess_patches(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_assess_patches(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_ATTACH_DETACH_DATA_DISKS => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_attach_detach_data_disks(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_attach_detach_data_disks(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_CAPTURE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_capture(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_capture(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_CONVERT_TO_MANAGED_DISKS => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_convert_to_managed_disks(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_convert_to_managed_disks(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_CREATE_OR_UPDATE => {
             let body: VirtualMachine = decode(&input.body)?;
-            encode(
-                api.virtual_machines_create_or_update(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_create_or_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_DEALLOCATE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_deallocate(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_deallocate(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_delete(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_delete(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_GENERALIZE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_generalize(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_generalize(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_GET => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_get(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_INSTALL_PATCHES => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_install_patches(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_install_patches(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_INSTANCE_VIEW => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_instance_view(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_instance_view(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_list(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_LIST_ALL => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_list_all(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_list_all(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_LIST_AVAILABLE_SIZES => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_list_available_sizes(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_list_available_sizes(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_LIST_BY_LOCATION => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_list_by_location(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_list_by_location(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_PERFORM_MAINTENANCE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_perform_maintenance(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_perform_maintenance(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_POWER_OFF => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_power_off(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_power_off(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_REAPPLY => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_reapply(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_reapply(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_REDEPLOY => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_redeploy(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_redeploy(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_REIMAGE => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_reimage(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_reimage(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_RESTART => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_restart(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_restart(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_RETRIEVE_BOOT_DIAGNOSTICS_DATA => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_retrieve_boot_diagnostics_data(
-                    ctx,
-                    Request { body, raw: input },
-                )
-                .await?,
-            )
+            encode(api.virtual_machines_retrieve_boot_diagnostics_data(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_SIMULATE_EVICTION => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_simulate_eviction(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_simulate_eviction(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_START => {
             let body: serde_json::Value = decode(&input.body)?;
-            encode(
-                api.virtual_machines_start(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_start(ctx, Request { body, raw: input }).await?)
         }
         super::op::VIRTUAL_MACHINES_UPDATE => {
             let body: VirtualMachineUpdate = decode(&input.body)?;
-            encode(
-                api.virtual_machines_update(ctx, Request { body, raw: input })
-                    .await?,
-            )
+            encode(api.virtual_machines_update(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

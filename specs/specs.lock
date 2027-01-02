@@ -3581,3 +3581,12 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/compute-vmss.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2024-03-01/virtualMachineScaleSet.json"
+format = "openapi"
+ref = "b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

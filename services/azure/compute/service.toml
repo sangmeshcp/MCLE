@@ -1,7 +1,7 @@
 [service]
 cloud = "azure"
 name = "compute"
-display = "Azure virtual machines and managed disks (control plane)"
+display = "Azure virtual machines, scale sets and managed disks (control plane)"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/azure"]
@@ -9,11 +9,16 @@ facade = "custom"
 protocol = "arm"
 case_insensitive_paths = true
 
+known_gaps = [
+  "Scale sets: Uniform orchestration only; a Flexible set with a model or capacity is refused",
+  "Scale sets: no instance network interfaces or disks are listed, rolling upgrades and reimage are not implemented, and nothing autoscales",
+]
+
 [service.api]
 source = "Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02)"
 format = "openapi"
 spec = "specs/azure/api/compute-vm.json"
-extra_specs = ["specs/azure/api/compute-disk.json"]
+extra_specs = ["specs/azure/api/compute-disk.json", "specs/azure/api/compute-vmss.json"]
 version = "2024-03-01"
 
 [defaults]
@@ -106,4 +111,175 @@ custom = true
 [ops.Disks_GrantAccess]
 level = "L0"
 [ops.Disks_RevokeAccess]
+level = "L0"
+
+[crud.resources.scale_set]
+type = "Microsoft.Compute/virtualMachineScaleSets"
+
+[ops.VirtualMachineScaleSets_CreateOrUpdate]
+crud = "scale_set:upsert"
+
+[ops.VirtualMachineScaleSets_Get]
+crud = "scale_set:read"
+
+[ops.VirtualMachineScaleSets_Update]
+crud = "scale_set:update"
+
+[ops.VirtualMachineScaleSets_Delete]
+crud = "scale_set:delete"
+
+[ops.VirtualMachineScaleSets_List]
+crud = "scale_set:list"
+
+[ops.VirtualMachineScaleSets_ListAll]
+crud = "scale_set:list"
+
+[ops.VirtualMachineScaleSets_ListByLocation]
+custom = true
+
+[ops.VirtualMachineScaleSets_Start]
+custom = true
+
+[ops.VirtualMachineScaleSets_PowerOff]
+custom = true
+
+[ops.VirtualMachineScaleSets_Deallocate]
+custom = true
+
+[ops.VirtualMachineScaleSets_Restart]
+custom = true
+
+[ops.VirtualMachineScaleSets_Reapply]
+custom = true
+
+[ops.VirtualMachineScaleSets_Redeploy]
+custom = true
+
+[ops.VirtualMachineScaleSets_DeleteInstances]
+custom = true
+
+[ops.VirtualMachineScaleSets_UpdateInstances]
+custom = true
+
+[ops.VirtualMachineScaleSets_GetInstanceView]
+custom = true
+
+[ops.VirtualMachineScaleSets_ListSkus]
+custom = true
+
+[ops.VirtualMachineScaleSetExtensions_CreateOrUpdate]
+custom = true
+
+[ops.VirtualMachineScaleSetExtensions_Get]
+custom = true
+
+[ops.VirtualMachineScaleSetExtensions_Update]
+custom = true
+
+[ops.VirtualMachineScaleSetExtensions_Delete]
+custom = true
+
+[ops.VirtualMachineScaleSetExtensions_List]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Get]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_List]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Delete]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_GetInstanceView]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Start]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_PowerOff]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Deallocate]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Restart]
+custom = true
+
+[ops.VirtualMachineScaleSetVMs_Redeploy]
+custom = true
+
+[ops.VirtualMachineScaleSets_GetOSUpgradeHistory]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_PerformMaintenance]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_Reimage]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_ReimageAll]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_ApproveRollingUpgrade]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_ForceRecoveryServiceFabricPlatformUpdateDomainWalk]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_ConvertToSinglePlacementGroup]
+level = "L0"
+
+[ops.VirtualMachineScaleSets_SetOrchestrationServiceState]
+level = "L0"
+
+[ops.VirtualMachineScaleSetRollingUpgrades_Cancel]
+level = "L0"
+
+[ops.VirtualMachineScaleSetRollingUpgrades_StartOSUpgrade]
+level = "L0"
+
+[ops.VirtualMachineScaleSetRollingUpgrades_StartExtensionUpgrade]
+level = "L0"
+
+[ops.VirtualMachineScaleSetRollingUpgrades_GetLatest]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMExtensions_CreateOrUpdate]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMExtensions_Update]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMExtensions_Delete]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMExtensions_Get]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMExtensions_List]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_Reimage]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_ReimageAll]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_ApproveRollingUpgrade]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_Update]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_RetrieveBootDiagnosticsData]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_PerformMaintenance]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_SimulateEviction]
+level = "L0"
+
+[ops.VirtualMachineScaleSetVMs_AttachDetachDataDisks]
 level = "L0"

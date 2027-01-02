@@ -6,6 +6,7 @@ pub mod gen;
 mod disks;
 mod sizes;
 mod vm;
+mod vmss;
 
 use disks::DISK;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, descendants, merge};
@@ -426,6 +427,9 @@ impl ServiceFacade for Compute {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let id = arm_id(&input.path);
         let parent = id.rsplit_once('/').map(|(v, _)| v).unwrap_or_default();
+        if meta.name.starts_with("VirtualMachineScaleSet") {
+            return self.scale_sets(ctx, meta, input);
+        }
         match meta.name {
             "VirtualMachines_InstanceView" => {
                 let body = self.stored_vm(ctx, parent)?;
