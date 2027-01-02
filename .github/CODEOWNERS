@@ -63,6 +63,7 @@
 /services/aws/kafka/ @mcle/aws
 /services/aws/kinesis/ @mcle/aws
 /services/aws/kms/ @mcle/aws
+/services/aws/lakeformation/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
 /services/aws/memorydb/ @mcle/aws

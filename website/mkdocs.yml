@@ -108,6 +108,7 @@ nav:
       - Certificate Authority Service: services/certificate-authority.md
       - S3 Tables: services/s3tables.md
       - Verified Permissions: services/verifiedpermissions.md
+      - Lake Formation: services/lakeformation.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md

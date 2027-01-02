@@ -804,6 +804,7 @@ dependencies = [
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
+ "mcle-svc-aws-lakeformation",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
  "mcle-svc-aws-memorydb",
@@ -2061,6 +2062,17 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-lakeformation"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

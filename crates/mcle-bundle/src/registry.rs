@@ -75,6 +75,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "kafka", "aws-kafka"),
     ("aws", "kinesis", "aws-kinesis"),
     ("aws", "kms", "aws-kms"),
+    ("aws", "lakeformation", "aws-lakeformation"),
     ("aws", "lambda", "aws-lambda"),
     ("aws", "logs", "aws-logs"),
     ("aws", "memorydb", "aws-memorydb"),
@@ -458,6 +459,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_kinesis::facade(host, &*adapter));
         #[cfg(feature = "aws-kms")]
         p.services.push(mcle_svc_aws_kms::facade(host, &*adapter));
+        #[cfg(feature = "aws-lakeformation")]
+        p.services
+            .push(mcle_svc_aws_lakeformation::facade(host, &*adapter));
         #[cfg(feature = "aws-lambda")]
         p.services
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
