@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 94 | 6770 | 3280 | 48% | 3280 | 0 | 261 |
+| AWS | 96 | 6867 | 3339 | 48% | 3339 | 0 | 261 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 53 | 3675 | 1450 | 39% | 1450 | 0 | 75 |
 | Oracle Cloud | 36 | 864 | 852 | 98% | 852 | 0 | 88 |
@@ -51,7 +51,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Athena | 76 | 29 | 38% | 29 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
 | Backup | 115 | 29 | 25% | 29 | 1 |
-| Batch | 48 | 24 | 50% | 24 | 4 |
+| Batch | 48 | 32 | 66% | 32 | 4 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
 | Cloud Control API | 8 | 8 | 100% | 8 | 0 |
@@ -59,7 +59,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | CloudFront | 181 | 89 | 49% | 89 | 9 |
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
 | CloudTrail | 60 | 24 | 40% | 24 | 2 |
-| CloudWatch | 59 | 19 | 32% | 19 | 1 |
+| CloudWatch | 59 | 20 | 33% | 20 | 1 |
 | CodeArtifact | 48 | 22 | 45% | 22 | 2 |
 | CodeBuild | 59 | 12 | 20% | 12 | 2 |
 | CodeCommit | 80 | 49 | 61% | 49 | 2 |
@@ -84,17 +84,19 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
+| Fault Injection Service | 26 | 12 | 46% | 12 | 0 |
 | S3 Glacier | 33 | 25 | 75% | 25 | 1 |
 | Glue | 318 | 98 | 30% | 98 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 152 | 72% | 152 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
-| IoT Core | 272 | 82 | 30% | 82 | 5 |
+| IoT Core | 272 | 97 | 35% | 97 | 5 |
 | IoT Data Plane | 11 | 7 | 63% | 7 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
 | Key Management Service | 56 | 44 | 78% | 44 | 2 |
+| Lake Formation | 71 | 12 | 16% | 12 | 0 |
 | Lambda | 99 | 70 | 70% | 70 | 3 |
 | CloudWatch Logs | 118 | 57 | 48% | 57 | 4 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
@@ -127,7 +129,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Simple Workflow | 39 | 39 | 100% | 39 | 1 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
 | Transfer Family | 71 | 17 | 23% | 17 | 1 |
-| Verified Permissions | 34 | 23 | 67% | 23 | 4 |
+| Verified Permissions | 34 | 34 | 100% | 34 | 4 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |
 

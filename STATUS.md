@@ -25,7 +25,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Athena](#aws-athena) | T2 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 4 | 0 | 64 | 0 | 68/68 |
 | aws | [Backup](#aws-backup) | T1 | custom | 115 | 86 | 0 | 29 | 0 | 115/115 |
-| aws | [Batch](#aws-batch) | T2 | custom | 48 | 24 | 0 | 24 | 0 | 48/48 |
+| aws | [Batch](#aws-batch) | T2 | custom | 48 | 16 | 0 | 32 | 0 | 48/48 |
 | aws | [Bedrock](#aws-bedrock) | T1 | custom | 133 | 129 | 0 | 4 | 0 | 133/133 |
 | aws | [Bedrock Runtime](#aws-bedrockruntime) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
 | aws | [Cloud Control API](#aws-cloudcontrol) | T2 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
@@ -33,7 +33,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 181 | 92 | 0 | 89 | 0 | 181/181 |
 | aws | [CloudFront KeyValueStore](#aws-cloudfrontkeyvaluestore) | T2 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | aws | [CloudTrail](#aws-cloudtrail) | T1 | custom | 60 | 36 | 0 | 24 | 0 | 60/60 |
-| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 40 | 0 | 19 | 0 | 59/59 |
+| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 39 | 0 | 20 | 0 | 59/59 |
 | aws | [CodeArtifact](#aws-codeartifact) | T2 | custom | 48 | 24 | 2 | 22 | 0 | 48/48 |
 | aws | [CodeBuild](#aws-codebuild) | T2 | custom | 59 | 45 | 2 | 12 | 0 | 59/59 |
 | aws | [CodeCommit](#aws-codecommit) | T2 | custom | 80 | 31 | 0 | 49 | 0 | 80/80 |
@@ -58,17 +58,19 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 58 | 15 | 0 | 43 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
+| aws | [Fault Injection Service](#aws-fis) | T2 | custom | 26 | 14 | 0 | 12 | 0 | 26/26 |
 | aws | [S3 Glacier](#aws-glacier) | T2 | custom | 33 | 8 | 0 | 25 | 0 | 33/33 |
 | aws | [Glue](#aws-glue) | T2 | custom | 318 | 208 | 12 | 98 | 0 | 318/318 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 211 | 59 | 0 | 152 | 0 | 211/211 |
 | aws | [IAM Identity Center identity store](#aws-identitystore) | T0 | custom | 22 | 1 | 0 | 21 | 0 | 22/22 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| aws | [IoT Core](#aws-iot) | T2 | custom | 272 | 190 | 0 | 82 | 0 | 272/272 |
+| aws | [IoT Core](#aws-iot) | T2 | custom | 272 | 175 | 0 | 97 | 0 | 272/272 |
 | aws | [IoT Data Plane](#aws-iotdata) | T2 | custom | 11 | 4 | 0 | 7 | 0 | 11/11 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 41 | 0 | 32 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 17 | 1 | 39 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 12 | 0 | 44 | 0 | 56/56 |
+| aws | [Lake Formation](#aws-lakeformation) | T2 | custom | 71 | 59 | 0 | 12 | 0 | 71/71 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 29 | 0 | 70 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 58 | 3 | 57 | 0 | 118/118 |
 | aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
@@ -101,7 +103,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Workflow](#aws-swf) | T2 | custom | 39 | 0 | 0 | 39 | 0 | 39/39 |
 | aws | [Resource Groups Tagging API](#aws-tagging) | T1 | custom | 9 | 4 | 0 | 5 | 0 | 9/9 |
 | aws | [Transfer Family](#aws-transfer) | T2 | custom | 71 | 54 | 0 | 17 | 0 | 71/71 |
-| aws | [Verified Permissions](#aws-verifiedpermissions) | T2 | custom | 34 | 11 | 0 | 23 | 0 | 34/34 |
+| aws | [Verified Permissions](#aws-verifiedpermissions) | T2 | custom | 34 | 0 | 0 | 34 | 0 | 34/34 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 31 | 0 | 33 | 0 | 64/64 |
 | aws | [X-Ray](#aws-xray) | T0 | custom | 38 | 17 | 0 | 21 | 0 | 38/38 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 21 | 0 | 38 | 0 | 59/59 |
@@ -1170,22 +1172,22 @@ Batch — `mcle-svc-aws-batch` — spec `specs/aws/api/batch.json` (smithy, http
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `CancelJob` | L2 | ✔ | `batch:CancelJob` | custom | none | control |
-| `CancelJobs` | L0 | — | `batch:CancelJobs` | — | none | control |
+| `CancelJobs` | L2 | ✔ | `batch:CancelJobs` | custom | none | control |
 | `CreateComputeEnvironment` | L2 | ✔ | `batch:CreateComputeEnvironment` | custom | none | control |
-| `CreateConsumableResource` | L0 | — | `batch:CreateConsumableResource` | — | none | control |
+| `CreateConsumableResource` | L2 | ✔ | `batch:CreateConsumableResource` | custom | none | control |
 | `CreateJobQueue` | L2 | ✔ | `batch:CreateJobQueue` | custom | none | control |
 | `CreateQuotaShare` | L0 | — | `batch:CreateQuotaShare` | — | none | control |
 | `CreateSchedulingPolicy` | L2 | ✔ | `batch:CreateSchedulingPolicy` | custom | none | control |
 | `CreateServiceEnvironment` | L0 | — | `batch:CreateServiceEnvironment` | — | none | control |
 | `DeleteComputeEnvironment` | L2 | ✔ | `batch:DeleteComputeEnvironment` | custom | none | control |
-| `DeleteConsumableResource` | L0 | — | `batch:DeleteConsumableResource` | — | none | control |
+| `DeleteConsumableResource` | L2 | ✔ | `batch:DeleteConsumableResource` | custom | none | control |
 | `DeleteJobQueue` | L2 | ✔ | `batch:DeleteJobQueue` | custom | none | control |
 | `DeleteQuotaShare` | L0 | — | `batch:DeleteQuotaShare` | — | none | control |
 | `DeleteSchedulingPolicy` | L2 | ✔ | `batch:DeleteSchedulingPolicy` | custom | none | control |
 | `DeleteServiceEnvironment` | L0 | — | `batch:DeleteServiceEnvironment` | — | none | control |
 | `DeregisterJobDefinition` | L2 | ✔ | `batch:DeregisterJobDefinition` | custom | none | control |
 | `DescribeComputeEnvironments` | L2 | ✔ | `batch:DescribeComputeEnvironments` | custom | none | control |
-| `DescribeConsumableResource` | L0 | — | `batch:DescribeConsumableResource` | — | none | control |
+| `DescribeConsumableResource` | L2 | ✔ | `batch:DescribeConsumableResource` | custom | none | control |
 | `DescribeJobDefinitions` | L2 | ✔ | `batch:DescribeJobDefinitions` | custom | none | control |
 | `DescribeJobQueues` | L2 | ✔ | `batch:DescribeJobQueues` | custom | none | control |
 | `DescribeJobs` | L2 | ✔ | `batch:DescribeJobs` | custom | none | control |
@@ -1194,9 +1196,9 @@ Batch — `mcle-svc-aws-batch` — spec `specs/aws/api/batch.json` (smithy, http
 | `DescribeServiceEnvironments` | L0 | — | `batch:DescribeServiceEnvironments` | — | none | control |
 | `DescribeServiceJob` | L0 | — | `batch:DescribeServiceJob` | — | none | control |
 | `GetJobQueueSnapshot` | L0 | — | `batch:GetJobQueueSnapshot` | — | none | control |
-| `ListConsumableResources` | L0 | — | `batch:ListConsumableResources` | — | none | control |
+| `ListConsumableResources` | L2 | ✔ | `batch:ListConsumableResources` | custom | none | control |
 | `ListJobs` | L2 | ✔ | `batch:ListJobs` | custom | none | control |
-| `ListJobsByConsumableResource` | L0 | — | `batch:ListJobsByConsumableResource` | — | none | control |
+| `ListJobsByConsumableResource` | L2 | ✔ | `batch:ListJobsByConsumableResource` | custom | none | control |
 | `ListQuotaShares` | L0 | — | `batch:ListQuotaShares` | — | none | control |
 | `ListSchedulingPolicies` | L2 | ✔ | `batch:ListSchedulingPolicies` | custom | none | control |
 | `ListServiceJobs` | L0 | — | `batch:ListServiceJobs` | — | none | control |
@@ -1206,12 +1208,12 @@ Batch — `mcle-svc-aws-batch` — spec `specs/aws/api/batch.json` (smithy, http
 | `SubmitServiceJob` | L0 | — | `batch:SubmitServiceJob` | — | none | control |
 | `TagResource` | L2 | ✔ | `batch:TagResource` | custom | none | control |
 | `TerminateJob` | L2 | ✔ | `batch:TerminateJob` | custom | none | control |
-| `TerminateJobs` | L0 | — | `batch:TerminateJobs` | — | none | control |
+| `TerminateJobs` | L2 | ✔ | `batch:TerminateJobs` | custom | none | control |
 | `TerminateServiceJob` | L0 | — | `batch:TerminateServiceJob` | — | none | control |
 | `TerminateServiceJobs` | L0 | — | `batch:TerminateServiceJobs` | — | none | control |
 | `UntagResource` | L2 | ✔ | `batch:UntagResource` | custom | none | control |
 | `UpdateComputeEnvironment` | L2 | ✔ | `batch:UpdateComputeEnvironment` | custom | none | control |
-| `UpdateConsumableResource` | L0 | — | `batch:UpdateConsumableResource` | — | none | control |
+| `UpdateConsumableResource` | L2 | ✔ | `batch:UpdateConsumableResource` | custom | none | control |
 | `UpdateJobQueue` | L2 | ✔ | `batch:UpdateJobQueue` | custom | none | control |
 | `UpdateQuotaShare` | L0 | — | `batch:UpdateQuotaShare` | — | none | control |
 | `UpdateSchedulingPolicy` | L2 | ✔ | `batch:UpdateSchedulingPolicy` | custom | none | control |
@@ -1809,7 +1811,7 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `ListTagsForResource` | L2 | ✔ | `cloudwatch:ListTagsForResource` | alarm:Read | none | control |
 | `PutAlarmMuteRule` | L0 | — | `monitoring:PutAlarmMuteRule` | — | none | control |
 | `PutAnomalyDetector` | L0 | — | `monitoring:PutAnomalyDetector` | — | none | control |
-| `PutCompositeAlarm` | L0 | — | `monitoring:PutCompositeAlarm` | — | none | control |
+| `PutCompositeAlarm` | L2 | ✔ | `cloudwatch:PutCompositeAlarm` | custom | none | control |
 | `PutDashboard` | L2 | ✔ | `cloudwatch:PutDashboard` | custom | none | control |
 | `PutInsightRule` | L0 | — | `monitoring:PutInsightRule` | — | none | control |
 | `PutLogAlarm` | L0 | — | `monitoring:PutLogAlarm` | — | none | control |
@@ -4091,6 +4093,39 @@ Data Firehose — `mcle-svc-aws-firehose` — spec `specs/aws/api/firehose.json`
 | `UntagDeliveryStream` | L2 | ✔ | `firehose:UntagDeliveryStream` | custom | none | control |
 | `UpdateDestination` | L2 | ✔ | `firehose:UpdateDestination` | custom | none | control |
 
+### aws-fis
+
+Fault Injection Service — `mcle-svc-aws-fis` — spec `specs/aws/api/fis.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2020-12-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateExperimentTemplate` | L2 | ✔ | `fis:CreateExperimentTemplate` | custom | none | control |
+| `CreateTargetAccountConfiguration` | L0 | — | `fis:CreateTargetAccountConfiguration` | — | none | control |
+| `DeleteExperimentTemplate` | L2 | ✔ | `fis:DeleteExperimentTemplate` | custom | none | control |
+| `DeleteTargetAccountConfiguration` | L0 | — | `fis:DeleteTargetAccountConfiguration` | — | none | control |
+| `GetAction` | L0 | — | `fis:GetAction` | — | none | control |
+| `GetExperiment` | L2 | ✔ | `fis:GetExperiment` | custom | none | control |
+| `GetExperimentTargetAccountConfiguration` | L0 | — | `fis:GetExperimentTargetAccountConfiguration` | — | none | control |
+| `GetExperimentTemplate` | L2 | ✔ | `fis:GetExperimentTemplate` | custom | none | control |
+| `GetSafetyLever` | L0 | — | `fis:GetSafetyLever` | — | none | control |
+| `GetTargetAccountConfiguration` | L0 | — | `fis:GetTargetAccountConfiguration` | — | none | control |
+| `GetTargetResourceType` | L0 | — | `fis:GetTargetResourceType` | — | none | control |
+| `ListActions` | L0 | — | `fis:ListActions` | — | none | control |
+| `ListExperimentResolvedTargets` | L0 | — | `fis:ListExperimentResolvedTargets` | — | none | control |
+| `ListExperimentTargetAccountConfigurations` | L0 | — | `fis:ListExperimentTargetAccountConfigurations` | — | none | control |
+| `ListExperimentTemplates` | L2 | ✔ | `fis:ListExperimentTemplates` | custom | none | control |
+| `ListExperiments` | L2 | ✔ | `fis:ListExperiments` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `fis:ListTagsForResource` | custom | none | control |
+| `ListTargetAccountConfigurations` | L0 | — | `fis:ListTargetAccountConfigurations` | — | none | control |
+| `ListTargetResourceTypes` | L0 | — | `fis:ListTargetResourceTypes` | — | none | control |
+| `StartExperiment` | L2 | ✔ | `fis:StartExperiment` | custom | none | control |
+| `StopExperiment` | L2 | ✔ | `fis:StopExperiment` | custom | none | control |
+| `TagResource` | L2 | ✔ | `fis:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `fis:UntagResource` | custom | none | control |
+| `UpdateExperimentTemplate` | L2 | ✔ | `fis:UpdateExperimentTemplate` | custom | none | control |
+| `UpdateSafetyLeverState` | L0 | — | `fis:UpdateSafetyLeverState` | — | none | control |
+| `UpdateTargetAccountConfiguration` | L0 | — | `fis:UpdateTargetAccountConfiguration` | — | none | control |
+
 ### aws-glacier
 
 S3 Glacier — `mcle-svc-aws-glacier` — spec `specs/aws/api/glacier.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-06-01), protocol `restJson1`
@@ -4769,10 +4804,10 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `CreateCustomMetric` | L0 | — | `iot:CreateCustomMetric` | — | none | control |
 | `CreateDimension` | L0 | — | `iot:CreateDimension` | — | none | control |
 | `CreateDomainConfiguration` | L0 | — | `iot:CreateDomainConfiguration` | — | none | control |
-| `CreateDynamicThingGroup` | L0 | — | `iot:CreateDynamicThingGroup` | — | none | control |
+| `CreateDynamicThingGroup` | L2 | ✔ | `iot:CreateDynamicThingGroup` | custom | none | control |
 | `CreateFleetMetric` | L0 | — | `iot:CreateFleetMetric` | — | none | control |
 | `CreateJob` | L2 | ✔ | `iot:CreateJob` | custom | none | control |
-| `CreateJobTemplate` | L0 | — | `iot:CreateJobTemplate` | — | none | control |
+| `CreateJobTemplate` | L2 | ✔ | `iot:CreateJobTemplate` | custom | none | control |
 | `CreateKeysAndCertificate` | L2 | ✔ | `iot:CreateKeysAndCertificate` | custom | none | control |
 | `CreateMitigationAction` | L0 | — | `iot:CreateMitigationAction` | — | none | control |
 | `CreateOTAUpdate` | L0 | — | `iot:CreateOTAUpdate` | — | none | control |
@@ -4783,7 +4818,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `CreateProvisioningClaim` | L0 | — | `iot:CreateProvisioningClaim` | — | none | control |
 | `CreateProvisioningTemplate` | L0 | — | `iot:CreateProvisioningTemplate` | — | none | control |
 | `CreateProvisioningTemplateVersion` | L0 | — | `iot:CreateProvisioningTemplateVersion` | — | none | control |
-| `CreateRoleAlias` | L0 | — | `iot:CreateRoleAlias` | — | none | control |
+| `CreateRoleAlias` | L2 | ✔ | `iot:CreateRoleAlias` | custom | none | control |
 | `CreateScheduledAudit` | L0 | — | `iot:CreateScheduledAudit` | — | none | control |
 | `CreateSecurityProfile` | L0 | — | `iot:CreateSecurityProfile` | — | none | control |
 | `CreateStream` | L0 | — | `iot:CreateStream` | — | none | control |
@@ -4804,11 +4839,11 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DeleteCustomMetric` | L0 | — | `iot:DeleteCustomMetric` | — | none | control |
 | `DeleteDimension` | L0 | — | `iot:DeleteDimension` | — | none | control |
 | `DeleteDomainConfiguration` | L0 | — | `iot:DeleteDomainConfiguration` | — | none | control |
-| `DeleteDynamicThingGroup` | L0 | — | `iot:DeleteDynamicThingGroup` | — | none | control |
+| `DeleteDynamicThingGroup` | L2 | ✔ | `iot:DeleteDynamicThingGroup` | custom | none | control |
 | `DeleteFleetMetric` | L0 | — | `iot:DeleteFleetMetric` | — | none | control |
 | `DeleteJob` | L2 | ✔ | `iot:DeleteJob` | custom | none | control |
 | `DeleteJobExecution` | L2 | ✔ | `iot:DeleteJobExecution` | custom | none | control |
-| `DeleteJobTemplate` | L0 | — | `iot:DeleteJobTemplate` | — | none | control |
+| `DeleteJobTemplate` | L2 | ✔ | `iot:DeleteJobTemplate` | custom | none | control |
 | `DeleteMitigationAction` | L0 | — | `iot:DeleteMitigationAction` | — | none | control |
 | `DeleteOTAUpdate` | L0 | — | `iot:DeleteOTAUpdate` | — | none | control |
 | `DeletePackage` | L0 | — | `iot:DeletePackage` | — | none | control |
@@ -4818,7 +4853,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DeleteProvisioningTemplate` | L0 | — | `iot:DeleteProvisioningTemplate` | — | none | control |
 | `DeleteProvisioningTemplateVersion` | L0 | — | `iot:DeleteProvisioningTemplateVersion` | — | none | control |
 | `DeleteRegistrationCode` | L0 | — | `iot:DeleteRegistrationCode` | — | none | control |
-| `DeleteRoleAlias` | L0 | — | `iot:DeleteRoleAlias` | — | none | control |
+| `DeleteRoleAlias` | L2 | ✔ | `iot:DeleteRoleAlias` | custom | none | control |
 | `DeleteScheduledAudit` | L0 | — | `iot:DeleteScheduledAudit` | — | none | control |
 | `DeleteSecurityProfile` | L0 | — | `iot:DeleteSecurityProfile` | — | none | control |
 | `DeleteStream` | L0 | — | `iot:DeleteStream` | — | none | control |
@@ -4851,12 +4886,12 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `DescribeIndex` | L0 | — | `iot:DescribeIndex` | — | none | control |
 | `DescribeJob` | L2 | ✔ | `iot:DescribeJob` | custom | none | control |
 | `DescribeJobExecution` | L2 | ✔ | `iot:DescribeJobExecution` | custom | none | control |
-| `DescribeJobTemplate` | L0 | — | `iot:DescribeJobTemplate` | — | none | control |
+| `DescribeJobTemplate` | L2 | ✔ | `iot:DescribeJobTemplate` | custom | none | control |
 | `DescribeManagedJobTemplate` | L0 | — | `iot:DescribeManagedJobTemplate` | — | none | control |
 | `DescribeMitigationAction` | L0 | — | `iot:DescribeMitigationAction` | — | none | control |
 | `DescribeProvisioningTemplate` | L0 | — | `iot:DescribeProvisioningTemplate` | — | none | control |
 | `DescribeProvisioningTemplateVersion` | L0 | — | `iot:DescribeProvisioningTemplateVersion` | — | none | control |
-| `DescribeRoleAlias` | L0 | — | `iot:DescribeRoleAlias` | — | none | control |
+| `DescribeRoleAlias` | L2 | ✔ | `iot:DescribeRoleAlias` | custom | none | control |
 | `DescribeScheduledAudit` | L0 | — | `iot:DescribeScheduledAudit` | — | none | control |
 | `DescribeSecurityProfile` | L0 | — | `iot:DescribeSecurityProfile` | — | none | control |
 | `DescribeStream` | L0 | — | `iot:DescribeStream` | — | none | control |
@@ -4877,7 +4912,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `GetCommand` | L0 | — | `iot:GetCommand` | — | none | control |
 | `GetCommandExecution` | L0 | — | `iot:GetCommandExecution` | — | none | control |
 | `GetEffectivePolicies` | L0 | — | `iot:GetEffectivePolicies` | — | none | control |
-| `GetIndexingConfiguration` | L0 | — | `iot:GetIndexingConfiguration` | — | none | control |
+| `GetIndexingConfiguration` | L2 | ✔ | `iot:GetIndexingConfiguration` | custom | none | control |
 | `GetJobDocument` | L2 | ✔ | `iot:GetJobDocument` | custom | none | control |
 | `GetLoggingOptions` | L0 | — | `iot:GetLoggingOptions` | — | none | control |
 | `GetOTAUpdate` | L0 | — | `iot:GetOTAUpdate` | — | none | control |
@@ -4917,7 +4952,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `ListIndices` | L0 | — | `iot:ListIndices` | — | none | control |
 | `ListJobExecutionsForJob` | L2 | ✔ | `iot:ListJobExecutionsForJob` | custom | none | control |
 | `ListJobExecutionsForThing` | L2 | ✔ | `iot:ListJobExecutionsForThing` | custom | none | control |
-| `ListJobTemplates` | L0 | — | `iot:ListJobTemplates` | — | none | control |
+| `ListJobTemplates` | L2 | ✔ | `iot:ListJobTemplates` | custom | none | control |
 | `ListJobs` | L2 | ✔ | `iot:ListJobs` | custom | none | control |
 | `ListManagedJobTemplates` | L0 | — | `iot:ListManagedJobTemplates` | — | none | control |
 | `ListMetricValues` | L0 | — | `iot:ListMetricValues` | — | none | control |
@@ -4935,7 +4970,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `ListProvisioningTemplateVersions` | L0 | — | `iot:ListProvisioningTemplateVersions` | — | none | control |
 | `ListProvisioningTemplates` | L0 | — | `iot:ListProvisioningTemplates` | — | none | control |
 | `ListRelatedResourcesForAuditFinding` | L0 | — | `iot:ListRelatedResourcesForAuditFinding` | — | none | control |
-| `ListRoleAliases` | L0 | — | `iot:ListRoleAliases` | — | none | control |
+| `ListRoleAliases` | L2 | ✔ | `iot:ListRoleAliases` | custom | none | control |
 | `ListSbomValidationResults` | L0 | — | `iot:ListSbomValidationResults` | — | none | control |
 | `ListScheduledAudits` | L0 | — | `iot:ListScheduledAudits` | — | none | control |
 | `ListSecurityProfiles` | L0 | — | `iot:ListSecurityProfiles` | — | none | control |
@@ -4967,7 +5002,7 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `RemoveThingFromBillingGroup` | L2 | ✔ | `iot:RemoveThingFromBillingGroup` | custom | none | control |
 | `RemoveThingFromThingGroup` | L2 | ✔ | `iot:RemoveThingFromThingGroup` | custom | none | control |
 | `ReplaceTopicRule` | L2 | ✔ | `iot:ReplaceTopicRule` | custom | none | control |
-| `SearchIndex` | L0 | — | `iot:SearchIndex` | — | none | control |
+| `SearchIndex` | L2 | ✔ | `iot:SearchIndex` | custom | none | control |
 | `SetDefaultAuthorizer` | L0 | — | `iot:SetDefaultAuthorizer` | — | none | control |
 | `SetDefaultPolicyVersion` | L2 | ✔ | `iot:SetDefaultPolicyVersion` | custom | none | control |
 | `SetLoggingOptions` | L0 | — | `iot:SetLoggingOptions` | — | none | control |
@@ -4994,18 +5029,18 @@ IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/a
 | `UpdateCustomMetric` | L0 | — | `iot:UpdateCustomMetric` | — | none | control |
 | `UpdateDimension` | L0 | — | `iot:UpdateDimension` | — | none | control |
 | `UpdateDomainConfiguration` | L0 | — | `iot:UpdateDomainConfiguration` | — | none | control |
-| `UpdateDynamicThingGroup` | L0 | — | `iot:UpdateDynamicThingGroup` | — | none | control |
+| `UpdateDynamicThingGroup` | L2 | ✔ | `iot:UpdateDynamicThingGroup` | custom | none | control |
 | `UpdateEncryptionConfiguration` | L0 | — | `iot:UpdateEncryptionConfiguration` | — | none | control |
 | `UpdateEventConfigurations` | L0 | — | `iot:UpdateEventConfigurations` | — | none | control |
 | `UpdateFleetMetric` | L0 | — | `iot:UpdateFleetMetric` | — | none | control |
-| `UpdateIndexingConfiguration` | L0 | — | `iot:UpdateIndexingConfiguration` | — | none | control |
+| `UpdateIndexingConfiguration` | L2 | ✔ | `iot:UpdateIndexingConfiguration` | custom | none | control |
 | `UpdateJob` | L2 | ✔ | `iot:UpdateJob` | custom | none | control |
 | `UpdateMitigationAction` | L0 | — | `iot:UpdateMitigationAction` | — | none | control |
 | `UpdatePackage` | L0 | — | `iot:UpdatePackage` | — | none | control |
 | `UpdatePackageConfiguration` | L0 | — | `iot:UpdatePackageConfiguration` | — | none | control |
 | `UpdatePackageVersion` | L0 | — | `iot:UpdatePackageVersion` | — | none | control |
 | `UpdateProvisioningTemplate` | L0 | — | `iot:UpdateProvisioningTemplate` | — | none | control |
-| `UpdateRoleAlias` | L0 | — | `iot:UpdateRoleAlias` | — | none | control |
+| `UpdateRoleAlias` | L2 | ✔ | `iot:UpdateRoleAlias` | custom | none | control |
 | `UpdateScheduledAudit` | L0 | — | `iot:UpdateScheduledAudit` | — | none | control |
 | `UpdateSecurityProfile` | L0 | — | `iot:UpdateSecurityProfile` | — | none | control |
 | `UpdateStream` | L0 | — | `iot:UpdateStream` | — | none | control |
@@ -5240,6 +5275,84 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 | `UpdatePrimaryRegion` | L0 | — | `kms:UpdatePrimaryRegion` | — | none | control |
 | `Verify` | L2 | ✔ | `kms:Verify` | custom | none | control |
 | `VerifyMac` | L2 | ✔ | `kms:VerifyMac` | custom | none | control |
+
+### aws-lakeformation
+
+Lake Formation — `mcle-svc-aws-lakeformation` — spec `specs/aws/api/lakeformation.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-03-31), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddLFTagsToResource` | L0 | — | `lakeformation:AddLFTagsToResource` | — | none | control |
+| `AssumeDecoratedRoleWithSAML` | L0 | — | `lakeformation:AssumeDecoratedRoleWithSAML` | — | none | control |
+| `AttachRLSPolicy` | L0 | — | `lakeformation:AttachRLSPolicy` | — | none | control |
+| `BatchGrantPermissions` | L2 | ✔ | `lakeformation:BatchGrantPermissions` | custom | none | control |
+| `BatchRevokePermissions` | L2 | ✔ | `lakeformation:BatchRevokePermissions` | custom | none | control |
+| `CancelTransaction` | L0 | — | `lakeformation:CancelTransaction` | — | none | control |
+| `CommitTransaction` | L0 | — | `lakeformation:CommitTransaction` | — | none | control |
+| `CreateDataCellsFilter` | L0 | — | `lakeformation:CreateDataCellsFilter` | — | none | control |
+| `CreateLFTag` | L0 | — | `lakeformation:CreateLFTag` | — | none | control |
+| `CreateLFTagExpression` | L0 | — | `lakeformation:CreateLFTagExpression` | — | none | control |
+| `CreateLakeFormationIdentityCenterConfiguration` | L0 | — | `lakeformation:CreateLakeFormationIdentityCenterConfiguration` | — | none | control |
+| `CreateLakeFormationOptIn` | L0 | — | `lakeformation:CreateLakeFormationOptIn` | — | none | control |
+| `CreateRLSPolicy` | L0 | — | `lakeformation:CreateRLSPolicy` | — | none | control |
+| `DeleteDataCellsFilter` | L0 | — | `lakeformation:DeleteDataCellsFilter` | — | none | control |
+| `DeleteLFTag` | L0 | — | `lakeformation:DeleteLFTag` | — | none | control |
+| `DeleteLFTagExpression` | L0 | — | `lakeformation:DeleteLFTagExpression` | — | none | control |
+| `DeleteLakeFormationIdentityCenterConfiguration` | L0 | — | `lakeformation:DeleteLakeFormationIdentityCenterConfiguration` | — | none | control |
+| `DeleteLakeFormationOptIn` | L0 | — | `lakeformation:DeleteLakeFormationOptIn` | — | none | control |
+| `DeleteObjectsOnCancel` | L0 | — | `lakeformation:DeleteObjectsOnCancel` | — | none | control |
+| `DeleteRLSPolicy` | L0 | — | `lakeformation:DeleteRLSPolicy` | — | none | control |
+| `DeregisterResource` | L2 | ✔ | `lakeformation:DeregisterResource` | custom | none | control |
+| `DescribeLakeFormationIdentityCenterConfiguration` | L0 | — | `lakeformation:DescribeLakeFormationIdentityCenterConfiguration` | — | none | control |
+| `DescribeResource` | L2 | ✔ | `lakeformation:DescribeResource` | custom | none | control |
+| `DescribeTransaction` | L0 | — | `lakeformation:DescribeTransaction` | — | none | control |
+| `DetachRLSPolicy` | L0 | — | `lakeformation:DetachRLSPolicy` | — | none | control |
+| `ExtendTransaction` | L0 | — | `lakeformation:ExtendTransaction` | — | none | control |
+| `GetDataCellsFilter` | L0 | — | `lakeformation:GetDataCellsFilter` | — | none | control |
+| `GetDataLakePrincipal` | L0 | — | `lakeformation:GetDataLakePrincipal` | — | none | control |
+| `GetDataLakeSettings` | L2 | ✔ | `lakeformation:GetDataLakeSettings` | custom | none | control |
+| `GetEffectivePermissionsForPath` | L0 | — | `lakeformation:GetEffectivePermissionsForPath` | — | none | control |
+| `GetGlueFunctionSessionContext` | L0 | — | `lakeformation:GetGlueFunctionSessionContext` | — | none | control |
+| `GetLFTag` | L0 | — | `lakeformation:GetLFTag` | — | none | control |
+| `GetLFTagExpression` | L0 | — | `lakeformation:GetLFTagExpression` | — | none | control |
+| `GetQueryState` | L0 | — | `lakeformation:GetQueryState` | — | none | control |
+| `GetQueryStatistics` | L0 | — | `lakeformation:GetQueryStatistics` | — | none | control |
+| `GetRLSPolicy` | L0 | — | `lakeformation:GetRLSPolicy` | — | none | control |
+| `GetResourceLFTags` | L0 | — | `lakeformation:GetResourceLFTags` | — | none | control |
+| `GetTableObjects` | L0 | — | `lakeformation:GetTableObjects` | — | none | control |
+| `GetTemporaryDataLocationCredentials` | L0 | — | `lakeformation:GetTemporaryDataLocationCredentials` | — | none | control |
+| `GetTemporaryGlueFunctionCredentials` | L0 | — | `lakeformation:GetTemporaryGlueFunctionCredentials` | — | none | control |
+| `GetTemporaryGluePartitionCredentials` | L0 | — | `lakeformation:GetTemporaryGluePartitionCredentials` | — | none | control |
+| `GetTemporaryGlueTableCredentials` | L0 | — | `lakeformation:GetTemporaryGlueTableCredentials` | — | none | control |
+| `GetWorkUnitResults` | L0 | — | `lakeformation:GetWorkUnitResults` | — | none | control |
+| `GetWorkUnits` | L0 | — | `lakeformation:GetWorkUnits` | — | none | control |
+| `GrantPermissions` | L2 | ✔ | `lakeformation:GrantPermissions` | custom | none | control |
+| `ListDataCellsFilter` | L0 | — | `lakeformation:ListDataCellsFilter` | — | none | control |
+| `ListLFTagExpressions` | L0 | — | `lakeformation:ListLFTagExpressions` | — | none | control |
+| `ListLFTags` | L0 | — | `lakeformation:ListLFTags` | — | none | control |
+| `ListLakeFormationOptIns` | L0 | — | `lakeformation:ListLakeFormationOptIns` | — | none | control |
+| `ListPermissions` | L2 | ✔ | `lakeformation:ListPermissions` | custom | none | control |
+| `ListRLSPolicies` | L0 | — | `lakeformation:ListRLSPolicies` | — | none | control |
+| `ListRLSPolicyAttachments` | L0 | — | `lakeformation:ListRLSPolicyAttachments` | — | none | control |
+| `ListResources` | L2 | ✔ | `lakeformation:ListResources` | custom | none | control |
+| `ListTableStorageOptimizers` | L0 | — | `lakeformation:ListTableStorageOptimizers` | — | none | control |
+| `ListTransactions` | L0 | — | `lakeformation:ListTransactions` | — | none | control |
+| `PutDataLakeSettings` | L2 | ✔ | `lakeformation:PutDataLakeSettings` | custom | none | control |
+| `RegisterResource` | L2 | ✔ | `lakeformation:RegisterResource` | custom | none | control |
+| `RemoveLFTagsFromResource` | L0 | — | `lakeformation:RemoveLFTagsFromResource` | — | none | control |
+| `RevokePermissions` | L2 | ✔ | `lakeformation:RevokePermissions` | custom | none | control |
+| `SearchDatabasesByLFTags` | L0 | — | `lakeformation:SearchDatabasesByLFTags` | — | none | control |
+| `SearchTablesByLFTags` | L0 | — | `lakeformation:SearchTablesByLFTags` | — | none | control |
+| `StartQueryPlanning` | L0 | — | `lakeformation:StartQueryPlanning` | — | none | control |
+| `StartTransaction` | L0 | — | `lakeformation:StartTransaction` | — | none | control |
+| `UpdateDataCellsFilter` | L0 | — | `lakeformation:UpdateDataCellsFilter` | — | none | control |
+| `UpdateLFTag` | L0 | — | `lakeformation:UpdateLFTag` | — | none | control |
+| `UpdateLFTagExpression` | L0 | — | `lakeformation:UpdateLFTagExpression` | — | none | control |
+| `UpdateLakeFormationIdentityCenterConfiguration` | L0 | — | `lakeformation:UpdateLakeFormationIdentityCenterConfiguration` | — | none | control |
+| `UpdateRLSPolicy` | L0 | — | `lakeformation:UpdateRLSPolicy` | — | none | control |
+| `UpdateResource` | L2 | ✔ | `lakeformation:UpdateResource` | custom | none | control |
+| `UpdateTableObjects` | L0 | — | `lakeformation:UpdateTableObjects` | — | none | control |
+| `UpdateTableStorageOptimizer` | L0 | — | `lakeformation:UpdateTableStorageOptimizer` | — | none | control |
 
 ### aws-lambda
 
@@ -7566,35 +7679,35 @@ Verified Permissions — `mcle-svc-aws-verifiedpermissions` — spec `specs/aws/
 |---|---|---|---|---|---|---|
 | `BatchGetPolicy` | L2 | ✔ | `verifiedpermissions:GetPolicy` | custom | none | control |
 | `BatchIsAuthorized` | L2 | ✔ | `verifiedpermissions:IsAuthorized` | custom | none | control |
-| `BatchIsAuthorizedWithToken` | L0 | — | `verifiedpermissions:BatchIsAuthorizedWithToken` | — | none | control |
-| `CreateIdentitySource` | L0 | — | `verifiedpermissions:CreateIdentitySource` | — | none | control |
+| `BatchIsAuthorizedWithToken` | L2 | ✔ | `verifiedpermissions:IsAuthorizedWithToken` | custom | none | control |
+| `CreateIdentitySource` | L2 | ✔ | `verifiedpermissions:CreateIdentitySource` | custom | none | control |
 | `CreatePolicy` | L2 | ✔ | `verifiedpermissions:CreatePolicy` | custom | none | control |
 | `CreatePolicyStore` | L2 | ✔ | `verifiedpermissions:CreatePolicyStore` | custom | none | control |
-| `CreatePolicyStoreAlias` | L0 | — | `verifiedpermissions:CreatePolicyStoreAlias` | — | none | control |
+| `CreatePolicyStoreAlias` | L2 | ✔ | `verifiedpermissions:CreatePolicyStoreAlias` | custom | none | control |
 | `CreatePolicyTemplate` | L2 | ✔ | `verifiedpermissions:CreatePolicyTemplate` | custom | none | control |
-| `DeleteIdentitySource` | L0 | — | `verifiedpermissions:DeleteIdentitySource` | — | none | control |
+| `DeleteIdentitySource` | L2 | ✔ | `verifiedpermissions:DeleteIdentitySource` | custom | none | control |
 | `DeletePolicy` | L2 | ✔ | `verifiedpermissions:DeletePolicy` | custom | none | control |
 | `DeletePolicyStore` | L2 | ✔ | `verifiedpermissions:DeletePolicyStore` | custom | none | control |
-| `DeletePolicyStoreAlias` | L0 | — | `verifiedpermissions:DeletePolicyStoreAlias` | — | none | control |
+| `DeletePolicyStoreAlias` | L2 | ✔ | `verifiedpermissions:DeletePolicyStoreAlias` | custom | none | control |
 | `DeletePolicyTemplate` | L2 | ✔ | `verifiedpermissions:DeletePolicyTemplate` | custom | none | control |
-| `GetIdentitySource` | L0 | — | `verifiedpermissions:GetIdentitySource` | — | none | control |
+| `GetIdentitySource` | L2 | ✔ | `verifiedpermissions:GetIdentitySource` | custom | none | control |
 | `GetPolicy` | L2 | ✔ | `verifiedpermissions:GetPolicy` | custom | none | control |
 | `GetPolicyStore` | L2 | ✔ | `verifiedpermissions:GetPolicyStore` | custom | none | control |
-| `GetPolicyStoreAlias` | L0 | — | `verifiedpermissions:GetPolicyStoreAlias` | — | none | control |
+| `GetPolicyStoreAlias` | L2 | ✔ | `verifiedpermissions:GetPolicyStoreAlias` | custom | none | control |
 | `GetPolicyTemplate` | L2 | ✔ | `verifiedpermissions:GetPolicyTemplate` | custom | none | control |
 | `GetSchema` | L2 | ✔ | `verifiedpermissions:GetSchema` | custom | none | control |
 | `IsAuthorized` | L2 | ✔ | `verifiedpermissions:IsAuthorized` | custom | none | control |
-| `IsAuthorizedWithToken` | L0 | — | `verifiedpermissions:IsAuthorizedWithToken` | — | none | control |
-| `ListIdentitySources` | L0 | — | `verifiedpermissions:ListIdentitySources` | — | none | control |
+| `IsAuthorizedWithToken` | L2 | ✔ | `verifiedpermissions:IsAuthorizedWithToken` | custom | none | control |
+| `ListIdentitySources` | L2 | ✔ | `verifiedpermissions:ListIdentitySources` | custom | none | control |
 | `ListPolicies` | L2 | ✔ | `verifiedpermissions:ListPolicies` | custom | none | control |
-| `ListPolicyStoreAliases` | L0 | — | `verifiedpermissions:ListPolicyStoreAliases` | — | none | control |
+| `ListPolicyStoreAliases` | L2 | ✔ | `verifiedpermissions:ListPolicyStoreAliases` | custom | none | control |
 | `ListPolicyStores` | L2 | ✔ | `verifiedpermissions:ListPolicyStores` | custom | none | control |
 | `ListPolicyTemplates` | L2 | ✔ | `verifiedpermissions:ListPolicyTemplates` | custom | none | control |
 | `ListTagsForResource` | L2 | ✔ | `verifiedpermissions:ListTagsForResource` | custom | none | control |
 | `PutSchema` | L2 | ✔ | `verifiedpermissions:PutSchema` | custom | none | control |
 | `TagResource` | L2 | ✔ | `verifiedpermissions:TagResource` | custom | none | control |
 | `UntagResource` | L2 | ✔ | `verifiedpermissions:UntagResource` | custom | none | control |
-| `UpdateIdentitySource` | L0 | — | `verifiedpermissions:UpdateIdentitySource` | — | none | control |
+| `UpdateIdentitySource` | L2 | ✔ | `verifiedpermissions:UpdateIdentitySource` | custom | none | control |
 | `UpdatePolicy` | L2 | ✔ | `verifiedpermissions:UpdatePolicy` | custom | none | control |
 | `UpdatePolicyStore` | L2 | ✔ | `verifiedpermissions:UpdatePolicyStore` | custom | none | control |
 | `UpdatePolicyTemplate` | L2 | ✔ | `verifiedpermissions:UpdatePolicyTemplate` | custom | none | control |

@@ -38,6 +38,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - S3 Glacier vaults, archives, multipart uploads and retrieval jobs.
 - Transfer Family, Account, Shield, Support and Cost Explorer: the control plane, kept as records. Cost
   reports are refused.
+- Lake Formation settings, registered locations and permission grants, which are recorded and not
+  enforced.
+- Fault Injection Service experiments that stop, reboot or terminate EC2 instances and stop ECS tasks,
+  with alarm stop conditions.
+- IoT Core fleet indexing, dynamic thing groups, role aliases and job templates; CloudWatch composite
+  alarms; Batch consumable resources; Verified Permissions with Cognito tokens and store aliases.
 - Cloud Control API for 13 CloudFormation resource types, among them S3 buckets, SQS queues, DynamoDB
   tables, Lambda functions and IAM roles.
 - S3 Tables: the control plane for table buckets, namespaces and tables.
