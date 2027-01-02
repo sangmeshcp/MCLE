@@ -26,3 +26,10 @@ validated. `CreateDeployment` is refused and `ListDeployments` is always empty.
 Pipeline declarations are validated, versioned and tagged, and stage transitions can be disabled.
 Creating a pipeline starts no execution, `StartPipelineExecution` is refused, and the execution
 lists are empty.
+
+## CodeArtifact
+
+Domains, repositories, upstreams, external connections, permissions policies (stored, not
+enforced) and tags. There are no package endpoints: `GetRepositoryEndpoint` and
+`GetAuthorizationToken` are refused, so no package manager can publish to or install from a
+repository, and `ListPackages` is empty.
