@@ -177,6 +177,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "certificatemanager", "gcp-certificatemanager"),
     ("gcp", "cloudasset", "gcp-cloudasset"),
     ("gcp", "cloudbuild", "gcp-cloudbuild"),
+    ("gcp", "clouddeploy", "gcp-clouddeploy"),
     ("gcp", "cloudfunctions", "gcp-cloudfunctions"),
     ("gcp", "cloudkms", "gcp-cloudkms"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
@@ -759,6 +760,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-cloudbuild")]
         p.services
             .push(mcle_svc_gcp_cloudbuild::facade(host, &*adapter));
+        #[cfg(feature = "gcp-clouddeploy")]
+        p.services
+            .push(mcle_svc_gcp_clouddeploy::facade(host, &*adapter));
         #[cfg(feature = "gcp-cloudfunctions")]
         p.services
             .push(mcle_svc_gcp_cloudfunctions::facade(host, &*adapter));

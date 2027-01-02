@@ -104,3 +104,9 @@ not implemented.
 Build triggers, global and regional, are stored records: exactly one event source and one build
 description are required. MCLE watches no repository, topic or webhook and runs no build, so
 `triggers.run`, `triggers.webhook` and the builds API are not implemented.
+
+## Google Cloud Deploy
+
+Delivery pipelines, targets and custom target types with IAM policies, as records; a pipeline's
+condition says which of its targets exist. Nothing is rendered or deployed: releases, rollouts,
+rollbacks, automations and deploy policies are not implemented.

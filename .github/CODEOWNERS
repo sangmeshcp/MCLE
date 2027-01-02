@@ -165,6 +165,7 @@
 /services/gcp/certificatemanager/ @mcle/gcp
 /services/gcp/cloudasset/ @mcle/gcp
 /services/gcp/cloudbuild/ @mcle/gcp
+/services/gcp/clouddeploy/ @mcle/gcp
 /services/gcp/cloudfunctions/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp

@@ -1,0 +1,187 @@
+[service]
+cloud = "gcp"
+name = "clouddeploy"
+display = "Cloud Deploy"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Delivery pipelines, targets and custom target types are records; MCLE renders and deploys nothing, so releases, rollouts, job runs, rollbacks, automations and deploy policies are not implemented",
+  "Clusters, Cloud Run locations, service accounts, worker pools and buckets a target names are not checked",
+  "A pipeline's condition reports only which of its targets exist; validateOnly and allowMissing are refused",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (clouddeploy/v1)"
+format = "discovery"
+spec = "specs/gcp/api/clouddeploy.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.deliveryPipelines.create"]
+iam_action = "clouddeploy.deliveryPipelines.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.get"]
+iam_action = "clouddeploy.deliveryPipelines.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.list"]
+iam_action = "clouddeploy.deliveryPipelines.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.patch"]
+iam_action = "clouddeploy.deliveryPipelines.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.delete"]
+iam_action = "clouddeploy.deliveryPipelines.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.getIamPolicy"]
+iam_action = "clouddeploy.deliveryPipelines.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.setIamPolicy"]
+iam_action = "clouddeploy.deliveryPipelines.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.deliveryPipelines.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/deliveryPipelines/{deliveryPipelinesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.create"]
+iam_action = "clouddeploy.targets.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.get"]
+iam_action = "clouddeploy.targets.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.list"]
+iam_action = "clouddeploy.targets.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.patch"]
+iam_action = "clouddeploy.targets.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.delete"]
+iam_action = "clouddeploy.targets.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.getIamPolicy"]
+iam_action = "clouddeploy.targets.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.setIamPolicy"]
+iam_action = "clouddeploy.targets.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.targets.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/targets/{targetsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.create"]
+iam_action = "clouddeploy.customTargetTypes.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.get"]
+iam_action = "clouddeploy.customTargetTypes.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/customTargetTypes/{customTargetTypesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.list"]
+iam_action = "clouddeploy.customTargetTypes.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.patch"]
+iam_action = "clouddeploy.customTargetTypes.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/customTargetTypes/{customTargetTypesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.delete"]
+iam_action = "clouddeploy.customTargetTypes.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/customTargetTypes/{customTargetTypesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.getIamPolicy"]
+iam_action = "clouddeploy.customTargetTypes.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/customTargetTypes/{customTargetTypesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.customTargetTypes.setIamPolicy"]
+iam_action = "clouddeploy.customTargetTypes.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/customTargetTypes/{customTargetTypesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "clouddeploy.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "clouddeploy.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "clouddeploy.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "clouddeploy.operations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"
