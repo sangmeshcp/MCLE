@@ -200,7 +200,9 @@ impl Emr {
         }
         let release = text(&body["ReleaseLabel"]);
         if !release.is_empty() && !release.starts_with("emr-") {
-            return Err(refused(format!("The release label {release} is not valid.")));
+            return Err(refused(format!(
+                "The release label {release} is not valid."
+            )));
         }
         let sidecars = steps::available(&self.host);
         if sidecars {
@@ -243,7 +245,9 @@ impl Emr {
             new_steps.push(self.new_step(config, text(&body["StepExecutionRoleArn"]))?);
         }
         if new_steps.len() > MAX_STEPS {
-            return Err(refused(format!("A request takes at most {MAX_STEPS} steps.")));
+            return Err(refused(format!(
+                "A request takes at most {MAX_STEPS} steps."
+            )));
         }
         let now = self.now();
         let keep = instances["KeepJobFlowAliveWhenNoSteps"] == true;
@@ -352,9 +356,7 @@ impl Emr {
         if ids.is_empty() {
             return Err(refused("JobFlowIds is required."));
         }
-        ids.iter()
-            .map(|id| self.cluster(place, text(id)))
-            .collect()
+        ids.iter().map(|id| self.cluster(place, text(id))).collect()
     }
 
     fn terminate_job_flows(&self, place: &Place, body: &Value) -> Result<Value, CloudError> {
@@ -599,9 +601,7 @@ impl ServiceFacade for Service {
             "SetTerminationProtection" => {
                 s.flag(&place, b, "TerminationProtected", "TerminationProtected")
             }
-            "SetVisibleToAllUsers" => {
-                s.flag(&place, b, "VisibleToAllUsers", "VisibleToAllUsers")
-            }
+            "SetVisibleToAllUsers" => s.flag(&place, b, "VisibleToAllUsers", "VisibleToAllUsers"),
             "SetKeepJobFlowAliveWhenNoSteps" => {
                 s.flag(&place, b, "KeepJobFlowAliveWhenNoSteps", "AutoTerminate")
             }
@@ -640,7 +640,9 @@ impl ServiceFacade for Service {
             | "DescribeSecurityConfiguration"
             | "ListSecurityConfigurations"
             | "DeleteSecurityConfiguration" => s.security(&place, meta.name, b),
-            "PutManagedScalingPolicy" | "GetManagedScalingPolicy" | "RemoveManagedScalingPolicy" => {
+            "PutManagedScalingPolicy"
+            | "GetManagedScalingPolicy"
+            | "RemoveManagedScalingPolicy" => {
                 let verb = meta.name.split("Managed").next().unwrap_or_default();
                 s.policy(&place, b, verb, "_managedScaling", "ManagedScalingPolicy")
             }
