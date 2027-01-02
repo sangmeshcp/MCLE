@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 105 | 7315 | 3544 | 48% | 3544 | 0 | 293 |
+| AWS | 106 | 7340 | 3568 | 48% | 3568 | 0 | 297 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
 | Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
@@ -107,12 +107,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Managed Blockchain | 27 | 17 | 62% | 17 | 0 |
 | Elemental MediaConvert | 34 | 22 | 64% | 22 | 1 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
+| Amazon MQ | 25 | 24 | 96% | 24 | 2 |
 | OpenSearch Service | 135 | 20 | 14% | 20 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 41 | 64% | 41 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | Resource Access Manager | 36 | 19 | 52% | 19 | 1 |
-| RDS | 193 | 96 | 49% | 96 | 4 |
+| RDS | 193 | 96 | 49% | 96 | 6 |
 | Redshift | 146 | 34 | 23% | 34 | 1 |
 | Resource Groups | 23 | 14 | 60% | 14 | 1 |
 | Route 53 | 83 | 32 | 38% | 32 | 3 |

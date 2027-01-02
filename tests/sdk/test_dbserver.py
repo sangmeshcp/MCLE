@@ -152,6 +152,12 @@ def test_rds_sidecar(sidecars):
                                                   password="password1", database="orders"))
     assert conn.run("select current_database()") == [["orders"]]
     conn.close()
+    rds.modify_db_instance(DBInstanceIdentifier="pg", MasterUserPassword="password2", ApplyImmediately=True)
+    pg8000.native.Connection("app", host=ep["Address"], port=ep["Port"], password="password2",
+                             database="orders").close()
+    with pytest.raises(pg8000.exceptions.DatabaseError):
+        pg8000.native.Connection("app", host=ep["Address"], port=ep["Port"], password="password1",
+                                 database="orders")
 
     c = rds.create_db_cluster(DBClusterIdentifier="aurora", Engine="aurora-mysql", MasterUsername="admin",
                               MasterUserPassword="password1", DatabaseName="app")["DBCluster"]

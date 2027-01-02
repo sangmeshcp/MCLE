@@ -81,6 +81,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Managed Blockchain](#aws-managedblockchain) | T2 | custom | 27 | 10 | 0 | 17 | 0 | 27/27 |
 | aws | [Elemental MediaConvert](#aws-mediaconvert) | T2 | custom | 34 | 12 | 0 | 22 | 0 | 34/34 |
 | aws | [MemoryDB](#aws-memorydb) | T2 | custom | 45 | 19 | 0 | 26 | 0 | 45/45 |
+| aws | [Amazon MQ](#aws-mq) | T2 | custom | 25 | 1 | 0 | 24 | 0 | 25/25 |
 | aws | [OpenSearch Service](#aws-opensearch) | T2 | custom | 135 | 115 | 0 | 20 | 0 | 135/135 |
 | aws | [OpenSearch Service domain endpoints](#aws-opensearchdata) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 23 | 0 | 41 | 0 | 64/64 |
@@ -6101,6 +6102,38 @@ MemoryDB — `mcle-svc-aws-memorydb` — spec `specs/aws/api/memorydb.json` (smi
 | `UpdateParameterGroup` | L2 | ✔ | `memorydb:UpdateParameterGroup` | custom | none | control |
 | `UpdateSubnetGroup` | L2 | ✔ | `memorydb:UpdateSubnetGroup` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `memorydb:UpdateUser` | custom | none | control |
+
+### aws-mq
+
+Amazon MQ — `mcle-svc-aws-mq` — spec `specs/aws/api/mq.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-11-27), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateBroker` | L2 | ✔ | `mq:CreateBroker` | custom | none | control |
+| `CreateConfiguration` | L2 | ✔ | `mq:CreateConfiguration` | custom | none | control |
+| `CreateTags` | L2 | ✔ | `mq:CreateTags` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `mq:CreateUser` | custom | none | control |
+| `DeleteBroker` | L2 | ✔ | `mq:DeleteBroker` | custom | none | control |
+| `DeleteConfiguration` | L2 | ✔ | `mq:DeleteConfiguration` | custom | none | control |
+| `DeleteTags` | L2 | ✔ | `mq:DeleteTags` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `mq:DeleteUser` | custom | none | control |
+| `DescribeBroker` | L2 | ✔ | `mq:DescribeBroker` | custom | none | control |
+| `DescribeBrokerEngineTypes` | L2 | ✔ | `mq:DescribeBrokerEngineTypes` | custom | none | control |
+| `DescribeBrokerInstanceOptions` | L2 | ✔ | `mq:DescribeBrokerInstanceOptions` | custom | none | control |
+| `DescribeConfiguration` | L2 | ✔ | `mq:DescribeConfiguration` | custom | none | control |
+| `DescribeConfigurationRevision` | L2 | ✔ | `mq:DescribeConfigurationRevision` | custom | none | control |
+| `DescribeSharedResources` | L2 | ✔ | `mq:DescribeSharedResources` | custom | none | control |
+| `DescribeUser` | L2 | ✔ | `mq:DescribeUser` | custom | none | control |
+| `ListBrokers` | L2 | ✔ | `mq:ListBrokers` | custom | none | control |
+| `ListConfigurationRevisions` | L2 | ✔ | `mq:ListConfigurationRevisions` | custom | none | control |
+| `ListConfigurations` | L2 | ✔ | `mq:ListConfigurations` | custom | none | control |
+| `ListTags` | L2 | ✔ | `mq:ListTags` | custom | none | control |
+| `ListUsers` | L2 | ✔ | `mq:ListUsers` | custom | none | control |
+| `Promote` | L0 | — | `mq:Promote` | — | none | control |
+| `RebootBroker` | L2 | ✔ | `mq:RebootBroker` | custom | none | control |
+| `UpdateBroker` | L2 | ✔ | `mq:UpdateBroker` | custom | none | control |
+| `UpdateConfiguration` | L2 | ✔ | `mq:UpdateConfiguration` | custom | none | control |
+| `UpdateUser` | L2 | ✔ | `mq:UpdateUser` | custom | none | control |
 
 ### aws-opensearch
 
