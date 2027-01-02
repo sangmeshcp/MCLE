@@ -42,3 +42,18 @@ Resource shares with principal and resource associations, invitations between ac
 sandbox (accept and reject), customer managed permissions and tags. A share grants no access:
 no other service reads it. Accounts do not see shares made to their organization or
 organizational unit, and AWS managed permissions are not provided.
+
+## Cloud Asset Inventory (Google Cloud)
+
+`searchAllResources` and `assets.list` read one project's resources through each service's own
+list method, as the caller, so nothing is copied and nothing is stale. Under IAM enforcement the
+caller needs the list permission of each type as well as `cloudasset.*`.
+
+Asset types: Pub/Sub topics and subscriptions, Cloud Storage buckets, secrets, service accounts,
+Compute Engine networks, subnetworks, firewalls, addresses, instances and disks, DNS zones,
+BigQuery datasets, Filestore instances, Batch jobs, CA pools and Service Directory namespaces.
+Other resources are not listed.
+
+A query is words and `field:value` or `field=value` terms joined by `AND`, on `name`,
+`displayName`, `description`, `location`, `state`, `project`, `assetType` and `labels`; a value
+may end in `*`. Anything else is refused.

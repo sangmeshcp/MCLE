@@ -161,6 +161,7 @@
 /services/gcp/bigquery/ @mcle/gcp
 /services/gcp/bigtable/ @mcle/gcp
 /services/gcp/certificatemanager/ @mcle/gcp
+/services/gcp/cloudasset/ @mcle/gcp
 /services/gcp/cloudfunctions/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp

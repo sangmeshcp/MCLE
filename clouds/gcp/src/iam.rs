@@ -219,6 +219,7 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "privateca.*.get",
             "privateca.*.list",
         ],
+        "roles/cloudasset.viewer" | "roles/cloudasset.owner" => &["cloudasset.*"],
         "roles/batch.jobsAdmin" | "roles/batch.jobsEditor" => &["batch.*"],
         "roles/batch.jobsViewer" => &["batch.*.get", "batch.*.list"],
         "roles/file.editor" => &["file.*"],
