@@ -90,3 +90,20 @@ replaces it). MCLE reads the jar as the service execution role, puts the propert
 containers' output to the application's CloudWatch logging option. AWS's connectors are not in the
 image. Snapshots are records: no savepoint is taken or restored. SQL and Studio notebook
 applications do not run. No real Flink image has been run in MCLE's tests.
+
+## Amazon Managed Workflows for Apache Airflow (MWAA)
+
+`mwaa` keeps environments and their tags. Without `--sidecars` they are records: they report
+`AVAILABLE`, nothing runs behind them, and web tokens, CLI tokens and `InvokeRestApi` are refused.
+
+With `--sidecars` each environment is one container of the Apache Airflow image
+(`MCLE_AIRFLOW_IMAGE`) running `airflow standalone`. The DAGs under `DagS3Path` are read from
+MCLE's S3 as the execution role, and copied again every 30 seconds.
+`AirflowConfigurationOptions` become `AIRFLOW__SECTION__KEY` variables, and DAGs that use boto3
+reach MCLE. `InvokeRestApi` calls Airflow's REST API, and `WebserverUrl` is the web server's
+loopback address, with authentication turned off. Plugins, requirements, startup scripts and
+Airflow 2 are refused. No real Airflow image has been run in MCLE's tests.
+
+SDKs put `api.`, `env.` or `ops.` before the endpoint's host name for MWAA. With a local
+endpoint, turn that off (boto3: `Config(inject_host_prefix=False)`) or use a host name whose
+prefixed form resolves to MCLE.

@@ -1,0 +1,84 @@
+[service]
+cloud = "aws"
+name = "mwaa"
+display = "Managed Workflows for Apache Airflow"
+tier = "T2"
+engines = ["compute"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "airflow"
+known_gaps = [
+  "SDKs send MWAA calls to an api., env. or ops. host prefix; with a local endpoint the prefix must be turned off or resolve to MCLE",
+  "without --sidecars environments are records: they report AVAILABLE, nothing runs behind them, and tokens and InvokeRestApi are refused",
+  "with --sidecars each environment is one container of the Apache Airflow image (MCLE_AIRFLOW_IMAGE, Airflow 3) running `airflow standalone` with its SQLite database: no separate workers, environment class and worker counts change nothing, and the database is lost with the container. No real Airflow image has been run in MCLE's tests",
+  "DAGs are copied from S3 when the environment starts, every 30 seconds and before InvokeRestApi; bucket versioning is not required",
+  "plugins.zip, requirements.txt, startup scripts and Airflow 2 versions are refused with --sidecars",
+  "the web server has authentication turned off and listens on loopback only; web and CLI tokens are not checked and MWAA's /aws_mwaa/cli endpoint is not served",
+  "all of the container's output goes to the scheduler log group, and only when scheduler logs are enabled",
+  "PublishMetrics is not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552"
+format = "smithy"
+spec = "specs/aws/api/mwaa.json"
+version = "2020-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateEnvironment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.GetEnvironment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.UpdateEnvironment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.DeleteEnvironment]
+custom = true
+level = "L2"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.CreateCliToken]
+custom = true
+level = "L1"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.CreateWebLoginToken]
+custom = true
+level = "L1"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.InvokeRestApi]
+custom = true
+level = "L2"
+resource = "template:arn:aws:airflow:{region}:{account}:environment/{Name}"
+
+[ops.ListEnvironments]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"

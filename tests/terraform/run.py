@@ -146,15 +146,21 @@ class Tunnel(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 class TunnelHandler(socketserver.StreamRequestHandler):
     def handle(self):
-        line = self.rfile.readline().decode("latin-1")
-        while self.rfile.readline() not in (b"\r\n", b"\n", b""):
-            pass
-        if not line.startswith("CONNECT "):
-            self.wfile.write(b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\n\r\n")
-            return
+        head = [self.rfile.readline()]
+        while head[-1] not in (b"\r\n", b"\n", b""):
+            head.append(self.rfile.readline())
         upstream = socket.create_connection(self.server.target)
-        self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
-        self.wfile.flush()
+        # Bytes that came with the headers are in rfile's buffer, out of the pump's reach.
+        self.connection.setblocking(False)
+        buffered = self.rfile.read1(65536) or b""
+        self.connection.setblocking(True)
+        if head[0].startswith(b"CONNECT "):
+            self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+            self.wfile.flush()
+        else:
+            # Plain HTTP to a prefixed host name (`api.127.0.0.1`): the emulator takes the
+            # absolute form as it is.
+            upstream.sendall(b"".join(head) + buffered)
 
         def pump(src, dst):
             try:
@@ -276,7 +282,8 @@ def proxy_env(proxy):
     """Sends a child through `proxy`. Both spellings: some SDKs prefer the lowercase ones."""
     url = f"http://127.0.0.1:{proxy.server_address[1]}"
     local = "127.0.0.1,localhost"
-    return {"HTTPS_PROXY": url, "https_proxy": url, "NO_PROXY": local, "no_proxy": local}
+    return {"HTTPS_PROXY": url, "https_proxy": url, "HTTP_PROXY": url, "http_proxy": url,
+            "NO_PROXY": local, "no_proxy": local}
 
 
 def cycle(url, d, sb_env, workdir, after_init=None):
