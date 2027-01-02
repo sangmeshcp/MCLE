@@ -1,0 +1,124 @@
+[service]
+cloud = "aws"
+name = "ram"
+display = "Resource Access Manager"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "A share grants no access: no other service reads it. Shared resources are not checked to exist.",
+    "Accounts do not see shares made to their organization or organizational unit.",
+    "AWS managed permissions are not provided; only customer managed permissions, with a single version.",
+    "ListResourceTypes returns a partial list of types. Source constraints, permission template parameters and share configuration are refused.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/ram.json"
+version = "2018-01-04"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateResourceShare]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreatePermission]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResourceShares]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResourceShareAssociations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetResourceShareInvitations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListPermissions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.EnableSharingWithAwsOrganization]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResourceTypes]
+custom = true
+level = "L1"
+resource = "scope"
+
+[ops.UpdateResourceShare]
+custom = true
+level = "L2"
+resource = "template:{resourceShareArn}"
+
+[ops.DeleteResourceShare]
+custom = true
+level = "L2"
+resource = "template:{resourceShareArn}"
+
+[ops.AssociateResourceShare]
+custom = true
+level = "L2"
+resource = "template:{resourceShareArn}"
+
+[ops.DisassociateResourceShare]
+custom = true
+level = "L2"
+resource = "template:{resourceShareArn}"
+
+[ops.ListResourceSharePermissions]
+custom = true
+level = "L2"
+resource = "template:{resourceShareArn}"
+
+[ops.GetPermission]
+custom = true
+level = "L2"
+resource = "template:{permissionArn}"
+
+[ops.DeletePermission]
+custom = true
+level = "L2"
+resource = "template:{permissionArn}"
+
+[ops.AcceptResourceShareInvitation]
+custom = true
+level = "L2"
+resource = "template:{resourceShareInvitationArn}"
+
+[ops.RejectResourceShareInvitation]
+custom = true
+level = "L2"
+resource = "template:{resourceShareInvitationArn}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"

@@ -4,11 +4,13 @@
 
 #![forbid(unsafe_code)]
 
+mod catalog;
 mod engine;
 mod graph;
 mod model;
 mod provider;
 
+pub use catalog::{publish, published};
 pub use engine::{NewStack, StackEngine, Update};
 pub use model::*;
 pub use provider::{Loader, ResourceProvider, StackCx, Template};

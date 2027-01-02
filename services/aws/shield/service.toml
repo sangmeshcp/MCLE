@@ -1,0 +1,107 @@
+[service]
+cloud = "aws"
+name = "shield"
+display = "Shield"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Nothing is protected and no attack is ever detected: the subscription and protections are records only.",
+    "Protected resources are checked by the shape of their ARN, not for existence.",
+    "Protection groups, attacks, DRT access, health checks and proactive engagement are not served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/shield.json"
+version = "2016-06-02"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateSubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateSubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeSubscription]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetSubscriptionState]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateProtection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeProtection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListProtections]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteProtection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.EnableApplicationLayerAutomaticResponse]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateApplicationLayerAutomaticResponse]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DisableApplicationLayerAutomaticResponse]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceARN"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceARN"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceARN"

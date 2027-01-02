@@ -1,0 +1,258 @@
+[service]
+cloud = "aws"
+name = "swf"
+display = "Simple Workflow"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Lambda tasks are refused: a ScheduleLambdaFunction decision fails the whole RespondDecisionTaskCompleted call with OperationNotPermittedFault.",
+    "A poll with no task is held 5 seconds, not 60.",
+    "Timers and timeouts are applied when the domain is next called, with their own times in the history.",
+    "Service quotas on request rates and on registered domains and types are not enforced.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/swf.json"
+version = "2012-01-25"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.RegisterDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{name}"
+
+[ops.DescribeDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{name}"
+
+[ops.DeprecateDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{name}"
+
+[ops.UndeprecateDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{name}"
+
+[ops.ListDomains]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RegisterWorkflowType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DescribeWorkflowType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.ListWorkflowTypes]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DeprecateWorkflowType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.UndeprecateWorkflowType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DeleteWorkflowType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.RegisterActivityType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DescribeActivityType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.ListActivityTypes]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DeprecateActivityType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.UndeprecateActivityType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DeleteActivityType]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.StartWorkflowExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.SignalWorkflowExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.RequestCancelWorkflowExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.TerminateWorkflowExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.DescribeWorkflowExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.GetWorkflowExecutionHistory]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.ListOpenWorkflowExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.ListClosedWorkflowExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.CountOpenWorkflowExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.CountClosedWorkflowExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.CountPendingDecisionTasks]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.CountPendingActivityTasks]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.PollForDecisionTask]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.PollForActivityTask]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:swf:{region}:{account}:/domain/{domain}"
+
+[ops.RespondDecisionTaskCompleted]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RespondActivityTaskCompleted]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RespondActivityTaskFailed]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RespondActivityTaskCanceled]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RecordActivityTaskHeartbeat]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"

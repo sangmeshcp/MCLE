@@ -4,6 +4,42 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AutomaticOSUpgradePolicy {
+    #[serde(
+        rename = "disableAutomaticRollback",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_automatic_rollback: Option<bool>,
+    #[serde(
+        rename = "enableAutomaticOSUpgrade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_automatic_os_upgrade: Option<bool>,
+    #[serde(
+        rename = "osRollingUpgradeDeferral",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub os_rolling_upgrade_deferral: Option<bool>,
+    #[serde(
+        rename = "useRollingUpgradePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_rolling_upgrade_policy: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AutomaticRepairsPolicy {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "gracePeriod", skip_serializing_if = "Option::is_none")]
+    pub grace_period: Option<String>,
+    #[serde(rename = "repairAction", skip_serializing_if = "Option::is_none")]
+    pub repair_action: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AvailablePatchSummary {
     #[serde(
         rename = "assessmentActivityId",
@@ -276,6 +312,32 @@ pub struct LastPatchInstallationSummary {
     pub status: Option<String>,
 }
 
+pub type OrchestrationMode = String;
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OrchestrationServiceSummary {
+    #[serde(rename = "serviceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+    #[serde(rename = "serviceState", skip_serializing_if = "Option::is_none")]
+    pub service_state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PriorityMixPolicy {
+    #[serde(
+        rename = "baseRegularPriorityCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub base_regular_priority_count: Option<i64>,
+    #[serde(
+        rename = "regularPriorityPercentageAboveBase",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub regular_priority_percentage_above_base: Option<i64>,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PropertyUpdatesInProgress {
@@ -285,9 +347,144 @@ pub struct PropertyUpdatesInProgress {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ResiliencyPolicy {
+    #[serde(
+        rename = "resilientVMCreationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resilient_vm_creation_policy: Option<Box<ResilientVMCreationPolicy>>,
+    #[serde(
+        rename = "resilientVMDeletionPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resilient_vm_deletion_policy: Option<Box<ResilientVMDeletionPolicy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResilientVMCreationPolicy {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ResilientVMDeletionPolicy {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RollingUpgradePolicy {
+    #[serde(
+        rename = "enableCrossZoneUpgrade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_cross_zone_upgrade: Option<bool>,
+    #[serde(
+        rename = "maxBatchInstancePercent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_batch_instance_percent: Option<i64>,
+    #[serde(rename = "maxSurge", skip_serializing_if = "Option::is_none")]
+    pub max_surge: Option<bool>,
+    #[serde(
+        rename = "maxUnhealthyInstancePercent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_unhealthy_instance_percent: Option<i64>,
+    #[serde(
+        rename = "maxUnhealthyUpgradedInstancePercent",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_unhealthy_upgraded_instance_percent: Option<i64>,
+    #[serde(
+        rename = "pauseTimeBetweenBatches",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pause_time_between_batches: Option<String>,
+    #[serde(
+        rename = "prioritizeUnhealthyInstances",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub prioritize_unhealthy_instances: Option<bool>,
+    #[serde(
+        rename = "rollbackFailedInstancesOnPolicyBreach",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rollback_failed_instances_on_policy_breach: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScaleInPolicy {
+    #[serde(rename = "forceDeletion", skip_serializing_if = "Option::is_none")]
+    pub force_deletion: Option<bool>,
+    #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SecurityPostureReference {
+    #[serde(rename = "excludeExtensions", skip_serializing_if = "Option::is_none")]
+    pub exclude_extensions: Option<Vec<String>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "isOverridable", skip_serializing_if = "Option::is_none")]
+    pub is_overridable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SecurityPostureReferenceUpdate {
+    #[serde(rename = "excludeExtensions", skip_serializing_if = "Option::is_none")]
+    pub exclude_extensions: Option<Vec<String>>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "isOverridable", skip_serializing_if = "Option::is_none")]
+    pub is_overridable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServiceArtifactReference {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ShareInfoElement {
     #[serde(rename = "vmUri", skip_serializing_if = "Option::is_none")]
     pub vm_uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SpotRestorePolicy {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "restoreTimeout", skip_serializing_if = "Option::is_none")]
+    pub restore_timeout: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpgradePolicy {
+    #[serde(
+        rename = "automaticOSUpgradePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automatic_os_upgrade_policy: Option<Box<AutomaticOSUpgradePolicy>>,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+    #[serde(
+        rename = "rollingUpgradePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rolling_upgrade_policy: Option<Box<RollingUpgradePolicy>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -627,6 +824,1080 @@ pub struct VirtualMachineProperties {
     pub virtual_machine_scale_set: Option<serde_json::Value>,
     #[serde(rename = "vmId", skip_serializing_if = "Option::is_none")]
     pub vm_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSet {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "extendedLocation", skip_serializing_if = "Option::is_none")]
+    pub extended_location: Option<serde_json::Value>,
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<Box<VirtualMachineScaleSetIdentity>>,
+    #[serde(rename = "plan", skip_serializing_if = "Option::is_none")]
+    pub plan: Option<serde_json::Value>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetProperties>>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<serde_json::Value>,
+    #[serde(rename = "zones", skip_serializing_if = "Option::is_none")]
+    pub zones: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetDataDisk {
+    #[serde(rename = "caching", skip_serializing_if = "Option::is_none")]
+    pub caching: Option<serde_json::Value>,
+    #[serde(rename = "createOption", skip_serializing_if = "Option::is_none")]
+    pub create_option: Option<serde_json::Value>,
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<serde_json::Value>,
+    #[serde(rename = "diskIOPSReadWrite", skip_serializing_if = "Option::is_none")]
+    pub disk_iops_read_write: Option<i64>,
+    #[serde(rename = "diskMBpsReadWrite", skip_serializing_if = "Option::is_none")]
+    pub disk_m_bps_read_write: Option<i64>,
+    #[serde(rename = "diskSizeGB", skip_serializing_if = "Option::is_none")]
+    pub disk_size_gb: Option<i64>,
+    #[serde(rename = "lun", skip_serializing_if = "Option::is_none")]
+    pub lun: Option<i64>,
+    #[serde(rename = "managedDisk", skip_serializing_if = "Option::is_none")]
+    pub managed_disk: Option<Box<VirtualMachineScaleSetManagedDiskParameters>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "writeAcceleratorEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub write_accelerator_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetExtension {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetExtensionProperties>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetExtensionListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualMachineScaleSetExtension>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetExtensionProfile {
+    #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
+    pub extensions: Option<Vec<VirtualMachineScaleSetExtension>>,
+    #[serde(
+        rename = "extensionsTimeBudget",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub extensions_time_budget: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetExtensionProperties {
+    #[serde(
+        rename = "autoUpgradeMinorVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_upgrade_minor_version: Option<bool>,
+    #[serde(
+        rename = "enableAutomaticUpgrade",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_automatic_upgrade: Option<bool>,
+    #[serde(rename = "forceUpdateTag", skip_serializing_if = "Option::is_none")]
+    pub force_update_tag: Option<String>,
+    #[serde(rename = "protectedSettings", skip_serializing_if = "Option::is_none")]
+    pub protected_settings: Option<serde_json::Value>,
+    #[serde(
+        rename = "protectedSettingsFromKeyVault",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub protected_settings_from_key_vault: Option<serde_json::Value>,
+    #[serde(
+        rename = "provisionAfterExtensions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub provision_after_extensions: Option<Vec<String>>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<String>,
+    #[serde(rename = "publisher", skip_serializing_if = "Option::is_none")]
+    pub publisher: Option<String>,
+    #[serde(rename = "settings", skip_serializing_if = "Option::is_none")]
+    pub settings: Option<serde_json::Value>,
+    #[serde(rename = "suppressFailures", skip_serializing_if = "Option::is_none")]
+    pub suppress_failures: Option<bool>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "typeHandlerVersion", skip_serializing_if = "Option::is_none")]
+    pub type_handler_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetExtensionUpdate {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetExtensionProperties>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetHardwareProfile {
+    #[serde(rename = "vmSizeProperties", skip_serializing_if = "Option::is_none")]
+    pub vm_size_properties: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetIPConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetIPConfigurationProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetIPConfigurationProperties {
+    #[serde(
+        rename = "applicationGatewayBackendAddressPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_gateway_backend_address_pools: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "applicationSecurityGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_security_groups: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "loadBalancerBackendAddressPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancer_backend_address_pools: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "loadBalancerInboundNatPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancer_inbound_nat_pools: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+    #[serde(
+        rename = "privateIPAddressVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_ip_address_version: Option<String>,
+    #[serde(
+        rename = "publicIPAddressConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_ip_address_configuration:
+        Option<Box<VirtualMachineScaleSetPublicIPAddressConfiguration>>,
+    #[serde(rename = "subnet", skip_serializing_if = "Option::is_none")]
+    pub subnet: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetIdentity {
+    #[serde(rename = "principalId", skip_serializing_if = "Option::is_none")]
+    pub principal_id: Option<String>,
+    #[serde(rename = "tenantId", skip_serializing_if = "Option::is_none")]
+    pub tenant_id: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(
+        rename = "userAssignedIdentities",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_assigned_identities: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetInstanceView {
+    #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
+    pub extensions: Option<Vec<VirtualMachineScaleSetVMExtensionsSummary>>,
+    #[serde(
+        rename = "orchestrationServices",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub orchestration_services: Option<Vec<OrchestrationServiceSummary>>,
+    #[serde(rename = "statuses", skip_serializing_if = "Option::is_none")]
+    pub statuses: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "virtualMachine", skip_serializing_if = "Option::is_none")]
+    pub virtual_machine: Option<Box<VirtualMachineScaleSetInstanceViewStatusesSummary>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetInstanceViewStatusesSummary {
+    #[serde(rename = "statusesSummary", skip_serializing_if = "Option::is_none")]
+    pub statuses_summary: Option<Vec<VirtualMachineStatusCodeCount>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetIpTag {
+    #[serde(rename = "ipTagType", skip_serializing_if = "Option::is_none")]
+    pub ip_tag_type: Option<String>,
+    #[serde(rename = "tag", skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualMachineScaleSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetListSkusResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualMachineScaleSetSku>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetListWithLinkResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualMachineScaleSet>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetManagedDiskParameters {
+    #[serde(rename = "diskEncryptionSet", skip_serializing_if = "Option::is_none")]
+    pub disk_encryption_set: Option<serde_json::Value>,
+    #[serde(rename = "securityProfile", skip_serializing_if = "Option::is_none")]
+    pub security_profile: Option<serde_json::Value>,
+    #[serde(rename = "storageAccountType", skip_serializing_if = "Option::is_none")]
+    pub storage_account_type: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetNetworkConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetNetworkConfigurationProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetNetworkConfigurationDnsSettings {
+    #[serde(rename = "dnsServers", skip_serializing_if = "Option::is_none")]
+    pub dns_servers: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetNetworkConfigurationProperties {
+    #[serde(rename = "auxiliaryMode", skip_serializing_if = "Option::is_none")]
+    pub auxiliary_mode: Option<String>,
+    #[serde(rename = "auxiliarySku", skip_serializing_if = "Option::is_none")]
+    pub auxiliary_sku: Option<String>,
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<String>,
+    #[serde(
+        rename = "disableTcpStateTracking",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_tcp_state_tracking: Option<bool>,
+    #[serde(rename = "dnsSettings", skip_serializing_if = "Option::is_none")]
+    pub dns_settings: Option<Box<VirtualMachineScaleSetNetworkConfigurationDnsSettings>>,
+    #[serde(
+        rename = "enableAcceleratedNetworking",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_accelerated_networking: Option<bool>,
+    #[serde(rename = "enableFpga", skip_serializing_if = "Option::is_none")]
+    pub enable_fpga: Option<bool>,
+    #[serde(rename = "enableIPForwarding", skip_serializing_if = "Option::is_none")]
+    pub enable_ip_forwarding: Option<bool>,
+    #[serde(rename = "ipConfigurations", skip_serializing_if = "Option::is_none")]
+    pub ip_configurations: Option<Vec<VirtualMachineScaleSetIPConfiguration>>,
+    #[serde(
+        rename = "networkSecurityGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_security_group: Option<serde_json::Value>,
+    #[serde(rename = "primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetNetworkProfile {
+    #[serde(rename = "healthProbe", skip_serializing_if = "Option::is_none")]
+    pub health_probe: Option<serde_json::Value>,
+    #[serde(rename = "networkApiVersion", skip_serializing_if = "Option::is_none")]
+    pub network_api_version: Option<String>,
+    #[serde(
+        rename = "networkInterfaceConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_interface_configurations: Option<Vec<VirtualMachineScaleSetNetworkConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetOSDisk {
+    #[serde(rename = "caching", skip_serializing_if = "Option::is_none")]
+    pub caching: Option<serde_json::Value>,
+    #[serde(rename = "createOption", skip_serializing_if = "Option::is_none")]
+    pub create_option: Option<serde_json::Value>,
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<serde_json::Value>,
+    #[serde(rename = "diffDiskSettings", skip_serializing_if = "Option::is_none")]
+    pub diff_disk_settings: Option<serde_json::Value>,
+    #[serde(rename = "diskSizeGB", skip_serializing_if = "Option::is_none")]
+    pub disk_size_gb: Option<i64>,
+    #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
+    pub image: Option<serde_json::Value>,
+    #[serde(rename = "managedDisk", skip_serializing_if = "Option::is_none")]
+    pub managed_disk: Option<Box<VirtualMachineScaleSetManagedDiskParameters>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "osType", skip_serializing_if = "Option::is_none")]
+    pub os_type: Option<String>,
+    #[serde(rename = "vhdContainers", skip_serializing_if = "Option::is_none")]
+    pub vhd_containers: Option<Vec<String>>,
+    #[serde(
+        rename = "writeAcceleratorEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub write_accelerator_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetOSProfile {
+    #[serde(rename = "adminPassword", skip_serializing_if = "Option::is_none")]
+    pub admin_password: Option<String>,
+    #[serde(rename = "adminUsername", skip_serializing_if = "Option::is_none")]
+    pub admin_username: Option<String>,
+    #[serde(
+        rename = "allowExtensionOperations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_extension_operations: Option<bool>,
+    #[serde(rename = "computerNamePrefix", skip_serializing_if = "Option::is_none")]
+    pub computer_name_prefix: Option<String>,
+    #[serde(rename = "customData", skip_serializing_if = "Option::is_none")]
+    pub custom_data: Option<String>,
+    #[serde(rename = "linuxConfiguration", skip_serializing_if = "Option::is_none")]
+    pub linux_configuration: Option<serde_json::Value>,
+    #[serde(
+        rename = "requireGuestProvisionSignal",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub require_guest_provision_signal: Option<bool>,
+    #[serde(rename = "secrets", skip_serializing_if = "Option::is_none")]
+    pub secrets: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "windowsConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub windows_configuration: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetProperties {
+    #[serde(
+        rename = "additionalCapabilities",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_capabilities: Option<serde_json::Value>,
+    #[serde(
+        rename = "automaticRepairsPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automatic_repairs_policy: Option<Box<AutomaticRepairsPolicy>>,
+    #[serde(
+        rename = "constrainedMaximumCapacity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub constrained_maximum_capacity: Option<bool>,
+    #[serde(
+        rename = "doNotRunExtensionsOnOverprovisionedVMs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub do_not_run_extensions_on_overprovisioned_v_ms: Option<bool>,
+    #[serde(rename = "hostGroup", skip_serializing_if = "Option::is_none")]
+    pub host_group: Option<serde_json::Value>,
+    #[serde(rename = "orchestrationMode", skip_serializing_if = "Option::is_none")]
+    pub orchestration_mode: Option<Box<OrchestrationMode>>,
+    #[serde(rename = "overprovision", skip_serializing_if = "Option::is_none")]
+    pub overprovision: Option<bool>,
+    #[serde(
+        rename = "platformFaultDomainCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub platform_fault_domain_count: Option<i64>,
+    #[serde(rename = "priorityMixPolicy", skip_serializing_if = "Option::is_none")]
+    pub priority_mix_policy: Option<Box<PriorityMixPolicy>>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<String>,
+    #[serde(
+        rename = "proximityPlacementGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub proximity_placement_group: Option<serde_json::Value>,
+    #[serde(rename = "resiliencyPolicy", skip_serializing_if = "Option::is_none")]
+    pub resiliency_policy: Option<Box<ResiliencyPolicy>>,
+    #[serde(rename = "scaleInPolicy", skip_serializing_if = "Option::is_none")]
+    pub scale_in_policy: Option<Box<ScaleInPolicy>>,
+    #[serde(
+        rename = "scheduledEventsPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_events_policy: Option<serde_json::Value>,
+    #[serde(
+        rename = "singlePlacementGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub single_placement_group: Option<bool>,
+    #[serde(rename = "spotRestorePolicy", skip_serializing_if = "Option::is_none")]
+    pub spot_restore_policy: Option<Box<SpotRestorePolicy>>,
+    #[serde(rename = "timeCreated", skip_serializing_if = "Option::is_none")]
+    pub time_created: Option<String>,
+    #[serde(rename = "uniqueId", skip_serializing_if = "Option::is_none")]
+    pub unique_id: Option<String>,
+    #[serde(rename = "upgradePolicy", skip_serializing_if = "Option::is_none")]
+    pub upgrade_policy: Option<Box<UpgradePolicy>>,
+    #[serde(
+        rename = "virtualMachineProfile",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub virtual_machine_profile: Option<Box<VirtualMachineScaleSetVMProfile>>,
+    #[serde(rename = "zoneBalance", skip_serializing_if = "Option::is_none")]
+    pub zone_balance: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetPublicIPAddressConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetPublicIPAddressConfigurationProperties>>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings {
+    #[serde(rename = "domainNameLabel", skip_serializing_if = "Option::is_none")]
+    pub domain_name_label: Option<String>,
+    #[serde(
+        rename = "domainNameLabelScope",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub domain_name_label_scope: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetPublicIPAddressConfigurationProperties {
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<String>,
+    #[serde(rename = "dnsSettings", skip_serializing_if = "Option::is_none")]
+    pub dns_settings: Option<Box<VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings>>,
+    #[serde(
+        rename = "idleTimeoutInMinutes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_timeout_in_minutes: Option<i64>,
+    #[serde(rename = "ipTags", skip_serializing_if = "Option::is_none")]
+    pub ip_tags: Option<Vec<VirtualMachineScaleSetIpTag>>,
+    #[serde(
+        rename = "publicIPAddressVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_ip_address_version: Option<String>,
+    #[serde(rename = "publicIPPrefix", skip_serializing_if = "Option::is_none")]
+    pub public_ip_prefix: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetSku {
+    #[serde(rename = "capacity", skip_serializing_if = "Option::is_none")]
+    pub capacity: Option<Box<VirtualMachineScaleSetSkuCapacity>>,
+    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
+    pub resource_type: Option<String>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetSkuCapacity {
+    #[serde(rename = "defaultCapacity", skip_serializing_if = "Option::is_none")]
+    pub default_capacity: Option<i64>,
+    #[serde(rename = "maximum", skip_serializing_if = "Option::is_none")]
+    pub maximum: Option<i64>,
+    #[serde(rename = "minimum", skip_serializing_if = "Option::is_none")]
+    pub minimum: Option<i64>,
+    #[serde(rename = "scaleType", skip_serializing_if = "Option::is_none")]
+    pub scale_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetStorageProfile {
+    #[serde(rename = "dataDisks", skip_serializing_if = "Option::is_none")]
+    pub data_disks: Option<Vec<VirtualMachineScaleSetDataDisk>>,
+    #[serde(rename = "diskControllerType", skip_serializing_if = "Option::is_none")]
+    pub disk_controller_type: Option<String>,
+    #[serde(rename = "imageReference", skip_serializing_if = "Option::is_none")]
+    pub image_reference: Option<serde_json::Value>,
+    #[serde(rename = "osDisk", skip_serializing_if = "Option::is_none")]
+    pub os_disk: Option<Box<VirtualMachineScaleSetOSDisk>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdate {
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<Box<VirtualMachineScaleSetIdentity>>,
+    #[serde(rename = "plan", skip_serializing_if = "Option::is_none")]
+    pub plan: Option<serde_json::Value>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetUpdateProperties>>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateIPConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetUpdateIPConfigurationProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateIPConfigurationProperties {
+    #[serde(
+        rename = "applicationGatewayBackendAddressPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_gateway_backend_address_pools: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "applicationSecurityGroups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_security_groups: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "loadBalancerBackendAddressPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancer_backend_address_pools: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "loadBalancerInboundNatPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub load_balancer_inbound_nat_pools: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+    #[serde(
+        rename = "privateIPAddressVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_ip_address_version: Option<String>,
+    #[serde(
+        rename = "publicIPAddressConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_ip_address_configuration:
+        Option<Box<VirtualMachineScaleSetUpdatePublicIPAddressConfiguration>>,
+    #[serde(rename = "subnet", skip_serializing_if = "Option::is_none")]
+    pub subnet: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateNetworkConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetUpdateNetworkConfigurationProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateNetworkConfigurationProperties {
+    #[serde(rename = "auxiliaryMode", skip_serializing_if = "Option::is_none")]
+    pub auxiliary_mode: Option<String>,
+    #[serde(rename = "auxiliarySku", skip_serializing_if = "Option::is_none")]
+    pub auxiliary_sku: Option<String>,
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<String>,
+    #[serde(
+        rename = "disableTcpStateTracking",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_tcp_state_tracking: Option<bool>,
+    #[serde(rename = "dnsSettings", skip_serializing_if = "Option::is_none")]
+    pub dns_settings: Option<Box<VirtualMachineScaleSetNetworkConfigurationDnsSettings>>,
+    #[serde(
+        rename = "enableAcceleratedNetworking",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_accelerated_networking: Option<bool>,
+    #[serde(rename = "enableFpga", skip_serializing_if = "Option::is_none")]
+    pub enable_fpga: Option<bool>,
+    #[serde(rename = "enableIPForwarding", skip_serializing_if = "Option::is_none")]
+    pub enable_ip_forwarding: Option<bool>,
+    #[serde(rename = "ipConfigurations", skip_serializing_if = "Option::is_none")]
+    pub ip_configurations: Option<Vec<VirtualMachineScaleSetUpdateIPConfiguration>>,
+    #[serde(
+        rename = "networkSecurityGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_security_group: Option<serde_json::Value>,
+    #[serde(rename = "primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateNetworkProfile {
+    #[serde(rename = "healthProbe", skip_serializing_if = "Option::is_none")]
+    pub health_probe: Option<serde_json::Value>,
+    #[serde(rename = "networkApiVersion", skip_serializing_if = "Option::is_none")]
+    pub network_api_version: Option<String>,
+    #[serde(
+        rename = "networkInterfaceConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_interface_configurations:
+        Option<Vec<VirtualMachineScaleSetUpdateNetworkConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateOSDisk {
+    #[serde(rename = "caching", skip_serializing_if = "Option::is_none")]
+    pub caching: Option<serde_json::Value>,
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<serde_json::Value>,
+    #[serde(rename = "diffDiskSettings", skip_serializing_if = "Option::is_none")]
+    pub diff_disk_settings: Option<serde_json::Value>,
+    #[serde(rename = "diskSizeGB", skip_serializing_if = "Option::is_none")]
+    pub disk_size_gb: Option<i64>,
+    #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
+    pub image: Option<serde_json::Value>,
+    #[serde(rename = "managedDisk", skip_serializing_if = "Option::is_none")]
+    pub managed_disk: Option<Box<VirtualMachineScaleSetManagedDiskParameters>>,
+    #[serde(rename = "vhdContainers", skip_serializing_if = "Option::is_none")]
+    pub vhd_containers: Option<Vec<String>>,
+    #[serde(
+        rename = "writeAcceleratorEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub write_accelerator_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateOSProfile {
+    #[serde(rename = "customData", skip_serializing_if = "Option::is_none")]
+    pub custom_data: Option<String>,
+    #[serde(rename = "linuxConfiguration", skip_serializing_if = "Option::is_none")]
+    pub linux_configuration: Option<serde_json::Value>,
+    #[serde(rename = "secrets", skip_serializing_if = "Option::is_none")]
+    pub secrets: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "windowsConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub windows_configuration: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateProperties {
+    #[serde(
+        rename = "additionalCapabilities",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_capabilities: Option<serde_json::Value>,
+    #[serde(
+        rename = "automaticRepairsPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub automatic_repairs_policy: Option<Box<AutomaticRepairsPolicy>>,
+    #[serde(
+        rename = "doNotRunExtensionsOnOverprovisionedVMs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub do_not_run_extensions_on_overprovisioned_v_ms: Option<bool>,
+    #[serde(rename = "overprovision", skip_serializing_if = "Option::is_none")]
+    pub overprovision: Option<bool>,
+    #[serde(rename = "priorityMixPolicy", skip_serializing_if = "Option::is_none")]
+    pub priority_mix_policy: Option<Box<PriorityMixPolicy>>,
+    #[serde(
+        rename = "proximityPlacementGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub proximity_placement_group: Option<serde_json::Value>,
+    #[serde(rename = "resiliencyPolicy", skip_serializing_if = "Option::is_none")]
+    pub resiliency_policy: Option<Box<ResiliencyPolicy>>,
+    #[serde(rename = "scaleInPolicy", skip_serializing_if = "Option::is_none")]
+    pub scale_in_policy: Option<Box<ScaleInPolicy>>,
+    #[serde(
+        rename = "singlePlacementGroup",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub single_placement_group: Option<bool>,
+    #[serde(rename = "spotRestorePolicy", skip_serializing_if = "Option::is_none")]
+    pub spot_restore_policy: Option<Box<SpotRestorePolicy>>,
+    #[serde(rename = "upgradePolicy", skip_serializing_if = "Option::is_none")]
+    pub upgrade_policy: Option<Box<UpgradePolicy>>,
+    #[serde(
+        rename = "virtualMachineProfile",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub virtual_machine_profile: Option<Box<VirtualMachineScaleSetUpdateVMProfile>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdatePublicIPAddressConfiguration {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdatePublicIPAddressConfigurationProperties {
+    #[serde(rename = "deleteOption", skip_serializing_if = "Option::is_none")]
+    pub delete_option: Option<String>,
+    #[serde(rename = "dnsSettings", skip_serializing_if = "Option::is_none")]
+    pub dns_settings: Option<Box<VirtualMachineScaleSetPublicIPAddressConfigurationDnsSettings>>,
+    #[serde(
+        rename = "idleTimeoutInMinutes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub idle_timeout_in_minutes: Option<i64>,
+    #[serde(rename = "publicIPPrefix", skip_serializing_if = "Option::is_none")]
+    pub public_ip_prefix: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateStorageProfile {
+    #[serde(rename = "dataDisks", skip_serializing_if = "Option::is_none")]
+    pub data_disks: Option<Vec<VirtualMachineScaleSetDataDisk>>,
+    #[serde(rename = "diskControllerType", skip_serializing_if = "Option::is_none")]
+    pub disk_controller_type: Option<String>,
+    #[serde(rename = "imageReference", skip_serializing_if = "Option::is_none")]
+    pub image_reference: Option<serde_json::Value>,
+    #[serde(rename = "osDisk", skip_serializing_if = "Option::is_none")]
+    pub os_disk: Option<Box<VirtualMachineScaleSetUpdateOSDisk>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetUpdateVMProfile {
+    #[serde(rename = "billingProfile", skip_serializing_if = "Option::is_none")]
+    pub billing_profile: Option<serde_json::Value>,
+    #[serde(rename = "diagnosticsProfile", skip_serializing_if = "Option::is_none")]
+    pub diagnostics_profile: Option<serde_json::Value>,
+    #[serde(rename = "extensionProfile", skip_serializing_if = "Option::is_none")]
+    pub extension_profile: Option<Box<VirtualMachineScaleSetExtensionProfile>>,
+    #[serde(rename = "hardwareProfile", skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<Box<VirtualMachineScaleSetHardwareProfile>>,
+    #[serde(rename = "licenseType", skip_serializing_if = "Option::is_none")]
+    pub license_type: Option<String>,
+    #[serde(rename = "networkProfile", skip_serializing_if = "Option::is_none")]
+    pub network_profile: Option<Box<VirtualMachineScaleSetUpdateNetworkProfile>>,
+    #[serde(rename = "osProfile", skip_serializing_if = "Option::is_none")]
+    pub os_profile: Option<Box<VirtualMachineScaleSetUpdateOSProfile>>,
+    #[serde(
+        rename = "scheduledEventsProfile",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_events_profile: Option<serde_json::Value>,
+    #[serde(
+        rename = "securityPostureReference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub security_posture_reference: Option<Box<SecurityPostureReferenceUpdate>>,
+    #[serde(rename = "securityProfile", skip_serializing_if = "Option::is_none")]
+    pub security_profile: Option<serde_json::Value>,
+    #[serde(rename = "storageProfile", skip_serializing_if = "Option::is_none")]
+    pub storage_profile: Option<Box<VirtualMachineScaleSetUpdateStorageProfile>>,
+    #[serde(rename = "userData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVM {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<Box<VirtualMachineIdentity>>,
+    #[serde(rename = "instanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "plan", skip_serializing_if = "Option::is_none")]
+    pub plan: Option<serde_json::Value>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<VirtualMachineScaleSetVMProperties>>,
+    #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
+    pub resources: Option<Vec<VirtualMachineExtension>>,
+    #[serde(rename = "sku", skip_serializing_if = "Option::is_none")]
+    pub sku: Option<serde_json::Value>,
+    #[serde(rename = "zones", skip_serializing_if = "Option::is_none")]
+    pub zones: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMExtensionsSummary {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "statusesSummary", skip_serializing_if = "Option::is_none")]
+    pub statuses_summary: Option<Vec<VirtualMachineStatusCodeCount>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMInstanceIDs {
+    #[serde(rename = "instanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMInstanceRequiredIDs {
+    #[serde(rename = "instanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMInstanceView {
+    #[serde(rename = "assignedHost", skip_serializing_if = "Option::is_none")]
+    pub assigned_host: Option<String>,
+    #[serde(rename = "bootDiagnostics", skip_serializing_if = "Option::is_none")]
+    pub boot_diagnostics: Option<serde_json::Value>,
+    #[serde(rename = "computerName", skip_serializing_if = "Option::is_none")]
+    pub computer_name: Option<String>,
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
+    pub extensions: Option<Vec<VirtualMachineExtensionInstanceView>>,
+    #[serde(rename = "hyperVGeneration", skip_serializing_if = "Option::is_none")]
+    pub hyper_v_generation: Option<String>,
+    #[serde(
+        rename = "maintenanceRedeployStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maintenance_redeploy_status: Option<serde_json::Value>,
+    #[serde(rename = "osName", skip_serializing_if = "Option::is_none")]
+    pub os_name: Option<String>,
+    #[serde(rename = "osVersion", skip_serializing_if = "Option::is_none")]
+    pub os_version: Option<String>,
+    #[serde(rename = "placementGroupId", skip_serializing_if = "Option::is_none")]
+    pub placement_group_id: Option<String>,
+    #[serde(
+        rename = "platformFaultDomain",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub platform_fault_domain: Option<i64>,
+    #[serde(
+        rename = "platformUpdateDomain",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub platform_update_domain: Option<i64>,
+    #[serde(rename = "rdpThumbPrint", skip_serializing_if = "Option::is_none")]
+    pub rdp_thumb_print: Option<String>,
+    #[serde(rename = "statuses", skip_serializing_if = "Option::is_none")]
+    pub statuses: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "vmAgent", skip_serializing_if = "Option::is_none")]
+    pub vm_agent: Option<Box<VirtualMachineAgentInstanceView>>,
+    #[serde(rename = "vmHealth", skip_serializing_if = "Option::is_none")]
+    pub vm_health: Option<Box<VirtualMachineHealthStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<VirtualMachineScaleSetVM>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMNetworkProfileConfiguration {
+    #[serde(
+        rename = "networkInterfaceConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_interface_configurations: Option<Vec<VirtualMachineScaleSetNetworkConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMProfile {
+    #[serde(rename = "applicationProfile", skip_serializing_if = "Option::is_none")]
+    pub application_profile: Option<serde_json::Value>,
+    #[serde(rename = "billingProfile", skip_serializing_if = "Option::is_none")]
+    pub billing_profile: Option<serde_json::Value>,
+    #[serde(
+        rename = "capacityReservation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation: Option<serde_json::Value>,
+    #[serde(rename = "diagnosticsProfile", skip_serializing_if = "Option::is_none")]
+    pub diagnostics_profile: Option<serde_json::Value>,
+    #[serde(rename = "evictionPolicy", skip_serializing_if = "Option::is_none")]
+    pub eviction_policy: Option<serde_json::Value>,
+    #[serde(rename = "extensionProfile", skip_serializing_if = "Option::is_none")]
+    pub extension_profile: Option<Box<VirtualMachineScaleSetExtensionProfile>>,
+    #[serde(rename = "hardwareProfile", skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<Box<VirtualMachineScaleSetHardwareProfile>>,
+    #[serde(rename = "licenseType", skip_serializing_if = "Option::is_none")]
+    pub license_type: Option<String>,
+    #[serde(rename = "networkProfile", skip_serializing_if = "Option::is_none")]
+    pub network_profile: Option<Box<VirtualMachineScaleSetNetworkProfile>>,
+    #[serde(rename = "osProfile", skip_serializing_if = "Option::is_none")]
+    pub os_profile: Option<Box<VirtualMachineScaleSetOSProfile>>,
+    #[serde(rename = "priority", skip_serializing_if = "Option::is_none")]
+    pub priority: Option<serde_json::Value>,
+    #[serde(
+        rename = "scheduledEventsProfile",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_events_profile: Option<serde_json::Value>,
+    #[serde(
+        rename = "securityPostureReference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub security_posture_reference: Option<Box<SecurityPostureReference>>,
+    #[serde(rename = "securityProfile", skip_serializing_if = "Option::is_none")]
+    pub security_profile: Option<serde_json::Value>,
+    #[serde(
+        rename = "serviceArtifactReference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_artifact_reference: Option<Box<ServiceArtifactReference>>,
+    #[serde(rename = "storageProfile", skip_serializing_if = "Option::is_none")]
+    pub storage_profile: Option<Box<VirtualMachineScaleSetStorageProfile>>,
+    #[serde(rename = "timeCreated", skip_serializing_if = "Option::is_none")]
+    pub time_created: Option<String>,
+    #[serde(rename = "userData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMProperties {
+    #[serde(
+        rename = "additionalCapabilities",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_capabilities: Option<serde_json::Value>,
+    #[serde(rename = "availabilitySet", skip_serializing_if = "Option::is_none")]
+    pub availability_set: Option<serde_json::Value>,
+    #[serde(rename = "diagnosticsProfile", skip_serializing_if = "Option::is_none")]
+    pub diagnostics_profile: Option<serde_json::Value>,
+    #[serde(rename = "hardwareProfile", skip_serializing_if = "Option::is_none")]
+    pub hardware_profile: Option<serde_json::Value>,
+    #[serde(rename = "instanceView", skip_serializing_if = "Option::is_none")]
+    pub instance_view: Option<Box<VirtualMachineScaleSetVMInstanceView>>,
+    #[serde(rename = "latestModelApplied", skip_serializing_if = "Option::is_none")]
+    pub latest_model_applied: Option<bool>,
+    #[serde(rename = "licenseType", skip_serializing_if = "Option::is_none")]
+    pub license_type: Option<String>,
+    #[serde(
+        rename = "modelDefinitionApplied",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_definition_applied: Option<String>,
+    #[serde(rename = "networkProfile", skip_serializing_if = "Option::is_none")]
+    pub network_profile: Option<serde_json::Value>,
+    #[serde(
+        rename = "networkProfileConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_profile_configuration:
+        Option<Box<VirtualMachineScaleSetVMNetworkProfileConfiguration>>,
+    #[serde(rename = "osProfile", skip_serializing_if = "Option::is_none")]
+    pub os_profile: Option<serde_json::Value>,
+    #[serde(rename = "protectionPolicy", skip_serializing_if = "Option::is_none")]
+    pub protection_policy: Option<Box<VirtualMachineScaleSetVMProtectionPolicy>>,
+    #[serde(rename = "provisioningState", skip_serializing_if = "Option::is_none")]
+    pub provisioning_state: Option<String>,
+    #[serde(rename = "securityProfile", skip_serializing_if = "Option::is_none")]
+    pub security_profile: Option<serde_json::Value>,
+    #[serde(rename = "storageProfile", skip_serializing_if = "Option::is_none")]
+    pub storage_profile: Option<serde_json::Value>,
+    #[serde(rename = "timeCreated", skip_serializing_if = "Option::is_none")]
+    pub time_created: Option<String>,
+    #[serde(rename = "userData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+    #[serde(rename = "vmId", skip_serializing_if = "Option::is_none")]
+    pub vm_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineScaleSetVMProtectionPolicy {
+    #[serde(rename = "protectFromScaleIn", skip_serializing_if = "Option::is_none")]
+    pub protect_from_scale_in: Option<bool>,
+    #[serde(
+        rename = "protectFromScaleSetActions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub protect_from_scale_set_actions: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VirtualMachineStatusCodeCount {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

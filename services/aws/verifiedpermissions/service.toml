@@ -1,0 +1,143 @@
+[service]
+cloud = "aws"
+name = "verifiedpermissions"
+display = "Verified Permissions"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Cedar is evaluated for a subset: extension types and functions (ip, decimal, datetime, duration) and entity tags are refused, never approximated",
+    "STRICT validation only checks that the entity types and actions a policy's scope names are in the schema; conditions are not type checked and requests are not validated against the schema",
+    "schemas are accepted in the cedarJson format only",
+    "identity sources, IsAuthorizedWithToken, BatchIsAuthorizedWithToken and policy store aliases are not implemented",
+    "customer KMS encryption is refused",
+    "BatchGetPolicy is checked as GetPolicy on *, not on each policy store it names",
+]
+
+[service.api]
+source = "https://github.com/aws/api-models-aws"
+format = "smithy"
+spec = "specs/aws/api/verifiedpermissions.json"
+version = "2021-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreatePolicyStore]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListPolicyStores]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetPolicyStore]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.UpdatePolicyStore]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.DeletePolicyStore]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.PutSchema]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.GetSchema]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.CreatePolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.GetPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.ListPolicies]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.UpdatePolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.DeletePolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.CreatePolicyTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.GetPolicyTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.ListPolicyTemplates]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.UpdatePolicyTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.DeletePolicyTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.IsAuthorized]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.BatchIsAuthorized]
+iam_action = "verifiedpermissions:IsAuthorized"
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.BatchGetPolicy]
+iam_action = "verifiedpermissions:GetPolicy"
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{resourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{resourceArn}"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "template:{resourceArn}"

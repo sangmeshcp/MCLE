@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "acm",
     display: "Certificate Manager",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "kms"],
     protocol: "awsJson1_1",
     signing_name: "acm",
 };
@@ -267,8 +267,8 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "ExportCertificate",
         iam_action: IamAction("acm:ExportCertificate"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("{CertificateArn}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

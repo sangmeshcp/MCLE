@@ -1,0 +1,167 @@
+[service]
+cloud = "aws"
+name = "codeartifact"
+display = "CodeArtifact"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "There are no package endpoints: GetRepositoryEndpoint and GetAuthorizationToken are refused, no package can be published, and ListPackages is always empty.",
+    "Package and package version operations, package groups and origin controls are not served.",
+    "Permissions policies are stored and validated but not enforced.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codeartifact.json"
+version = "2018-09-22"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.DescribeDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.DeleteDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.PutDomainPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.GetDomainPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.DeleteDomainPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.ListRepositoriesInDomain]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:domain/{domain}"
+
+[ops.CreateRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.DescribeRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.UpdateRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.DeleteRepository]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.AssociateExternalConnection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.DisassociateExternalConnection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.PutRepositoryPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.GetRepositoryPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.DeleteRepositoryPermissionsPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.ListPackages]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codeartifact:{region}:{account}:repository/{domain}/{repository}"
+
+[ops.ListDomains]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListRepositories]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetRepositoryEndpoint]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"
+
+[ops.GetAuthorizationToken]
+custom = true
+level = "L1"
+plane = "control"
+resource = "scope"

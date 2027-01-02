@@ -4,7 +4,7 @@ site_url: https://sangmeshcp.github.io/MCLE/
 repo_url: https://github.com/sangmeshcp/MCLE
 repo_name: sangmeshcp/MCLE
 edit_uri: edit/main/docs/
-copyright: Apache License 2.0. Not affiliated with or endorsed by any cloud provider.
+copyright: Copyright 2026-2027 The MCLE Authors. Apache License 2.0. Not affiliated with or endorsed by any cloud provider.
 
 docs_dir: ../docs
 site_dir: ../target/docs-site
@@ -92,7 +92,21 @@ nav:
       - Object storage: services/storage.md
       - Messaging and streaming: services/messaging.md
       - Event connectors: services/connectors.md
+      - IoT Core: services/iot.md
+      - S3 Glacier: services/glacier.md
+      - Transfer Family: services/transfer.md
+      - Account and Shield: services/account-and-shield.md
+      - Cost Explorer: services/cost-explorer.md
+      - AWS Support: services/support.md
+      - CodeCommit: services/codecommit.md
+      - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md
+      - AppSync: services/appsync.md
+      - Batch: services/batch.md
+      - Cloud Control API: services/cloudcontrol.md
+      - Private CA: services/acm-pca.md
+      - S3 Tables: services/s3tables.md
+      - Verified Permissions: services/verifiedpermissions.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
@@ -103,9 +117,13 @@ nav:
       - Databases: services/databases.md
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
+      - Audit and resource management: services/governance.md
       - DNS and load balancers: services/networking.md
+      - Azure Resource Graph: services/resource-graph.md
       - CloudFront and edge code: services/cloudfront.md
       - Virtual machines and disks: services/virtual-machines.md
+      - Azure Front Door: services/front-door.md
+      - Azure Firewall: services/azure-firewall.md
       - CloudFormation: services/cloudformation.md
       - ARM template deployments: services/arm-deployments.md
       - Model APIs: services/ai.md

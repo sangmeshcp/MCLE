@@ -15,8 +15,8 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 64 | 5200 | 2569 | 49% | 2569 | 0 | 203 |
-| Azure | 50 | 2638 | 1132 | 42% | 1132 | 0 | 70 |
+| AWS | 94 | 6770 | 3280 | 48% | 3280 | 0 | 261 |
+| Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
 | IBM Cloud | 31 | 791 | 776 | 98% | 776 | 0 | 82 |
@@ -36,7 +36,9 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
-| Certificate Manager | 55 | 15 | 27% | 15 | 1 |
+| Account Management | 18 | 7 | 38% | 7 | 2 |
+| Certificate Manager | 55 | 16 | 29% | 16 | 1 |
+| Private CA | 23 | 18 | 78% | 18 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
 | API Gateway HTTP and WebSocket APIs | 103 | 62 | 60% | 62 | 6 |
@@ -44,22 +46,37 @@ CI builds a release binary for every change and fails if one of these is missed,
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
 | App Runner | 37 | 25 | 67% | 25 | 2 |
+| AppSync | 74 | 39 | 52% | 39 | 3 |
+| AppSync GraphQL endpoint | 3 | 3 | 100% | 3 | 0 |
 | Athena | 76 | 29 | 38% | 29 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
+| Backup | 115 | 29 | 25% | 29 | 1 |
+| Batch | 48 | 24 | 50% | 24 | 4 |
 | Bedrock | 133 | 4 | 3% | 4 | 1 |
 | Bedrock Runtime | 11 | 5 | 45% | 5 | 0 |
+| Cloud Control API | 8 | 8 | 100% | 8 | 0 |
 | CloudFormation | 96 | 36 | 37% | 36 | 1 |
 | CloudFront | 181 | 89 | 49% | 89 | 9 |
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
+| CloudTrail | 60 | 24 | 40% | 24 | 2 |
 | CloudWatch | 59 | 19 | 32% | 19 | 1 |
+| CodeArtifact | 48 | 22 | 45% | 22 | 2 |
+| CodeBuild | 59 | 12 | 20% | 12 | 2 |
+| CodeCommit | 80 | 49 | 61% | 49 | 2 |
+| CodeConnections | 27 | 12 | 44% | 12 | 2 |
+| CodeDeploy | 47 | 19 | 40% | 19 | 2 |
+| CodePipeline | 44 | 14 | 31% | 14 | 1 |
 | Cognito identity pools | 23 | 23 | 100% | 23 | 2 |
 | Cognito user pools | 169 | 96 | 56% | 96 | 4 |
+| Config | 102 | 33 | 32% | 33 | 3 |
+| Cost Explorer | 47 | 17 | 36% | 17 | 2 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
 | DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 247 | 28% | 247 | 35 |
 | Elastic Container Registry | 62 | 34 | 54% | 34 | 2 |
 | Elastic Container Service | 89 | 47 | 52% | 47 | 5 |
+| Elastic File System | 31 | 26 | 83% | 26 | 3 |
 | Elastic Kubernetes Service | 70 | 42 | 60% | 42 | 5 |
 | ElastiCache | 77 | 36 | 46% | 36 | 7 |
 | Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
@@ -67,11 +84,14 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
+| S3 Glacier | 33 | 25 | 75% | 25 | 1 |
 | Glue | 318 | 98 | 30% | 98 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 152 | 72% | 152 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
+| IoT Core | 272 | 82 | 30% | 82 | 5 |
+| IoT Data Plane | 11 | 7 | 63% | 7 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
 | Key Management Service | 56 | 44 | 78% | 44 | 2 |
@@ -82,22 +102,32 @@ CI builds a release binary for every change and fails if one of these is missed,
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 41 | 64% | 41 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
+| Resource Access Manager | 36 | 19 | 52% | 19 | 1 |
 | RDS | 193 | 96 | 49% | 96 | 4 |
 | Redshift | 146 | 34 | 23% | 34 | 1 |
+| Resource Groups | 23 | 14 | 60% | 14 | 1 |
 | Route 53 | 83 | 32 | 38% | 32 | 3 |
+| Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
 | S3 | 118 | 96 | 81% | 96 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
+| S3 Tables | 58 | 26 | 44% | 26 | 3 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |
+| Cloud Map | 30 | 27 | 90% | 27 | 2 |
 | Simple Email Service | 71 | 59 | 83% | 59 | 4 |
 | Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
 | Step Functions | 37 | 37 | 100% | 37 | 2 |
+| Shield | 36 | 14 | 38% | 14 | 1 |
 | Simple Notification Service | 42 | 34 | 80% | 34 | 3 |
 | Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
 | Systems Manager (Parameter Store) | 154 | 48 | 31% | 48 | 1 |
 | IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
 | Security Token Service | 15 | 6 | 40% | 6 | 0 |
+| AWS Support | 20 | 8 | 40% | 8 | 0 |
+| Simple Workflow | 39 | 39 | 100% | 39 | 1 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
+| Transfer Family | 71 | 17 | 23% | 17 | 1 |
+| Verified Permissions | 34 | 23 | 67% | 23 | 4 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |
 
@@ -111,12 +141,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Application Insights components (control plane) | 21 | 14 | 66% | 14 | 2 |
 | Application Insights telemetry ingestion (data plane) | 2 | 1 | 50% | 1 | 0 |
 | Azure Application Gateway (control plane) | 29 | 13 | 44% | 13 | 1 |
-| Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 25 |
+| Resource Manager (generic ARM) | 103 | 30 | 29% | 30 | 23 |
 | Authorization (RBAC role assignments and definitions) | 33 | 25 | 75% | 25 | 3 |
 | Blob storage (data plane) | 73 | 67 | 91% | 67 | 1 |
+| Azure Front Door (control plane) | 109 | 42 | 38% | 42 | 1 |
 | Cognitive Services accounts (control plane) | 99 | 15 | 15% | 15 | 2 |
 | Communication Services and Email Communication Services (control plane) | 23 | 20 | 86% | 20 | 2 |
-| Azure virtual machines and managed disks (control plane) | 38 | 27 | 71% | 27 | 3 |
+| Azure virtual machines, scale sets and managed disks (control plane) | 94 | 58 | 61% | 58 | 4 |
 | Consumption budgets | 29 | 4 | 13% | 4 | 1 |
 | Container Apps and managed environments (control plane) | 46 | 25 | 54% | 25 | 1 |
 | Container Instances | 21 | 20 | 95% | 20 | 0 |
@@ -130,6 +161,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Event Grid (topics, domains and event subscriptions) | 170 | 60 | 35% | 60 | 0 |
 | Event Grid publishing (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Event Hubs (namespaces, event hubs, consumer groups) | 40 | 29 | 72% | 29 | 2 |
+| Azure Firewall and firewall policies (control plane) | 31 | 16 | 51% | 16 | 1 |
 | Azure Functions host: zip deploy and HTTP triggers (data plane) | 12 | 12 | 100% | 12 | 0 |
 | Microsoft Graph (app registrations, users and groups) | 29 | 29 | 100% | 29 | 0 |
 | Key Vault vaults (control plane) | 48 | 11 | 22% | 11 | 2 |
@@ -139,6 +171,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Log Analytics query (data plane) | 7 | 3 | 42% | 3 | 0 |
 | Azure Logic Apps (workflows) | 106 | 0 | 0% | 0 | 1 |
 | Managed identity (IMDS and App Service) | 2 | 2 | 100% | 2 | 0 |
+| Azure Monitor alerts, action groups and autoscale settings | 29 | 28 | 96% | 28 | 3 |
 | Azure Monitor Logs Ingestion (data plane) | 1 | 1 | 100% | 1 | 0 |
 | Managed identities (user-assigned identities, federated credentials) | 12 | 10 | 83% | 10 | 2 |
 | Azure Database for MySQL flexible servers | 64 | 23 | 35% | 23 | 0 |
@@ -147,6 +180,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Private DNS zones, record sets and virtual network links | 17 | 17 | 100% | 17 | 2 |
 | Queue storage (data plane) | 16 | 16 | 100% | 16 | 0 |
 | Azure Cache for Redis (control plane) | 41 | 25 | 60% | 25 | 1 |
+| Resource Graph (queries over ARM resources) | 5 | 1 | 20% | 1 | 0 |
 | Azure AI Search (management) | 28 | 0 | 0% | 0 | 1 |
 | Service Bus (namespaces, queues, topics, subscriptions) | 70 | 44 | 62% | 44 | 4 |
 | Communication Services SMS (data plane) | 5 | 0 | 0% | 0 | 0 |

@@ -107,6 +107,8 @@ client variables. To send requests to a sandbox:
 
 - **Any cloud:** add the header `x-mcle-sandbox: <id>`.
 - **AWS:** use the sandbox's access key as `AWS_ACCESS_KEY_ID`, with no code changes.
+  Credentials that `AssumeRole` returns do not carry the sandbox: requests signed with them go to
+  the default sandbox unless they also send the header.
 
 `POST /_mcle/reset` with the header clears only that sandbox. A sandbox with a `ttl` (in
 seconds) expires on its own.

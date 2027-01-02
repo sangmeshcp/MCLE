@@ -134,6 +134,8 @@ pub fn lookup(name: &str) -> Option<&'static TypeDef> {
 pub fn register(engine: &StackEngine) {
     for t in TYPES {
         engine.register(t.name, Arc::new(Provider(t)));
+        // Cloud Control works on these types too.
+        mcle_engine_stack::publish(t.name, Arc::new(Provider(t)));
     }
     engine.register("AWS::CDK::Metadata", Arc::new(Metadata));
     engine.register(custom::TYPE, Arc::new(custom::Custom));

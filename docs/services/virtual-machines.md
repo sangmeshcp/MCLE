@@ -27,3 +27,22 @@ holds data.
 
 Not implemented: capture, generalize, reimage, patching, maintenance, eviction, boot
 diagnostics and disk access (`beginGetAccess`).
+
+## Azure virtual machine scale sets
+
+Uniform scale sets work through `Microsoft.Compute/virtualMachineScaleSets`. As with single
+machines, nothing boots.
+
+- **Instances** follow `sku.capacity`. They are numbered from 0 and an id is never reused;
+  scaling in removes the highest ids. `delete` and `deleteInstances` lower the capacity.
+- **Model.** With `upgradePolicy.mode` `Automatic`, a change to the model or size applies to
+  every instance at once. Otherwise instances report `latestModelApplied: false` until
+  `manualupgrade` (`update_instances`). `Rolling` is stored but not rolled out.
+- **Power.** `start`, `powerOff`, `deallocate` and `restart`, on the set, on chosen instances
+  or on one instance, set the state each instance view reports.
+- **Extensions** are part of the model; none of them runs.
+- A NIC configuration must name a subnet that exists.
+
+Not implemented: Flexible orchestration with a model or capacity (refused), instance network
+interfaces and disks, rolling upgrades, reimage, maintenance, and extensions on one instance.
+Autoscale settings are stored and change no capacity.

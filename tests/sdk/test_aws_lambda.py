@@ -161,7 +161,11 @@ def test_concurrency_permissions_tags_and_settings(sandbox):
     lam.tag_resource(Resource=fn["FunctionArn"], Tags={"a": "1", "b": "2"})
     lam.untag_resource(Resource=fn["FunctionArn"], TagKeys=["b"])
     assert lam.list_tags(Resource=fn["FunctionArn"])["Tags"] == {"a": "1"}
-    assert lam.get_account_settings()["AccountUsage"]["FunctionCount"] >= 1
+    client(sandbox, "cloudfront").create_function(
+        Name="edge", FunctionConfig={"Comment": "", "Runtime": "cloudfront-js-2.0"},
+        FunctionCode=b"function handler(event) { return event.request; }")
+    usage = lam.get_account_settings()["AccountUsage"]
+    assert (usage["FunctionCount"], usage["TotalCodeSize"]) == (1, fn["CodeSize"])
 
 
 SINK = """

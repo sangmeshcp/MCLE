@@ -3,9 +3,14 @@ cloud = "aws"
 name = "acm"
 display = "Certificate Manager"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "kms"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+    "public certificates are not really issued: GetCertificate has PEM only for private and imported certificates",
+    "Private CA is called as the requester, who therefore needs acm-pca:DescribeCertificateAuthority, IssueCertificate and GetCertificate",
+    "private certificates are not renewed, and only they can be exported",
+]
 
 [service.api]
 source = "aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085"
@@ -111,5 +116,9 @@ custom = true
 level = "L2"
 [ops.PutAccountConfiguration]
 resource = "scope"
+custom = true
+level = "L2"
+[ops.ExportCertificate]
+resource = "template:{CertificateArn}"
 custom = true
 level = "L2"

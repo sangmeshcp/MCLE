@@ -1,0 +1,44 @@
+[service]
+cloud = "aws"
+name = "appsyncdata"
+display = "AppSync GraphQL endpoint"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+protocol = "http"
+signing_name = "appsyncdata"
+known_gaps = [
+    "Subscriptions and the real-time WebSocket endpoint are not served.",
+    "Queries are sent with POST; fields of one level run one after another.",
+    "Lambda authorizer answers are not cached.",
+    "A failed PutItem condition is reported without AppSync's check for an item already equal to the one written.",
+    "DynamoDB transactions are not run from resolvers.",
+    "APPSYNC_JS runs in Node.js: extensions, util.http, util.xml, util.rds and other utilities beyond the core, time, string, math, DynamoDB and transform ones are missing.",
+]
+
+[service.api]
+source = "MCLE-authored (AWS AppSync developer guide: GraphQL endpoint and authorization)"
+format = "openapi"
+spec = "specs/aws/api/appsyncdata.json"
+version = "latest"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.GraphqlRequest]
+custom = true
+iam_action = "none:public-endpoint"
+resource = "template:apis/{apiId}"
+
+[ops.GraphqlPreflight]
+custom = true
+iam_action = "none:public-endpoint"
+resource = "template:apis/{apiId}"
+
+# The per-field check of AWS_IAM authorization, which the endpoint makes on the caller's behalf.
+[ops.AuthorizeField]
+custom = true
+iam_action = "appsync:GraphQL"
+resource = "template:apis/{apiId}/types/{typeName}/fields/{fieldName}"

@@ -1,4 +1,4 @@
-# verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Delete, Resources_Get
+# verifies(L1): azure/monitor: MetricAlerts_CreateOrUpdate, MetricAlerts_Get, MetricAlerts_Delete, ActionGroups_CreateOrUpdate
 
 resource "azurerm_resource_group" "rg" {
   name     = "mcle-tf"

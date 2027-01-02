@@ -138,9 +138,9 @@ async fn recorded(s: &TestServer) -> Vec<String> {
 #[tokio::test]
 async fn unmodelled_services_are_not_answered_by_a_neighbour() {
     let s = all(IamMode::Off).await;
-    let auth = sigv4("test", "appsync");
+    let auth = sigv4("test", "connect");
     let r = s
-        .request("GET", "/v1/apis", &[("authorization", &auth)], "")
+        .request("GET", "/instance", &[("authorization", &auth)], "")
         .await;
     assert_eq!(
         (r.status, r.json()["__type"].clone()),
@@ -168,7 +168,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
         .await;
     assert_eq!(r.json()["error"]["status"], "UNIMPLEMENTED");
     let calls = recorded(&s).await;
-    assert_eq!(calls[0], "aws/appsync/<unknown> L0");
+    assert_eq!(calls[0], "aws/connect/<unknown> L0");
     assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L2");
     assert!(calls[2].starts_with("aws/elbv2/"));
     assert_eq!(calls[3], "gcp/datastream/<unknown> L0");

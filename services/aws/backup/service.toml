@@ -1,0 +1,169 @@
+[service]
+cloud = "aws"
+name = "backup"
+display = "Backup"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Only DynamoDB tables can be backed up and restored, on demand. Jobs for other resource types are refused.",
+    "Plans and selections are stored but never run: no schedule starts a job, copies a recovery point or expires one.",
+    "Vault access policies are not enforced, and jobs run with the caller's permissions, not the role's.",
+    "Vault locks, notifications, logically air-gapped vaults, report and restore testing plans, and frameworks are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/backup.json"
+version = "2018-11-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateBackupVault]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.DescribeBackupVault]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.DeleteBackupVault]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.PutBackupVaultAccessPolicy]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.GetBackupVaultAccessPolicy]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.DeleteBackupVaultAccessPolicy]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.ListRecoveryPointsByBackupVault]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"
+
+[ops.GetBackupPlan]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.UpdateBackupPlan]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.DeleteBackupPlan]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.CreateBackupSelection]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.GetBackupSelection]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.ListBackupSelections]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.DeleteBackupSelection]
+custom = true
+level = "L2"
+resource = "template:backup-plan:{BackupPlanId}"
+
+[ops.CreateBackupPlan]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListBackupVaults]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListBackupPlans]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListBackupJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListRestoreJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeBackupJob]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeRestoreJob]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeRecoveryPoint]
+custom = true
+level = "L2"
+resource = "template:{RecoveryPointArn}"
+
+[ops.DeleteRecoveryPoint]
+custom = true
+level = "L2"
+resource = "template:{RecoveryPointArn}"
+
+[ops.StartRestoreJob]
+custom = true
+level = "L2"
+resource = "template:{RecoveryPointArn}"
+
+[ops.ListRecoveryPointsByResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "template:{ResourceArn}"
+
+[ops.StartBackupJob]
+custom = true
+level = "L2"
+resource = "template:backup-vault:{BackupVaultName}"

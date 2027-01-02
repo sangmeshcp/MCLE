@@ -4,6 +4,7 @@ pub mod amis;
 pub mod apigw;
 pub mod apigw_domains;
 pub mod appconfig;
+pub mod appsync;
 mod arn;
 pub mod authz;
 pub mod bedrock;
@@ -186,7 +187,11 @@ impl CloudAdapter for AwsAdapter {
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
         // A distribution's viewers send what they like; it is read as bytes.
-        if raw.is_empty() || head.path.starts_with(cloudfront::PREFIX) {
+        // A GraphQL request's body is checked by the endpoint, which answers in its own shape.
+        if raw.is_empty()
+            || head.path.starts_with(cloudfront::PREFIX)
+            || head.path.starts_with(appsync::PREFIX)
+        {
             return Ok(Value::Null);
         }
         if chunked::is_chunked(&head.headers) {
@@ -249,6 +254,9 @@ impl CloudAdapter for AwsAdapter {
         if cloudfront::rewrite(&self.host, &public_base, &mut head) {
             return head;
         }
+        if appsync::rewrite(&mut head) {
+            return head;
+        }
         let head = match apigw::api_host(&head.host) {
             Some(host) => {
                 let mut head = head;
@@ -272,9 +280,11 @@ impl CloudAdapter for AwsAdapter {
             method: &head.method,
             path: &head.path,
             query_keys: is_copy(head).then_some(COPY_SOURCE).into_iter().collect(),
-            target: head.header("x-amz-target"),
+            target: head.header("x-amz-target").map(short_target),
             action: body.get("Action").and_then(Value::as_str),
-            service_hint: if head.path.starts_with(cloudfront::PREFIX) {
+            service_hint: if head.path.starts_with(appsync::PREFIX) {
+                Some(appsync::DATA_SERVICE)
+            } else if head.path.starts_with(cloudfront::PREFIX) {
                 Some(cloudfront::DATA_SERVICE)
             } else if head.path.starts_with(HTTP_ENDPOINTS) {
                 Some("httpendpoints")
@@ -562,6 +572,18 @@ impl CloudAdapter for AwsAdapter {
             ("AWS_DEFAULT_REGION".into(), cfg.default_region.clone()),
             ("AWS_REGION".into(), cfg.default_region),
         ]
+    }
+}
+
+/// `Service.Operation` of a target. Some services, CloudTrail among them, are also sent the
+/// service's full namespace in front of it.
+fn short_target(target: &str) -> &str {
+    match target.starts_with("com.amazonaws.") {
+        true => target
+            .rmatch_indices('.')
+            .nth(1)
+            .map_or(target, |(i, _)| &target[i + 1..]),
+        false => target,
     }
 }
 
@@ -906,6 +928,16 @@ mod tests {
         );
         h.path = "/dir/k.txt".into();
         assert_eq!(path_style(h).path, "/b/dir/k.txt");
+    }
+
+    #[test]
+    fn a_target_loses_the_namespace_in_front_of_its_service() {
+        let full = "com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.CreateTrail";
+        assert_eq!(short_target(full), "CloudTrail_20131101.CreateTrail");
+        assert_eq!(
+            short_target("DynamoDB_20120810.GetItem"),
+            "DynamoDB_20120810.GetItem"
+        );
     }
 
     #[test]

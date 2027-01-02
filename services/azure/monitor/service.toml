@@ -1,0 +1,158 @@
+[service]
+cloud = "azure"
+name = "monitor"
+display = "Azure Monitor alerts, action groups and autoscale settings"
+tier = "T1"
+engines = ["crud", "telemetry", "mail", "pubsub"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "Metric alerts are evaluated only on Application Insights components (requests, dependencies, exceptions, traces and custom metrics); MCLE holds no metrics for other resources, so alerts on them never fire and report no status",
+  "Dynamic thresholds, web test criteria and multi-resource alert scopes are refused",
+  "Activity log alerts are stored and validated but never fire: there is no activity log",
+  "Autoscale settings are stored and validated but nothing is scaled",
+  "Action groups deliver to email, SMS, webhook, Logic App, Function and runbook URL receivers; other receiver types are stored and not delivered",
+  "ActionGroups_EnableReceiver is not implemented: a receiver is never disabled",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights metricAlerts 2018-03-01, actionGroups 2023-01-01, activityLogAlerts 2020-10-01, autoscalesettings 2015-04-01)"
+format = "openapi"
+spec = "specs/azure/api/monitor-metricalerts.json"
+extra_specs = ["specs/azure/api/monitor-actiongroups.json", "specs/azure/api/monitor-activitylogalerts.json", "specs/azure/api/monitor-autoscale.json"]
+version = "2018-03-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.metric_alert]
+type = "Microsoft.Insights/metricAlerts"
+create_status = "200"
+defaults = '{"properties":{"description":"","enabled":true,"autoMitigate":true,"actions":[]}}'
+
+[crud.resources.action_group]
+type = "Microsoft.Insights/actionGroups"
+defaults = '{"properties":{"enabled":true,"emailReceivers":[],"smsReceivers":[],"webhookReceivers":[],"itsmReceivers":[],"azureAppPushReceivers":[],"automationRunbookReceivers":[],"voiceReceivers":[],"logicAppReceivers":[],"azureFunctionReceivers":[],"armRoleReceivers":[],"eventHubReceivers":[]}}'
+
+[crud.resources.activity_log_alert]
+type = "Microsoft.Insights/activityLogAlerts"
+defaults = '{"properties":{"enabled":true,"description":""}}'
+
+[crud.resources.autoscale]
+type = "Microsoft.Insights/autoscalesettings"
+defaults = '{"properties":{"enabled":false,"notifications":[]}}'
+
+[ops.MetricAlerts_CreateOrUpdate]
+crud = "metric_alert:upsert"
+level = "L2"
+
+[ops.MetricAlerts_Get]
+crud = "metric_alert:read"
+level = "L2"
+
+[ops.MetricAlerts_Update]
+crud = "metric_alert:update"
+level = "L2"
+
+[ops.MetricAlerts_Delete]
+crud = "metric_alert:delete"
+level = "L2"
+
+[ops.MetricAlerts_ListBySubscription]
+crud = "metric_alert:list"
+level = "L2"
+
+[ops.MetricAlerts_ListByResourceGroup]
+crud = "metric_alert:list"
+level = "L2"
+
+[ops.ActionGroups_CreateOrUpdate]
+crud = "action_group:upsert"
+level = "L2"
+
+[ops.ActionGroups_Get]
+crud = "action_group:read"
+level = "L2"
+
+[ops.ActionGroups_Update]
+crud = "action_group:update"
+level = "L2"
+
+[ops.ActionGroups_Delete]
+crud = "action_group:delete"
+level = "L2"
+
+[ops.ActionGroups_ListBySubscriptionId]
+crud = "action_group:list"
+level = "L2"
+
+[ops.ActionGroups_ListByResourceGroup]
+crud = "action_group:list"
+level = "L2"
+
+[ops.ActivityLogAlerts_CreateOrUpdate]
+crud = "activity_log_alert:upsert"
+level = "L2"
+
+[ops.ActivityLogAlerts_Get]
+crud = "activity_log_alert:read"
+level = "L2"
+
+[ops.ActivityLogAlerts_Update]
+crud = "activity_log_alert:update"
+level = "L2"
+
+[ops.ActivityLogAlerts_Delete]
+crud = "activity_log_alert:delete"
+level = "L2"
+
+[ops.ActivityLogAlerts_ListBySubscriptionId]
+crud = "activity_log_alert:list"
+level = "L2"
+
+[ops.ActivityLogAlerts_ListByResourceGroup]
+crud = "activity_log_alert:list"
+level = "L2"
+
+[ops.AutoscaleSettings_CreateOrUpdate]
+crud = "autoscale:upsert"
+level = "L2"
+
+[ops.AutoscaleSettings_Get]
+crud = "autoscale:read"
+level = "L2"
+
+[ops.AutoscaleSettings_Update]
+crud = "autoscale:update"
+level = "L2"
+
+[ops.AutoscaleSettings_Delete]
+crud = "autoscale:delete"
+level = "L2"
+
+[ops.AutoscaleSettings_ListBySubscription]
+crud = "autoscale:list"
+level = "L2"
+
+[ops.AutoscaleSettings_ListByResourceGroup]
+crud = "autoscale:list"
+level = "L2"
+
+[ops.MetricAlertsStatus_List]
+custom = true
+level = "L2"
+
+[ops.MetricAlertsStatus_ListByName]
+custom = true
+level = "L2"
+
+[ops.ActionGroups_CreateNotificationsAtActionGroupResourceLevel]
+custom = true
+level = "L2"
+
+[ops.ActionGroups_GetTestNotificationsAtActionGroupResourceLevel]
+custom = true
+level = "L2"

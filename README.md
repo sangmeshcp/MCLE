@@ -149,6 +149,8 @@ issue.
 
 ## License
 
+Copyright 2026-2027 The MCLE Authors.
+
 MCLE is licensed under the [Apache License 2.0](LICENSE). Vendored API specifications keep
 their upstream licenses, which are recorded in [`specs/specs.lock`](specs/specs.lock).
 

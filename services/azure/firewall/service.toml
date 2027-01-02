@@ -1,0 +1,102 @@
+[service]
+cloud = "azure"
+name = "firewall"
+display = "Azure Firewall and firewall policies (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+known_gaps = [
+  "No traffic is filtered; a firewall and its rules are configuration only",
+  "Virtual hub firewalls are stored without hub addresses; the hub is not checked",
+  "IP groups and FQDN tags named by rules are not checked",
+  "Packet capture, learned prefixes, policy drafts, deployments and IDPS signatures are not implemented",
+]
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2024-07-01)"
+format = "openapi"
+spec = "specs/azure/api/firewall.json"
+extra_specs = ["specs/azure/api/firewall-policy.json"]
+version = "2024-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.firewall]
+type = "Microsoft.Network/azureFirewalls"
+
+[crud.resources.policy]
+type = "Microsoft.Network/firewallPolicies"
+
+[crud.resources.rule_group]
+type = "Microsoft.Network/firewallPolicies/ruleCollectionGroups"
+no_location = "true"
+no_tags = "true"
+
+[ops.AzureFirewalls_CreateOrUpdate]
+crud = "firewall:upsert"
+level = "L2"
+
+[ops.AzureFirewalls_Get]
+crud = "firewall:read"
+level = "L2"
+
+[ops.AzureFirewalls_UpdateTags]
+crud = "firewall:update"
+level = "L2"
+
+[ops.AzureFirewalls_Delete]
+crud = "firewall:delete"
+level = "L2"
+
+[ops.AzureFirewalls_List]
+crud = "firewall:list"
+level = "L2"
+
+[ops.AzureFirewalls_ListAll]
+crud = "firewall:list"
+level = "L2"
+
+[ops.FirewallPolicies_CreateOrUpdate]
+crud = "policy:upsert"
+level = "L2"
+
+[ops.FirewallPolicies_Get]
+crud = "policy:read"
+level = "L2"
+
+[ops.FirewallPolicies_UpdateTags]
+crud = "policy:update"
+level = "L2"
+
+[ops.FirewallPolicies_Delete]
+crud = "policy:delete"
+level = "L2"
+
+[ops.FirewallPolicies_List]
+crud = "policy:list"
+level = "L2"
+
+[ops.FirewallPolicies_ListAll]
+crud = "policy:list"
+level = "L2"
+
+[ops.FirewallPolicyRuleCollectionGroups_CreateOrUpdate]
+crud = "rule_group:upsert"
+level = "L2"
+
+[ops.FirewallPolicyRuleCollectionGroups_Get]
+crud = "rule_group:read"
+level = "L2"
+
+[ops.FirewallPolicyRuleCollectionGroups_Delete]
+crud = "rule_group:delete"
+level = "L2"
+
+[ops.FirewallPolicyRuleCollectionGroups_List]
+crud = "rule_group:list"
+level = "L2"

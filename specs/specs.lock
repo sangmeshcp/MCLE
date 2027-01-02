@@ -5,6 +5,15 @@
 # Upstream licence texts: specs/LICENSES/.
 
 [[spec]]
+path = "specs/aws/api/cloudcontrol.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/aws/api/secretsmanager.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/secrets-manager/service/2017-10-17/secrets-manager-2017-10-17.json"
 format = "smithy"
@@ -3234,6 +3243,7 @@ license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 
 # Athena's model before it moved to restJson1: released SDKs still speak awsJson1_1.
+
 [[spec]]
 path = "specs/aws/api/athena-awsjson.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/athena/service/2017-05-18/athena-2017-05-18.json"
@@ -3402,3 +3412,352 @@ source = "MCLE-authored (see the service documentation in the file)"
 format = "smithy"
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/cloudtrail.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/config.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/config-service/service/2014-11-12/config-service-2014-11-12.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/servicediscovery.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/route53resolver.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/route53resolver/service/2018-04-01/route53resolver-2018-04-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/resourcegroups.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/ram.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/ram/service/2018-01-04/ram-2018-01-04.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/efs.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/efs/service/2015-02-01/efs-2015-02-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/backup.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/backup/service/2018-11-15/backup-2018-11-15.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/appsync.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/appsync/service/2017-07-25/appsync-2017-07-25.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/appsyncdata.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/batch.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/batch/service/2016-08-10/batch-2016-08-10.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/verifiedpermissions.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/verifiedpermissions/service/2021-12-01/verifiedpermissions-2021-12-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/acm-pca.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/s3tables.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/resourcegraph.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/monitor-metricalerts.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2018-03-01/metricAlert_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/monitor-actiongroups.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2023-01-01/actionGroups_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/monitor-activitylogalerts.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2020-10-01/activityLogAlerts_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/monitor-autoscale.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2015-04-01/autoscale_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/compute-vmss.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2024-03-01/virtualMachineScaleSet.json"
+format = "openapi"
+ref = "b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cdn-profiles.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/stable/2025-04-15/cdn.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cdn-afd.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/stable/2025-04-15/afdx.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/firewall.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2024-07-01/azureFirewall.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/firewall-policy.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2024-07-01/firewallPolicy.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/swf.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/swf/service/2012-01-25/swf-2012-01-25.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/iot.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/iot/service/2015-05-28/iot-2015-05-28.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/iotdata.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/iot-data-plane/service/2015-05-28/iot-data-plane-2015-05-28.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codecommit.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codecommit/service/2015-04-13/codecommit-2015-04-13.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codeconnections.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codeconnections/service/2023-12-01/codeconnections-2023-12-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codebuild.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codedeploy.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codepipeline.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/codeartifact.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/glacier.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/glacier/service/2012-06-01/glacier-2012-06-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/transfer.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/transfer/service/2018-11-05/transfer-2018-11-05.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/account.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/account/service/2021-02-01/account-2021-02-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/shield.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/shield/service/2016-06-02/shield-2016-06-02.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/costexplorer.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/support.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/support/service/2013-04-15/support-2013-04-15.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

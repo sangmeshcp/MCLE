@@ -1,0 +1,154 @@
+[service]
+cloud = "aws"
+name = "efs"
+display = "Elastic File System"
+tier = "T1"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Control plane only: there is no NFS server, so a file system cannot be mounted and holds no data.",
+    "Replication creates the destination file system and copies nothing, since file systems hold no data.",
+    "An ENABLED backup policy takes no backups, lifecycle policies move nothing, and the file system policy is not enforced.",
+    "KMS keys are not checked, and account preferences are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/efs.json"
+version = "2015-02-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateFileSystem]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeFileSystems]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeAccessPoints]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeMountTargets]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateFileSystem]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.DeleteFileSystem]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.UpdateFileSystemProtection]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.PutFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.DescribeFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.DeleteFileSystemPolicy]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.PutLifecycleConfiguration]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.DescribeLifecycleConfiguration]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.PutBackupPolicy]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.DescribeBackupPolicy]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.CreateMountTarget]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.CreateAccessPoint]
+custom = true
+level = "L2"
+resource = "template:file-system/{FileSystemId}"
+
+[ops.CreateReplicationConfiguration]
+custom = true
+level = "L2"
+resource = "template:file-system/{SourceFileSystemId}"
+
+[ops.DeleteReplicationConfiguration]
+custom = true
+level = "L2"
+resource = "template:file-system/{SourceFileSystemId}"
+
+[ops.DeleteMountTarget]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeMountTargetSecurityGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyMountTargetSecurityGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteAccessPoint]
+custom = true
+level = "L2"
+resource = "template:access-point/{AccessPointId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"

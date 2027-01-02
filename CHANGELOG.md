@@ -15,6 +15,33 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### AWS
 
+- Eight new services: CloudTrail (trails, event selectors and event data stores; calls are not
+  recorded), Config (recorders, rules with custom Lambda evaluation, aggregators), Cloud Map (with
+  Route 53 records), Route 53 Resolver and DNS Firewall configuration, Resource Groups with tag
+  queries, RAM, the EFS control plane, and Backup (vaults, plans and selections; backup and restore
+  jobs for DynamoDB tables).
+- AppSync: GraphQL APIs with `APPSYNC_JS` and direct Lambda resolvers over DynamoDB, Lambda and NONE
+  data sources, served by a working endpoint. VTL and subscriptions are refused.
+- Batch: compute environments, queues, scheduling policies, job definitions and jobs that run as
+  containers (`--sidecars`).
+- Verified Permissions: policy stores, schemas, policies, templates and authorization over a documented
+  subset of Cedar.
+- Private CA: certificate authorities that issue and revoke real X.509 certificates.
+- ACM certificates can be issued by a private CA and exported with an encrypted private key.
+- Simple Workflow: domains, types, executions, decision and activity tasks, timers, signals and child
+  workflows.
+- IoT Core: registry, certificates, policies, topic rules and jobs, and shadows, publish and retained
+  messages over HTTPS. There is no MQTT broker.
+- CodeCommit repositories, commits, merges, pull requests, comments and triggers through the API.
+- CodeConnections, CodeBuild, CodeDeploy, CodePipeline and CodeArtifact: the control plane. Builds,
+  deployments, pipeline runs and package endpoints are refused.
+- S3 Glacier vaults, archives, multipart uploads and retrieval jobs.
+- Transfer Family, Account, Shield, Support and Cost Explorer: the control plane, kept as records. Cost
+  reports are refused.
+- Cloud Control API for 13 CloudFormation resource types, among them S3 buckets, SQS queues, DynamoDB
+  tables, Lambda functions and IAM roles.
+- S3 Tables: the control plane for table buckets, namespaces and tables.
+- Requests whose `X-Amz-Target` carries a fully qualified namespace reach their service.
 - EC2: VPN and customer gateways, transit gateway routing and peering, IPv6 and CIDR associations,
   instance profile associations, VPC endpoint services, Spot requests and fleets, dedicated hosts,
   snapshots and subnet CIDR reservations.
@@ -59,6 +86,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - CloudFront has eight more AWS managed policies, and those that name headers now return the names.
 - The Elasticsearch Service API (2015-01-01) works on OpenSearch Service domains. A domain created
   without a version is 7.10, not 1.5.
+
+### Azure
+
+- Resource Graph: query resources with a documented subset of KQL. Callers see only what they can read.
+- Monitor: metric alerts evaluated on Application Insights metrics, action groups that notify by mail
+  and webhook, and stored activity log alerts and autoscale settings.
+- Virtual machine scale sets: instances, scaling, extensions and power states.
+- Front Door Standard and Premium, and Azure Firewall with policies and rule collection groups: the
+  control plane. They serve and filter no traffic.
 
 ## [0.3.0] - 2027-01-01
 

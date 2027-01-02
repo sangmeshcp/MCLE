@@ -1,0 +1,93 @@
+[service]
+cloud = "aws"
+name = "codeconnections"
+display = "CodeConnections"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Connections and hosts stay PENDING: nothing completes a provider's handshake, and no repository link or sync configuration is served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codeconnections.json"
+version = "2023-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateConnection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListConnections]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateHost]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListHosts]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetConnection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ConnectionArn"
+
+[ops.DeleteConnection]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ConnectionArn"
+
+[ops.GetHost]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:HostArn"
+
+[ops.UpdateHost]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:HostArn"
+
+[ops.DeleteHost]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:HostArn"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"

@@ -1,0 +1,34 @@
+# IoT Core
+
+MCLE serves the IoT Core registry (things, types, groups, billing groups), certificates and
+policies, topic rules, jobs, the data endpoint, and the HTTPS data plane (device shadows,
+Publish and retained messages).
+
+## No MQTT broker
+
+Devices cannot connect over MQTT: there is no broker, and no IoT Jobs data plane. Publish and
+shadow updates go over HTTPS (the `iot-data` SDK clients). Certificates are issued by the emulator
+and authenticate nothing, IoT policies are stored but not enforced, and a job execution stays
+`QUEUED` until it is canceled.
+
+## Topic rules
+
+A published message reaches every enabled rule whose `FROM` topic filter matches. Rules deliver to
+SQS, SNS, Lambda, Kinesis, Firehose, S3 and other topics (`republish`), with `${…}` substitutions
+and the rule's `errorAction` when a delivery fails. Deliveries run as the action's role (Lambda as
+`iot.amazonaws.com`), so with IAM enforcement on they need the same permissions as in AWS.
+
+The SQL supported is `SELECT` (with `AS`), `FROM`, `WHERE`, arithmetic and comparisons, and the
+functions `topic`, `timestamp`, `clientid`, `accountid`, `newuuid`, `concat`, `lower`, `upper`,
+`length`, `substring`, `indexof`, `startswith`, `endswith`, `abs`, `floor`, `ceil`, `round`,
+`isNull` and `isUndefined`. Anything else is refused with `SqlParseException` when the rule is
+created.
+
+```python
+iot = boto3.client("iot", endpoint_url="http://localhost:4700")
+iot.create_topic_rule(ruleName="hot", topicRulePayload={
+    "sql": "SELECT temperature, topic(2) AS device FROM 'sensors/+' WHERE temperature > 20",
+    "actions": [{"sqs": {"roleArn": role, "queueUrl": queue_url}}]})
+boto3.client("iot-data", endpoint_url="http://localhost:4700").publish(
+    topic="sensors/d1", payload=b'{"temperature": 25}')
+```

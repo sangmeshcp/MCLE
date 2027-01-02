@@ -1,0 +1,115 @@
+[service]
+cloud = "aws"
+name = "codebuild"
+display = "CodeBuild"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "MCLE runs no builds: StartBuild, StartBuildBatch and the retry operations are refused, and the build lists are always empty.",
+    "Fleets, webhooks, report groups, build badges and resource policies are not served.",
+    "Source credential tokens are checked for presence and not kept.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codebuild.json"
+version = "2016-10-06"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateProject]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{name}"
+permissions = [
+  { action = "codebuild:CreateProject" },
+  { action = "iam:PassRole", resource = "{serviceRole}", check = "if-sent", context = { "iam:PassedToService" = "codebuild.amazonaws.com" } },
+]
+
+[ops.UpdateProject]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{name}"
+permissions = [
+  { action = "codebuild:UpdateProject" },
+  { action = "iam:PassRole", resource = "{serviceRole}", check = "if-sent", context = { "iam:PassedToService" = "codebuild.amazonaws.com" } },
+]
+
+[ops.DeleteProject]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{name}"
+
+[ops.BatchGetProjects]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListProjects]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ImportSourceCredentials]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListSourceCredentials]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteSourceCredentials]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:arn"
+
+[ops.ListBuilds]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListBuildsForProject]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{projectName}"
+
+[ops.BatchGetBuilds]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.BatchDeleteBuilds]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.StartBuild]
+custom = true
+level = "L1"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{projectName}"
+
+[ops.StartBuildBatch]
+custom = true
+level = "L1"
+plane = "control"
+resource = "template:arn:aws:codebuild:{region}:{account}:project/{projectName}"

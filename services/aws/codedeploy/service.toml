@@ -1,0 +1,150 @@
+[service]
+cloud = "aws"
+name = "codedeploy"
+display = "CodeDeploy"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "MCLE runs no deployments: CreateDeployment is refused and ListDeployments is always empty.",
+    "On-premises instances, revisions, lifecycle hooks and GitHub tokens are not served.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codedeploy.json"
+version = "2014-10-06"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:application:{applicationName}"
+
+[ops.GetApplication]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:application:{applicationName}"
+
+[ops.UpdateApplication]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:application:{applicationName}"
+
+[ops.DeleteApplication]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:application:{applicationName}"
+
+[ops.CreateDeploymentGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentgroup:{applicationName}/{deploymentGroupName}"
+permissions = [
+  { action = "codedeploy:CreateDeploymentGroup" },
+  { action = "iam:PassRole", resource = "{serviceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "codedeploy.amazonaws.com" } },
+]
+
+[ops.GetDeploymentGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentgroup:{applicationName}/{deploymentGroupName}"
+
+[ops.DeleteDeploymentGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentgroup:{applicationName}/{deploymentGroupName}"
+
+[ops.UpdateDeploymentGroup]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentgroup:{applicationName}/{currentDeploymentGroupName}"
+permissions = [
+  { action = "codedeploy:UpdateDeploymentGroup" },
+  { action = "iam:PassRole", resource = "{serviceRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "codedeploy.amazonaws.com" } },
+]
+
+[ops.ListDeploymentGroups]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:application:{applicationName}"
+
+[ops.CreateDeploymentConfig]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentconfig:{deploymentConfigName}"
+
+[ops.GetDeploymentConfig]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentconfig:{deploymentConfigName}"
+
+[ops.DeleteDeploymentConfig]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentconfig:{deploymentConfigName}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:ResourceArn"
+
+[ops.BatchGetApplications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListApplications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListDeploymentConfigs]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListDeployments]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.CreateDeployment]
+custom = true
+level = "L1"
+plane = "control"
+resource = "template:arn:aws:codedeploy:{region}:{account}:deploymentgroup:{applicationName}/{deploymentGroupName}"

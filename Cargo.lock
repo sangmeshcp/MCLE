@@ -1228,7 +1228,9 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-gateway",
  "mcle-sdk",
+ "mcle-svc-aws-account",
  "mcle-svc-aws-acm",
+ "mcle-svc-aws-acm-pca",
  "mcle-svc-aws-apigateway",
  "mcle-svc-aws-apigatewaymanagementapi",
  "mcle-svc-aws-apigatewayv2",
@@ -1236,22 +1238,37 @@ dependencies = [
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
  "mcle-svc-aws-apprunner",
+ "mcle-svc-aws-appsync",
+ "mcle-svc-aws-appsyncdata",
  "mcle-svc-aws-athena",
  "mcle-svc-aws-autoscaling",
+ "mcle-svc-aws-backup",
+ "mcle-svc-aws-batch",
  "mcle-svc-aws-bedrock",
  "mcle-svc-aws-bedrockruntime",
+ "mcle-svc-aws-cloudcontrol",
  "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudfrontkeyvaluestore",
+ "mcle-svc-aws-cloudtrail",
  "mcle-svc-aws-cloudwatch",
+ "mcle-svc-aws-codeartifact",
+ "mcle-svc-aws-codebuild",
+ "mcle-svc-aws-codecommit",
+ "mcle-svc-aws-codeconnections",
+ "mcle-svc-aws-codedeploy",
+ "mcle-svc-aws-codepipeline",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
+ "mcle-svc-aws-config",
+ "mcle-svc-aws-costexplorer",
  "mcle-svc-aws-dax",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-dynamodbstreams",
  "mcle-svc-aws-ec2",
  "mcle-svc-aws-ecr",
  "mcle-svc-aws-ecs",
+ "mcle-svc-aws-efs",
  "mcle-svc-aws-eks",
  "mcle-svc-aws-elasticache",
  "mcle-svc-aws-elb",
@@ -1259,11 +1276,14 @@ dependencies = [
  "mcle-svc-aws-events",
  "mcle-svc-aws-executeapi",
  "mcle-svc-aws-firehose",
+ "mcle-svc-aws-glacier",
  "mcle-svc-aws-glue",
  "mcle-svc-aws-httpendpoints",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-identitystore",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-iot",
+ "mcle-svc-aws-iotdata",
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
@@ -1274,22 +1294,32 @@ dependencies = [
  "mcle-svc-aws-opensearchdata",
  "mcle-svc-aws-organizations",
  "mcle-svc-aws-pipes",
+ "mcle-svc-aws-ram",
  "mcle-svc-aws-rds",
  "mcle-svc-aws-redshift",
+ "mcle-svc-aws-resourcegroups",
  "mcle-svc-aws-route53",
+ "mcle-svc-aws-route53resolver",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
+ "mcle-svc-aws-s3tables",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-servicediscovery",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
  "mcle-svc-aws-sfn",
+ "mcle-svc-aws-shield",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-ssoadmin",
  "mcle-svc-aws-sts",
+ "mcle-svc-aws-support",
+ "mcle-svc-aws-swf",
  "mcle-svc-aws-tagging",
+ "mcle-svc-aws-transfer",
+ "mcle-svc-aws-verifiedpermissions",
  "mcle-svc-aws-wafv2",
  "mcle-svc-aws-xray",
  "mcle-svc-azure-apimanagement",
@@ -1301,6 +1331,7 @@ dependencies = [
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
+ "mcle-svc-azure-cdn",
  "mcle-svc-azure-cognitiveservices",
  "mcle-svc-azure-communication",
  "mcle-svc-azure-compute",
@@ -1317,6 +1348,7 @@ dependencies = [
  "mcle-svc-azure-eventgrid",
  "mcle-svc-azure-eventgriddata",
  "mcle-svc-azure-eventhub",
+ "mcle-svc-azure-firewall",
  "mcle-svc-azure-functions",
  "mcle-svc-azure-graph",
  "mcle-svc-azure-keyvault",
@@ -1326,6 +1358,7 @@ dependencies = [
  "mcle-svc-azure-loganalyticsdata",
  "mcle-svc-azure-logic",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-azure-monitor",
  "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
  "mcle-svc-azure-mysql",
@@ -1334,6 +1367,7 @@ dependencies = [
  "mcle-svc-azure-privatedns",
  "mcle-svc-azure-queue",
  "mcle-svc-azure-redis",
+ "mcle-svc-azure-resourcegraph",
  "mcle-svc-azure-search",
  "mcle-svc-azure-servicebus",
  "mcle-svc-azure-smsdata",
@@ -1516,6 +1550,7 @@ dependencies = [
  "mcle-engine-mail",
  "mcle-engine-pubsub",
  "mcle-identity",
+ "mcle-runtime",
  "mcle-s3",
  "mcle-sdk",
  "quick-xml",
@@ -1735,6 +1770,15 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-engine-graphql"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -2051,6 +2095,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-account"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-acm"
 version = "0.3.0"
 dependencies = [
@@ -2058,10 +2115,31 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-kms",
  "mcle-sdk",
  "mcle-testkit",
+ "rcgen",
+ "ring",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-acm-pca"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-kms",
+ "mcle-sdk",
+ "mcle-testkit",
+ "rcgen",
+ "ring",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2167,6 +2245,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-appsync"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-graphql",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-appsyncdata"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-directory",
+ "mcle-engine-graphql",
+ "mcle-identity",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-athena"
 version = "0.3.0"
 dependencies = [
@@ -2195,6 +2308,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-backup"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-batch"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-compute",
+ "mcle-engine-registry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "mcle-svc-aws-bedrock"
 version = "0.3.0"
 dependencies = [
@@ -2219,6 +2360,21 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudcontrol"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-stack",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -2274,6 +2430,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-cloudtrail"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-aws-cloudwatch"
 version = "0.3.0"
 dependencies = [
@@ -2287,6 +2454,86 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codeartifact"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codebuild"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codecommit"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "ring",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codeconnections"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codedeploy"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codepipeline"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2320,6 +2567,32 @@ dependencies = [
  "ring",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-config"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-svc-aws-costexplorer"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2422,6 +2695,18 @@ dependencies = [
  "serde_json",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-svc-aws-efs"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -2543,6 +2828,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-glacier"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-object",
+ "mcle-sdk",
+ "mcle-testkit",
+ "ring",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-glue"
 version = "0.3.0"
 dependencies = [
@@ -2616,6 +2917,39 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iot"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-kms",
+ "mcle-sdk",
+ "mcle-testkit",
+ "rcgen",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iotdata"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2785,6 +3119,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-ram"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-rds"
 version = "0.3.0"
 dependencies = [
@@ -2817,6 +3162,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-resourcegroups"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-route53"
 version = "0.3.0"
 dependencies = [
@@ -2825,6 +3182,19 @@ dependencies = [
  "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-route53resolver"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
  "serde",
  "serde_json",
  "time",
@@ -2868,6 +3238,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-s3tables"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-scheduler"
 version = "0.3.0"
 dependencies = [
@@ -2895,6 +3279,18 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-servicediscovery"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2944,6 +3340,19 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-shield"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3033,6 +3442,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-support"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-swf"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-tagging"
 version = "0.3.0"
 dependencies = [
@@ -3041,6 +3478,34 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-transfer"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-verifiedpermissions"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
 ]
 
 [[package]]
@@ -3204,6 +3669,21 @@ dependencies = [
  "mcle-engine-crud",
  "mcle-engine-object",
  "mcle-engine-pubsub",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-cdn"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3455,6 +3935,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-firewall"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-functions"
 version = "0.3.0"
 dependencies = [
@@ -3597,6 +4091,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-monitor"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-mail",
+ "mcle-engine-pubsub",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "mcle-svc-azure-monitoringestion"
 version = "0.3.0"
 dependencies = [
@@ -3709,6 +4222,20 @@ dependencies = [
  "mcle-cloud-azure",
  "mcle-engine-crud",
  "mcle-engine-dbserver",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-resourcegraph"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

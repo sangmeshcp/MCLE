@@ -1,0 +1,71 @@
+[service]
+cloud = "aws"
+name = "support"
+display = "AWS Support"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Cases are records only: nobody answers them and no email is sent.",
+    "Services and categories, Trusted Advisor and attachment upload URLs are not served.",
+    "No support plan is required.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/support.json"
+version = "2013-04-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCase]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeCases]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.AddCommunicationToCase]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeCommunications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ResolveCase]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.AddAttachmentsToSet]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeAttachment]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeSeverityLevels]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"

@@ -4,7 +4,9 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "account", "aws-account"),
     ("aws", "acm", "aws-acm"),
+    ("aws", "acm-pca", "aws-acm-pca"),
     ("aws", "apigateway", "aws-apigateway"),
     (
         "aws",
@@ -20,10 +22,15 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
         "aws-applicationautoscaling",
     ),
     ("aws", "apprunner", "aws-apprunner"),
+    ("aws", "appsync", "aws-appsync"),
+    ("aws", "appsyncdata", "aws-appsyncdata"),
     ("aws", "athena", "aws-athena"),
     ("aws", "autoscaling", "aws-autoscaling"),
+    ("aws", "backup", "aws-backup"),
+    ("aws", "batch", "aws-batch"),
     ("aws", "bedrock", "aws-bedrock"),
     ("aws", "bedrockruntime", "aws-bedrockruntime"),
+    ("aws", "cloudcontrol", "aws-cloudcontrol"),
     ("aws", "cloudformation", "aws-cloudformation"),
     ("aws", "cloudfront", "aws-cloudfront"),
     (
@@ -31,15 +38,25 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
         "cloudfrontkeyvaluestore",
         "aws-cloudfrontkeyvaluestore",
     ),
+    ("aws", "cloudtrail", "aws-cloudtrail"),
     ("aws", "cloudwatch", "aws-cloudwatch"),
+    ("aws", "codeartifact", "aws-codeartifact"),
+    ("aws", "codebuild", "aws-codebuild"),
+    ("aws", "codecommit", "aws-codecommit"),
+    ("aws", "codeconnections", "aws-codeconnections"),
+    ("aws", "codedeploy", "aws-codedeploy"),
+    ("aws", "codepipeline", "aws-codepipeline"),
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
+    ("aws", "config", "aws-config"),
+    ("aws", "costexplorer", "aws-costexplorer"),
     ("aws", "dax", "aws-dax"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "dynamodbstreams", "aws-dynamodbstreams"),
     ("aws", "ec2", "aws-ec2"),
     ("aws", "ecr", "aws-ecr"),
     ("aws", "ecs", "aws-ecs"),
+    ("aws", "efs", "aws-efs"),
     ("aws", "eks", "aws-eks"),
     ("aws", "elasticache", "aws-elasticache"),
     ("aws", "elb", "aws-elb"),
@@ -47,11 +64,14 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "events", "aws-events"),
     ("aws", "executeapi", "aws-executeapi"),
     ("aws", "firehose", "aws-firehose"),
+    ("aws", "glacier", "aws-glacier"),
     ("aws", "glue", "aws-glue"),
     ("aws", "httpendpoints", "aws-httpendpoints"),
     ("aws", "iam", "aws-iam"),
     ("aws", "identitystore", "aws-identitystore"),
     ("aws", "imds", "aws-imds"),
+    ("aws", "iot", "aws-iot"),
+    ("aws", "iotdata", "aws-iotdata"),
     ("aws", "kafka", "aws-kafka"),
     ("aws", "kinesis", "aws-kinesis"),
     ("aws", "kms", "aws-kms"),
@@ -62,22 +82,32 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "opensearchdata", "aws-opensearchdata"),
     ("aws", "organizations", "aws-organizations"),
     ("aws", "pipes", "aws-pipes"),
+    ("aws", "ram", "aws-ram"),
     ("aws", "rds", "aws-rds"),
     ("aws", "redshift", "aws-redshift"),
+    ("aws", "resourcegroups", "aws-resourcegroups"),
     ("aws", "route53", "aws-route53"),
+    ("aws", "route53resolver", "aws-route53resolver"),
     ("aws", "s3", "aws-s3"),
     ("aws", "s3control", "aws-s3control"),
+    ("aws", "s3tables", "aws-s3tables"),
     ("aws", "scheduler", "aws-scheduler"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
+    ("aws", "servicediscovery", "aws-servicediscovery"),
     ("aws", "ses", "aws-ses"),
     ("aws", "sesv2", "aws-sesv2"),
     ("aws", "sfn", "aws-sfn"),
+    ("aws", "shield", "aws-shield"),
     ("aws", "sns", "aws-sns"),
     ("aws", "sqs", "aws-sqs"),
     ("aws", "ssm", "aws-ssm"),
     ("aws", "ssoadmin", "aws-ssoadmin"),
     ("aws", "sts", "aws-sts"),
+    ("aws", "support", "aws-support"),
+    ("aws", "swf", "aws-swf"),
     ("aws", "tagging", "aws-tagging"),
+    ("aws", "transfer", "aws-transfer"),
+    ("aws", "verifiedpermissions", "aws-verifiedpermissions"),
     ("aws", "wafv2", "aws-wafv2"),
     ("aws", "xray", "aws-xray"),
     ("azure", "apimanagement", "azure-apimanagement"),
@@ -89,6 +119,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
+    ("azure", "cdn", "azure-cdn"),
     ("azure", "cognitiveservices", "azure-cognitiveservices"),
     ("azure", "communication", "azure-communication"),
     ("azure", "compute", "azure-compute"),
@@ -105,6 +136,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "eventgrid", "azure-eventgrid"),
     ("azure", "eventgriddata", "azure-eventgriddata"),
     ("azure", "eventhub", "azure-eventhub"),
+    ("azure", "firewall", "azure-firewall"),
     ("azure", "functions", "azure-functions"),
     ("azure", "graph", "azure-graph"),
     ("azure", "keyvault", "azure-keyvault"),
@@ -114,6 +146,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
     ("azure", "logic", "azure-logic"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "monitor", "azure-monitor"),
     ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
     ("azure", "mysql", "azure-mysql"),
@@ -122,6 +155,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "privatedns", "azure-privatedns"),
     ("azure", "queue", "azure-queue"),
     ("azure", "redis", "azure-redis"),
+    ("azure", "resourcegraph", "azure-resourcegraph"),
     ("azure", "search", "azure-search"),
     ("azure", "servicebus", "azure-servicebus"),
     ("azure", "smsdata", "azure-smsdata"),
@@ -252,8 +286,14 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-account")]
+        p.services
+            .push(mcle_svc_aws_account::facade(host, &*adapter));
         #[cfg(feature = "aws-acm")]
         p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
+        #[cfg(feature = "aws-acm-pca")]
+        p.services
+            .push(mcle_svc_aws_acm_pca::facade(host, &*adapter));
         #[cfg(feature = "aws-apigateway")]
         p.services
             .push(mcle_svc_aws_apigateway::facade(host, &*adapter));
@@ -277,18 +317,32 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-apprunner")]
         p.services
             .push(mcle_svc_aws_apprunner::facade(host, &*adapter));
+        #[cfg(feature = "aws-appsync")]
+        p.services
+            .push(mcle_svc_aws_appsync::facade(host, &*adapter));
+        #[cfg(feature = "aws-appsyncdata")]
+        p.services
+            .push(mcle_svc_aws_appsyncdata::facade(host, &*adapter));
         #[cfg(feature = "aws-athena")]
         p.services
             .push(mcle_svc_aws_athena::facade(host, &*adapter));
         #[cfg(feature = "aws-autoscaling")]
         p.services
             .push(mcle_svc_aws_autoscaling::facade(host, &*adapter));
+        #[cfg(feature = "aws-backup")]
+        p.services
+            .push(mcle_svc_aws_backup::facade(host, &*adapter));
+        #[cfg(feature = "aws-batch")]
+        p.services.push(mcle_svc_aws_batch::facade(host, &*adapter));
         #[cfg(feature = "aws-bedrock")]
         p.services
             .push(mcle_svc_aws_bedrock::facade(host, &*adapter));
         #[cfg(feature = "aws-bedrockruntime")]
         p.services
             .push(mcle_svc_aws_bedrockruntime::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudcontrol")]
+        p.services
+            .push(mcle_svc_aws_cloudcontrol::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudformation")]
         p.services
             .push(mcle_svc_aws_cloudformation::facade(host, &*adapter));
@@ -300,15 +354,42 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_cloudfrontkeyvaluestore::facade(
                 host, &*adapter,
             ));
+        #[cfg(feature = "aws-cloudtrail")]
+        p.services
+            .push(mcle_svc_aws_cloudtrail::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudwatch")]
         p.services
             .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
+        #[cfg(feature = "aws-codeartifact")]
+        p.services
+            .push(mcle_svc_aws_codeartifact::facade(host, &*adapter));
+        #[cfg(feature = "aws-codebuild")]
+        p.services
+            .push(mcle_svc_aws_codebuild::facade(host, &*adapter));
+        #[cfg(feature = "aws-codecommit")]
+        p.services
+            .push(mcle_svc_aws_codecommit::facade(host, &*adapter));
+        #[cfg(feature = "aws-codeconnections")]
+        p.services
+            .push(mcle_svc_aws_codeconnections::facade(host, &*adapter));
+        #[cfg(feature = "aws-codedeploy")]
+        p.services
+            .push(mcle_svc_aws_codedeploy::facade(host, &*adapter));
+        #[cfg(feature = "aws-codepipeline")]
+        p.services
+            .push(mcle_svc_aws_codepipeline::facade(host, &*adapter));
         #[cfg(feature = "aws-cognitoidentity")]
         p.services
             .push(mcle_svc_aws_cognitoidentity::facade(host, &*adapter));
         #[cfg(feature = "aws-cognitoidp")]
         p.services
             .push(mcle_svc_aws_cognitoidp::facade(host, &*adapter));
+        #[cfg(feature = "aws-config")]
+        p.services
+            .push(mcle_svc_aws_config::facade(host, &*adapter));
+        #[cfg(feature = "aws-costexplorer")]
+        p.services
+            .push(mcle_svc_aws_costexplorer::facade(host, &*adapter));
         #[cfg(feature = "aws-dax")]
         p.services.push(mcle_svc_aws_dax::facade(host, &*adapter));
         #[cfg(feature = "aws-dynamodb")]
@@ -323,6 +404,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_ecr::facade(host, &*adapter));
         #[cfg(feature = "aws-ecs")]
         p.services.push(mcle_svc_aws_ecs::facade(host, &*adapter));
+        #[cfg(feature = "aws-efs")]
+        p.services.push(mcle_svc_aws_efs::facade(host, &*adapter));
         #[cfg(feature = "aws-eks")]
         p.services.push(mcle_svc_aws_eks::facade(host, &*adapter));
         #[cfg(feature = "aws-elasticache")]
@@ -341,6 +424,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-firehose")]
         p.services
             .push(mcle_svc_aws_firehose::facade(host, &*adapter));
+        #[cfg(feature = "aws-glacier")]
+        p.services
+            .push(mcle_svc_aws_glacier::facade(host, &*adapter));
         #[cfg(feature = "aws-glue")]
         p.services.push(mcle_svc_aws_glue::facade(host, &*adapter));
         #[cfg(feature = "aws-httpendpoints")]
@@ -353,6 +439,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_identitystore::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]
         p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
+        #[cfg(feature = "aws-iot")]
+        p.services.push(mcle_svc_aws_iot::facade(host, &*adapter));
+        #[cfg(feature = "aws-iotdata")]
+        p.services
+            .push(mcle_svc_aws_iotdata::facade(host, &*adapter));
         #[cfg(feature = "aws-kafka")]
         p.services.push(mcle_svc_aws_kafka::facade(host, &*adapter));
         #[cfg(feature = "aws-kinesis")]
@@ -379,31 +470,48 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_organizations::facade(host, &*adapter));
         #[cfg(feature = "aws-pipes")]
         p.services.push(mcle_svc_aws_pipes::facade(host, &*adapter));
+        #[cfg(feature = "aws-ram")]
+        p.services.push(mcle_svc_aws_ram::facade(host, &*adapter));
         #[cfg(feature = "aws-rds")]
         p.services.push(mcle_svc_aws_rds::facade(host, &*adapter));
         #[cfg(feature = "aws-redshift")]
         p.services
             .push(mcle_svc_aws_redshift::facade(host, &*adapter));
+        #[cfg(feature = "aws-resourcegroups")]
+        p.services
+            .push(mcle_svc_aws_resourcegroups::facade(host, &*adapter));
         #[cfg(feature = "aws-route53")]
         p.services
             .push(mcle_svc_aws_route53::facade(host, &*adapter));
+        #[cfg(feature = "aws-route53resolver")]
+        p.services
+            .push(mcle_svc_aws_route53resolver::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
         #[cfg(feature = "aws-s3control")]
         p.services
             .push(mcle_svc_aws_s3control::facade(host, &*adapter));
+        #[cfg(feature = "aws-s3tables")]
+        p.services
+            .push(mcle_svc_aws_s3tables::facade(host, &*adapter));
         #[cfg(feature = "aws-scheduler")]
         p.services
             .push(mcle_svc_aws_scheduler::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
         p.services
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
+        #[cfg(feature = "aws-servicediscovery")]
+        p.services
+            .push(mcle_svc_aws_servicediscovery::facade(host, &*adapter));
         #[cfg(feature = "aws-ses")]
         p.services.push(mcle_svc_aws_ses::facade(host, &*adapter));
         #[cfg(feature = "aws-sesv2")]
         p.services.push(mcle_svc_aws_sesv2::facade(host, &*adapter));
         #[cfg(feature = "aws-sfn")]
         p.services.push(mcle_svc_aws_sfn::facade(host, &*adapter));
+        #[cfg(feature = "aws-shield")]
+        p.services
+            .push(mcle_svc_aws_shield::facade(host, &*adapter));
         #[cfg(feature = "aws-sns")]
         p.services.push(mcle_svc_aws_sns::facade(host, &*adapter));
         #[cfg(feature = "aws-sqs")]
@@ -415,9 +523,20 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_ssoadmin::facade(host, &*adapter));
         #[cfg(feature = "aws-sts")]
         p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
+        #[cfg(feature = "aws-support")]
+        p.services
+            .push(mcle_svc_aws_support::facade(host, &*adapter));
+        #[cfg(feature = "aws-swf")]
+        p.services.push(mcle_svc_aws_swf::facade(host, &*adapter));
         #[cfg(feature = "aws-tagging")]
         p.services
             .push(mcle_svc_aws_tagging::facade(host, &*adapter));
+        #[cfg(feature = "aws-transfer")]
+        p.services
+            .push(mcle_svc_aws_transfer::facade(host, &*adapter));
+        #[cfg(feature = "aws-verifiedpermissions")]
+        p.services
+            .push(mcle_svc_aws_verifiedpermissions::facade(host, &*adapter));
         #[cfg(feature = "aws-wafv2")]
         p.services.push(mcle_svc_aws_wafv2::facade(host, &*adapter));
         #[cfg(feature = "aws-xray")]
@@ -455,6 +574,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-blob")]
         p.services
             .push(mcle_svc_azure_blob::facade(host, &*adapter));
+        #[cfg(feature = "azure-cdn")]
+        p.services.push(mcle_svc_azure_cdn::facade(host, &*adapter));
         #[cfg(feature = "azure-cognitiveservices")]
         p.services
             .push(mcle_svc_azure_cognitiveservices::facade(host, &*adapter));
@@ -502,6 +623,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-eventhub")]
         p.services
             .push(mcle_svc_azure_eventhub::facade(host, &*adapter));
+        #[cfg(feature = "azure-firewall")]
+        p.services
+            .push(mcle_svc_azure_firewall::facade(host, &*adapter));
         #[cfg(feature = "azure-functions")]
         p.services
             .push(mcle_svc_azure_functions::facade(host, &*adapter));
@@ -529,6 +653,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-monitor")]
+        p.services
+            .push(mcle_svc_azure_monitor::facade(host, &*adapter));
         #[cfg(feature = "azure-monitoringestion")]
         p.services
             .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));
@@ -552,6 +679,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-redis")]
         p.services
             .push(mcle_svc_azure_redis::facade(host, &*adapter));
+        #[cfg(feature = "azure-resourcegraph")]
+        p.services
+            .push(mcle_svc_azure_resourcegraph::facade(host, &*adapter));
         #[cfg(feature = "azure-search")]
         p.services
             .push(mcle_svc_azure_search::facade(host, &*adapter));

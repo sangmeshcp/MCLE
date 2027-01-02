@@ -1,0 +1,174 @@
+[service]
+cloud = "aws"
+name = "glacier"
+display = "S3 Glacier"
+tier = "T2"
+engines = ["object"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Retrieval jobs complete as soon as they are started, whatever their tier.",
+    "Vault access policies are stored and not enforced; vault lock, data retrieval policies and provisioned capacity are not served.",
+    "Select jobs, ranged inventory retrieval and job output to S3 are refused.",
+    "AddTagsToVault and RemoveTagsFromVault share a path, so IAM authorizes either as whichever is matched first.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/glacier.json"
+version = "2012-06-01"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.CreateVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DescribeVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DeleteVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.UploadArchive]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DeleteArchive]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.InitiateJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DescribeJob]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.ListJobs]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.GetJobOutput]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.SetVaultNotifications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.GetVaultNotifications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DeleteVaultNotifications]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.SetVaultAccessPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.GetVaultAccessPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.DeleteVaultAccessPolicy]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.AddTagsToVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.RemoveTagsFromVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.ListTagsForVault]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.InitiateMultipartUpload]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.UploadMultipartPart]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.CompleteMultipartUpload]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.AbortMultipartUpload]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.ListMultipartUploads]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.ListParts]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:glacier:{region}:{account}:vaults/{vaultName}"
+
+[ops.ListVaults]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
