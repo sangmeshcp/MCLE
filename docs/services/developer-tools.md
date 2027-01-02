@@ -15,3 +15,8 @@ console.
 Build projects and source credentials are kept and validated. `StartBuild`, `StartBuildBatch` and
 the retry operations are refused, so the build lists are always empty. Fleets, webhooks, report
 groups, build badges and resource policies are not served.
+
+## CodeDeploy
+
+Applications, deployment groups and deployment configurations (AWS's own included) are kept and
+validated. `CreateDeployment` is refused and `ListDeployments` is always empty.

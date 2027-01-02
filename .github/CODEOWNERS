@@ -30,6 +30,7 @@
 /services/aws/codebuild/ @mcle/aws
 /services/aws/codecommit/ @mcle/aws
 /services/aws/codeconnections/ @mcle/aws
+/services/aws/codedeploy/ @mcle/aws
 /services/aws/cognitoidentity/ @mcle/aws
 /services/aws/cognitoidp/ @mcle/aws
 /services/aws/config/ @mcle/aws
