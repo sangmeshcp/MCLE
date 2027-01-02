@@ -70,6 +70,11 @@ changes upstream stays served from the retained previous spec. Remaining:
 - Key Vault clients that reach the emulator through a plain host (`localhost`) are told apart
   from App Configuration by the dotted `api-version` (`7.5`); both serve `GET /keys`.
 - Responses are not projected onto the requested API version; clients see the stored superset.
+- Added on 2027-01-02, against aws 5.100 and azurerm 4: `aws_batch_compute_environment`,
+  `aws_batch_job_queue`, `aws_config_configuration_aggregator` and `azurerm_cdn_frontdoor_route` use
+  arguments or blocks that the previous major does not have. `aws_s3tables_table_bucket`, `_namespace`
+  and `_table` fail because aws 5 does not expect the default encryption that a table bucket reports;
+  aws 6 marks it as computed.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
 
