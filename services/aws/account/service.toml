@@ -1,0 +1,64 @@
+[service]
+cloud = "aws"
+name = "account"
+display = "Account Management"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Enabling and disabling opt-in regions, primary email changes and account names are not served.",
+    "Another account's contacts (AWS Organizations) are refused.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/account.json"
+version = "2021-02-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.PutAlternateContact]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetAlternateContact]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteAlternateContact]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.PutContactInformation]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetContactInformation]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListRegions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetRegionOptStatus]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"

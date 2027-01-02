@@ -95,6 +95,7 @@ nav:
       - IoT Core: services/iot.md
       - S3 Glacier: services/glacier.md
       - Transfer Family: services/transfer.md
+      - Account and Shield: services/account-and-shield.md
       - CodeCommit: services/codecommit.md
       - Developer tools: services/developer-tools.md
       - Workflows: services/workflows.md

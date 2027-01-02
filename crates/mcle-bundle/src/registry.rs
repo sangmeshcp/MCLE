@@ -4,6 +4,7 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "account", "aws-account"),
     ("aws", "acm", "aws-acm"),
     ("aws", "acm-pca", "aws-acm-pca"),
     ("aws", "apigateway", "aws-apigateway"),
@@ -95,6 +96,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ses", "aws-ses"),
     ("aws", "sesv2", "aws-sesv2"),
     ("aws", "sfn", "aws-sfn"),
+    ("aws", "shield", "aws-shield"),
     ("aws", "sns", "aws-sns"),
     ("aws", "sqs", "aws-sqs"),
     ("aws", "ssm", "aws-ssm"),
@@ -281,6 +283,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-account")]
+        p.services
+            .push(mcle_svc_aws_account::facade(host, &*adapter));
         #[cfg(feature = "aws-acm")]
         p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
         #[cfg(feature = "aws-acm-pca")]
@@ -498,6 +503,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_sesv2::facade(host, &*adapter));
         #[cfg(feature = "aws-sfn")]
         p.services.push(mcle_svc_aws_sfn::facade(host, &*adapter));
+        #[cfg(feature = "aws-shield")]
+        p.services
+            .push(mcle_svc_aws_shield::facade(host, &*adapter));
         #[cfg(feature = "aws-sns")]
         p.services.push(mcle_svc_aws_sns::facade(host, &*adapter));
         #[cfg(feature = "aws-sqs")]

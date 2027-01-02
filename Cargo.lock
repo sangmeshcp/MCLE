@@ -1228,6 +1228,7 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-gateway",
  "mcle-sdk",
+ "mcle-svc-aws-account",
  "mcle-svc-aws-acm",
  "mcle-svc-aws-acm-pca",
  "mcle-svc-aws-apigateway",
@@ -1307,6 +1308,7 @@ dependencies = [
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
  "mcle-svc-aws-sfn",
+ "mcle-svc-aws-shield",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
@@ -2087,6 +2089,19 @@ dependencies = [
  "time",
  "tokio",
  "uuid",
+]
+
+[[package]]
+name = "mcle-svc-aws-account"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -3308,6 +3323,19 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-shield"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
