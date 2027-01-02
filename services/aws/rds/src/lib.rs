@@ -1751,6 +1751,20 @@ impl Rds {
             }
             _ => {}
         }
+        if let (Ok(_), Some(password)) = (&result, opt_str(b, "MasterUserPassword")) {
+            let (kind, field) = match op {
+                "ModifyDBInstance" => (INSTANCE, "DBInstanceIdentifier"),
+                "ModifyDBCluster" => (CLUSTER, "DBClusterIdentifier"),
+                _ => return result,
+            };
+            let id = str_of(b, field);
+            let user = self.find(ctx, kind, id)?.body["MasterUsername"].clone();
+            let key = Self::server_key(ctx, kind, id);
+            servers
+                .create_user(&key, user.as_str().unwrap_or_default(), password)
+                .await
+                .map_err(CloudError::internal)?;
+        }
         result
     }
 }

@@ -816,6 +816,7 @@ dependencies = [
  "mcle-svc-aws-managedblockchain",
  "mcle-svc-aws-mediaconvert",
  "mcle-svc-aws-memorydb",
+ "mcle-svc-aws-mq",
  "mcle-svc-aws-opensearch",
  "mcle-svc-aws-opensearchdata",
  "mcle-svc-aws-organizations",
@@ -2221,6 +2222,21 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-mq"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-engine-crud",
+ "mcle-engine-dbserver",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 

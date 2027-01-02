@@ -27,6 +27,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   keyword MCLE cannot check is refused.
 - Aurora DSQL, Elemental MediaConvert, S3 Files, IoT Wireless and Managed Blockchain as records: there is
   no database endpoint, transcoding, mountable file system, radio network or ledger.
+- Amazon MQ: brokers, users, configurations and tags. With `--sidecars`, ActiveMQ and RabbitMQ brokers
+  run and accept clients.
+- Amazon DocumentDB and Neptune through the RDS API. With `--sidecars` they run on documentdb-local and
+  ArcadeDB, which approximate them.
 
 ### Google Cloud
 
@@ -47,6 +51,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- RDS: a new master password now applies to a running PostgreSQL, MySQL or SQL Server database. The old
+  one kept working.
 - `validateOnly` is refused where MCLE has no dry run (Cloud Run, AlloyDB, Eventarc, Spanner, Monitoring
   groups, Compute Engine). It was ignored, so the change was made.
 

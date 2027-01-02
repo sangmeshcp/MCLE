@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 105 | 7315 | 3709 | 62 |
+| AWS | 106 | 7340 | 3710 | 62 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 55 | 3793 | 2250 | 56 |
 | Oracle Cloud | 37 | 874 | 0 | 12 |
@@ -699,6 +699,19 @@ This page cannot list everything that is missing:
 - Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied
 - Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented
 
+### Amazon MQ (`aws/mq`)
+
+**L0** (1): `Promote`
+
+**Known differences**
+
+- Without --sidecars a broker is a record: its endpoints resolve to nothing
+- With --sidecars a broker is one ActiveMQ 5.19 or RabbitMQ container, whatever the deployment mode, instance type, storage or patch version; it listens on loopback without TLS (tcp, amqp, stomp, mqtt, ws and http instead of the + ssl forms), and no image has been run in MCLE's own tests
+- Configurations are stored and versioned but not applied: with --sidecars a broker with configuration data other than the default is refused
+- LDAP authentication, cross-Region data replication, Promote and resource shares are not implemented, so DescribeSharedResources is always empty
+- Logs are not delivered to CloudWatch, and encryption, security groups, subnets and maintenance windows are recorded only
+- Supported engine versions and instance types are MCLE's own short list
+
 ### OpenSearch Service (`aws/opensearch`)
 
 **L0** (115): `AcceptInboundConnection`, `AcceptInboundCrossClusterSearchConnection`, `AddDataSource`, `AddDirectQueryDataSource`, `AddReplicationPeer`, `AssociatePackage`, `AssociatePackages`, `AttachDataSource`, `AuthorizeVpcEndpointAccess`, `CancelDomainConfigChange`, `CancelElasticsearchServiceSoftwareUpdate`, `CancelIngestionJob`, `CancelServiceSoftwareUpdate`, `CompareDomainConfiguration`, `CreateApplication`, `CreateIndex`, `CreateIngestionJob`, `CreateIngestionStream`, `CreateOutboundConnection`, `CreateOutboundCrossClusterSearchConnection`, `CreatePackage`, `CreateVpcEndpoint`, `DeleteApplication`, `DeleteDataSource`, `DeleteDirectQueryDataSource`, `DeleteElasticsearchServiceRole`, `DeleteInboundConnection`, `DeleteInboundCrossClusterSearchConnection`, `DeleteIndex`, `DeleteIngestionStream`, `DeleteOutboundConnection`, `DeleteOutboundCrossClusterSearchConnection`, `DeletePackage`, `DeleteVpcEndpoint`, `DeregisterCapability`, `DescribeDataSourceAttachment`, `DescribeDomainAutoTunes`, `DescribeDomainChangeProgress`, `DescribeDomainHealth`, `DescribeDomainNodes`, `DescribeDomainReplication`, `DescribeDryRunProgress`, `DescribeElasticsearchInstanceTypeLimits`, `DescribeInboundConnections`, `DescribeInboundCrossClusterSearchConnections`, `DescribeInsightDetails`, `DescribeInstanceTypeLimits`, `DescribeOutboundConnections`, `DescribeOutboundCrossClusterSearchConnections`, `DescribePackages`, `DescribeReservedElasticsearchInstanceOfferings`, `DescribeReservedElasticsearchInstances`, `DescribeReservedInstanceOfferings`, `DescribeReservedInstances`, `DescribeVpcEndpoints`, `DetachDataSource`, `DissociatePackage`, `DissociatePackages`, `FailoverReplication`, `GetApplication`, `GetCapability`, `GetDataSource`, `GetDefaultApplicationSetting`, `GetDirectQueryDataSource`, `GetDomainMaintenanceStatus`, `GetIndex`, `GetIngestionJob`, `GetIngestionStream`, `GetMigration`, `GetPackageVersionHistory`, `GetUpgradeHistory`, `GetUpgradeStatus`, `InsightFeedback`, `ListApplications`, `ListDataSourceAttachments`, `ListDataSources`, `ListDirectQueryDataSources`, `ListDomainMaintenances`, `ListDomainsForPackage`, `ListElasticsearchInstanceTypes`, `ListIngestionJobs`, `ListIngestionStreams`, `ListInsights`, `ListInstanceTypeDetails`, `ListMigrations`, `ListPackagesForDomain`, `ListScheduledActions`, `ListVpcEndpointAccess`, `ListVpcEndpoints`, `ListVpcEndpointsForDomain`, `PurchaseReservedElasticsearchInstanceOffering`, `PurchaseReservedInstanceOffering`, `PutDefaultApplicationSetting`, `RegisterCapability`, `RejectInboundConnection`, `RejectInboundCrossClusterSearchConnection`, `RemoveReplicationPeer`, `RevokeVpcEndpointAccess`, `RollbackServiceSoftwareUpdate`, `StartDomainMaintenance`, `StartElasticsearchServiceSoftwareUpdate`, `StartMigration`, `StartServiceSoftwareUpdate`, `SwitchoverReplication`, `UpdateApplication`, `UpdateClone`, `UpdateDataSource`, `UpdateDirectQueryDataSource`, `UpdateIndex`, `UpdatePackage`, `UpdatePackageScope`, `UpdateScheduledAction`, `UpdateVpcEndpoint`, `UpgradeDomain`, `UpgradeElasticsearchDomain`
@@ -746,8 +759,11 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed, and DescribeEngineDefaultParameters and DescribeEngineDefaultClusterParameters are not implemented.
-- RDS Proxy, custom cluster endpoints and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.
+- RDS Proxy, custom cluster endpoints (Aurora and Neptune) and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.
 - Global clusters do not replicate data between their members.
+- DocumentDB and Neptune are the docdb and neptune engines of this API. Their data plane is a stand-in that runs only with --sidecars: documentdb-local for DocumentDB, ArcadeDB for Neptune. Neither image was run while this was built.
+- A Neptune stand-in serves Gremlin over WebSocket on the cluster port and openCypher over Bolt and ArcadeDB's own HTTP API, as user root; it has no /openCypher, /gremlin, SPARQL, loader or IAM authentication, and no TLS.
+- DocumentDB servers take plain connections; cluster parameter groups (tls included) are stored and not applied, and a running server's password cannot be changed.
 - Option groups accept only a short list of well-known options per engine, and an option changes nothing in a running database. Option settings are stored as given.
 - EnableHttpEndpoint records the setting; the RDS Data API is not implemented.
 - Event notifications are published for the events MCLE records (see DescribeEvents), to SNS only; the topic is not checked for existence or permission when the subscription is made.
