@@ -248,7 +248,7 @@ impl Mwaa {
             Vec::new(),
             vec!["standalone".into()],
             env,
-            app::limits(2 << 30, 0.0),
+            app::limits(3 << 30, 0.0),
         );
         airflow.mounts = vec![mount];
         let logs = &detail["LoggingConfiguration"]["SchedulerLogs"];

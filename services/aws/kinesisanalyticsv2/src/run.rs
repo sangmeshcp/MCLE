@@ -205,7 +205,7 @@ impl Flink {
                 Vec::new(),
                 command,
                 env.clone(),
-                app::limits(1 << 30, 0.0),
+                app::limits(2 << 30, 0.0),
             )
         };
         let mut command = vec!["standalone-job".to_string()];
