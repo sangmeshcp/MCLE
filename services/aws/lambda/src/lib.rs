@@ -690,14 +690,20 @@ impl Lambda {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         if op == "GetAccountSettings" {
-            let fns = self
+            // CloudFront keeps its functions under the same record type.
+            let (account, region) = scope(ctx);
+            let own = format!("{account}/{region}/");
+            let fns: Vec<u64> = self
                 .generic
                 .engine()
                 .list(&ctx.sandbox, "function", "")
-                .len();
+                .iter()
+                .filter(|r| r.id.starts_with(&own))
+                .map(|r| r.body["CodeSize"].as_u64().unwrap_or(0))
+                .collect();
             return Ok(OpOutput::json(json!({
                 "AccountLimit": {"TotalCodeSize": 80530636800u64, "CodeSizeUnzipped": 262144000, "CodeSizeZipped": 52428800, "ConcurrentExecutions": 1000, "UnreservedConcurrentExecutions": 1000},
-                "AccountUsage": {"TotalCodeSize": 0, "FunctionCount": fns},
+                "AccountUsage": {"TotalCodeSize": fns.iter().sum::<u64>(), "FunctionCount": fns.len()},
             })));
         }
         if op == "Invoke" {
