@@ -439,6 +439,47 @@ pub struct BatchGetPartitionResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchStopJobRunError {
+    #[serde(rename = "ErrorDetail", skip_serializing_if = "Option::is_none")]
+    pub error_detail: Option<Box<ErrorDetail>>,
+    #[serde(rename = "JobName", skip_serializing_if = "Option::is_none")]
+    pub job_name: Option<String>,
+    #[serde(rename = "JobRunId", skip_serializing_if = "Option::is_none")]
+    pub job_run_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStopJobRunRequest {
+    #[serde(rename = "JobName", skip_serializing_if = "Option::is_none")]
+    pub job_name: Option<String>,
+    #[serde(rename = "JobRunIds", skip_serializing_if = "Option::is_none")]
+    pub job_run_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStopJobRunResponse {
+    #[serde(rename = "Errors", skip_serializing_if = "Option::is_none")]
+    pub errors: Option<Vec<BatchStopJobRunError>>,
+    #[serde(
+        rename = "SuccessfulSubmissions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub successful_submissions: Option<Vec<BatchStopJobRunSuccessfulSubmission>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchStopJobRunSuccessfulSubmission {
+    #[serde(rename = "JobName", skip_serializing_if = "Option::is_none")]
+    pub job_name: Option<String>,
+    #[serde(rename = "JobRunId", skip_serializing_if = "Option::is_none")]
+    pub job_run_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BatchUpdatePartitionFailureEntry {
     #[serde(rename = "ErrorDetail", skip_serializing_if = "Option::is_none")]
     pub error_detail: Option<Box<ErrorDetail>>,

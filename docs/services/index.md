@@ -21,7 +21,7 @@ differ only in each cloud's shapes and errors.
 | [Containers](containers.md) | ECS, App Runner | Container Apps, Container Instances | Cloud Run | Container Instances | Code Engine apps and jobs |
 | [Container registries](registry.md) | ECR | ACR (registry port only) | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs, X-Ray | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
-| [Analytics](analytics.md) | Glue Data Catalog, Athena, Redshift (no query runs) | — | — | — | — |
+| [Analytics](analytics.md) | Glue, Athena, EMR, Managed Flink, MWAA, Redshift (code runs only with `--sidecars`) | — | — | — | — |
 | Template deployments | [CloudFormation](cloudformation.md) | [ARM](arm-deployments.md) | — | — | — |
 | Model APIs | [Bedrock](ai.md) | [Azure OpenAI](ai.md#azure-openai) | [Vertex AI](ai.md#vertex-ai) | [Generative AI](ai.md#oci-generative-ai) | [watsonx.ai](ai.md#ibm-watsonxai) |
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services, Internet Services |

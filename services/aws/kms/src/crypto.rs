@@ -48,6 +48,7 @@ pub fn algorithms(spec: KeySpec, usage: &str) -> (&'static str, Vec<&'static str
                 "RSASSA_PKCS1_V1_5_SHA_512",
             ],
         ),
+        (KeySpec::EcP256, "KEY_AGREEMENT") => ("KeyAgreementAlgorithms", vec!["ECDH"]),
         (KeySpec::EcP256, _) => ("SigningAlgorithms", vec!["ECDSA_SHA_256"]),
         (KeySpec::EcP384, _) => ("SigningAlgorithms", vec!["ECDSA_SHA_384"]),
         (KeySpec::Hmac(bits), _) => (
@@ -160,7 +161,7 @@ fn decrypt(
         let record_id = key.strip_prefix("aws/").ok_or_else(invalid_ciphertext)?;
         let id = record_id.rsplit('/').next().unwrap_or_default();
         let rec = kms.usable(ctx, id, "ENCRYPT_DECRYPT")?;
-        if rec.id != record_id {
+        if Kms::engine_key(&rec) != key {
             return Err(invalid_ciphertext());
         }
         if let Some(k) = key_id {
@@ -412,6 +413,34 @@ pub fn serve(
             }
             Ok(json!({"KeyId": Kms::arn_of(&rec), "MacValid": true, "MacAlgorithm": alg_name}))
         }
+        "DeriveSharedSecret" => {
+            let rec = kms.usable(ctx, key_id, "KEY_AGREEMENT")?;
+            kms.material_ok(ctx, &rec)?;
+            if input.body_str("KeyAgreementAlgorithm") != Some("ECDH") {
+                return Err(validation("KeyAgreementAlgorithm must be ECDH"));
+            }
+            if !input.body["Recipient"].is_null() {
+                return Err(unsupported("This emulator does not support Recipient"));
+            }
+            let peer = blob(input, "PublicKey")?;
+            let secret = kms
+                .keys()
+                .shared_secret(&ctx.sandbox, &Kms::engine_key(&rec), &peer)
+                .map_err(engine_error)?;
+            if input.body["DryRun"] == true {
+                return Err(err(
+                    ErrorKind::InvalidArgument,
+                    "DryRunOperationException",
+                    "The request would have succeeded, but DryRun is set.",
+                ));
+            }
+            Ok(json!({
+                "KeyId": Kms::arn_of(&rec),
+                "SharedSecret": B64.encode(secret),
+                "KeyAgreementAlgorithm": "ECDH",
+                "KeyOrigin": rec.body["Origin"],
+            }))
+        }
         "GetPublicKey" => {
             let rec = kms.find(ctx, key_id)?;
             let spec = key_spec(rec.body["KeySpec"].as_str().unwrap_or_default())?;
@@ -432,7 +461,11 @@ pub fn serve(
                 "CustomerMasterKeySpec": rec.body["KeySpec"],
                 "KeyUsage": rec.body["KeyUsage"],
             });
-            for f in ["EncryptionAlgorithms", "SigningAlgorithms"] {
+            for f in [
+                "EncryptionAlgorithms",
+                "SigningAlgorithms",
+                "KeyAgreementAlgorithms",
+            ] {
                 if !rec.body[f].is_null() {
                     out[f] = rec.body[f].clone();
                 }

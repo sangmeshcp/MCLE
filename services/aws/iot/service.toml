@@ -3,12 +3,13 @@ cloud = "aws"
 name = "iot"
 display = "IoT Core"
 tier = "T2"
-engines = ["kms"]
+engines = ["kms", "pki"]
 owners = ["@mcle/aws"]
 facade = "custom"
 known_gaps = [
     "There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.",
-    "Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.",
+    "Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced.",
+    "No device connects, so a CA certificate's auto-registration status and registration config are stored and never acted on.",
     "Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.",
     "Job rollout, abort, retry, timeout and scheduling settings, documentSource and documentParameters are refused, and there are no AWS managed job templates.",
     "Thing type mqtt5Configuration is not supported.",
@@ -603,6 +604,54 @@ plane = "control"
 resource = "scope"
 
 [ops.SearchIndex]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetRegistrationCode]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteRegistrationCode]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.RegisterCACertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DescribeCACertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListCACertificates]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.UpdateCACertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.DeleteCACertificate]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ListCertificatesByCA]
 custom = true
 level = "L2"
 plane = "control"

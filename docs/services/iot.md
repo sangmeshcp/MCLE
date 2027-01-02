@@ -43,3 +43,11 @@ iot.create_topic_rule(ruleName="hot", topicRulePayload={
 boto3.client("iot-data", endpoint_url="http://localhost:4700").publish(
     topic="sensors/d1", payload=b'{"temperature": 25}')
 ```
+
+## CA certificates
+
+`GetRegistrationCode`, `RegisterCACertificate` and the other CA operations parse and verify real
+X.509: in `DEFAULT` mode the verification certificate must be signed by the CA and carry the
+registration code as its common name. `RegisterCertificate` accepts only a certificate that a
+registered CA signed; use `RegisterCertificateWithoutCA` for any other. No device connects, so
+auto-registration is recorded and never happens.

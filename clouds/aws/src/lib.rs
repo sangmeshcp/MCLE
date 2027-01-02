@@ -16,6 +16,7 @@ pub mod eventstream;
 pub mod federation;
 pub mod grants;
 pub mod http_event;
+pub mod json_schema;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
@@ -35,6 +36,7 @@ pub mod template;
 pub mod template_yaml;
 pub mod verify;
 pub mod websocket;
+pub mod workload;
 pub mod xml;
 
 pub use mcle_s3::{chunked, md5};

@@ -10,6 +10,8 @@
 pub mod app;
 pub mod cluster;
 pub mod ingress;
+pub mod spark;
+pub mod staged;
 
 use bytes::Bytes;
 use mcle_runtime::{container, ContainerHost, Functions};

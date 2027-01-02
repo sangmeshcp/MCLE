@@ -400,7 +400,7 @@ pub trait Api: Send + Sync {
     async fn validate_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ValidateConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -808,7 +808,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VALIDATE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ValidateConfigurationRequest = decode(&input.body)?;
             encode(
                 api.validate_configuration(ctx, Request { body, raw: input })
                     .await?,

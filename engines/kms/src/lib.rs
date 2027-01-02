@@ -604,6 +604,21 @@ impl KmsEngine {
         self.public_of(k.spec, v)
     }
 
+    /// The ECDH shared secret of a P-256 key's primary version and `peer`, a DER
+    /// `SubjectPublicKeyInfo` on the same curve.
+    pub fn shared_secret(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        peer: &[u8],
+    ) -> Result<Vec<u8>, KmsError> {
+        let (k, _, m) = self.material(sb, key, None)?;
+        if k.spec != KeySpec::EcP256 {
+            return Err(KmsError::WrongKeyType);
+        }
+        crypto::p256_shared_secret(&m, peer)
+    }
+
     /// A key pair that is not stored: the private key as PKCS#8 DER, and the public key.
     pub fn key_pair(&self, spec: KeySpec) -> Result<(Vec<u8>, PublicKey), KmsError> {
         if !spec.is_asymmetric() {

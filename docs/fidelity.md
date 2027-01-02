@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 100 | 7105 | 3427 | 48% | 3427 | 0 | 282 |
+| AWS | 109 | 7460 | 3650 | 48% | 3650 | 0 | 299 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 55 | 3793 | 1487 | 39% | 1487 | 0 | 77 |
 | Oracle Cloud | 37 | 874 | 862 | 98% | 862 | 0 | 89 |
@@ -43,13 +43,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
 | API Gateway WebSocket connections | 3 | 3 | 100% | 3 | 0 |
 | API Gateway HTTP and WebSocket APIs | 103 | 62 | 60% | 62 | 6 |
-| AppConfig | 56 | 42 | 75% | 42 | 1 |
+| AppConfig | 56 | 43 | 76% | 43 | 1 |
 | AppConfig Data | 2 | 2 | 100% | 2 | 0 |
 | Application Auto Scaling | 14 | 12 | 85% | 12 | 2 |
 | App Runner | 37 | 25 | 67% | 25 | 2 |
 | AppSync | 74 | 39 | 52% | 39 | 3 |
 | AppSync GraphQL endpoint | 3 | 3 | 100% | 3 | 0 |
-| Athena | 76 | 29 | 38% | 29 | 1 |
+| Athena | 76 | 35 | 46% | 35 | 1 |
 | Auto Scaling | 68 | 64 | 94% | 64 | 3 |
 | Backup | 116 | 29 | 25% | 29 | 1 |
 | Batch | 48 | 32 | 66% | 32 | 4 |
@@ -73,6 +73,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cost Explorer | 47 | 17 | 36% | 17 | 2 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
 | Database Migration Service | 119 | 27 | 22% | 27 | 5 |
+| Aurora DSQL | 16 | 12 | 75% | 12 | 2 |
 | DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
 | EC2 | 869 | 247 | 28% | 247 | 35 |
@@ -84,37 +85,45 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Elastic Beanstalk | 47 | 21 | 44% | 21 | 4 |
 | Elastic Load Balancing (Classic) | 29 | 29 | 100% | 29 | 0 |
 | Elastic Load Balancing v2 | 51 | 43 | 84% | 43 | 4 |
+| EMR | 67 | 34 | 50% | 34 | 2 |
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
 | Fault Injection Service | 26 | 12 | 46% | 12 | 1 |
 | S3 Glacier | 33 | 25 | 75% | 25 | 1 |
-| Glue | 318 | 98 | 30% | 98 | 2 |
+| Glue | 318 | 102 | 32% | 102 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 155 | 73% | 155 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
-| IoT Core | 272 | 97 | 35% | 97 | 7 |
+| IoT Core | 272 | 105 | 38% | 105 | 9 |
 | IoT Data Plane | 11 | 7 | 63% | 7 | 0 |
+| IoT Wireless | 112 | 33 | 29% | 33 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
-| Key Management Service | 56 | 44 | 78% | 44 | 2 |
+| Managed Service for Apache Flink | 41 | 29 | 70% | 29 | 0 |
+| Key Management Service | 56 | 47 | 83% | 47 | 3 |
 | Lake Formation | 71 | 12 | 16% | 12 | 3 |
 | Lambda | 99 | 70 | 70% | 70 | 3 |
 | CloudWatch Logs | 118 | 57 | 48% | 57 | 4 |
+| Managed Blockchain | 27 | 17 | 62% | 17 | 0 |
+| Elemental MediaConvert | 34 | 22 | 64% | 22 | 1 |
 | MemoryDB | 45 | 26 | 57% | 26 | 0 |
+| Amazon MQ | 25 | 24 | 96% | 24 | 2 |
+| Managed Workflows for Apache Airflow | 12 | 9 | 75% | 9 | 0 |
 | OpenSearch Service | 135 | 20 | 14% | 20 | 0 |
 | OpenSearch Service domain endpoints | 7 | 7 | 100% | 7 | 0 |
 | Organizations | 64 | 41 | 64% | 41 | 0 |
 | EventBridge Pipes | 10 | 10 | 100% | 10 | 1 |
 | Resource Access Manager | 36 | 19 | 52% | 19 | 1 |
-| RDS | 193 | 96 | 49% | 96 | 4 |
+| RDS | 193 | 96 | 49% | 96 | 6 |
 | Redshift | 146 | 34 | 23% | 34 | 1 |
 | Resource Groups | 23 | 14 | 60% | 14 | 1 |
 | Route 53 | 83 | 32 | 38% | 32 | 3 |
 | Route 53 Resolver | 73 | 53 | 72% | 53 | 3 |
 | S3 | 118 | 97 | 82% | 97 | 17 |
 | S3 Control | 97 | 26 | 26% | 26 | 0 |
+| S3 Files | 21 | 21 | 100% | 21 | 5 |
 | S3 Tables | 64 | 26 | 40% | 26 | 3 |
 | EventBridge Scheduler | 12 | 12 | 100% | 12 | 2 |
 | Secrets Manager | 26 | 23 | 88% | 23 | 3 |

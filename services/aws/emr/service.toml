@@ -1,0 +1,200 @@
+[service]
+cloud = "aws"
+name = "emr"
+display = "EMR"
+tier = "T2"
+engines = ["compute"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "elasticmapreduce"
+known_gaps = [
+  "clusters, instance groups and fleets are records: no machines are made, and capacity, scaling policies and instance types change nothing",
+  "without --sidecars no step runs: steps stay PENDING and say why. No real Spark image has been run in MCLE's tests",
+  "with --sidecars only command-runner.jar spark-submit steps run, one container each in the plain Apache Spark image (MCLE_SPARK_IMAGE), whatever the release label; other steps end FAILED",
+  "the plain Spark image has no Hadoop S3 connector and no boto3: MCLE fetches the application, --jars, --py-files and --files from S3, and an application reads or writes s3:// paths only if MCLE_SPARK_IMAGE names an image with hadoop-aws",
+  "--packages and --archives are refused; with --sidecars so are bootstrap actions and configurations other than spark-defaults",
+  "security configurations are recorded and nothing is encrypted or authenticated by them",
+  "step logs are written to LogUri as one uncompressed stderr object when the step ends",
+  "block public access settings are recorded and no security group rule is judged by them",
+  "ListInstances, notebooks, Studio, persistent app UIs, sessions, release label listings and DescribeJobFlows are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552"
+format = "smithy"
+spec = "specs/aws/api/emr.json"
+version = "2009-03-31"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.RunJobFlow]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListClusters]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.TerminateJobFlows]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SetTerminationProtection]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SetVisibleToAllUsers]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SetKeepJobFlowAliveWhenNoSteps]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.SetUnhealthyNodeReplacement]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.AddJobFlowSteps]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{JobFlowId}"
+
+[ops.ListSteps]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.DescribeStep]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.CancelSteps]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.ListInstanceGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.AddInstanceGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{JobFlowId}"
+
+[ops.ModifyInstanceGroups]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.ListInstanceFleets]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.AddInstanceFleet]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.ModifyInstanceFleet]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.ListBootstrapActions]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.AddTags]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ResourceId}"
+
+[ops.RemoveTags]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ResourceId}"
+
+[ops.CreateSecurityConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeSecurityConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListSecurityConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteSecurityConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutManagedScalingPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.GetManagedScalingPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.RemoveManagedScalingPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.PutAutoTerminationPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.GetAutoTerminationPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.RemoveAutoTerminationPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:elasticmapreduce:{region}:{account}:cluster/{ClusterId}"
+
+[ops.PutBlockPublicAccessConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetBlockPublicAccessConfiguration]
+custom = true
+level = "L2"
+resource = "scope"

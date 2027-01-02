@@ -15,6 +15,7 @@ version = "2019-10-09"
 
 known_gaps = [
   "Extensions run Lambda actions at hosted version creation and deployment start and completion only, and each action needs a RoleArn",
+  "JSON Schema validators take a subset of keywords (type, properties, required, items, enum, additionalProperties and length, value and item bounds); others are refused",
 ]
 
 [defaults]
@@ -241,3 +242,8 @@ custom = true
 resource = "template:application/{Application}/environment/{Environment}/configuration/{Configuration}"
 level = "L2"
 plane = "data"
+
+[ops.ValidateConfiguration]
+resource = "template:*"
+custom = true
+level = "L2"

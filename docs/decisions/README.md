@@ -101,3 +101,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0094](0094-terraform-state-dependencies.md) | `mcle tf deps`: how applied Terraform states are linked and compared |
 | [0095](0095-cloudfront-edge.md) | CloudFront Functions, distributions that serve requests, and Lambda@Edge |
 | [0096](0096-ibm-file-share-defaults.md) | Defaults of IBM VPC file shares |
+| [0097](0097-brokers-documentdb-neptune.md) | Amazon MQ brokers, and DocumentDB and Neptune as RDS engines, with their stand-in images |
+| [0098](0098-analytics-engines.md) | Spark, Flink, Airflow and Trino behind EMR, Glue, Managed Flink, MWAA and Athena |

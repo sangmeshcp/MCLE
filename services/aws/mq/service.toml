@@ -1,0 +1,147 @@
+[service]
+cloud = "aws"
+name = "mq"
+display = "Amazon MQ"
+tier = "T2"
+engines = ["crud", "dbserver"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "mq"
+known_gaps = [
+    "Without --sidecars a broker is a record: its endpoints resolve to nothing",
+    "With --sidecars a broker is one ActiveMQ 5.19 or RabbitMQ container, whatever the deployment mode, instance type, storage or patch version; it listens on loopback without TLS (tcp, amqp, stomp, mqtt, ws and http instead of the + ssl forms), and no image has been run in MCLE's own tests",
+    "Configurations are stored and versioned but not applied: with --sidecars a broker with configuration data other than the default is refused",
+    "LDAP authentication, cross-Region data replication, Promote and resource shares are not implemented, so DescribeSharedResources is always empty",
+    "Logs are not delivered to CloudWatch, and encryption, security groups, subnets and maintenance windows are recorded only",
+    "Supported engine versions and instance types are MCLE's own short list",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/mq.json"
+version = "2017-11-27"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateBroker]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListBrokers]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateConfiguration]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListConfigurations]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeBrokerEngineTypes]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeBrokerInstanceOptions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeBroker]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.DeleteBroker]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.UpdateBroker]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.RebootBroker]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.CreateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.DescribeUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.UpdateUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.DeleteUser]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.ListUsers]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"
+
+[ops.DescribeConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:configuration:{ConfigurationId}"
+
+[ops.UpdateConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:configuration:{ConfigurationId}"
+
+[ops.DeleteConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:configuration:{ConfigurationId}"
+
+[ops.DescribeConfigurationRevision]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:configuration:{ConfigurationId}"
+
+[ops.ListConfigurationRevisions]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:configuration:{ConfigurationId}"
+
+[ops.CreateTags]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.DeleteTags]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.ListTags]
+custom = true
+level = "L2"
+resource = "path:ResourceArn"
+
+[ops.DescribeSharedResources]
+custom = true
+level = "L2"
+resource = "template:arn:aws:mq:{region}:{account}:broker:*:{BrokerId}"

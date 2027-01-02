@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      trino:
+        description: Also run Athena queries on the Trino image (over 1 GB)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -271,6 +277,9 @@ jobs:
         timeout-minutes: 8
       - run: pytest tests/sdk/test_azure_mysql.py -q -k real
         timeout-minutes: 8
+      # Brokers, DocumentDB and Neptune stand-ins (decision 0097).
+      - run: pytest tests/sdk/test_aws_mq.py tests/sdk/test_aws_docdb.py -q -k real
+        timeout-minutes: 12
       # Function containers (RFC 0009): images, zip runtimes and the Fn contract.
       - run: pytest tests/sdk/test_containers.py -q
       # Container workloads of every cloud (RFC 0009).
@@ -278,6 +287,12 @@ jobs:
       # Real Kubernetes on every cloud (RFC 0009): privileged k3s containers behind --kubernetes.
       - run: pytest tests/sdk/test_kubernetes_real.py -q
         timeout-minutes: 15
+      # EMR, Glue, Flink and MWAA on the Spark, Flink and Airflow images (decision 0098).
+      - if: ${{ !cancelled() }}
+        run: pytest tests/sdk/test_analytics_real.py -q
+        timeout-minutes: 25
+        env:
+          MCLE_TEST_TRINO: ${{ inputs.trino && '1' || '' }}
 
   # A service built outside the workspace, against MCLE's conformance kit (DESIGN.md §19.3).
   external-plugin:

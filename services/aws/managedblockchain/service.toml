@@ -1,0 +1,108 @@
+[service]
+cloud = "aws"
+name = "managedblockchain"
+display = "Managed Blockchain"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Networks, members, peer nodes and accessors are records: no ledger or peer runs, there are no endpoints and billing tokens authorize nothing.",
+    "Only Hyperledger Fabric networks; invitations, proposals, adding members, and updating members and nodes are not implemented.",
+    "Log publishing and customer KMS keys are refused; the admin password is checked and not kept.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/managedblockchain.json"
+version = "2018-09-24"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateNetwork]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetNetwork]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListNetworks]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetMember]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListMembers]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteMember]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateNode]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetNode]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListNodes]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteNode]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateAccessor]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetAccessor]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListAccessors]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteAccessor]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"

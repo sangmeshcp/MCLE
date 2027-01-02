@@ -1,0 +1,83 @@
+[service]
+cloud = "aws"
+name = "dsql"
+display = "Aurora DSQL"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Clusters are records: they have no endpoint and no database to connect to.",
+    "Cluster policies are stored and not enforced, as there is nothing to connect to.",
+    "Multi-Region clusters are refused, and change data capture streams are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/dsql.json"
+version = "2018-05-10"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListClusters]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.UpdateCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.DeleteCluster]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.GetVpcEndpointServiceName]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.PutClusterPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.GetClusterPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.DeleteClusterPolicy]
+custom = true
+level = "L2"
+resource = "template:arn:aws:dsql:{region}:{account}:cluster/{identifier}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "path:resourceArn"

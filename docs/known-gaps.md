@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 100 | 7105 | 3616 | 62 |
+| AWS | 109 | 7460 | 3746 | 64 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 55 | 3793 | 2250 | 56 |
 | Oracle Cloud | 37 | 874 | 0 | 12 |
@@ -86,7 +86,7 @@ This page cannot list everything that is missing:
 
 ### AppConfig (`aws/appconfig`)
 
-**L0** (14): `CreateExperimentDefinition`, `DeleteExperimentDefinition`, `GetAccountSettings`, `GetExperimentDefinition`, `GetExperimentRun`, `ListExperimentDefinitions`, `ListExperimentRunEvents`, `ListExperimentRuns`, `StartExperimentRun`, `StopExperimentRun`, `UpdateAccountSettings`, `UpdateExperimentDefinition`, `UpdateExperimentRun`, `ValidateConfiguration`
+**L0** (13): `CreateExperimentDefinition`, `DeleteExperimentDefinition`, `GetAccountSettings`, `GetExperimentDefinition`, `GetExperimentRun`, `ListExperimentDefinitions`, `ListExperimentRunEvents`, `ListExperimentRuns`, `StartExperimentRun`, `StopExperimentRun`, `UpdateAccountSettings`, `UpdateExperimentDefinition`, `UpdateExperimentRun`
 
 ### Application Auto Scaling (`aws/applicationautoscaling`)
 
@@ -132,11 +132,15 @@ This page cannot list everything that is missing:
 
 ### Athena (`aws/athena`)
 
-**L0** (47): `BatchGetQueryExecution`, `CancelCapacityReservation`, `CreateCapacityReservation`, `CreateNotebook`, `CreatePresignedNotebookUrl`, `CreateSystemTableConfiguration`, `DeleteCapacityReservation`, `DeleteNotebook`, `DeleteSystemTableConfiguration`, `ExportNotebook`, `GetCalculationExecution`, `GetCalculationExecutionCode`, `GetCalculationExecutionStatus`, `GetCapacityAssignmentConfiguration`, `GetCapacityReservation`, `GetNotebookMetadata`, `GetQueryExecution`, `GetQueryResultStream`, `GetQueryResults`, `GetQueryRuntimeStatistics`, `GetResourceDashboard`, `GetSession`, `GetSessionEndpoint`, `GetSessionStatus`, `GetSystemTableConfiguration`, `ImportNotebook`, `ListApplicationDPUSizes`, `ListCalculationExecutions`, `ListCapacityReservations`, `ListEngineVersions`, `ListExecutors`, `ListNotebookMetadata`, `ListNotebookSessions`, `ListQueryExecutions`, `ListSessions`, `ListSystemTableStatuses`, `PutCapacityAssignmentConfiguration`, `StartCalculationExecution`, `StartQueryExecution`, `StartSession`, `StopCalculationExecution`, `StopQueryExecution`, `TerminateSession`, `UpdateCapacityReservation`, `UpdateNotebook`, `UpdateNotebookMetadata`, `UpdateSystemTableConfiguration`
+**L0** (41): `CancelCapacityReservation`, `CreateCapacityReservation`, `CreateNotebook`, `CreatePresignedNotebookUrl`, `CreateSystemTableConfiguration`, `DeleteCapacityReservation`, `DeleteNotebook`, `DeleteSystemTableConfiguration`, `ExportNotebook`, `GetCalculationExecution`, `GetCalculationExecutionCode`, `GetCalculationExecutionStatus`, `GetCapacityAssignmentConfiguration`, `GetCapacityReservation`, `GetNotebookMetadata`, `GetQueryResultStream`, `GetQueryRuntimeStatistics`, `GetResourceDashboard`, `GetSession`, `GetSessionEndpoint`, `GetSessionStatus`, `GetSystemTableConfiguration`, `ImportNotebook`, `ListApplicationDPUSizes`, `ListCalculationExecutions`, `ListCapacityReservations`, `ListEngineVersions`, `ListExecutors`, `ListNotebookMetadata`, `ListNotebookSessions`, `ListSessions`, `ListSystemTableStatuses`, `PutCapacityAssignmentConfiguration`, `StartCalculationExecution`, `StartSession`, `StopCalculationExecution`, `TerminateSession`, `UpdateCapacityReservation`, `UpdateNotebook`, `UpdateNotebookMetadata`, `UpdateSystemTableConfiguration`
 
 **Known differences**
 
-- There is no query engine: StartQueryExecution is refused with a not-implemented error, and query executions, results, notebooks, sessions and capacity reservations are not implemented
+- Queries are off by default: without MCLE_ATHENA_QUERIES=trino and --sidecars StartQueryExecution is refused and query executions and results are not implemented
+- With them, queries run on Trino (MCLE_TRINO_IMAGE), which only approximates Athena: Athena's Hive DDL, UNLOAD, parameters, result reuse and catalogs other than AwsDataCatalog are refused or fail; results are limited to 50000 rows. No real Trino image has been run in MCLE's tests
+- Trino reads data with a copy of the credentials of the caller that started it, one Trino per caller and at most two at once
+- Notebooks, sessions and capacity reservations are not implemented
+- A query execution is addressed by id, so under --iam enforce its reads and stops are judged on all resources, not on its workgroup
 - Data catalogs are recorded; metadata is read only from Glue catalogs, and federated connectors are not run
 - A named query is addressed by id, so under --iam enforce it is judged on all resources, not on its workgroup
 - aws_athena_database and other resources that run SQL cannot be applied
@@ -362,6 +366,16 @@ This page cannot list everything that is missing:
 - Endpoint passwords are kept hashed and never returned; passwords inside engine settings are dropped.
 - Endpoint types and settings listings, certificates, event subscriptions, assessments, data providers and migration projects are not implemented.
 
+### Aurora DSQL (`aws/dsql`)
+
+**L0** (4): `CreateStream`, `DeleteStream`, `GetStream`, `ListStreams`
+
+**Known differences**
+
+- Clusters are records: they have no endpoint and no database to connect to.
+- Cluster policies are stored and not enforced, as there is nothing to connect to.
+- Multi-Region clusters are refused, and change data capture streams are not implemented.
+
 ### DynamoDB (`aws/dynamodb`)
 
 **L1** (3): `DescribeContributorInsights`, `ListContributorInsights`, `UpdateContributorInsights`
@@ -463,6 +477,22 @@ This page cannot list everything that is missing:
 
 **L0** (8): `AddTrustStoreRevocations`, `DeleteSharedTrustStoreAssociation`, `DescribeTrustStoreRevocations`, `GetResourcePolicy`, `GetTrustStoreCaCertificatesBundle`, `GetTrustStoreRevocationContent`, `ModifyIpPools`, `RemoveTrustStoreRevocations`
 
+### EMR (`aws/emr`)
+
+**L0** (33): `CreatePersistentAppUI`, `CreateStudio`, `CreateStudioSessionMapping`, `DeleteStudio`, `DeleteStudioSessionMapping`, `DescribeJobFlows`, `DescribeNotebookExecution`, `DescribePersistentAppUI`, `DescribeReleaseLabel`, `DescribeStudio`, `GetClusterSessionCredentials`, `GetOnClusterAppUIPresignedURL`, `GetPersistentAppUIPresignedURL`, `GetSession`, `GetSessionEndpoint`, `GetStudioSessionMapping`, `GetSystemTablesConfiguration`, `ListInstances`, `ListNotebookExecutions`, `ListReleaseLabels`, `ListSessions`, `ListStudioSessionMappings`, `ListStudios`, `ListSupportedInstanceTypes`, `PutAutoScalingPolicy`, `PutSystemTablesConfiguration`, `RemoveAutoScalingPolicy`, `StartNotebookExecution`, `StartSession`, `StopNotebookExecution`, `TerminateSession`, `UpdateStudio`, `UpdateStudioSessionMapping`
+
+**Known differences**
+
+- clusters, instance groups and fleets are records: no machines are made, and capacity, scaling policies and instance types change nothing
+- without --sidecars no step runs: steps stay PENDING and say why. No real Spark image has been run in MCLE's tests
+- with --sidecars only command-runner.jar spark-submit steps run, one container each in the plain Apache Spark image (MCLE_SPARK_IMAGE), whatever the release label; other steps end FAILED
+- the plain Spark image has no Hadoop S3 connector and no boto3: MCLE fetches the application, --jars, --py-files and --files from S3, and an application reads or writes s3:// paths only if MCLE_SPARK_IMAGE names an image with hadoop-aws
+- --packages and --archives are refused; with --sidecars so are bootstrap actions and configurations other than spark-defaults
+- security configurations are recorded and nothing is encrypted or authenticated by them
+- step logs are written to LogUri as one uncompressed stderr object when the step ends
+- block public access settings are recorded and no security group rule is judged by them
+- ListInstances, notebooks, Studio, persistent app UIs, sessions, release label listings and DescribeJobFlows are not implemented
+
 ### EventBridge (`aws/events`)
 
 **L0** (15): `ActivateEventSource`, `CreateEndpoint`, `CreatePartnerEventSource`, `DeactivateEventSource`, `DeleteEndpoint`, `DeletePartnerEventSource`, `DescribeEndpoint`, `DescribeEventSource`, `DescribePartnerEventSource`, `ListEndpoints`, `ListEventSources`, `ListPartnerEventSourceAccounts`, `ListPartnerEventSources`, `PutPartnerEvents`, `UpdateEndpoint`
@@ -517,13 +547,17 @@ This page cannot list everything that is missing:
 
 ### Glue (`aws/glue`)
 
-**L1** (12): `CreateCatalog`, `DeleteCatalog`, `DeleteResourcePolicy`, `GetCatalog`, `GetCatalogs`, `GetJobRun`, `GetJobRuns`, `GetResourcePolicy`, `ListCrawls`, `PutResourcePolicy`, `StopCrawler`, `StopTrigger`
+**L1** (10): `CreateCatalog`, `DeleteCatalog`, `DeleteResourcePolicy`, `GetCatalog`, `GetCatalogs`, `GetResourcePolicy`, `ListCrawls`, `PutResourcePolicy`, `StopCrawler`, `StopTrigger`
 
-**L0** (208): `AssociateGlossaryTerms`, `BatchDeleteConnection`, `BatchDeleteTableVersion`, `BatchGetBlueprints`, `BatchGetCustomEntityTypes`, `BatchGetDataQualityResult`, `BatchGetDataQualityResultV2`, `BatchGetDataQualityRulesetEvaluationRun`, `BatchGetDevEndpoints`, `BatchGetIterableForms`, `BatchGetTableOptimizer`, `BatchGetTriggers`, `BatchGetWorkflows`, `BatchPutDataQualityStatisticAnnotation`, `BatchStopJobRun`, `CancelDataQualityRuleRecommendationRun`, `CancelDataQualityRulesetEvaluationRun`, `CancelMLTaskRun`, `CancelStatement`, `CreateBlueprint`, `CreateColumnStatisticsTaskSettings`, `CreateCustomEntityType`, `CreateDataQualityEvaluationConfig`, `CreateDataQualityRuleset`, `CreateDevEndpoint`, `CreateGlossary`, `CreateGlossaryTerm`, `CreateGlueIdentityCenterConfiguration`, `CreateIntegration`, `CreateIntegrationResourceProperty`, `CreateIntegrationTableProperties`, `CreateMLTransform`, `CreateScript`, `CreateSession`, `CreateTableOptimizer`, `CreateUsageProfile`, `DeleteAsset`, `DeleteAttachment`, `DeleteBlueprint`, `DeleteColumnStatisticsTaskSettings`, `DeleteConnectionType`, `DeleteCustomEntityType`, `DeleteDataQualityEvaluationConfig`, `DeleteDataQualityRuleset`, `DeleteDevEndpoint`, `DeleteFormType`, `DeleteGlossary`, `DeleteGlossaryTerm`, `DeleteGlueIdentityCenterConfiguration`, `DeleteIntegration`, `DeleteIntegrationResourceProperty`, `DeleteIntegrationTableProperties`, `DeleteMLTransform`, `DeleteSession`, `DeleteTableOptimizer`, `DeleteTableVersion`, `DeleteUsageProfile`, `DescribeConnectionType`, `DescribeEntity`, `DescribeInboundIntegrations`, `DescribeIntegrations`, `DisassociateGlossaryTerms`, `GetAsset`, `GetAssetType`, `GetBlueprint`, `GetBlueprintRun`, `GetBlueprintRuns`, `GetCatalogDiscovery`, `GetColumnStatisticsTaskRun`, `GetColumnStatisticsTaskRuns`, `GetColumnStatisticsTaskSettings`, `GetCrawlerMetrics`, `GetCustomEntityType`, `GetDashboardUrl`, `GetDataCatalogEncryptionSettings`, `GetDataCatalogExportConfiguration`, `GetDataQualityEvaluationConfig`, `GetDataQualityModel`, `GetDataQualityModelResult`, `GetDataQualityResult`, `GetDataQualityResultV2`, `GetDataQualityRuleRecommendationRun`, `GetDataQualityRuleset`, `GetDataQualityRulesetEvaluationRun`, `GetDataflowGraph`, `GetDevEndpoint`, `GetDevEndpoints`, `GetEntityRecords`, `GetFormType`, `GetGlossary`, `GetGlossaryTerm`, `GetGlueIdentityCenterConfiguration`, `GetIntegrationResourceProperty`, `GetIntegrationTableProperties`, `GetJobBookmark`, `GetJobUpgradeAnalysis`, `GetLineageNode`, `GetMLTaskRun`, `GetMLTaskRuns`, `GetMLTransform`, `GetMLTransforms`, `GetMapping`, `GetMaterializedViewRefreshTaskRun`, `GetPlan`, `GetResourcePolicies`, `GetSchemaVersionsDiff`, `GetSession`, `GetSessionEndpoint`, `GetStatement`, `GetSystemLogsForJobRun`, `GetSystemLogsForSession`, `GetSystemTable`, `GetTableOptimizer`, `GetUnfilteredPartitionMetadata`, `GetUnfilteredPartitionsMetadata`, `GetUnfilteredTableMetadata`, `GetUsageProfile`, `GetWorkflowRun`, `GetWorkflowRunProperties`, `GetWorkflowRuns`, `ListAssetTypes`, `ListBlueprints`, `ListColumnStatisticsTaskRuns`, `ListConnectionTypes`, `ListCustomEntityTypes`, `ListDataQualityEvaluationConfigs`, `ListDataQualityResults`, `ListDataQualityResultsV2`, `ListDataQualityRuleRecommendationRuns`, `ListDataQualityRulesetEvaluationRuns`, `ListDataQualityRulesets`, `ListDataQualityStatisticAnnotations`, `ListDataQualityStatistics`, `ListDevEndpoints`, `ListEntities`, `ListFormTypes`, `ListGlossaries`, `ListGlossaryTerms`, `ListIntegrationResourceProperties`, `ListIntegrationTableProperties`, `ListIterableForms`, `ListMLTransforms`, `ListMaterializedViewRefreshTaskRuns`, `ListSessions`, `ListStatements`, `ListTableOptimizerRuns`, `ListTriggers`, `ListUsageProfiles`, `ModifyIntegration`, `PostLineageEvent`, `PublishDataQualityResultV2`, `PutAsset`, `PutAttachment`, `PutCatalogDiscovery`, `PutDataCatalogEncryptionSettings`, `PutDataCatalogExportConfiguration`, `PutDataQualityProfileAnnotation`, `PutFormType`, `PutWorkflowRunProperties`, `RegisterConnectionType`, `ResetJobBookmark`, `ResumeWorkflowRun`, `RunStatement`, `SearchAssets`, `SearchTables`, `StartBlueprintRun`, `StartColumnStatisticsTaskRun`, `StartColumnStatisticsTaskRunSchedule`, `StartCrawler`, `StartCrawlerSchedule`, `StartDataQualityRuleRecommendationRun`, `StartDataQualityRulesetEvaluationRun`, `StartExportLabelsTaskRun`, `StartImportLabelsTaskRun`, `StartJobRun`, `StartJobUpgradeAnalysis`, `StartMLEvaluationTaskRun`, `StartMLLabelingSetGenerationTaskRun`, `StartMaterializedViewRefreshTaskRun`, `StartTrigger`, `StartWorkflowRun`, `StopColumnStatisticsTaskRun`, `StopColumnStatisticsTaskRunSchedule`, `StopCrawlerSchedule`, `StopJobUpgradeAnalysis`, `StopMaterializedViewRefreshTaskRun`, `StopSession`, `StopWorkflowRun`, `TestConnection`, `UpdateAsset`, `UpdateBlueprint`, `UpdateCatalog`, `UpdateColumnStatisticsTaskSettings`, `UpdateCrawlerSchedule`, `UpdateDataQualityEvaluationConfig`, `UpdateDataQualityRuleset`, `UpdateDevEndpoint`, `UpdateGlossary`, `UpdateGlossaryTerm`, `UpdateGlueIdentityCenterConfiguration`, `UpdateIntegrationResourceProperty`, `UpdateIntegrationTableProperties`, `UpdateJobFromSourceControl`, `UpdateMLTransform`, `UpdateSourceControlFromJob`, `UpdateSystemTable`, `UpdateTableOptimizer`, `UpdateUsageProfile`
+**L0** (206): `AssociateGlossaryTerms`, `BatchDeleteConnection`, `BatchDeleteTableVersion`, `BatchGetBlueprints`, `BatchGetCustomEntityTypes`, `BatchGetDataQualityResult`, `BatchGetDataQualityResultV2`, `BatchGetDataQualityRulesetEvaluationRun`, `BatchGetDevEndpoints`, `BatchGetIterableForms`, `BatchGetTableOptimizer`, `BatchGetTriggers`, `BatchGetWorkflows`, `BatchPutDataQualityStatisticAnnotation`, `CancelDataQualityRuleRecommendationRun`, `CancelDataQualityRulesetEvaluationRun`, `CancelMLTaskRun`, `CancelStatement`, `CreateBlueprint`, `CreateColumnStatisticsTaskSettings`, `CreateCustomEntityType`, `CreateDataQualityEvaluationConfig`, `CreateDataQualityRuleset`, `CreateDevEndpoint`, `CreateGlossary`, `CreateGlossaryTerm`, `CreateGlueIdentityCenterConfiguration`, `CreateIntegration`, `CreateIntegrationResourceProperty`, `CreateIntegrationTableProperties`, `CreateMLTransform`, `CreateScript`, `CreateSession`, `CreateTableOptimizer`, `CreateUsageProfile`, `DeleteAsset`, `DeleteAttachment`, `DeleteBlueprint`, `DeleteColumnStatisticsTaskSettings`, `DeleteConnectionType`, `DeleteCustomEntityType`, `DeleteDataQualityEvaluationConfig`, `DeleteDataQualityRuleset`, `DeleteDevEndpoint`, `DeleteFormType`, `DeleteGlossary`, `DeleteGlossaryTerm`, `DeleteGlueIdentityCenterConfiguration`, `DeleteIntegration`, `DeleteIntegrationResourceProperty`, `DeleteIntegrationTableProperties`, `DeleteMLTransform`, `DeleteSession`, `DeleteTableOptimizer`, `DeleteTableVersion`, `DeleteUsageProfile`, `DescribeConnectionType`, `DescribeEntity`, `DescribeInboundIntegrations`, `DescribeIntegrations`, `DisassociateGlossaryTerms`, `GetAsset`, `GetAssetType`, `GetBlueprint`, `GetBlueprintRun`, `GetBlueprintRuns`, `GetCatalogDiscovery`, `GetColumnStatisticsTaskRun`, `GetColumnStatisticsTaskRuns`, `GetColumnStatisticsTaskSettings`, `GetCrawlerMetrics`, `GetCustomEntityType`, `GetDashboardUrl`, `GetDataCatalogEncryptionSettings`, `GetDataCatalogExportConfiguration`, `GetDataQualityEvaluationConfig`, `GetDataQualityModel`, `GetDataQualityModelResult`, `GetDataQualityResult`, `GetDataQualityResultV2`, `GetDataQualityRuleRecommendationRun`, `GetDataQualityRuleset`, `GetDataQualityRulesetEvaluationRun`, `GetDataflowGraph`, `GetDevEndpoint`, `GetDevEndpoints`, `GetEntityRecords`, `GetFormType`, `GetGlossary`, `GetGlossaryTerm`, `GetGlueIdentityCenterConfiguration`, `GetIntegrationResourceProperty`, `GetIntegrationTableProperties`, `GetJobBookmark`, `GetJobUpgradeAnalysis`, `GetLineageNode`, `GetMLTaskRun`, `GetMLTaskRuns`, `GetMLTransform`, `GetMLTransforms`, `GetMapping`, `GetMaterializedViewRefreshTaskRun`, `GetPlan`, `GetResourcePolicies`, `GetSchemaVersionsDiff`, `GetSession`, `GetSessionEndpoint`, `GetStatement`, `GetSystemLogsForJobRun`, `GetSystemLogsForSession`, `GetSystemTable`, `GetTableOptimizer`, `GetUnfilteredPartitionMetadata`, `GetUnfilteredPartitionsMetadata`, `GetUnfilteredTableMetadata`, `GetUsageProfile`, `GetWorkflowRun`, `GetWorkflowRunProperties`, `GetWorkflowRuns`, `ListAssetTypes`, `ListBlueprints`, `ListColumnStatisticsTaskRuns`, `ListConnectionTypes`, `ListCustomEntityTypes`, `ListDataQualityEvaluationConfigs`, `ListDataQualityResults`, `ListDataQualityResultsV2`, `ListDataQualityRuleRecommendationRuns`, `ListDataQualityRulesetEvaluationRuns`, `ListDataQualityRulesets`, `ListDataQualityStatisticAnnotations`, `ListDataQualityStatistics`, `ListDevEndpoints`, `ListEntities`, `ListFormTypes`, `ListGlossaries`, `ListGlossaryTerms`, `ListIntegrationResourceProperties`, `ListIntegrationTableProperties`, `ListIterableForms`, `ListMLTransforms`, `ListMaterializedViewRefreshTaskRuns`, `ListSessions`, `ListStatements`, `ListTableOptimizerRuns`, `ListTriggers`, `ListUsageProfiles`, `ModifyIntegration`, `PostLineageEvent`, `PublishDataQualityResultV2`, `PutAsset`, `PutAttachment`, `PutCatalogDiscovery`, `PutDataCatalogEncryptionSettings`, `PutDataCatalogExportConfiguration`, `PutDataQualityProfileAnnotation`, `PutFormType`, `PutWorkflowRunProperties`, `RegisterConnectionType`, `ResetJobBookmark`, `ResumeWorkflowRun`, `RunStatement`, `SearchAssets`, `SearchTables`, `StartBlueprintRun`, `StartColumnStatisticsTaskRun`, `StartColumnStatisticsTaskRunSchedule`, `StartCrawler`, `StartCrawlerSchedule`, `StartDataQualityRuleRecommendationRun`, `StartDataQualityRulesetEvaluationRun`, `StartExportLabelsTaskRun`, `StartImportLabelsTaskRun`, `StartJobUpgradeAnalysis`, `StartMLEvaluationTaskRun`, `StartMLLabelingSetGenerationTaskRun`, `StartMaterializedViewRefreshTaskRun`, `StartTrigger`, `StartWorkflowRun`, `StopColumnStatisticsTaskRun`, `StopColumnStatisticsTaskRunSchedule`, `StopCrawlerSchedule`, `StopJobUpgradeAnalysis`, `StopMaterializedViewRefreshTaskRun`, `StopSession`, `StopWorkflowRun`, `TestConnection`, `UpdateAsset`, `UpdateBlueprint`, `UpdateCatalog`, `UpdateColumnStatisticsTaskSettings`, `UpdateCrawlerSchedule`, `UpdateDataQualityEvaluationConfig`, `UpdateDataQualityRuleset`, `UpdateDevEndpoint`, `UpdateGlossary`, `UpdateGlossaryTerm`, `UpdateGlueIdentityCenterConfiguration`, `UpdateIntegrationResourceProperty`, `UpdateIntegrationTableProperties`, `UpdateJobFromSourceControl`, `UpdateMLTransform`, `UpdateSourceControlFromJob`, `UpdateSystemTable`, `UpdateTableOptimizer`, `UpdateUsageProfile`
 
 **Known differences**
 
-- No crawler or job runs: StartCrawler, StartJobRun and StartTrigger are refused with a not-implemented error, GetJobRuns and ListCrawls are empty, and crawler and trigger schedules are recorded and do not fire
+- No crawler runs: StartCrawler and StartTrigger are refused with a not-implemented error, ListCrawls is empty, and crawler and trigger schedules are recorded and do not fire
+- Without --sidecars StartJobRun is refused. With it glueetl and pythonshell jobs run, one container each of the plain Apache Spark image (MCLE_SPARK_IMAGE) with Spark in local mode, whatever the Glue version, worker type and number of workers. No real image has been run in MCLE's tests
+- AWS Glue's own Python library (awsglue, with GlueContext, DynamicFrame and job bookmarks) is not available: a script that imports it ends FAILED and says so
+- The plain image has no Hadoop S3 connector and no boto3: MCLE fetches the script, --extra-py-files, --extra-jars and --extra-files from S3, and a script reads or writes s3:// paths only with an image that has hadoop-aws
+- gluestreaming and Ray jobs, Scala source, job run queuing, ExecutionRoleSessionPolicy and the arguments --additional-python-modules, --datalake-formats, --enable-glue-datacatalog and --user-jars-first are refused; metrics, Spark UI and continuous logging arguments change nothing; connections of a job are not used
 - Data quality, open table formats, transactions, workflow graphs and runs, GetSchemaVersionsDiff and development endpoints are not implemented
 - The schema registry takes AVRO and JSON, not PROTOBUF. Compatibility is checked for AVRO only, so a JSON schema needs NONE or DISABLED, and a JSON definition is only checked to be JSON
 - Partition indexes are recorded and do not change how GetPartitions finds partitions; column statistics are stored as given and never computed
@@ -558,12 +592,13 @@ This page cannot list everything that is missing:
 
 ### IoT Core (`aws/iot`)
 
-**L0** (175): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateFleetMetric`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCACertificate`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteFleetMetric`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteRegistrationCode`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCACertificate`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetRegistrationCode`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCACertificates`, `ListCertificateProviders`, `ListCertificatesByCA`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterCACertificate`, `RegisterThing`, `RejectCertificateTransfer`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCACertificate`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
+**L0** (167): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateFleetMetric`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteFleetMetric`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCertificateProviders`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterThing`, `RejectCertificateTransfer`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
 
 **Known differences**
 
 - There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.
-- Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.
+- Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced.
+- No device connects, so a CA certificate's auto-registration status and registration config are stored and never acted on.
 - Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.
 - Job rollout, abort, retry, timeout and scheduling settings, documentSource and documentParameters are refused, and there are no AWS managed job templates.
 - Thing type mqtt5Configuration is not supported.
@@ -578,6 +613,16 @@ This page cannot list everything that is missing:
 
 - There is no MQTT broker: clients cannot subscribe. Published messages reach IoT Core topic rules and the shadow topics' own actions.
 - MQTT 5 message properties are refused; connection and subscription operations are not served.
+
+### IoT Wireless (`aws/iotwireless`)
+
+**L0** (79): `AssociateAwsAccountWithPartnerAccount`, `AssociateMulticastGroupWithFuotaTask`, `AssociateWirelessDeviceWithFuotaTask`, `AssociateWirelessDeviceWithMulticastGroup`, `CancelMulticastGroupSession`, `CreateFuotaTask`, `CreateMulticastGroup`, `CreateNetworkAnalyzerConfiguration`, `CreateWirelessGatewayTask`, `CreateWirelessGatewayTaskDefinition`, `DeleteFuotaTask`, `DeleteMulticastGroup`, `DeleteNetworkAnalyzerConfiguration`, `DeleteQueuedMessages`, `DeleteWirelessDeviceImportTask`, `DeleteWirelessGatewayTask`, `DeleteWirelessGatewayTaskDefinition`, `DeregisterWirelessDevice`, `DisassociateAwsAccountFromPartnerAccount`, `DisassociateMulticastGroupFromFuotaTask`, `DisassociateWirelessDeviceFromFuotaTask`, `DisassociateWirelessDeviceFromMulticastGroup`, `GetEventConfigurationByResourceTypes`, `GetFuotaTask`, `GetLogLevelsByResourceTypes`, `GetMetricConfiguration`, `GetMetrics`, `GetMulticastGroup`, `GetMulticastGroupSession`, `GetNetworkAnalyzerConfiguration`, `GetPartnerAccount`, `GetPosition`, `GetPositionConfiguration`, `GetPositionEstimate`, `GetResourceEventConfiguration`, `GetResourceLogLevel`, `GetResourcePosition`, `GetServiceEndpoint`, `GetWirelessDeviceImportTask`, `GetWirelessDeviceStatistics`, `GetWirelessGatewayFirmwareInformation`, `GetWirelessGatewayStatistics`, `GetWirelessGatewayTask`, `GetWirelessGatewayTaskDefinition`, `ListDevicesForWirelessDeviceImportTask`, `ListEventConfigurations`, `ListFuotaTasks`, `ListMulticastGroups`, `ListMulticastGroupsByFuotaTask`, `ListNetworkAnalyzerConfigurations`, `ListPartnerAccounts`, `ListPositionConfigurations`, `ListQueuedMessages`, `ListWirelessDeviceImportTasks`, `ListWirelessGatewayTaskDefinitions`, `PutPositionConfiguration`, `PutResourceLogLevel`, `ResetAllResourceLogLevels`, `ResetResourceLogLevel`, `SendDataToMulticastGroup`, `SendDataToWirelessDevice`, `StartBulkAssociateWirelessDeviceWithMulticastGroup`, `StartBulkDisassociateWirelessDeviceFromMulticastGroup`, `StartFuotaTask`, `StartMulticastGroupSession`, `StartSingleWirelessDeviceImportTask`, `StartWirelessDeviceImportTask`, `TestWirelessDevice`, `UpdateEventConfigurationByResourceTypes`, `UpdateFuotaTask`, `UpdateLogLevelsByResourceTypes`, `UpdateMetricConfiguration`, `UpdateMulticastGroup`, `UpdateNetworkAnalyzerConfiguration`, `UpdatePartnerAccount`, `UpdatePosition`, `UpdateResourceEventConfiguration`, `UpdateResourcePosition`, `UpdateWirelessDeviceImportTask`
+
+**Known differences**
+
+- Destinations, profiles, devices and gateways are records: there is no LoRaWAN or Sidewalk network, so nothing is sent or received and no statistics exist.
+- Only LoRaWAN devices; Sidewalk is refused. Profiles hold only what the request gave.
+- FUOTA tasks, multicast groups, gateway tasks, positioning, log levels and the network server endpoint are not implemented.
 
 ### Amazon MSK (`aws/kafka`)
 
@@ -600,13 +645,33 @@ This page cannot list everything that is missing:
 - SubscribeToShard sends the records there are and ends at once, waiting at most a second for one; it does not keep the connection open for five minutes.
 - Channels are not implemented; warm throughput and billing commitments are recorded and change nothing.
 
+### Managed Service for Apache Flink (`aws/kinesisanalyticsv2`)
+
+**L1** (2): `CreateApplicationSnapshot`, `RollbackApplication`
+
+**L0** (10): `CreateApplicationPresignedUrl`, `CreateSnapshot`, `DeleteSnapshot`, `DescribeSnapshot`, `DescribeSnapshotOperation`, `DiscoverInputSchema`, `ExportSnapshot`, `ImportSnapshot`, `ListSnapshotOperations`, `ListSnapshots`
+
+**Known differences**
+
+- without --sidecars applications are records and StartApplication is refused
+- with --sidecars FLINK-1_20 and FLINK-2_2 applications packaged as a jar in S3 run on the Apache Flink image (MCLE_FLINK_IMAGE), one JobManager and one TaskManager; SQL, Studio notebook, Python and other runtime versions are refused at start. No real Flink image has been run in MCLE's tests
+- AWS's connectors are not in the image: they must be inside the application's jar, and reach MCLE only if the application sets their endpoint to AWS_ENDPOINT_URL
+- snapshots are records: no savepoint is taken, none is taken on stop, and restoring a named snapshot is refused
+- RollbackApplication restores the earlier configuration only: no state is loaded, and it does not require a snapshot as AWS does
+- a job that finishes or fails leaves the application READY; it is not restarted
+- autoscaling, KPUs, metrics and log levels, VPC settings, maintenance windows and encryption are recorded and change nothing
+- UpdateApplication does not change SQL inputs, outputs or reference data; Zeppelin configurations are refused
+- DiscoverInputSchema, presigned dashboard URLs and the older snapshot export operations are not implemented
+
 ### Key Management Service (`aws/kms`)
 
-**L0** (12): `ConnectCustomKeyStore`, `CreateCustomKeyStore`, `Decapsulate`, `DeleteCustomKeyStore`, `DeriveSharedSecret`, `DescribeCustomKeyStores`, `DisconnectCustomKeyStore`, `Encapsulate`, `GetKeyLastUsage`, `ReplicateKey`, `UpdateCustomKeyStore`, `UpdatePrimaryRegion`
+**L0** (9): `ConnectCustomKeyStore`, `CreateCustomKeyStore`, `Decapsulate`, `DeleteCustomKeyStore`, `DescribeCustomKeyStores`, `DisconnectCustomKeyStore`, `Encapsulate`, `GetKeyLastUsage`, `UpdateCustomKeyStore`
 
 **Known differences**
 
 - Grants take effect at once; grant constraints are not supported, and a grant token is not needed to use a grant.
+- DeriveSharedSecret and KEY_AGREEMENT keys are P-256 only, and Recipient is not supported.
+- Multi-Region keys with imported material are not supported.
 
 ### Lake Formation (`aws/lakeformation`)
 
@@ -644,6 +709,27 @@ This page cannot list everything that is missing:
 - Destinations are records: subscription filters that name one deliver nothing through it.
 - ListLogGroups name patterns take names, ^ and | only, and filters by linked account, data source, field index and tag are refused.
 
+### Managed Blockchain (`aws/managedblockchain`)
+
+**L0** (10): `CreateMember`, `CreateProposal`, `GetProposal`, `ListInvitations`, `ListProposalVotes`, `ListProposals`, `RejectInvitation`, `UpdateMember`, `UpdateNode`, `VoteOnProposal`
+
+**Known differences**
+
+- Networks, members, peer nodes and accessors are records: no ledger or peer runs, there are no endpoints and billing tokens authorize nothing.
+- Only Hyperledger Fabric networks; invitations, proposals, adding members, and updating members and nodes are not implemented.
+- Log publishing and customer KMS keys are refused; the admin password is checked and not kept.
+
+### Elemental MediaConvert (`aws/mediaconvert`)
+
+**L0** (12): `AssociateCertificate`, `CancelJob`, `CreateJob`, `CreateResourceShare`, `DisassociateCertificate`, `GetJob`, `GetJobsQueryResults`, `ListJobs`, `ListVersions`, `Probe`, `SearchJobs`, `StartJobsQuery`
+
+**Known differences**
+
+- Nothing is transcoded: jobs and jobs queries are not implemented.
+- Preset and job template settings are stored and returned as sent, not validated; there are no system presets or job templates.
+- Queue reservation plans are refused, and the input policy is stored and has no jobs to govern.
+- Resource shares, certificates, versions and Probe are not implemented.
+
 ### MemoryDB (`aws/memorydb`)
 
 **L0** (19): `BatchUpdateCluster`, `CopySnapshot`, `CreateMultiRegionCluster`, `CreateSnapshot`, `DeleteMultiRegionCluster`, `DeleteSnapshot`, `DescribeEvents`, `DescribeMultiRegionClusters`, `DescribeMultiRegionParameterGroups`, `DescribeMultiRegionParameters`, `DescribeReservedNodes`, `DescribeReservedNodesOfferings`, `DescribeServiceUpdates`, `DescribeSnapshots`, `FailoverShard`, `ListAllowedMultiRegionClusterUpdates`, `ListAllowedNodeTypeUpdates`, `PurchaseReservedNodesOffering`, `UpdateMultiRegionCluster`
@@ -654,6 +740,36 @@ This page cannot list everything that is missing:
 - An IAM-authenticated user connects with any token: MCLE does not check it
 - Parameter groups, node types, maintenance, snapshots and engine version changes of a running cluster are recorded and not applied
 - Snapshots, multi-Region clusters, reserved nodes, service updates and failover are not implemented
+
+### Amazon MQ (`aws/mq`)
+
+**L0** (1): `Promote`
+
+**Known differences**
+
+- Without --sidecars a broker is a record: its endpoints resolve to nothing
+- With --sidecars a broker is one ActiveMQ 5.19 or RabbitMQ container, whatever the deployment mode, instance type, storage or patch version; it listens on loopback without TLS (tcp, amqp, stomp, mqtt, ws and http instead of the + ssl forms), and no image has been run in MCLE's own tests
+- Configurations are stored and versioned but not applied: with --sidecars a broker with configuration data other than the default is refused
+- LDAP authentication, cross-Region data replication, Promote and resource shares are not implemented, so DescribeSharedResources is always empty
+- Logs are not delivered to CloudWatch, and encryption, security groups, subnets and maintenance windows are recorded only
+- Supported engine versions and instance types are MCLE's own short list
+
+### Managed Workflows for Apache Airflow (`aws/mwaa`)
+
+**L1** (2): `CreateCliToken`, `CreateWebLoginToken`
+
+**L0** (1): `PublishMetrics`
+
+**Known differences**
+
+- SDKs send MWAA calls to an api., env. or ops. host prefix; with a local endpoint the prefix must be turned off or resolve to MCLE
+- without --sidecars environments are records: they report AVAILABLE, nothing runs behind them, and tokens and InvokeRestApi are refused
+- with --sidecars each environment is one container of the Apache Airflow image (MCLE_AIRFLOW_IMAGE, Airflow 3) running `airflow standalone` with its SQLite database: no separate workers, environment class and worker counts change nothing, and the database is lost with the container. No real Airflow image has been run in MCLE's tests
+- DAGs are copied from S3 when the environment starts, every 30 seconds and before InvokeRestApi; bucket versioning is not required
+- plugins.zip, requirements.txt, startup scripts and Airflow 2 versions are refused with --sidecars
+- the web server has authentication turned off and listens on loopback only; web and CLI tokens are not checked and MWAA's /aws_mwaa/cli endpoint is not served
+- all of the container's output goes to the scheduler log group, and only when scheduler logs are enabled
+- PublishMetrics is not implemented
 
 ### OpenSearch Service (`aws/opensearch`)
 
@@ -702,8 +818,11 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - DescribeDBParameters and DescribeDBClusterParameters list the parameters set on the group; the engine's default parameters are not listed, and DescribeEngineDefaultParameters and DescribeEngineDefaultClusterParameters are not implemented.
-- RDS Proxy, custom cluster endpoints and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.
+- RDS Proxy, custom cluster endpoints (Aurora and Neptune) and DB shard groups are control plane only: their endpoint names resolve to nothing and accept no connections.
 - Global clusters do not replicate data between their members.
+- DocumentDB and Neptune are the docdb and neptune engines of this API. Their data plane is a stand-in that runs only with --sidecars: documentdb-local for DocumentDB, ArcadeDB for Neptune. Neither image was run while this was built.
+- A Neptune stand-in serves Gremlin over WebSocket on the cluster port and openCypher over Bolt and ArcadeDB's own HTTP API, as user root; it has no /openCypher, /gremlin, SPARQL, loader or IAM authentication, and no TLS.
+- DocumentDB servers take plain connections; cluster parameter groups (tls included) are stored and not applied, and a running server's password cannot be changed.
 - Option groups accept only a short list of well-known options per engine, and an option changes nothing in a running database. Option settings are stored as given.
 - EnableHttpEndpoint records the setting; the RDS Data API is not implemented.
 - Event notifications are published for the events MCLE records (see DescribeEvents), to SNS only; the topic is not checked for existence or permission when the subscription is made.
@@ -778,6 +897,14 @@ This page cannot list everything that is missing:
 - A multi-region access point serves from its bucket in the request region, else its first; nothing replicates.
 - Requests with a VPC network origin are always denied: none comes from inside a VPC.
 - Storage Lens configurations are stored; no metrics are computed, and data export is refused.
+
+### S3 Files (`aws/s3files`)
+
+**Known differences**
+
+- File systems, mount targets and access points are records: nothing can be mounted and no data is synchronized.
+- Only that the bucket exists is checked, not its versioning or what the role may do; file system policies are stored and not enforced.
+- A mount target has only the addresses the request gives.
 
 ### S3 Tables (`aws/s3tables`)
 

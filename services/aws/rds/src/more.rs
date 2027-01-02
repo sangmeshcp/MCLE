@@ -402,14 +402,18 @@ impl Rds {
                 let cluster = self
                     .find(ctx, CLUSTER, str_of(b, "DBClusterIdentifier"))?
                     .body;
-                if !str_of(&cluster, "Engine").starts_with("aurora") {
+                let neptune = cluster["Engine"] == "neptune";
+                if !neptune && !str_of(&cluster, "Engine").starts_with("aurora") {
                     return Err(fault(
                         "InvalidDBClusterStateFault",
                         400,
-                        "Custom endpoints are only for Aurora clusters.",
+                        "Custom endpoints are only for Aurora and Neptune clusters.",
                     ));
                 }
-                let custom = kind_of(str_of(b, "EndpointType"))?;
+                let custom = match str_of(b, "EndpointType") {
+                    "WRITER" if neptune => "WRITER".to_string(),
+                    other => kind_of(other)?,
+                };
                 let (statics, excluded) = (lowered("StaticMembers"), lowered("ExcludedMembers"));
                 self.members_of(&cluster, &statics, &excluded)?;
                 let (_, region) = account_region(ctx);

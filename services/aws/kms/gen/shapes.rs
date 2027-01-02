@@ -192,6 +192,47 @@ pub struct DeleteImportedKeyMaterialResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeriveSharedSecretRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(
+        rename = "KeyAgreementAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_agreement_algorithm: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+    #[serde(rename = "Recipient", skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<Box<RecipientInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeriveSharedSecretResponse {
+    #[serde(
+        rename = "CiphertextForRecipient",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ciphertext_for_recipient: Option<String>,
+    #[serde(
+        rename = "KeyAgreementAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_agreement_algorithm: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyOrigin", skip_serializing_if = "Option::is_none")]
+    pub key_origin: Option<String>,
+    #[serde(rename = "SharedSecret", skip_serializing_if = "Option::is_none")]
+    pub shared_secret: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeKeyRequest {
     #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
     pub grant_tokens: Option<Vec<String>>,
@@ -1037,6 +1078,37 @@ pub struct RecipientInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ReplicateKeyRequest {
+    #[serde(
+        rename = "BypassPolicyLockoutSafetyCheck",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bypass_policy_lockout_safety_check: Option<bool>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<String>,
+    #[serde(rename = "ReplicaRegion", skip_serializing_if = "Option::is_none")]
+    pub replica_region: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplicateKeyResponse {
+    #[serde(rename = "ReplicaKeyMetadata", skip_serializing_if = "Option::is_none")]
+    pub replica_key_metadata: Option<Box<KeyMetadata>>,
+    #[serde(rename = "ReplicaPolicy", skip_serializing_if = "Option::is_none")]
+    pub replica_policy: Option<String>,
+    #[serde(rename = "ReplicaTags", skip_serializing_if = "Option::is_none")]
+    pub replica_tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RetireGrantRequest {
     #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
     pub dry_run: Option<bool>,
@@ -1198,6 +1270,15 @@ pub struct UpdateKeyDescriptionRequest {
     pub description: Option<String>,
     #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdatePrimaryRegionRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "PrimaryRegion", skip_serializing_if = "Option::is_none")]
+    pub primary_region: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

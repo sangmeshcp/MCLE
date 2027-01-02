@@ -7,6 +7,7 @@
 pub mod gen;
 
 mod aliases;
+mod ca;
 mod certs;
 mod common;
 mod fleet;
@@ -34,6 +35,8 @@ pub struct Iot {
     groups: Store<Value>,
     billing: Store<Value>,
     certs: Store<Value>,
+    cas: Store<Value>,
+    codes: Store<Value>,
     policies: Store<Value>,
     rules: Store<Value>,
     jobs: Store<Value>,
@@ -55,6 +58,8 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         groups: store("iot-thing-groups"),
         billing: store("iot-billing-groups"),
         certs: store("iot-certificates"),
+        cas: store("iot-ca-certificates"),
+        codes: store("iot-registration-codes"),
         policies: store("iot-policies"),
         rules: store("iot-topic-rules"),
         jobs: store("iot-jobs"),
@@ -123,6 +128,7 @@ impl Iot {
             "thingtype" => &self.types,
             "thinggroup" => &self.groups,
             "billinggroup" => &self.billing,
+            "cacert" => &self.cas,
             "policy" => &self.policies,
             "rule" => &self.rules,
             "job" => &self.jobs,
@@ -193,6 +199,7 @@ impl Iot {
                 .things_op(req, op)
                 .or_else(|| self.groups_op(req, op))
                 .or_else(|| self.certs_op(req, op))
+                .or_else(|| self.ca_op(req, op))
                 .or_else(|| self.policies_op(req, op))
                 .or_else(|| self.rules_op(req, op))
                 .or_else(|| self.jobs_op(req, op))
@@ -236,6 +243,11 @@ impl ServiceFacade for Iot {
         if matches!(meta.name, "CreateRoleAlias" | "UpdateRoleAlias") {
             if let Some(role) = req.arg("roleArn") {
                 targets::pass_role(&self.host, ctx, &role, "credentials.iot.amazonaws.com").await?;
+            }
+        }
+        if matches!(meta.name, "RegisterCACertificate" | "UpdateCACertificate") {
+            if let Some(role) = input.body["registrationConfig"]["roleArn"].as_str() {
+                targets::pass_role(&self.host, ctx, role, "iot.amazonaws.com").await?;
             }
         }
         Ok(OpOutput::json(self.call(&req, meta.name)?))

@@ -25,6 +25,10 @@ and perform real cryptography:
 Data keys, envelope encryption, wrapping and public-key export work as in each cloud. See
 [0028](../decisions/0028-kms-engine.md).
 
+AWS multi-Region keys replicate with `ReplicateKey` and move with `UpdatePrimaryRegion`: the
+replicas share the key material and rotation, so a ciphertext made in one Region decrypts in the
+others. `DeriveSharedSecret` does ECDH with `ECC_NIST_P256` keys of usage `KEY_AGREEMENT`.
+
 ## OCI Certificates
 
 Both APIs are served: certificate authorities, certificates and CA bundles
@@ -51,6 +55,9 @@ Manager and IBM App Configuration share a configuration engine with revisions, l
 ETag preconditions, locks and snapshots. `SecureString` parameters are sealed with the key
 engine, and `/aws/reference/secretsmanager/<id>` reads Secrets Manager. See
 [0029](../decisions/0029-config-engine.md).
+
+AWS AppConfig runs a profile's validators: JSON Schema on each new hosted version, and JSON
+Schema and Lambda functions at `ValidateConfiguration` and `StartDeployment`.
 
 ## Certificates
 
