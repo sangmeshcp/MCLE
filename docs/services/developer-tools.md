@@ -20,3 +20,9 @@ groups, build badges and resource policies are not served.
 
 Applications, deployment groups and deployment configurations (AWS's own included) are kept and
 validated. `CreateDeployment` is refused and `ListDeployments` is always empty.
+
+## CodePipeline
+
+Pipeline declarations are validated, versioned and tagged, and stage transitions can be disabled.
+Creating a pipeline starts no execution, `StartPipelineExecution` is refused, and the execution
+lists are empty.

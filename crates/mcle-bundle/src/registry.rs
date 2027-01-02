@@ -43,6 +43,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "codecommit", "aws-codecommit"),
     ("aws", "codeconnections", "aws-codeconnections"),
     ("aws", "codedeploy", "aws-codedeploy"),
+    ("aws", "codepipeline", "aws-codepipeline"),
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
     ("aws", "config", "aws-config"),
@@ -361,6 +362,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-codedeploy")]
         p.services
             .push(mcle_svc_aws_codedeploy::facade(host, &*adapter));
+        #[cfg(feature = "aws-codepipeline")]
+        p.services
+            .push(mcle_svc_aws_codepipeline::facade(host, &*adapter));
         #[cfg(feature = "aws-cognitoidentity")]
         p.services
             .push(mcle_svc_aws_cognitoidentity::facade(host, &*adapter));

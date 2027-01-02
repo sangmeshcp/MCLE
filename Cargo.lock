@@ -1255,6 +1255,7 @@ dependencies = [
  "mcle-svc-aws-codecommit",
  "mcle-svc-aws-codeconnections",
  "mcle-svc-aws-codedeploy",
+ "mcle-svc-aws-codepipeline",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
  "mcle-svc-aws-config",
@@ -2479,6 +2480,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-codedeploy"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codepipeline"
 version = "0.3.0"
 dependencies = [
  "async-trait",

@@ -1,0 +1,121 @@
+[service]
+cloud = "aws"
+name = "codepipeline"
+display = "CodePipeline"
+tier = "T2"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "MCLE runs no pipelines: creating one starts no execution, StartPipelineExecution and retries are refused, and the execution lists are empty.",
+    "Custom action types, job workers, webhooks, approvals and rules are not served.",
+    "Action providers and their configuration are not checked against AWS's catalogue.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/codepipeline.json"
+version = "2015-07-09"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreatePipeline]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipeline.name}"
+permissions = [
+  { action = "codepipeline:CreatePipeline" },
+  { action = "iam:PassRole", resource = "{pipeline.roleArn}", check = "if-sent", context = { "iam:PassedToService" = "codepipeline.amazonaws.com" } },
+]
+
+[ops.UpdatePipeline]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipeline.name}"
+permissions = [
+  { action = "codepipeline:UpdatePipeline" },
+  { action = "iam:PassRole", resource = "{pipeline.roleArn}", check = "if-sent", context = { "iam:PassedToService" = "codepipeline.amazonaws.com" } },
+]
+
+[ops.GetPipeline]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{name}"
+
+[ops.DeletePipeline]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{name}"
+
+[ops.GetPipelineState]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{name}"
+
+[ops.DisableStageTransition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipelineName}"
+
+[ops.EnableStageTransition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipelineName}"
+
+[ops.ListPipelineExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipelineName}"
+
+[ops.ListActionExecutions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipelineName}"
+
+[ops.GetPipelineExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{pipelineName}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListPipelines]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.StartPipelineExecution]
+custom = true
+level = "L1"
+plane = "control"
+resource = "template:arn:aws:codepipeline:{region}:{account}:{name}"
