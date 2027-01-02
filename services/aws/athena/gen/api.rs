@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn batch_get_query_execution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchGetQueryExecutionInput>,
+    ) -> Result<BatchGetQueryExecutionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_capacity_reservation(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn get_query_execution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetQueryExecutionInput>,
+    ) -> Result<GetQueryExecutionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_query_result_stream(
@@ -239,8 +239,8 @@ pub trait Api: Send + Sync {
     async fn get_query_results(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetQueryResultsInput>,
+    ) -> Result<GetQueryResultsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_query_runtime_statistics(
@@ -386,8 +386,8 @@ pub trait Api: Send + Sync {
     async fn list_query_executions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListQueryExecutionsInput>,
+    ) -> Result<ListQueryExecutionsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_sessions(
@@ -463,8 +463,8 @@ pub trait Api: Send + Sync {
     async fn stop_query_execution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StopQueryExecutionInput>,
+    ) -> Result<StopQueryExecutionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
@@ -583,7 +583,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_GET_QUERY_EXECUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchGetQueryExecutionInput = decode(&input.body)?;
             encode(
                 api.batch_get_query_execution(ctx, Request { body, raw: input })
                     .await?,
@@ -776,7 +776,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_QUERY_EXECUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetQueryExecutionInput = decode(&input.body)?;
             encode(
                 api.get_query_execution(ctx, Request { body, raw: input })
                     .await?,
@@ -790,7 +790,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_QUERY_RESULTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetQueryResultsInput = decode(&input.body)?;
             encode(
                 api.get_query_results(ctx, Request { body, raw: input })
                     .await?,
@@ -934,7 +934,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_QUERY_EXECUTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListQueryExecutionsInput = decode(&input.body)?;
             encode(
                 api.list_query_executions(ctx, Request { body, raw: input })
                     .await?,
@@ -1005,7 +1005,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::STOP_QUERY_EXECUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StopQueryExecutionInput = decode(&input.body)?;
             encode(
                 api.stop_query_execution(ctx, Request { body, raw: input })
                     .await?,

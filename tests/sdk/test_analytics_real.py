@@ -1,5 +1,6 @@
 """EMR, Glue, Managed Service for Apache Flink and MWAA on the real Spark, Flink and Airflow
 images (the `sidecars` CI job sets MCLE_TEST_SIDECARS)."""
+import os
 import subprocess
 
 import boto3
@@ -15,6 +16,9 @@ pytestmark = pytest.mark.skipif(not REAL, reason="set MCLE_TEST_SIDECARS=docker 
 SPARK = "spark:3.5.10-python3"
 FLINK = "flink:1.20-java17"
 AIRFLOW = "apache/airflow:3.3.2"
+TRINO = "trinodb/trino:484"
+# Over 1 GB, so only when asked for: MCLE_TEST_TRINO=1, or the `trino` input of the ci workflow.
+WITH_TRINO = os.environ.get("MCLE_TEST_TRINO") == "1"
 ROLE = "arn:aws:iam::000000000000:role/analytics"
 SCRIPT = """from pyspark.sql import SparkSession
 spark = SparkSession.builder.getOrCreate()
@@ -33,7 +37,8 @@ def pull(image):
 
 @pytest.fixture(scope="module")
 def mcle():
-    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "300"})
+    queries = {"MCLE_ATHENA_QUERIES": "trino"} if WITH_TRINO else {}
+    server = start({"MCLE_SIDECARS": REAL, "MCLE_SIDECAR_TIMEOUT": "300", **queries})
     url = next(server)
     yield url
     next(server, None)
@@ -138,3 +143,29 @@ def test_mwaa_environment_answers(mcle):
         wait(lambda: "mcle_real" in [d["dag_id"] for d in call("/dags")["dags"]], "the DAG", 240)
     finally:
         mwaa.delete_environment(Name="real")
+
+
+@pytest.mark.skipif(not WITH_TRINO, reason="set MCLE_TEST_TRINO=1 to run Trino")
+def test_athena_query_on_trino(mcle):
+    pull(TRINO)
+    s3 = bucket(mcle, "real-athena", "t/rows.csv", "1\n2\n3\n")
+    glue, athena = client(mcle, "glue"), client(mcle, "athena")
+    glue.create_database(DatabaseInput={"Name": "real"})
+    glue.create_table(DatabaseName="real", TableInput={
+        "Name": "t", "TableType": "EXTERNAL_TABLE",
+        "StorageDescriptor": {
+            "Columns": [{"Name": "n", "Type": "string"}], "Location": "s3://real-athena/t/",
+            "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+            "SerdeInfo": {"SerializationLibrary": "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe",
+                          "Parameters": {"field.delim": ","}}}})
+    query = athena.start_query_execution(
+        QueryString="SELECT sum(CAST(n AS bigint)) AS total FROM t",
+        QueryExecutionContext={"Database": "real"},
+        ResultConfiguration={"OutputLocation": "s3://real-athena/out/"})["QueryExecutionId"]
+    state = lambda: athena.get_query_execution(QueryExecutionId=query)["QueryExecution"]["Status"]
+    done = wait(lambda: (s := state())["State"] not in ("QUEUED", "RUNNING") and s, "the query", 420)
+    assert done["State"] == "SUCCEEDED", f"{done}\n{diagnose()}"
+    rows = athena.get_query_results(QueryExecutionId=query)["ResultSet"]["Rows"]
+    assert rows[1]["Data"][0]["VarCharValue"] == "6", rows
+    assert s3.get_object(Bucket="real-athena", Key=f"out/{query}.csv")["Body"].read() == b'"total"\n"6"\n'
