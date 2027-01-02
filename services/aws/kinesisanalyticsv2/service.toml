@@ -1,0 +1,185 @@
+[service]
+cloud = "aws"
+name = "kinesisanalyticsv2"
+display = "Managed Service for Apache Flink"
+tier = "T2"
+engines = ["compute"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "kinesisanalytics"
+known_gaps = [
+  "without --sidecars applications are records and StartApplication is refused",
+  "with --sidecars FLINK-1_20 and FLINK-2_2 applications packaged as a jar in S3 run on the Apache Flink image (MCLE_FLINK_IMAGE), one JobManager and one TaskManager; SQL, Studio notebook, Python and other runtime versions are refused at start. No real Flink image has been run in MCLE's tests",
+  "AWS's connectors are not in the image: they must be inside the application's jar, and reach MCLE only if the application sets their endpoint to AWS_ENDPOINT_URL",
+  "snapshots are records: no savepoint is taken, none is taken on stop, and restoring a named snapshot is refused",
+  "RollbackApplication restores the earlier configuration only: no state is loaded, and it does not require a snapshot as AWS does",
+  "a job that finishes or fails leaves the application READY; it is not restarted",
+  "autoscaling, KPUs, metrics and log levels, VPC settings, maintenance windows and encryption are recorded and change nothing",
+  "UpdateApplication does not change SQL inputs, outputs or reference data; Zeppelin configurations are refused",
+  "DiscoverInputSchema, presigned dashboard URLs and the older snapshot export operations are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552"
+format = "smithy"
+spec = "specs/aws/api/kinesisanalyticsv2.json"
+version = "2018-05-23"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DescribeApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.UpdateApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.StartApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.StopApplication]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationInput]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationOutput]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationOutput]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationReferenceDataSource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationReferenceDataSource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationInputProcessingConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationInputProcessingConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationCloudWatchLoggingOption]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationCloudWatchLoggingOption]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.AddApplicationVpcConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationVpcConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.CreateApplicationSnapshot]
+custom = true
+level = "L1"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DescribeApplicationSnapshot]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.ListApplicationSnapshots]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DeleteApplicationSnapshot]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.ListApplicationVersions]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DescribeApplicationVersion]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.RollbackApplication]
+custom = true
+level = "L1"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.ListApplicationOperations]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.DescribeApplicationOperation]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.UpdateApplicationMaintenanceConfiguration]
+custom = true
+level = "L2"
+resource = "template:arn:aws:kinesisanalytics:{region}:{account}:application/{ApplicationName}"
+
+[ops.ListApplications]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "body:ResourceARN"

@@ -76,3 +76,17 @@ manual snapshots, Classic security groups, snapshot copy grants, IAM role attach
 cluster reports an endpoint, but no database listens there, so `GetClusterCredentials` returns a
 password that nothing accepts. Snapshot copy and audit logging settings are recorded: nothing is
 copied or delivered. Redshift Serverless and the Redshift Data API are not served.
+
+## Amazon Managed Service for Apache Flink
+
+`kinesisanalyticsv2` keeps applications with their versions, operations, snapshots, tags,
+logging options and VPC settings, and the inputs, outputs and reference data of SQL
+applications. Without `--sidecars` they are records and `StartApplication` is refused.
+
+With `--sidecars`, a `FLINK-1_20` or `FLINK-2_2` application whose code is a jar in S3 runs as one
+JobManager in application mode and one TaskManager of the Apache Flink image (`MCLE_FLINK_IMAGE`
+replaces it). MCLE reads the jar as the service execution role, puts the property groups at
+`/etc/flink/application_properties.json`, where AWS's runtime library reads them, and sends the
+containers' output to the application's CloudWatch logging option. AWS's connectors are not in the
+image. Snapshots are records: no savepoint is taken or restored. SQL and Studio notebook
+applications do not run. No real Flink image has been run in MCLE's tests.
