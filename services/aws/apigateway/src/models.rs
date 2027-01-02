@@ -1,46 +1,10 @@
 //! Models and request validators of a REST API, and what a deployment takes of them.
 
 use crate::{bad_request, conflict, items, not_found, patch, ApiGateway};
+use mcle_cloud_aws::json_schema::unchecked;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
 use patch::{members, Kind};
 use serde_json::{json, Map, Value};
-
-/// The JSON schema keywords request validation checks, and those that only describe.
-const CHECKED: &[&str] = &[
-    "type",
-    "properties",
-    "required",
-    "items",
-    "enum",
-    "additionalProperties",
-    "minLength",
-    "maxLength",
-    "minimum",
-    "maximum",
-    "minItems",
-    "maxItems",
-    "$schema",
-    "title",
-    "description",
-    "example",
-    "default",
-    "format",
-];
-
-/// The first keyword of `schema` that validation could not honour.
-fn unchecked(schema: &Value) -> Option<String> {
-    let o = schema.as_object()?;
-    if let Some(k) = o.keys().find(|k| !CHECKED.contains(&k.as_str())) {
-        return Some(k.clone());
-    }
-    let properties = o.get("properties").and_then(Value::as_object);
-    properties
-        .into_iter()
-        .flat_map(Map::values)
-        .chain(o.get("items"))
-        .chain(o.get("additionalProperties"))
-        .find_map(unchecked)
-}
 
 /// Every API starts with these two.
 pub fn defaults(api: &mut Value) {

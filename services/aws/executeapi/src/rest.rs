@@ -5,6 +5,7 @@ use crate::{ExecuteApi, Request, HOPS, HOP_BY_HOP, MAX_HOPS};
 use base64::Engine as _;
 use mcle_cloud_aws::apigw::{self, Matched, KEYS_NS, PLANS_NS, USAGE_NS};
 use mcle_cloud_aws::http_event::{plain, proxy_response, query_string};
+use mcle_cloud_aws::json_schema::conforms;
 use mcle_cloud_aws::{egress, outbound};
 use mcle_sdk::{Body, OpOutput};
 use serde_json::{json, Map, Value};
@@ -285,59 +286,6 @@ fn validate(req: &Request<'_>, m: &Matched) -> Option<String> {
     let valid =
         serde_json::from_slice::<Value>(&req.input.raw).is_ok_and(|body| conforms(&body, schema));
     (!valid).then(|| "Invalid request body".to_string())
-}
-
-/// The JSON schema keywords a deployment lets a model use.
-fn conforms(v: &Value, schema: &Value) -> bool {
-    let is = |t: &str| match t {
-        "object" => v.is_object(),
-        "array" => v.is_array(),
-        "string" => v.is_string(),
-        "integer" => v.is_i64() || v.is_u64(),
-        "number" => v.is_number(),
-        "boolean" => v.is_boolean(),
-        "null" => v.is_null(),
-        _ => false,
-    };
-    let typed = match &schema["type"] {
-        Value::String(t) => is(t),
-        Value::Array(a) => a.iter().filter_map(Value::as_str).any(is),
-        _ => true,
-    };
-    let bound = |k: &str, n: f64, least: bool| {
-        schema[k]
-            .as_f64()
-            .is_none_or(|b| if least { n >= b } else { n <= b })
-    };
-    typed
-        && schema["enum"].as_array().is_none_or(|e| e.contains(v))
-        && match v {
-            Value::String(s) => {
-                let n = s.chars().count() as f64;
-                bound("minLength", n, true) && bound("maxLength", n, false)
-            }
-            Value::Number(x) => x
-                .as_f64()
-                .is_none_or(|n| bound("minimum", n, true) && bound("maximum", n, false)),
-            Value::Array(a) => {
-                let n = a.len() as f64;
-                bound("minItems", n, true)
-                    && bound("maxItems", n, false)
-                    && a.iter().all(|x| conforms(x, &schema["items"]))
-            }
-            Value::Object(o) => {
-                let mut required = schema["required"].as_array().into_iter().flatten();
-                required.all(|k| k.as_str().is_some_and(|k| o.contains_key(k)))
-                    && o.iter().all(|(k, x)| match schema["properties"].get(k) {
-                        Some(s) => conforms(x, s),
-                        None => match &schema["additionalProperties"] {
-                            Value::Bool(allowed) => *allowed,
-                            s => conforms(x, s),
-                        },
-                    })
-            }
-            _ => true,
-        }
 }
 
 fn lambda_result(m: &Matched, payload: &[u8]) -> OpOutput {

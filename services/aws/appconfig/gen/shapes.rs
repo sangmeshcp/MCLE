@@ -1119,6 +1119,23 @@ pub struct UpdateExtensionRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ValidateConfigurationRequest {
+    #[serde(rename = "ApplicationId", skip_serializing_if = "Option::is_none")]
+    pub application_id: Option<String>,
+    #[serde(
+        rename = "ConfigurationProfileId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_profile_id: Option<String>,
+    #[serde(
+        rename = "ConfigurationVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub configuration_version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Validator {
     #[serde(rename = "Content", skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,

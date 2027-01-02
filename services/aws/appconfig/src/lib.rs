@@ -4,6 +4,7 @@
 pub mod gen;
 
 mod extensions;
+mod validators;
 
 use base64::Engine as _;
 use bytes::Bytes;
@@ -620,6 +621,7 @@ impl AppConfig {
                 if !["AWS.Freeform", "AWS.AppConfig.FeatureFlags"].contains(&ty) {
                     return Err(bad(format!("Invalid configuration profile type {ty}")));
                 }
+                validators::check(&b["Validators"])?;
                 if ty == "AWS.AppConfig.FeatureFlags" && uri != "hosted" {
                     return Err(bad(
                         "Feature flag configuration profiles must use hosted configuration.",
@@ -657,6 +659,7 @@ impl AppConfig {
                     "ConfigurationProfileId",
                     "Configuration profile",
                 )?;
+                validators::check(&input.body["Validators"])?;
                 ok(self.patch(
                     ctx,
                     rec,
@@ -1020,6 +1023,7 @@ impl ServiceFacade for AppConfig {
         match meta.name {
             "CreateHostedConfigurationVersion" => self.version_with_actions(ctx, input).await,
             "StartDeployment" => self.deploy_with_actions(ctx, input).await,
+            "ValidateConfiguration" => self.validate_configuration(ctx, &input).await,
             "CreateExtension" | "UpdateExtension" => {
                 self.check_extension_roles(ctx, &input.body["Actions"])
                     .await?;

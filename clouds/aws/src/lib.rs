@@ -16,6 +16,7 @@ pub mod eventstream;
 pub mod federation;
 pub mod grants;
 pub mod http_event;
+pub mod json_schema;
 pub mod keys;
 pub mod managed;
 pub mod mfa;
