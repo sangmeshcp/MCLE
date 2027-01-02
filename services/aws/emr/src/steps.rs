@@ -124,9 +124,7 @@ impl Emr {
         }
         let configs = list(&body["Steps"]);
         if configs.is_empty() || configs.len() > MAX_STEPS {
-            return Err(refused(format!(
-                "A request takes 1 to {MAX_STEPS} steps."
-            )));
+            return Err(refused(format!("A request takes 1 to {MAX_STEPS} steps.")));
         }
         let new: Vec<Value> = configs
             .iter()
@@ -441,9 +439,11 @@ impl Emr {
             .collect();
         let runner = text(&config["Jar"]).ends_with("command-runner.jar");
         if !runner || args.first().map(String::as_str) != Some("spark-submit") {
-            return Err("MCLE runs only command-runner.jar steps whose first argument is \
+            return Err(
+                "MCLE runs only command-runner.jar steps whose first argument is \
                         spark-submit"
-                .into());
+                    .into(),
+            );
         }
         if config["Properties"]
             .as_object()

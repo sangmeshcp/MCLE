@@ -60,7 +60,9 @@ fn fleet(emr: &Emr, config: &Value) -> Result<Value, CloudError> {
         return Err(refused("A fleet needs a target capacity."));
     }
     if role == "MASTER" && on_demand + spot != 1 {
-        return Err(refused("The master instance fleet has a target capacity of 1."));
+        return Err(refused(
+            "The master instance fleet has a target capacity of 1.",
+        ));
     }
     let mut out = json!({
         "Id": emr.id("if"), "InstanceFleetType": role,
@@ -88,7 +90,10 @@ fn check_roles(items: &[Value], key: &str, many_tasks: bool) -> Result<(), Cloud
 }
 
 /// The groups or fleets a new cluster asks for.
-pub(crate) fn initial(emr: &Emr, instances: &Value) -> Result<(Vec<Value>, Vec<Value>), CloudError> {
+pub(crate) fn initial(
+    emr: &Emr,
+    instances: &Value,
+) -> Result<(Vec<Value>, Vec<Value>), CloudError> {
     let mut groups = list(&instances["InstanceGroups"]).to_vec();
     let fleets = list(&instances["InstanceFleets"]);
     let count = instances["InstanceCount"].as_u64();
@@ -138,11 +143,23 @@ pub(crate) fn ec2_attributes(body: &Value) -> Value {
         ("Ec2KeyName", "Ec2KeyName"),
         ("Ec2SubnetId", "Ec2SubnetId"),
         ("Ec2SubnetIds", "RequestedEc2SubnetIds"),
-        ("EmrManagedMasterSecurityGroup", "EmrManagedMasterSecurityGroup"),
-        ("EmrManagedSlaveSecurityGroup", "EmrManagedSlaveSecurityGroup"),
+        (
+            "EmrManagedMasterSecurityGroup",
+            "EmrManagedMasterSecurityGroup",
+        ),
+        (
+            "EmrManagedSlaveSecurityGroup",
+            "EmrManagedSlaveSecurityGroup",
+        ),
         ("ServiceAccessSecurityGroup", "ServiceAccessSecurityGroup"),
-        ("AdditionalMasterSecurityGroups", "AdditionalMasterSecurityGroups"),
-        ("AdditionalSlaveSecurityGroups", "AdditionalSlaveSecurityGroups"),
+        (
+            "AdditionalMasterSecurityGroups",
+            "AdditionalMasterSecurityGroups",
+        ),
+        (
+            "AdditionalSlaveSecurityGroups",
+            "AdditionalSlaveSecurityGroups",
+        ),
     ] {
         if !i[from].is_null() {
             out[to] = i[from].clone();
@@ -290,8 +307,10 @@ impl Emr {
         check_roles(&fleets, "InstanceFleetType", false)?;
         cluster["_fleets"] = json!(fleets);
         self.save(place, &cluster)?;
-        Ok(json!({"ClusterId": cluster["Id"], "InstanceFleetId": fleet["Id"],
-                  "ClusterArn": cluster["ClusterArn"]}))
+        Ok(
+            json!({"ClusterId": cluster["Id"], "InstanceFleetId": fleet["Id"],
+                  "ClusterArn": cluster["ClusterArn"]}),
+        )
     }
 
     pub(crate) fn modify_fleet(&self, place: &Place, body: &Value) -> Result<Value, CloudError> {

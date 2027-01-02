@@ -60,7 +60,9 @@ impl Staged {
     /// Writes `content` at `path` (relative, `/` separated) under the directory `dir`.
     pub fn write(&self, dir: &str, path: &str, content: &[u8]) -> Result<(), String> {
         if !inside(path) {
-            return Err(format!("`{path}` would leave the directory it is written to"));
+            return Err(format!(
+                "`{path}` would leave the directory it is written to"
+            ));
         }
         let full = format!("{dir}/{path}");
         if let Some((parent, _)) = full.rsplit_once('/') {
