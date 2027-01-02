@@ -3959,3 +3959,30 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/emr.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/emr/service/2009-03-31/emr-2009-03-31.json"
+format = "smithy"
+ref = "88ab1a994561feb7bb5b19a15c159646b392e552"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/kinesisanalyticsv2.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json"
+format = "smithy"
+ref = "88ab1a994561feb7bb5b19a15c159646b392e552"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/mwaa.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/mwaa/service/2020-07-01/mwaa-2020-07-01.json"
+format = "smithy"
+ref = "88ab1a994561feb7bb5b19a15c159646b392e552"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

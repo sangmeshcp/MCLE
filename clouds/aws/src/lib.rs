@@ -36,6 +36,7 @@ pub mod template;
 pub mod template_yaml;
 pub mod verify;
 pub mod websocket;
+pub mod workload;
 pub mod xml;
 
 pub use mcle_s3::{chunked, md5};
