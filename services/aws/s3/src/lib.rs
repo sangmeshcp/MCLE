@@ -8,6 +8,7 @@ mod configs;
 mod metadata;
 mod notify;
 mod object_extras;
+mod select;
 mod through;
 
 use base64::engine::general_purpose::STANDARD as B64;
@@ -327,8 +328,15 @@ impl S3 {
     /// The caller's buckets of the request's region by name, optionally by prefix and in pages.
     fn list_buckets(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let (account, region) = scope(ctx);
+        // ListDirectoryBuckets is the same request signed for the s3express service.
+        let directory = input
+            .header("authorization")
+            .is_some_and(|a| a.contains("/s3express/aws4_request"));
         let prefix = input.query("prefix").unwrap_or_default();
-        let max = match input.query("max-buckets") {
+        let max = match input
+            .query("max-buckets")
+            .or_else(|| input.query("max-directory-buckets"))
+        {
             None => usize::MAX,
             Some(n) => n
                 .parse()
@@ -362,6 +370,7 @@ impl S3 {
         let mut buckets = self.generic.engine().list(&ctx.sandbox, "bucket", &parent);
         buckets.retain(|b| {
             b.parent == parent
+                && b.name.ends_with("--x-s3") == directory
                 && b.name.starts_with(prefix)
                 && b.name > after
                 && input.query("bucket-region").is_none_or(|r| r == region)
@@ -705,6 +714,21 @@ impl ServiceFacade for S3 {
         };
         let bucket = input.param("Bucket").unwrap_or_default();
         let key = input.param("Key").unwrap_or_default();
+        if meta.name == "SelectObjectContent" {
+            // The object is read as GetObject reads it, with the same SSE-C headers.
+            let read = OpInput {
+                method: "GET".into(),
+                query: vec![],
+                body: Value::Null,
+                raw: Default::default(),
+                ..input.clone()
+            };
+            let object = self.objects.serve(ctx, "GetObject", bucket, key, &read)?;
+            let Body::Bytes { data, .. } = object.body else {
+                return Ok(object);
+            };
+            return select::select(&input.raw, &data);
+        }
         self.objects
             .serve(ctx, object_op(meta.name, &input), bucket, key, &input)
     }

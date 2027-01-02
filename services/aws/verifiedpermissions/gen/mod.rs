@@ -82,9 +82,11 @@ pub static OPS: [OpMeta; 34] = [
     },
     OpMeta {
         name: "BatchIsAuthorizedWithToken",
-        iam_action: IamAction("verifiedpermissions:BatchIsAuthorizedWithToken"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        iam_action: IamAction("verifiedpermissions:IsAuthorizedWithToken"),
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -95,8 +97,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "CreateIdentitySource",
         iam_action: IamAction("verifiedpermissions:CreateIdentitySource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("clientToken"),
@@ -133,8 +137,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "CreatePolicyStoreAlias",
         iam_action: IamAction("verifiedpermissions:CreatePolicyStoreAlias"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -159,8 +165,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "DeleteIdentitySource",
         iam_action: IamAction("verifiedpermissions:DeleteIdentitySource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -200,7 +208,7 @@ pub static OPS: [OpMeta; 34] = [
         name: "DeletePolicyStoreAlias",
         iam_action: IamAction("verifiedpermissions:DeletePolicyStoreAlias"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -225,8 +233,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "GetIdentitySource",
         iam_action: IamAction("verifiedpermissions:GetIdentitySource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -266,7 +276,7 @@ pub static OPS: [OpMeta; 34] = [
         name: "GetPolicyStoreAlias",
         iam_action: IamAction("verifiedpermissions:GetPolicyStoreAlias"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -319,8 +329,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "IsAuthorizedWithToken",
         iam_action: IamAction("verifiedpermissions:IsAuthorizedWithToken"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -331,8 +343,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "ListIdentitySources",
         iam_action: IamAction("verifiedpermissions:ListIdentitySources"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -358,7 +372,7 @@ pub static OPS: [OpMeta; 34] = [
         name: "ListPolicyStoreAliases",
         iam_action: IamAction("verifiedpermissions:ListPolicyStoreAliases"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -445,8 +459,10 @@ pub static OPS: [OpMeta; 34] = [
     OpMeta {
         name: "UpdateIdentitySource",
         iam_action: IamAction("verifiedpermissions:UpdateIdentitySource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

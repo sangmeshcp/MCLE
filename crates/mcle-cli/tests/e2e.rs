@@ -178,7 +178,7 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
 async fn unrouted_errors_follow_the_callers_protocol() {
     let s = all(IamMode::Off).await;
     let auth = sigv4("test", "elasticbeanstalk");
-    let body = "Action=DescribeApplications&Version=2010-12-01";
+    let body = "Action=ListAvailableSolutionStacks&Version=2010-12-01";
     let r = s
         .request("POST", "/", &[("authorization", &auth), FORM], body)
         .await;

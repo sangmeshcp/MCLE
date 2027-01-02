@@ -1,0 +1,294 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI File Storage API (excerpt)",
+  "version": "20171215"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI File Storage API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/filestorage/20171215/) and the OCI SDK.",
+ "paths": {
+  "/20171215/fileSystems": {
+   "post": {
+    "operationId": "CreateFileSystem",
+    "x-mcle-iam-action": "FILE_SYSTEM_CREATE"
+   },
+   "get": {
+    "operationId": "ListFileSystems",
+    "x-mcle-iam-action": "FILE_SYSTEM_INSPECT"
+   }
+  },
+  "/20171215/fileSystems/{fileSystemId}": {
+   "get": {
+    "operationId": "GetFileSystem",
+    "x-mcle-iam-action": "FILE_SYSTEM_READ",
+    "parameters": [
+     {
+      "name": "fileSystemId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateFileSystem",
+    "x-mcle-iam-action": "FILE_SYSTEM_UPDATE",
+    "parameters": [
+     {
+      "name": "fileSystemId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteFileSystem",
+    "x-mcle-iam-action": "FILE_SYSTEM_DELETE",
+    "parameters": [
+     {
+      "name": "fileSystemId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/fileSystems/{fileSystemId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeFileSystemCompartment",
+    "x-mcle-iam-action": "FILE_SYSTEM_MOVE",
+    "parameters": [
+     {
+      "name": "fileSystemId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/mountTargets": {
+   "post": {
+    "operationId": "CreateMountTarget",
+    "x-mcle-iam-action": "MOUNT_TARGET_CREATE"
+   },
+   "get": {
+    "operationId": "ListMountTargets",
+    "x-mcle-iam-action": "MOUNT_TARGET_INSPECT"
+   }
+  },
+  "/20171215/mountTargets/{mountTargetId}": {
+   "get": {
+    "operationId": "GetMountTarget",
+    "x-mcle-iam-action": "MOUNT_TARGET_READ",
+    "parameters": [
+     {
+      "name": "mountTargetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateMountTarget",
+    "x-mcle-iam-action": "MOUNT_TARGET_UPDATE",
+    "parameters": [
+     {
+      "name": "mountTargetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteMountTarget",
+    "x-mcle-iam-action": "MOUNT_TARGET_DELETE",
+    "parameters": [
+     {
+      "name": "mountTargetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/mountTargets/{mountTargetId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeMountTargetCompartment",
+    "x-mcle-iam-action": "MOUNT_TARGET_MOVE",
+    "parameters": [
+     {
+      "name": "mountTargetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/exportSets": {
+   "get": {
+    "operationId": "ListExportSets",
+    "x-mcle-iam-action": "EXPORT_SET_INSPECT"
+   }
+  },
+  "/20171215/exportSets/{exportSetId}": {
+   "get": {
+    "operationId": "GetExportSet",
+    "x-mcle-iam-action": "EXPORT_SET_READ",
+    "parameters": [
+     {
+      "name": "exportSetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateExportSet",
+    "x-mcle-iam-action": "EXPORT_SET_UPDATE",
+    "parameters": [
+     {
+      "name": "exportSetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/exports": {
+   "post": {
+    "operationId": "CreateExport",
+    "x-mcle-iam-action": "FILE_SYSTEM_NFSv3_EXPORT"
+   },
+   "get": {
+    "operationId": "ListExports",
+    "x-mcle-iam-action": "EXPORT_SET_READ"
+   }
+  },
+  "/20171215/exports/{exportId}": {
+   "get": {
+    "operationId": "GetExport",
+    "x-mcle-iam-action": "EXPORT_SET_READ",
+    "parameters": [
+     {
+      "name": "exportId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateExport",
+    "x-mcle-iam-action": "EXPORT_SET_UPDATE",
+    "parameters": [
+     {
+      "name": "exportId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteExport",
+    "x-mcle-iam-action": "FILE_SYSTEM_NFSv3_UNEXPORT",
+    "parameters": [
+     {
+      "name": "exportId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20171215/snapshots": {
+   "post": {
+    "operationId": "CreateSnapshot",
+    "x-mcle-iam-action": "FILE_SYSTEM_CREATE_SNAPSHOT"
+   },
+   "get": {
+    "operationId": "ListSnapshots",
+    "x-mcle-iam-action": "FILE_SYSTEM_READ"
+   }
+  },
+  "/20171215/snapshots/{snapshotId}": {
+   "get": {
+    "operationId": "GetSnapshot",
+    "x-mcle-iam-action": "FILE_SYSTEM_READ",
+    "parameters": [
+     {
+      "name": "snapshotId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateSnapshot",
+    "x-mcle-iam-action": "FILE_SYSTEM_UPDATE",
+    "parameters": [
+     {
+      "name": "snapshotId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteSnapshot",
+    "x-mcle-iam-action": "FILE_SYSTEM_DELETE_SNAPSHOT",
+    "parameters": [
+     {
+      "name": "snapshotId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

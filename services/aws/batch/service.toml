@@ -12,7 +12,7 @@ known_gaps = [
     "compute environments only describe capacity: no instances or ECS cluster are made, and jobs queued on an UNMANAGED environment stay RUNNABLE",
     "shareDecaySeconds is stored but past usage is not weighed: fair share looks at the vCPUs running now",
     "array jobs have at most 1000 children",
-    "service environments, service jobs, consumable resources, quota shares, CancelJobs, TerminateJobs and GetJobQueueSnapshot are not implemented",
+    "service environments, service jobs, quota shares and GetJobQueueSnapshot are not implemented",
 ]
 
 [service.api]
@@ -149,3 +149,43 @@ permissions = [
     { action = "iam:PassRole", resource = "{containerProperties.jobRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
     { action = "iam:PassRole", resource = "{containerProperties.executionRoleArn}", check = "if-sent", context = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } },
 ]
+
+[ops.CancelJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.TerminateJobs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateConsumableResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConsumableResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListConsumableResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateConsumableResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteConsumableResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListJobsByConsumableResource]
+custom = true
+level = "L2"
+resource = "scope"

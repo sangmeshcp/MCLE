@@ -1,0 +1,16 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Search API (excerpt)",
+  "version": "20180409"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Search API spec has no open-source licence (docs/decisions/0003). Operation ids and paths follow the OCI API reference (docs.oracle.com/iaas/api/#/en/search/20180409/) and the OCI SDK.",
+ "paths": {
+  "/20180409/resources": {
+   "post": {
+    "operationId": "SearchResources",
+    "x-mcle-iam-action": "RESOURCE_SEARCH"
+   }
+  }
+ }
+}

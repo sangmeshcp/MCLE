@@ -24,6 +24,9 @@ observability services.
   Anomaly-detection and metric-math alarms keep the state they are given. A transition records
   history and publishes the alarm's SNS actions in the AWS message format. `SetAlarmState` holds
   for one period before evaluation resumes.
+- Composite alarms combine `ALARM`, `OK`, `INSUFFICIENT_DATA`, `AND`, `OR`, `NOT`, `TRUE` and
+  `FALSE`; they are re-evaluated when a child changes state and run their own actions.
+  `AT_LEAST` and actions suppressors are refused.
 
 - Cloud Logging: `entries.write`, `entries.list`, listing and deleting logs, and log-based
   metrics (counters, `EXTRACT(...)` value extractors and label extractors) written to Cloud

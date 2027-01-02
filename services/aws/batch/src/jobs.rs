@@ -58,7 +58,6 @@ impl Batch {
             "nodeOverrides",
             "eksPropertiesOverride",
             "ecsPropertiesOverride",
-            "consumableResourcePropertiesOverride",
         ] {
             if !b[member].is_null() {
                 return Err(refused(format!("MCLE does not support {member}")));
@@ -113,6 +112,11 @@ impl Batch {
                     })?,
             ),
         };
+        let requirements = match &b["consumableResourcePropertiesOverride"] {
+            Value::Null => &definition["consumableResourceProperties"],
+            over => over,
+        };
+        let requirements = self.resolved_requirements(&place, requirements)?;
         let depends = self.dependencies(&place, &b["dependsOn"], size)?;
 
         let id = self.host.ids.uuid().to_string();
@@ -154,6 +158,12 @@ impl Batch {
                 .or_else(|| definition["schedulingPriority"].as_u64())
                 .unwrap_or(0)
                 .into();
+        }
+        if requirements["consumableResourceList"]
+            .as_array()
+            .is_some_and(|l| !l.is_empty())
+        {
+            job["consumableResourceProperties"] = requirements;
         }
         self.waiting.remember(&id, ctx.principal.clone());
         if let Some(size) = size {
@@ -341,6 +351,34 @@ impl Batch {
         }
         items.sort_by(|a, b| a.0.cmp(&b.0));
         page(b, "jobSummaryList", items)
+    }
+
+    /// `CancelJobs` and `TerminateJobs`: each job answers for itself.
+    pub(crate) fn stop_jobs(
+        &self,
+        place: &Place,
+        b: &Value,
+        terminate: bool,
+    ) -> Result<Value, CloudError> {
+        let jobs = b["jobs"].as_array().cloned().unwrap_or_default();
+        if jobs.is_empty() || jobs.len() > 50 {
+            return Err(refused("jobs takes 1 to 50 job IDs"));
+        }
+        if text(&b["reason"]).is_empty() {
+            return Err(refused("reason is required"));
+        }
+        let mut successful = Vec::new();
+        let mut errors = Vec::new();
+        for id in jobs {
+            let one = json!({"jobId": id, "reason": b["reason"]});
+            match self.stop_job(place, &one, terminate) {
+                Ok(_) => successful.push(id),
+                Err(e) => errors.push(json!({
+                    "job": id, "code": "ClientException", "message": e.message,
+                })),
+            }
+        }
+        Ok(json!({"successful": successful, "errors": errors}))
     }
 
     pub(crate) fn stop_job(

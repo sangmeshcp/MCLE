@@ -4757,6 +4757,13 @@ pub struct RequestPaymentConfiguration {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RequestProgress {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RestoreObjectOutput {
     #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
     pub request_charged: Option<String>,
@@ -4867,6 +4874,60 @@ pub struct SSEKMS {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SSES3 {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ScanRange {
+    #[serde(rename = "End", skip_serializing_if = "Option::is_none")]
+    pub end: Option<i64>,
+    #[serde(rename = "Start", skip_serializing_if = "Option::is_none")]
+    pub start: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SelectObjectContentOutput {
+    #[serde(rename = "Payload", skip_serializing_if = "Option::is_none")]
+    pub payload: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SelectObjectContentRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Expression", skip_serializing_if = "Option::is_none")]
+    pub expression: Option<String>,
+    #[serde(rename = "ExpressionType", skip_serializing_if = "Option::is_none")]
+    pub expression_type: Option<String>,
+    #[serde(rename = "InputSerialization", skip_serializing_if = "Option::is_none")]
+    pub input_serialization: Option<Box<InputSerialization>>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(
+        rename = "OutputSerialization",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output_serialization: Option<Box<OutputSerialization>>,
+    #[serde(rename = "RequestProgress", skip_serializing_if = "Option::is_none")]
+    pub request_progress: Option<Box<RequestProgress>>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKey", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(rename = "ScanRange", skip_serializing_if = "Option::is_none")]
+    pub scan_range: Option<Box<ScanRange>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

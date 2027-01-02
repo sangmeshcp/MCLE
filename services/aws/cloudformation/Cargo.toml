@@ -14,7 +14,6 @@ mcle-engine-stack.workspace = true
 mcle-runtime.workspace = true
 uuid.workspace = true
 mcle-sdk.workspace = true
-saphyr-parser.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 time.workspace = true

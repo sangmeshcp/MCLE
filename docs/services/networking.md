@@ -192,3 +192,10 @@ system rules and their VPC associations, query logging configurations, firewall 
 rule groups and rules, per-VPC firewall and DNSSEC settings, and tags. These are configuration
 only: no query is forwarded, logged, blocked or validated. VPCs and security groups are not
 checked to exist.
+
+## Service Directory (Google Cloud)
+
+Namespaces, services and endpoints, with IAM policies on namespaces and services and
+`services.resolve`. Deleting a namespace or service deletes what is under it. Resolve and list
+filters are `field=value` and `field:value` terms joined by `AND`. A Cloud DNS zone cannot be
+backed by a namespace.

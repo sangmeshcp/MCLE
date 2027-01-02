@@ -5,7 +5,7 @@ use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
 
 /// The release the documentation and connectors install. It must already be published.
-const DOC_RELEASE: &str = "v0.2.0";
+const DOC_RELEASE: &str = "v0.3.0";
 
 /// The test libraries other than the Python one, and what precedes each one's version. Publishing
 /// stamps the release's version on the Python package; these carry its placeholder until they
@@ -171,15 +171,15 @@ mod tests {
     fn reads_library_versions() {
         let pom = "<modelVersion>4.0.0</modelVersion><version>0.1.0</version>";
         assert_eq!(version_after(pom, "<version>"), Some("0.1.0"));
-        let json = "{ \"version\": \"0.2.0\" }";
-        assert_eq!(version_after(json, "\"version\": \""), Some("0.2.0"));
+        let json = "{ \"version\": \"0.3.0\" }";
+        assert_eq!(version_after(json, "\"version\": \""), Some("0.3.0"));
         assert_eq!(version_after(json, "<Version>"), None);
     }
 
     #[test]
     fn finds_tags_and_versions() {
         let text = "curl https://x/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64.tar.gz\n\
-                    TAG=v0.2.0\n\
+                    TAG=v0.3.0\n\
                     docker run ghcr.io/o/mcle:0.1.0-rc.2.\n\
                     http://x/mcle:4700/ mcle-report mcle-${TARGET} releases/download/${TAG}/";
         let got: Vec<_> = pinned_versions(text)
@@ -189,7 +189,7 @@ mod tests {
         let want = [
             (1, "v0.1.0-rc.6"),
             (1, "0.1.0"),
-            (2, "v0.2.0"),
+            (2, "v0.3.0"),
             (3, "0.1.0-rc.2"),
         ];
         assert_eq!(got, want.map(|(l, p)| (l, p.to_string())));

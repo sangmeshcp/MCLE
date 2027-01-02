@@ -1,0 +1,162 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Budgets API (excerpt)",
+  "version": "20190111"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Budgets API spec has no open-source licence (docs/decisions/0003). Operation ids and paths follow the OCI API reference (docs.oracle.com/iaas/api/#/en/budgets/20190111/) and the OCI SDK.",
+ "paths": {
+  "/20190111/budgets": {
+   "post": {
+    "operationId": "CreateBudget",
+    "x-mcle-iam-action": "USAGE_BUDGET_CREATE"
+   },
+   "get": {
+    "operationId": "ListBudgets",
+    "x-mcle-iam-action": "USAGE_BUDGET_INSPECT"
+   }
+  },
+  "/20190111/budgets/{budgetId}": {
+   "get": {
+    "operationId": "GetBudget",
+    "x-mcle-iam-action": "USAGE_BUDGET_READ",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateBudget",
+    "x-mcle-iam-action": "USAGE_BUDGET_UPDATE",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteBudget",
+    "x-mcle-iam-action": "USAGE_BUDGET_DELETE",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20190111/budgets/{budgetId}/alertRules": {
+   "post": {
+    "operationId": "CreateAlertRule",
+    "x-mcle-iam-action": "USAGE_BUDGET_UPDATE",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "operationId": "ListAlertRules",
+    "x-mcle-iam-action": "USAGE_BUDGET_READ",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20190111/budgets/{budgetId}/alertRules/{alertRuleId}": {
+   "get": {
+    "operationId": "GetAlertRule",
+    "x-mcle-iam-action": "USAGE_BUDGET_READ",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "alertRuleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateAlertRule",
+    "x-mcle-iam-action": "USAGE_BUDGET_UPDATE",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "alertRuleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "DeleteAlertRule",
+    "x-mcle-iam-action": "USAGE_BUDGET_UPDATE",
+    "parameters": [
+     {
+      "name": "budgetId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "alertRuleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

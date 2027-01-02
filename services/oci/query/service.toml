@@ -1,0 +1,28 @@
+[service]
+cloud = "oci"
+name = "query"
+display = "Search"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+known_gaps = [
+  "Only these resource types are found: Vcn, Subnet, Instance, Volume, FunctionsApplication, Stream, Vault, OnsTopic, LogGroup, ClustersCluster, LoadBalancer, AutonomousDatabase, FileSystem and MountTarget",
+  "Structured queries are `query <types|all> resources [where <condition> && ...]` on compartmentId, displayName, lifecycleState, identifier and freeformTags.key or .value with =, != or =~; ||, sorting, related resources and other fields are refused",
+  "Highlighted matching context, additional details and resource type descriptions are not implemented",
+]
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Search API 20180409)"
+format = "openapi"
+spec = "specs/oci/api/query.json"
+version = "20180409"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.SearchResources]
+custom = true
+resource = "scope"

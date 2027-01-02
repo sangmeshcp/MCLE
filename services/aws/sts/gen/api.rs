@@ -106,11 +106,25 @@ pub trait Api: Send + Sync {
     async fn get_web_identity_token(
         &self,
         ctx: &RequestContext,
+        req: Request<GetWebIdentityTokenRequest>,
+    ) -> Result<GetWebIdentityTokenResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn issue_workload_identity_context(
+        &self,
+        ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
-    async fn issue_workload_identity_context(
+    async fn jwks(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn openid_configuration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -227,7 +241,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_WEB_IDENTITY_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetWebIdentityTokenRequest = decode(&input.body)?;
             encode(
                 api.get_web_identity_token(ctx, Request { body, raw: input })
                     .await?,
@@ -237,6 +251,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.issue_workload_identity_context(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::JWKS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.jwks(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::OPENID_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.openid_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }

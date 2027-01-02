@@ -49,10 +49,13 @@ def test_stream_settings(sandbox):
     kinesis.put_record(StreamName="od", PartitionKey="k", Data=big)
     got = kinesis.update_stream_warm_throughput(StreamARN=arn, WarmThroughputMiBps=8)
     assert got["WarmThroughput"]["TargetMiBps"] == 8
-    kinesis.update_stream_record_distribution_strategy(StreamARN=arn, RecordDistributionStrategy="AUTO")
-    assert summary()["MaxRecordSizeInKiB"] == 4096 and summary()["RecordDistributionStrategy"] == "AUTO"
-    shards = {kinesis.put_record(StreamName="od", PartitionKey="same", Data=b"d")["ShardId"] for _ in range(8)}
-    assert len(shards) == 4
+    assert summary()["MaxRecordSizeInKiB"] == 4096
+    # Older boto3 releases lack this operation.
+    if hasattr(kinesis, "update_stream_record_distribution_strategy"):
+        kinesis.update_stream_record_distribution_strategy(StreamARN=arn, RecordDistributionStrategy="AUTO")
+        assert summary()["RecordDistributionStrategy"] == "AUTO"
+        shards = {kinesis.put_record(StreamName="od", PartitionKey="same", Data=b"d")["ShardId"] for _ in range(8)}
+        assert len(shards) == 4
 
     settings = lambda: kinesis.describe_account_settings()["MinimumThroughputBillingCommitment"]["Status"]
     assert settings() == "DISABLED"

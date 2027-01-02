@@ -1,0 +1,83 @@
+[service]
+cloud = "aws"
+name = "serverlessrepo"
+display = "Serverless Application Repository"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Only the account's own applications exist: there is no public repository, sharing, application policy or dependency listing.",
+    "Templates are given as TemplateBody; TemplateUrl is refused. Templates expire after an hour.",
+    "SAM transforms are as CloudFormation handles them.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/serverlessrepo.json"
+version = "2017-09-08"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateApplicationVersion]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.GetApplication]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.UpdateApplication]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.DeleteApplication]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.ListApplications]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListApplicationVersions]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.CreateCloudFormationTemplate]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.GetCloudFormationTemplate]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+[ops.CreateCloudFormationChangeSet]
+custom = true
+level = "L2"
+resource = "path:ApplicationId"
+
+# Where the template, license and readme links of an application point.
+[extra_ops.Document]
+method = "GET"
+path = "/sar-documents/{documentId}"
+iam_action = "none:unauthenticated"
+
+[ops.Document]
+custom = true
+level = "L2"

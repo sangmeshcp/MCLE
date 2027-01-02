@@ -73,3 +73,10 @@ def test_v1_service_iam(mcle, services):
     v1.setIamPolicy(resource=name, body={"policy": policy}).execute()
     assert v1.getIamPolicy(resource=name).execute()["bindings"][0]["members"] == ["user:a@example.test"]
     v1.testIamPermissions(resource=name, body={"permissions": ["run.services.get"]}).execute()
+
+
+def test_dry_run_is_refused_and_changes_nothing(services):
+    parent = f"projects/p{uuid.uuid4().hex[:8]}/locations/us-central1"
+    body = {"template": {"containers": [{"image": "us-docker.pkg.dev/cloudrun/container/hello"}]}}
+    assert status(services.create(parent=parent, serviceId="dry", body=body, validateOnly=True)) == 400
+    assert not services.list(parent=parent).execute().get("services")

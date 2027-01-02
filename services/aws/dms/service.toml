@@ -1,0 +1,158 @@
+[service]
+cloud = "aws"
+name = "dms"
+display = "Database Migration Service"
+tier = "T2"
+engines = ["crud", "directory"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "No data is moved: endpoints are not contacted, TestConnection and starting or stopping a task or replication are not implemented, and table statistics are always empty.",
+    "Endpoint passwords are kept hashed and never returned; passwords inside engine settings are dropped.",
+    "Endpoint types and settings listings, certificates, event subscriptions, assessments, data providers and migration projects are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/dms.json"
+version = "2016-01-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateReplicationSubnetGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationSubnetGroups]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyReplicationSubnetGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteReplicationSubnetGroup]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateReplicationInstance]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationInstances]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyReplicationInstance]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteReplicationInstance]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateEndpoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeEndpoints]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyEndpoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteEndpoint]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateReplicationTask]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationTasks]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyReplicationTask]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteReplicationTask]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.CreateReplicationConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationConfigs]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ModifyReplicationConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeleteReplicationConfig]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplications]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeTableStatistics]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeReplicationTableStatistics]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeConnections]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.AddTagsToResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.RemoveTagsFromResource]
+custom = true
+level = "L2"
+resource = "scope"

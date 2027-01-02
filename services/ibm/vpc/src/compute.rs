@@ -595,6 +595,14 @@ impl Vpc {
                 out.push(ip);
             }
         }
+        for interface in self.all(r, &crate::VNI) {
+            if interface["subnet"]["id"] == subnet {
+                let mut ip = interface["primary_ip"].clone();
+                ip["owner"] = json!("user");
+                ip["target"] = self.reference(&interface);
+                out.push(ip);
+            }
+        }
         for ip in &mut out {
             ip["auto_delete"] = json!(true);
             ip["lifecycle_state"] = json!("stable");

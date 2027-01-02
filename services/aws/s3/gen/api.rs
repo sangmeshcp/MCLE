@@ -785,8 +785,8 @@ pub trait Api: Send + Sync {
     async fn select_object_content(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SelectObjectContentRequest>,
+    ) -> Result<SelectObjectContentOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_bucket_metadata_annotation_table_configuration(
@@ -1600,7 +1600,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SELECT_OBJECT_CONTENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SelectObjectContentRequest = decode(&input.body)?;
             encode(
                 api.select_object_content(ctx, Request { body, raw: input })
                     .await?,

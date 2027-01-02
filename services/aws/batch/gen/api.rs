@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn cancel_jobs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelJobsRequest>,
+    ) -> Result<CancelJobsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_compute_environment(
@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn create_consumable_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateConsumableResourceRequest>,
+    ) -> Result<CreateConsumableResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_job_queue(
@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn delete_consumable_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteConsumableResourceRequest>,
+    ) -> Result<DeleteConsumableResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_job_queue(
@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn describe_consumable_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeConsumableResourceRequest>,
+    ) -> Result<DescribeConsumableResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_job_definitions(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn list_consumable_resources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListConsumableResourcesRequest>,
+    ) -> Result<ListConsumableResourcesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_jobs(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn list_jobs_by_consumable_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListJobsByConsumableResourceRequest>,
+    ) -> Result<ListJobsByConsumableResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_quota_shares(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn terminate_jobs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TerminateJobsRequest>,
+    ) -> Result<TerminateJobsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn terminate_service_job(
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn update_consumable_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateConsumableResourceRequest>,
+    ) -> Result<UpdateConsumableResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_job_queue(
@@ -377,7 +377,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.cancel_job(ctx, Request { body, raw: input }).await?)
         }
         super::op::CANCEL_JOBS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelJobsRequest = decode(&input.body)?;
             encode(api.cancel_jobs(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_COMPUTE_ENVIRONMENT => {
@@ -388,7 +388,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CONSUMABLE_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateConsumableResourceRequest = decode(&input.body)?;
             encode(
                 api.create_consumable_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -430,7 +430,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CONSUMABLE_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteConsumableResourceRequest = decode(&input.body)?;
             encode(
                 api.delete_consumable_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -479,7 +479,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CONSUMABLE_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeConsumableResourceRequest = decode(&input.body)?;
             encode(
                 api.describe_consumable_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -539,7 +539,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CONSUMABLE_RESOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListConsumableResourcesRequest = decode(&input.body)?;
             encode(
                 api.list_consumable_resources(ctx, Request { body, raw: input })
                     .await?,
@@ -550,7 +550,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_jobs(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_JOBS_BY_CONSUMABLE_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListJobsByConsumableResourceRequest = decode(&input.body)?;
             encode(
                 api.list_jobs_by_consumable_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -611,7 +611,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.terminate_job(ctx, Request { body, raw: input }).await?)
         }
         super::op::TERMINATE_JOBS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TerminateJobsRequest = decode(&input.body)?;
             encode(
                 api.terminate_jobs(ctx, Request { body, raw: input })
                     .await?,
@@ -646,7 +646,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONSUMABLE_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateConsumableResourceRequest = decode(&input.body)?;
             encode(
                 api.update_consumable_resource(ctx, Request { body, raw: input })
                     .await?,

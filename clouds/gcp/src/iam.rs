@@ -211,6 +211,30 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
         "roles/certificatemanager.viewer" => {
             &["certificatemanager.*.get", "certificatemanager.*.list"]
         }
+        "roles/privateca.admin" => &["privateca.*"],
+        "roles/privateca.auditor" => &["privateca.*.get", "privateca.*.list"],
+        "roles/privateca.certificateRequester" => &["privateca.certificates.create"],
+        "roles/privateca.certificateManager" => &[
+            "privateca.certificates.create",
+            "privateca.*.get",
+            "privateca.*.list",
+        ],
+        "roles/cloudasset.viewer" | "roles/cloudasset.owner" => &["cloudasset.*"],
+        "roles/batch.jobsAdmin" | "roles/batch.jobsEditor" => &["batch.*"],
+        "roles/batch.jobsViewer" => &["batch.*.get", "batch.*.list"],
+        "roles/file.editor" => &["file.*"],
+        "roles/file.viewer" => &["file.*.get", "file.*.list"],
+        "roles/clouddeploy.admin" => &["clouddeploy.*"],
+        "roles/clouddeploy.viewer" => &["clouddeploy.*.get", "clouddeploy.*.list"],
+        "roles/cloudbuild.builds.editor" => &["cloudbuild.builds.*"],
+        "roles/cloudbuild.builds.viewer" => &["cloudbuild.builds.get", "cloudbuild.builds.list"],
+        "roles/servicedirectory.admin" => &["servicedirectory.*"],
+        "roles/servicedirectory.editor" => &["servicedirectory.*"],
+        "roles/servicedirectory.viewer" => &[
+            "servicedirectory.*.get",
+            "servicedirectory.*.list",
+            "servicedirectory.services.resolve",
+        ],
         "roles/alloydb.admin" => &["alloydb.*"],
         "roles/alloydb.client" => &["alloydb.instances.connect", "alloydb.instances.get"],
         "roles/alloydb.viewer" => &["alloydb.*.get", "alloydb.*.list"],

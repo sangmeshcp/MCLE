@@ -95,6 +95,7 @@ impl ServiceFacade for Spanner {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        mcle_cloud_gcp::refuse_dry_run(&input)?;
         self.sweep().await;
         match meta.name.strip_prefix(data::PREFIX) {
             Some(call) => self.data_rest(ctx, call, &input).await,

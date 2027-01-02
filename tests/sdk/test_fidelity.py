@@ -31,7 +31,7 @@ UNMODELLED = [
     ("translate", "list_terminologies", {}, "translate"),
     ("rekognition", "list_collections", {}, "rekognition"),
     ("workspaces", "describe_workspaces", {}, "workspaces"),
-    ("elasticbeanstalk", "describe_applications", {}, "elasticbeanstalk"),
+    ("cloudsearch", "describe_domains", {}, "cloudsearch"),
 ]
 
 

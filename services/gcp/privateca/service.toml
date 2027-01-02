@@ -1,0 +1,256 @@
+[service]
+cloud = "gcp"
+name = "privateca"
+display = "Certificate Authority Service"
+tier = "T1"
+engines = ["kms", "pki"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "Keys are made locally: Cloud KMS keys, RSA-PSS and other algorithms are refused",
+  "Publication writes to Cloud Storage as the caller, into gcsBucket or a public-read bucket made in the caller's project; userDefinedAccessUrls and the daily republication of CRLs are not implemented",
+  "Certificate policies, name constraints, OCSP servers, custom subject alternative names, RDN sequences, SPIFFE subjects and CEL identity constraints are refused",
+  "Certificate revocation lists have no patch or IAM policy",
+  "requestId is not used to make retries idempotent",
+  "Certificate authorities do not expire into a new state when their lifetime ends; they stop issuing",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (privateca/v1)"
+format = "discovery"
+spec = "specs/gcp/api/privateca.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.caPools.create"]
+iam_action = "privateca.caPools.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.get"]
+iam_action = "privateca.caPools.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.list"]
+iam_action = "privateca.caPools.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.patch"]
+iam_action = "privateca.caPools.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.delete"]
+iam_action = "privateca.caPools.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.getIamPolicy"]
+iam_action = "privateca.caPools.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.setIamPolicy"]
+iam_action = "privateca.caPools.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.fetchCaCerts"]
+iam_action = "privateca.caPools.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.create"]
+iam_action = "privateca.certificateAuthorities.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.get"]
+iam_action = "privateca.certificateAuthorities.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.list"]
+iam_action = "privateca.certificateAuthorities.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.patch"]
+iam_action = "privateca.certificateAuthorities.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.delete"]
+iam_action = "privateca.certificateAuthorities.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.fetch"]
+iam_action = "privateca.certificateAuthorities.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.activate"]
+iam_action = "privateca.certificateAuthorities.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.enable"]
+iam_action = "privateca.certificateAuthorities.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.disable"]
+iam_action = "privateca.certificateAuthorities.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.undelete"]
+iam_action = "privateca.certificateAuthorities.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificates.create"]
+iam_action = "privateca.certificates.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificates.get"]
+iam_action = "privateca.certificates.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificates/{certificatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificates.list"]
+iam_action = "privateca.certificates.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificates.patch"]
+iam_action = "privateca.certificates.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificates/{certificatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificates.revoke"]
+iam_action = "privateca.certificates.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificates/{certificatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.create"]
+iam_action = "privateca.certificateTemplates.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.get"]
+iam_action = "privateca.certificateTemplates.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.list"]
+iam_action = "privateca.certificateTemplates.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.patch"]
+iam_action = "privateca.certificateTemplates.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.delete"]
+iam_action = "privateca.certificateTemplates.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.getIamPolicy"]
+iam_action = "privateca.certificateTemplates.getIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.setIamPolicy"]
+iam_action = "privateca.certificateTemplates.setIamPolicy"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.certificateTemplates.testIamPermissions"]
+iam_action = "none:testIamPermissions"
+resource = "template:projects/{projectsId}/locations/{locationsId}/certificateTemplates/{certificateTemplatesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.certificateRevocationLists.get"]
+iam_action = "privateca.certificateRevocationLists.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}/certificateRevocationLists/{certificateRevocationListsId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.caPools.certificateAuthorities.certificateRevocationLists.list"]
+iam_action = "privateca.certificateRevocationLists.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/caPools/{caPoolsId}/certificateAuthorities/{certificateAuthoritiesId}"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.get"]
+iam_action = "privateca.operations.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.list"]
+iam_action = "privateca.operations.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.cancel"]
+iam_action = "privateca.operations.cancel"
+custom = true
+level = "L2"
+
+[ops."projects.locations.operations.delete"]
+iam_action = "privateca.operations.delete"
+custom = true
+level = "L2"
+
+[ops."projects.locations.get"]
+crud = "none"
+
+[ops."projects.locations.list"]
+crud = "none"

@@ -1,0 +1,37 @@
+[service]
+cloud = "gcp"
+name = "cloudasset"
+display = "Cloud Asset Inventory"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "searchAllResources and assets.list cover only these asset types: Pub/Sub Topic and Subscription, Storage Bucket, Secret, IAM ServiceAccount, Compute Network, Subnetwork, Firewall, Address, Instance and Disk, DNS ManagedZone, BigQuery Dataset, Filestore Instance, Batch Job, CA Service CaPool and Service Directory Namespace; resources of other services are not listed",
+  "The scope is one project; folders and organizations are refused",
+  "Each service is listed as the caller, so under IAM enforcement the caller also needs each type's list permission",
+  "No history, feeds, exports, IAM policy content or analysis; readTime, snapshotTime, relationships, orderBy, readMask and assetTypes patterns other than a trailing `.*` are refused",
+  "Queries are words and `field:value` or `field=value` terms joined by AND; OR, NOT and parentheses are refused",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (cloudasset/v1)"
+format = "discovery"
+spec = "specs/gcp/api/cloudasset.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."searchAllResources"]
+iam_action = "cloudasset.assets.searchAllResources"
+resource = "template:{v1Id}/{v1Id1}"
+custom = true
+level = "L2"
+
+[ops."assets.list"]
+iam_action = "cloudasset.assets.listResource"
+resource = "template:{v1Id}/{v1Id1}"
+custom = true
+level = "L2"

@@ -1,9 +1,9 @@
 //! Issuing, importing, fetching and revoking certificates.
 
 use crate::issue::{self, Order, Signer, Template};
-use crate::x509::{self, Certificate};
 use crate::{error, invalid_args, invalid_state, malformed, missing, text, Pca, Place};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
+use mcle_engine_pki::x509::{self, Certificate};
 use mcle_sdk::CloudError;
 use serde_json::{json, Value};
 use time::{Duration, Month, OffsetDateTime};
@@ -274,6 +274,7 @@ impl Pca {
                 subject: named.as_ref().map_or(&subject, |c| &c.subject),
                 key_pem: text(&a["_key"]),
                 algorithm: signing,
+                key_id: named.as_ref().and_then(|c| c.subject_key_id.as_deref()),
             },
         )?;
         let serial = hex(&serial, "");

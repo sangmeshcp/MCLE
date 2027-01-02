@@ -50,6 +50,13 @@ By default, any well-formed JWT is accepted. To accept only tokens from issuers 
 Tokens must then come from a listed issuer, carry a valid RS256 or ES256 signature from that
 issuer's keys, and be unexpired.
 
+## AWS web identity tokens
+
+After `iam:EnableOutboundWebIdentityFederation`, `sts:GetWebIdentityToken` returns a JWT for the
+calling principal, signed with RS256. Its issuer is `<endpoint>/sts-issuers/<id>`, which serves
+the discovery document and keys without credentials, so another system can verify the token.
+Signing keys are made anew when MCLE restarts.
+
 ## Google Cloud accounts, keys and workload identity pools
 
 - A disabled or deleted service account gets no new tokens, and under `--iam enforce` the

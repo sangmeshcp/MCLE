@@ -197,8 +197,8 @@ pub trait Api: Send + Sync {
     async fn create_dynamic_thing_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDynamicThingGroupRequest>,
+    ) -> Result<CreateDynamicThingGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_fleet_metric(
@@ -218,8 +218,8 @@ pub trait Api: Send + Sync {
     async fn create_job_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateJobTemplateRequest>,
+    ) -> Result<CreateJobTemplateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_keys_and_certificate(
@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn create_role_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRoleAliasRequest>,
+    ) -> Result<CreateRoleAliasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_scheduled_audit(
@@ -442,8 +442,8 @@ pub trait Api: Send + Sync {
     async fn delete_dynamic_thing_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteDynamicThingGroupRequest>,
+    ) -> Result<DeleteDynamicThingGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_fleet_metric(
@@ -470,7 +470,7 @@ pub trait Api: Send + Sync {
     async fn delete_job_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteJobTemplateRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn delete_role_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRoleAliasRequest>,
+    ) -> Result<DeleteRoleAliasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_scheduled_audit(
@@ -771,8 +771,8 @@ pub trait Api: Send + Sync {
     async fn describe_job_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeJobTemplateRequest>,
+    ) -> Result<DescribeJobTemplateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_managed_job_template(
@@ -806,8 +806,8 @@ pub trait Api: Send + Sync {
     async fn describe_role_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeRoleAliasRequest>,
+    ) -> Result<DescribeRoleAliasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scheduled_audit(
@@ -953,8 +953,8 @@ pub trait Api: Send + Sync {
     async fn get_indexing_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIndexingConfigurationRequest>,
+    ) -> Result<GetIndexingConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_job_document(
@@ -1233,8 +1233,8 @@ pub trait Api: Send + Sync {
     async fn list_job_templates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListJobTemplatesRequest>,
+    ) -> Result<ListJobTemplatesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_jobs(
@@ -1359,8 +1359,8 @@ pub trait Api: Send + Sync {
     async fn list_role_aliases(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRoleAliasesRequest>,
+    ) -> Result<ListRoleAliasesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_sbom_validation_results(
@@ -1583,8 +1583,8 @@ pub trait Api: Send + Sync {
     async fn search_index(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SearchIndexRequest>,
+    ) -> Result<SearchIndexResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_default_authorizer(
@@ -1772,8 +1772,8 @@ pub trait Api: Send + Sync {
     async fn update_dynamic_thing_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDynamicThingGroupRequest>,
+    ) -> Result<UpdateDynamicThingGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_encryption_configuration(
@@ -1800,8 +1800,8 @@ pub trait Api: Send + Sync {
     async fn update_indexing_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateIndexingConfigurationRequest>,
+    ) -> Result<UpdateIndexingConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_job(
@@ -1849,8 +1849,8 @@ pub trait Api: Send + Sync {
     async fn update_role_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRoleAliasRequest>,
+    ) -> Result<UpdateRoleAliasResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_scheduled_audit(
@@ -2117,7 +2117,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DYNAMIC_THING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDynamicThingGroupRequest = decode(&input.body)?;
             encode(
                 api.create_dynamic_thing_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2135,7 +2135,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_job(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_JOB_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateJobTemplateRequest = decode(&input.body)?;
             encode(
                 api.create_job_template(ctx, Request { body, raw: input })
                     .await?,
@@ -2209,7 +2209,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ROLE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRoleAliasRequest = decode(&input.body)?;
             encode(
                 api.create_role_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -2350,7 +2350,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DYNAMIC_THING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDynamicThingGroupRequest = decode(&input.body)?;
             encode(
                 api.delete_dynamic_thing_group(ctx, Request { body, raw: input })
                     .await?,
@@ -2375,7 +2375,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_JOB_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteJobTemplateRequest = decode(&input.body)?;
             encode(
                 api.delete_job_template(ctx, Request { body, raw: input })
                     .await?,
@@ -2442,7 +2442,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ROLE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRoleAliasRequest = decode(&input.body)?;
             encode(
                 api.delete_role_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -2664,7 +2664,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_JOB_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeJobTemplateRequest = decode(&input.body)?;
             encode(
                 api.describe_job_template(ctx, Request { body, raw: input })
                     .await?,
@@ -2699,7 +2699,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ROLE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeRoleAliasRequest = decode(&input.body)?;
             encode(
                 api.describe_role_alias(ctx, Request { body, raw: input })
                     .await?,
@@ -2840,7 +2840,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_INDEXING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIndexingConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_indexing_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -3108,7 +3108,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_JOB_TEMPLATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListJobTemplatesRequest = decode(&input.body)?;
             encode(
                 api.list_job_templates(ctx, Request { body, raw: input })
                     .await?,
@@ -3225,7 +3225,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ROLE_ALIASES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRoleAliasesRequest = decode(&input.body)?;
             encode(
                 api.list_role_aliases(ctx, Request { body, raw: input })
                     .await?,
@@ -3443,7 +3443,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SEARCH_INDEX => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SearchIndexRequest = decode(&input.body)?;
             encode(api.search_index(ctx, Request { body, raw: input }).await?)
         }
         super::op::SET_DEFAULT_AUTHORIZER => {
@@ -3626,7 +3626,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DYNAMIC_THING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDynamicThingGroupRequest = decode(&input.body)?;
             encode(
                 api.update_dynamic_thing_group(ctx, Request { body, raw: input })
                     .await?,
@@ -3654,7 +3654,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_INDEXING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateIndexingConfigurationRequest = decode(&input.body)?;
             encode(
                 api.update_indexing_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -3700,7 +3700,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ROLE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRoleAliasRequest = decode(&input.body)?;
             encode(
                 api.update_role_alias(ctx, Request { body, raw: input })
                     .await?,

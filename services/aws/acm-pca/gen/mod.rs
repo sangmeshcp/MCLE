@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "acm-pca",
     display: "Private CA",
     tier: Tier::T2,
-    engines: &["kms"],
+    engines: &["kms", "pki"],
     protocol: "rpcv2Cbor",
     signing_name: "acm-pca",
 };

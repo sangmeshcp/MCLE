@@ -1,0 +1,82 @@
+[service]
+cloud = "aws"
+name = "lakeformation"
+display = "Lake Formation"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "Grants, settings and registrations are records: Glue, Athena, S3 and IAM decisions do not consult them, and granted databases and tables are not checked to exist.",
+    "LF-tags, data cells filters, grant conditions, federation, transactions, governed tables and temporary credentials are not implemented.",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/lakeformation.json"
+version = "2017-03-31"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.GetDataLakeSettings]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.PutDataLakeSettings]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.RegisterResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DescribeResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListResources]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeregisterResource]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GrantPermissions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.RevokePermissions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.BatchGrantPermissions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.BatchRevokePermissions]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListPermissions]
+custom = true
+level = "L2"
+resource = "scope"

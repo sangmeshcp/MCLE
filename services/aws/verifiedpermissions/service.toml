@@ -10,7 +10,9 @@ known_gaps = [
     "Cedar is evaluated for a subset: extension types and functions (ip, decimal, datetime, duration) and entity tags are refused, never approximated",
     "STRICT validation only checks that the entity types and actions a policy's scope names are in the schema; conditions are not type checked and requests are not validated against the schema",
     "schemas are accepted in the cedarJson format only",
-    "identity sources, IsAuthorizedWithToken, BatchIsAuthorizedWithToken and policy store aliases are not implemented",
+    "identity sources are Cognito user pools only; other OpenID Connect providers are refused, as their keys are not fetched",
+    "token claims are not coerced to the schema's types, and without principalEntityType it is User in the schema's only namespace",
+    "a soft-deleted policy store alias stays PendingDeletion until it is hard-deleted; IAM sees an aliased request's alias, not its store",
     "customer KMS encryption is refused",
     "BatchGetPolicy is checked as GetPolicy on *, not on each policy store it names",
 ]
@@ -141,3 +143,59 @@ resource = "template:{resourceArn}"
 custom = true
 level = "L2"
 resource = "template:{resourceArn}"
+
+[ops.IsAuthorizedWithToken]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.CreateIdentitySource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.GetIdentitySource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.ListIdentitySources]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.UpdateIdentitySource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.DeleteIdentitySource]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.CreatePolicyStoreAlias]
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.BatchIsAuthorizedWithToken]
+iam_action = "verifiedpermissions:IsAuthorizedWithToken"
+custom = true
+level = "L2"
+resource = "template:arn:aws:verifiedpermissions::{account}:policy-store/{policyStoreId}"
+
+[ops.GetPolicyStoreAlias]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.ListPolicyStoreAliases]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.DeletePolicyStoreAlias]
+custom = true
+level = "L2"
+resource = "scope"

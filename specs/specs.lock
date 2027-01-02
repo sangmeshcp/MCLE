@@ -3761,3 +3761,147 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/privateca.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/privateca/v1/privateca-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/file.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/file/v1/file-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/servicedirectory.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/servicedirectory/v1/servicedirectory-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/batch.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/batch/v1/batch-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/cloudasset.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudasset/v1/cloudasset-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/oci/api/filestorage.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/oci/api/query.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/aws/api/lakeformation.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/fis.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/fis/service/2020-12-01/fis-2020-12-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/oci/api/usage.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.134.1"
+
+[[spec]]
+path = "specs/gcp/api/cloudbuild.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudbuild/v1/cloudbuild-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/clouddeploy.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/clouddeploy/v1/clouddeploy-api.json"
+format = "discovery"
+ref = "f1f1623ae591f34adc95b3f6879f26b44baf761f"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/serverlessrepo.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/serverlessapplicationrepository/service/2017-09-08/serverlessapplicationrepository-2017-09-08.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/amplify.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/amplify/service/2017-07-25/amplify-2017-07-25.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/elasticbeanstalk.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/elastic-beanstalk/service/2010-12-01/elastic-beanstalk-2010-12-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/dms.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/database-migration-service/service/2016-01-01/database-migration-service-2016-01-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
