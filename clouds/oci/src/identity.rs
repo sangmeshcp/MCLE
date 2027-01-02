@@ -481,6 +481,12 @@ impl AuthzEvaluator for OciEvaluator {
                 matched: vec!["no policies (IAM not modelled)".into()],
             };
         }
+        // Search needs no policy of its own: what it finds is what the caller may list.
+        if req.action == "RESOURCE_SEARCH" {
+            return Decision::Allow {
+                matched: vec!["OCI Search needs no permission".into()],
+            };
+        }
         let principal = req.principal.id.as_str();
         let groups: Vec<Value> = all(&self.host, &sb, "group");
         let member_of: Vec<String> = all(&self.host, &sb, "membership")

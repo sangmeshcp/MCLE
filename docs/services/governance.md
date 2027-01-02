@@ -57,3 +57,13 @@ Other resources are not listed.
 A query is words and `field:value` or `field=value` terms joined by `AND`, on `name`,
 `displayName`, `description`, `location`, `state`, `project`, `assetType` and `labels`; a value
 may end in `*`. Anything else is refused.
+
+## OCI Search
+
+`SearchResources` finds VCNs, subnets, instances, volumes, function applications, streams,
+vaults, notification topics, log groups, OKE clusters, load balancers, Autonomous Databases,
+file systems and mount targets, through each service's list operation as the caller, so a
+compartment the caller may not list is left out. A structured query is
+`query <types|all> resources [where <condition> && ...]`, with `=`, `!=` or `=~` on
+`compartmentId`, `displayName`, `lifecycleState`, `identifier` and `freeformTags.key` or
+`.value`. `||`, sorting and other resource types are refused.

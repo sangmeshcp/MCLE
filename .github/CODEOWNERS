@@ -265,6 +265,7 @@
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
 /services/oci/opensearch/ @mcle/oci
+/services/oci/query/ @mcle/oci
 /services/oci/queue/ @mcle/oci
 /services/oci/redis/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
