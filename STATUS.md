@@ -163,9 +163,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [API Gateway](#gcp-apigateway) | T1 | custom | 44 | 6 | 0 | 38 | 0 | 44/44 |
 | gcp | [API Keys](#gcp-apikeys) | T1 | custom | 9 | 2 | 0 | 7 | 0 | 9/9 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 47 | 0 | 29 | 0 | 76/76 |
+| gcp | [Batch](#gcp-batch) | T1 | custom | 14 | 3 | 0 | 11 | 0 | 14/14 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 50 | 18 | 0 | 32 | 0 | 50/50 |
 | gcp | [Bigtable](#gcp-bigtable) | T1 | custom | 90 | 39 | 0 | 51 | 0 | 90/90 |
 | gcp | [Certificate Manager](#gcp-certificatemanager) | T1 | custom | 36 | 2 | 0 | 34 | 0 | 36/36 |
+| gcp | [Cloud Asset Inventory](#gcp-cloudasset) | T1 | custom | 24 | 22 | 0 | 2 | 0 | 24/24 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 36 | 11 | 0 | 25 | 0 | 36/36 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 52 | 0 | 35 | 0 | 87/87 |
 | gcp | [Resource Manager](#gcp-cloudresourcemanager) | T0 | custom | 78 | 34 | 0 | 44 | 0 | 78/78 |
@@ -180,6 +182,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Vertex AI Search](#gcp-discoveryengine) | T1 | custom | 278 | 260 | 18 | 0 | 0 | 278/278 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Eventarc](#gcp-eventarc) | T1 | custom | 66 | 9 | 0 | 57 | 0 | 66/66 |
+| gcp | [Filestore](#gcp-file) | T1 | custom | 38 | 17 | 0 | 21 | 0 | 38/38 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 26 | 0 | 34 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 147 | 100 | 1 | 46 | 0 | 147/147 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -192,11 +195,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | custom | 18 | 13 | 0 | 5 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 7 | 0 | 1 | 6 | 0 | 7/7 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
+| gcp | [Certificate Authority Service](#gcp-privateca) | T1 | custom | 44 | 6 | 0 | 38 | 0 | 44/44 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 0 | 0 | 47 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 74 | 39 | 0 | 35 | 0 | 74/74 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 0 | 30 | 0 | 45/45 |
+| gcp | [Service Directory](#gcp-servicedirectory) | T1 | custom | 24 | 2 | 0 | 22 | 0 | 24/24 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 18 | 0 | 11 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Spanner](#gcp-spanner) | T1 | custom | 101 | 39 | 18 | 44 | 0 | 101/101 |
@@ -234,7 +239,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 32 | 0 | 0 | 32 | 0 | 32/32 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
-| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 231 | 0 | 0 | 231 | 0 | 231/231 |
+| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 246 | 0 | 0 | 246 | 0 | 246/246 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | ibm | [watsonx.ai (inference)](#ibm-watsonx) | T1 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 28 | 0 | 0 | 28 | 0 | 28/28 |
@@ -250,6 +255,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [DNS](#oci-dns) | T0 | custom | 48 | 0 | 0 | 48 | 0 | 48/48 |
 | oci | [Email Delivery](#oci-email) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | oci | [Events](#oci-events) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
+| oci | [File Storage](#oci-filestorage) | T1 | custom | 25 | 0 | 0 | 25 | 0 | 25/25 |
 | oci | [Functions](#oci-functions) | T0 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Generative AI (inference)](#oci-generativeai) | T1 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 73 | 0 | 0 | 73 | 0 | 73/73 |
@@ -265,6 +271,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 52 | 0 | 0 | 52 | 0 | 52/52 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Search with OpenSearch](#oci-opensearch) | T2 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
+| oci | [Search](#oci-query) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Queue](#oci-queue) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
 | oci | [Cache](#oci-redis) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -11162,6 +11169,27 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.updateVpcscConfig` | L0 | — | `artifactregistry.updateVpcscConfig` | — | none | control |
 | `projects.updateProjectSettings` | L0 | — | `artifactregistry.updateProjectSettings` | — | none | control |
 
+### gcp-batch
+
+Batch — `mcle-svc-gcp-batch` — spec `specs/gcp/api/batch.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (batch/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.get` | L0 | — | `batch.get` | — | none | control |
+| `projects.locations.jobs.cancel` | L2 | ✔ | `batch.jobs.cancel` | custom | action | control |
+| `projects.locations.jobs.create` | L2 | ✔ | `batch.jobs.create` | custom | none | control |
+| `projects.locations.jobs.delete` | L2 | ✔ | `batch.jobs.delete` | custom | delete | control |
+| `projects.locations.jobs.get` | L2 | ✔ | `batch.jobs.get` | custom | none | control |
+| `projects.locations.jobs.list` | L2 | ✔ | `batch.jobs.list` | custom | none | control |
+| `projects.locations.jobs.taskGroups.tasks.get` | L2 | ✔ | `batch.tasks.get` | custom | none | control |
+| `projects.locations.jobs.taskGroups.tasks.list` | L2 | ✔ | `batch.tasks.list` | custom | none | control |
+| `projects.locations.list` | L0 | — | `batch.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `batch.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `batch.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `batch.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `batch.operations.list` | custom | none | control |
+| `projects.locations.state.report` | L0 | — | `batch.state.report` | — | none | control |
+
 ### gcp-bigquery
 
 BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (bigquery/v2) @ v2), protocol `gcpRest`
@@ -11358,6 +11386,37 @@ Certificate Manager — `mcle-svc-gcp-certificatemanager` — spec `specs/gcp/ap
 | `projects.locations.trustConfigs.get` | L2 | ✔ | `certificatemanager.trustconfigs.get` | custom | none | control |
 | `projects.locations.trustConfigs.list` | L2 | ✔ | `certificatemanager.trustconfigs.list` | custom | none | control |
 | `projects.locations.trustConfigs.patch` | L2 | ✔ | `certificatemanager.trustconfigs.update` | custom | update | control |
+
+### gcp-cloudasset
+
+Cloud Asset Inventory — `mcle-svc-gcp-cloudasset` — spec `specs/gcp/api/cloudasset.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (cloudasset/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `analyzeIamPolicy` | L0 | — | `cloudasset.v1.analyzeIamPolicy` | — | none | control |
+| `analyzeIamPolicyLongrunning` | L0 | — | `cloudasset.v1.analyzeIamPolicyLongrunning` | — | action | control |
+| `analyzeMove` | L0 | — | `cloudasset.v1.analyzeMove` | — | none | control |
+| `analyzeOrgPolicies` | L0 | — | `cloudasset.v1.analyzeOrgPolicies` | — | none | control |
+| `analyzeOrgPolicyGovernedAssets` | L0 | — | `cloudasset.v1.analyzeOrgPolicyGovernedAssets` | — | none | control |
+| `analyzeOrgPolicyGovernedContainers` | L0 | — | `cloudasset.v1.analyzeOrgPolicyGovernedContainers` | — | none | control |
+| `assets.list` | L2 | ✔ | `cloudasset.assets.listResource` | custom | none | control |
+| `batchGetAssetsHistory` | L0 | — | `cloudasset.v1.batchGetAssetsHistory` | — | none | control |
+| `effectiveIamPolicies.batchGet` | L0 | — | `cloudasset.effectiveIamPolicies.batchGet` | — | none | control |
+| `exportAssets` | L0 | — | `cloudasset.v1.exportAssets` | — | action | control |
+| `feeds.create` | L0 | — | `cloudasset.feeds.create` | — | none | control |
+| `feeds.delete` | L0 | — | `cloudasset.feeds.delete` | — | none | control |
+| `feeds.get` | L0 | — | `cloudasset.feeds.get` | — | none | control |
+| `feeds.list` | L0 | — | `cloudasset.feeds.list` | — | none | control |
+| `feeds.patch` | L0 | — | `cloudasset.feeds.update` | — | none | control |
+| `operations.get` | L0 | — | `cloudasset.operations.get` | — | action | control |
+| `queryAssets` | L0 | — | `cloudasset.v1.queryAssets` | — | none | control |
+| `savedQueries.create` | L0 | — | `cloudasset.savedQueries.create` | — | none | control |
+| `savedQueries.delete` | L0 | — | `cloudasset.savedQueries.delete` | — | none | control |
+| `savedQueries.get` | L0 | — | `cloudasset.savedQueries.get` | — | none | control |
+| `savedQueries.list` | L0 | — | `cloudasset.savedQueries.list` | — | none | control |
+| `savedQueries.patch` | L0 | — | `cloudasset.savedQueries.update` | — | none | control |
+| `searchAllIamPolicies` | L0 | — | `cloudasset.v1.searchAllIamPolicies` | — | none | control |
+| `searchAllResources` | L2 | ✔ | `cloudasset.assets.searchAllResources` | custom | none | control |
 
 ### gcp-cloudfunctions
 
@@ -13269,6 +13328,51 @@ Eventarc — `mcle-svc-gcp-eventarc` — spec `specs/gcp/api/eventarc.v1.json` (
 | `projects.locations.triggers.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.locations.updateGoogleChannelConfig` | L2 | ✔ | `eventarc.googleChannelConfigs.update` | custom | none | control |
 
+### gcp-file
+
+Filestore — `mcle-svc-gcp-file` — spec `specs/gcp/api/file.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (file/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.backups.create` | L2 | ✔ | `file.backups.create` | custom | create | control |
+| `projects.locations.backups.delete` | L2 | ✔ | `file.backups.delete` | custom | delete | control |
+| `projects.locations.backups.get` | L2 | ✔ | `file.backups.get` | custom | none | control |
+| `projects.locations.backups.list` | L2 | ✔ | `file.backups.list` | custom | none | control |
+| `projects.locations.backups.patch` | L2 | ✔ | `file.backups.update` | custom | update | control |
+| `projects.locations.get` | L0 | — | `file.get` | — | none | control |
+| `projects.locations.instances.create` | L2 | ✔ | `file.instances.create` | custom | create | control |
+| `projects.locations.instances.delete` | L2 | ✔ | `file.instances.delete` | custom | delete | control |
+| `projects.locations.instances.get` | L2 | ✔ | `file.instances.get` | custom | none | control |
+| `projects.locations.instances.list` | L2 | ✔ | `file.instances.list` | custom | none | control |
+| `projects.locations.instances.patch` | L2 | ✔ | `file.instances.update` | custom | update | control |
+| `projects.locations.instances.pauseReplica` | L0 | — | `file.instances.pauseReplica` | — | action | control |
+| `projects.locations.instances.promoteReplica` | L0 | — | `file.instances.promoteReplica` | — | action | control |
+| `projects.locations.instances.restore` | L2 | ✔ | `file.instances.restore` | custom | action | control |
+| `projects.locations.instances.resumeReplica` | L0 | — | `file.instances.resumeReplica` | — | action | control |
+| `projects.locations.instances.revert` | L2 | ✔ | `file.instances.revert` | custom | action | control |
+| `projects.locations.instances.snapshots.create` | L2 | ✔ | `file.snapshots.create` | custom | create | control |
+| `projects.locations.instances.snapshots.delete` | L2 | ✔ | `file.snapshots.delete` | custom | delete | control |
+| `projects.locations.instances.snapshots.get` | L2 | ✔ | `file.snapshots.get` | custom | none | control |
+| `projects.locations.instances.snapshots.list` | L2 | ✔ | `file.snapshots.list` | custom | none | control |
+| `projects.locations.instances.snapshots.patch` | L2 | ✔ | `file.snapshots.update` | custom | update | control |
+| `projects.locations.list` | L0 | — | `file.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `file.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `file.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `file.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `file.operations.list` | custom | none | control |
+| `projects.locations.volumePools.create` | L0 | — | `file.volumePools.create` | — | create | control |
+| `projects.locations.volumePools.delete` | L0 | — | `file.volumePools.delete` | — | delete | control |
+| `projects.locations.volumePools.get` | L0 | — | `file.volumePools.get` | — | none | control |
+| `projects.locations.volumePools.list` | L0 | — | `file.volumePools.list` | — | none | control |
+| `projects.locations.volumePools.patch` | L0 | — | `file.volumePools.update` | — | update | control |
+| `projects.locations.volumePools.volumes.create` | L0 | — | `file.volumes.create` | — | none | control |
+| `projects.locations.volumePools.volumes.createFromSource` | L0 | — | `file.volumes.createFromSource` | — | action | control |
+| `projects.locations.volumePools.volumes.delete` | L0 | — | `file.volumes.delete` | — | none | control |
+| `projects.locations.volumePools.volumes.get` | L0 | — | `file.volumes.get` | — | none | control |
+| `projects.locations.volumePools.volumes.list` | L0 | — | `file.volumes.list` | — | none | control |
+| `projects.locations.volumePools.volumes.patch` | L0 | — | `file.volumes.update` | — | none | control |
+| `projects.locations.volumePools.volumes.unfreeze` | L0 | — | `file.volumes.unfreeze` | — | action | control |
+
 ### gcp-firestore
 
 Firestore (Native mode) — `mcle-svc-gcp-firestore` — spec `specs/gcp/api/firestore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1) @ v1), protocol `gcpRest`
@@ -14078,6 +14182,57 @@ Parameter Manager — `mcle-svc-gcp-parametermanager` — spec `specs/gcp/api/pa
 | `projects.locations.templates.versions.patch` | L0 | — | `parametermanager.versions.update` | — | none | control |
 | `projects.locations.templates.versions.render` | L0 | — | `parametermanager.versions.render` | — | none | control |
 
+### gcp-privateca
+
+Certificate Authority Service — `mcle-svc-gcp-privateca` — spec `specs/gcp/api/privateca.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (privateca/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.caPools.certificateAuthorities.activate` | L2 | ✔ | `privateca.certificateAuthorities.update` | custom | action | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.get` | L2 | ✔ | `privateca.certificateRevocationLists.get` | custom | none | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.getIamPolicy` | L0 | — | `privateca.certificateRevocationLists.getIamPolicy` | — | none | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.list` | L2 | ✔ | `privateca.certificateRevocationLists.list` | custom | none | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.patch` | L0 | — | `privateca.certificateRevocationLists.update` | — | update | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.setIamPolicy` | L0 | — | `privateca.certificateRevocationLists.setIamPolicy` | — | none | control |
+| `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.testIamPermissions` | L0 | — | `privateca.certificateRevocationLists.testIamPermissions` | — | none | control |
+| `projects.locations.caPools.certificateAuthorities.create` | L2 | ✔ | `privateca.certificateAuthorities.create` | custom | create | control |
+| `projects.locations.caPools.certificateAuthorities.delete` | L2 | ✔ | `privateca.certificateAuthorities.delete` | custom | delete | control |
+| `projects.locations.caPools.certificateAuthorities.disable` | L2 | ✔ | `privateca.certificateAuthorities.update` | custom | action | control |
+| `projects.locations.caPools.certificateAuthorities.enable` | L2 | ✔ | `privateca.certificateAuthorities.update` | custom | action | control |
+| `projects.locations.caPools.certificateAuthorities.fetch` | L2 | ✔ | `privateca.certificateAuthorities.get` | custom | none | control |
+| `projects.locations.caPools.certificateAuthorities.get` | L2 | ✔ | `privateca.certificateAuthorities.get` | custom | none | control |
+| `projects.locations.caPools.certificateAuthorities.list` | L2 | ✔ | `privateca.certificateAuthorities.list` | custom | none | control |
+| `projects.locations.caPools.certificateAuthorities.patch` | L2 | ✔ | `privateca.certificateAuthorities.update` | custom | update | control |
+| `projects.locations.caPools.certificateAuthorities.undelete` | L2 | ✔ | `privateca.certificateAuthorities.update` | custom | action | control |
+| `projects.locations.caPools.certificates.create` | L2 | ✔ | `privateca.certificates.create` | custom | none | control |
+| `projects.locations.caPools.certificates.get` | L2 | ✔ | `privateca.certificates.get` | custom | none | control |
+| `projects.locations.caPools.certificates.list` | L2 | ✔ | `privateca.certificates.list` | custom | none | control |
+| `projects.locations.caPools.certificates.patch` | L2 | ✔ | `privateca.certificates.update` | custom | none | control |
+| `projects.locations.caPools.certificates.revoke` | L2 | ✔ | `privateca.certificates.update` | custom | none | control |
+| `projects.locations.caPools.create` | L2 | ✔ | `privateca.caPools.create` | custom | create | control |
+| `projects.locations.caPools.delete` | L2 | ✔ | `privateca.caPools.delete` | custom | delete | control |
+| `projects.locations.caPools.fetchCaCerts` | L2 | ✔ | `privateca.caPools.get` | custom | none | control |
+| `projects.locations.caPools.get` | L2 | ✔ | `privateca.caPools.get` | custom | none | control |
+| `projects.locations.caPools.getIamPolicy` | L2 | ✔ | `privateca.caPools.getIamPolicy` | custom | none | control |
+| `projects.locations.caPools.list` | L2 | ✔ | `privateca.caPools.list` | custom | none | control |
+| `projects.locations.caPools.patch` | L2 | ✔ | `privateca.caPools.update` | custom | update | control |
+| `projects.locations.caPools.setIamPolicy` | L2 | ✔ | `privateca.caPools.setIamPolicy` | custom | none | control |
+| `projects.locations.caPools.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.locations.certificateTemplates.create` | L2 | ✔ | `privateca.certificateTemplates.create` | custom | create | control |
+| `projects.locations.certificateTemplates.delete` | L2 | ✔ | `privateca.certificateTemplates.delete` | custom | delete | control |
+| `projects.locations.certificateTemplates.get` | L2 | ✔ | `privateca.certificateTemplates.get` | custom | none | control |
+| `projects.locations.certificateTemplates.getIamPolicy` | L2 | ✔ | `privateca.certificateTemplates.getIamPolicy` | custom | none | control |
+| `projects.locations.certificateTemplates.list` | L2 | ✔ | `privateca.certificateTemplates.list` | custom | none | control |
+| `projects.locations.certificateTemplates.patch` | L2 | ✔ | `privateca.certificateTemplates.update` | custom | update | control |
+| `projects.locations.certificateTemplates.setIamPolicy` | L2 | ✔ | `privateca.certificateTemplates.setIamPolicy` | custom | none | control |
+| `projects.locations.certificateTemplates.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.locations.get` | L0 | — | `privateca.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `privateca.list` | — | none | control |
+| `projects.locations.operations.cancel` | L2 | ✔ | `privateca.operations.cancel` | custom | none | control |
+| `projects.locations.operations.delete` | L2 | ✔ | `privateca.operations.delete` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `privateca.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `privateca.operations.list` | custom | none | control |
+
 ### gcp-pubsub
 
 Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (pubsub/v1) @ v1), protocol `gcpRest`
@@ -14401,6 +14556,37 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.secrets.versions.enable` | L2 | ✔ | `secretmanager.versions.enable` | custom | none | control |
 | `projects.secrets.versions.get` | L2 | ✔ | `secretmanager.versions.get` | custom | none | control |
 | `projects.secrets.versions.list` | L2 | ✔ | `secretmanager.versions.list` | custom | none | control |
+
+### gcp-servicedirectory
+
+Service Directory — `mcle-svc-gcp-servicedirectory` — spec `specs/gcp/api/servicedirectory.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (servicedirectory/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.get` | L0 | — | `servicedirectory.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `servicedirectory.list` | — | none | control |
+| `projects.locations.namespaces.create` | L2 | ✔ | `servicedirectory.namespaces.create` | custom | none | control |
+| `projects.locations.namespaces.delete` | L2 | ✔ | `servicedirectory.namespaces.delete` | custom | none | control |
+| `projects.locations.namespaces.get` | L2 | ✔ | `servicedirectory.namespaces.get` | custom | none | control |
+| `projects.locations.namespaces.getIamPolicy` | L2 | ✔ | `servicedirectory.namespaces.getIamPolicy` | custom | none | control |
+| `projects.locations.namespaces.list` | L2 | ✔ | `servicedirectory.namespaces.list` | custom | none | control |
+| `projects.locations.namespaces.patch` | L2 | ✔ | `servicedirectory.namespaces.update` | custom | none | control |
+| `projects.locations.namespaces.services.create` | L2 | ✔ | `servicedirectory.services.create` | custom | none | control |
+| `projects.locations.namespaces.services.delete` | L2 | ✔ | `servicedirectory.services.delete` | custom | none | control |
+| `projects.locations.namespaces.services.endpoints.create` | L2 | ✔ | `servicedirectory.endpoints.create` | custom | none | control |
+| `projects.locations.namespaces.services.endpoints.delete` | L2 | ✔ | `servicedirectory.endpoints.delete` | custom | none | control |
+| `projects.locations.namespaces.services.endpoints.get` | L2 | ✔ | `servicedirectory.endpoints.get` | custom | none | control |
+| `projects.locations.namespaces.services.endpoints.list` | L2 | ✔ | `servicedirectory.endpoints.list` | custom | none | control |
+| `projects.locations.namespaces.services.endpoints.patch` | L2 | ✔ | `servicedirectory.endpoints.update` | custom | none | control |
+| `projects.locations.namespaces.services.get` | L2 | ✔ | `servicedirectory.services.get` | custom | none | control |
+| `projects.locations.namespaces.services.getIamPolicy` | L2 | ✔ | `servicedirectory.services.getIamPolicy` | custom | none | control |
+| `projects.locations.namespaces.services.list` | L2 | ✔ | `servicedirectory.services.list` | custom | none | control |
+| `projects.locations.namespaces.services.patch` | L2 | ✔ | `servicedirectory.services.update` | custom | none | control |
+| `projects.locations.namespaces.services.resolve` | L2 | ✔ | `servicedirectory.services.resolve` | custom | none | control |
+| `projects.locations.namespaces.services.setIamPolicy` | L2 | ✔ | `servicedirectory.services.setIamPolicy` | custom | none | control |
+| `projects.locations.namespaces.services.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
+| `projects.locations.namespaces.setIamPolicy` | L2 | ✔ | `servicedirectory.namespaces.setIamPolicy` | custom | none | control |
+| `projects.locations.namespaces.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 
 ### gcp-servicenetworking
 
@@ -15607,6 +15793,9 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `create_security_group` | L2 | ✔ | `is.security-group.create` | custom | none | control |
 | `create_security_group_rule` | L2 | ✔ | `is.security-group.create` | custom | none | control |
 | `create_security_group_target_binding` | L2 | ✔ | `is.security-group.update` | custom | none | control |
+| `create_share` | L2 | ✔ | `is.share.create` | custom | none | control |
+| `create_share_mount_target` | L2 | ✔ | `is.share.update` | custom | none | control |
+| `create_share_snapshot` | L2 | ✔ | `is.share.update` | custom | none | control |
 | `create_snapshot` | L2 | ✔ | `is.snapshot.create` | custom | none | control |
 | `create_subnet` | L2 | ✔ | `is.subnet.create` | custom | none | control |
 | `create_subnet_reserved_ip` | L2 | ✔ | `is.subnet.update` | custom | none | control |
@@ -15649,6 +15838,9 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `delete_security_group` | L2 | ✔ | `is.security-group.delete` | custom | none | control |
 | `delete_security_group_rule` | L2 | ✔ | `is.security-group.delete` | custom | none | control |
 | `delete_security_group_target_binding` | L2 | ✔ | `is.security-group.update` | custom | none | control |
+| `delete_share` | L2 | ✔ | `is.share.delete` | custom | none | control |
+| `delete_share_mount_target` | L2 | ✔ | `is.share.update` | custom | none | control |
+| `delete_share_snapshot` | L2 | ✔ | `is.share.update` | custom | none | control |
 | `delete_snapshot` | L2 | ✔ | `is.snapshot.delete` | custom | none | control |
 | `delete_subnet` | L2 | ✔ | `is.subnet.delete` | custom | none | control |
 | `delete_subnet_reserved_ip` | L2 | ✔ | `is.subnet.update` | custom | none | control |
@@ -15694,6 +15886,9 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `get_security_group` | L2 | ✔ | `is.security-group.read` | custom | none | control |
 | `get_security_group_rule` | L2 | ✔ | `is.security-group.read` | custom | none | control |
 | `get_security_group_target` | L2 | ✔ | `is.security-group.read` | custom | none | control |
+| `get_share` | L2 | ✔ | `is.share.read` | custom | none | control |
+| `get_share_mount_target` | L2 | ✔ | `is.share.read` | custom | none | control |
+| `get_share_snapshot` | L2 | ✔ | `is.share.read` | custom | none | control |
 | `get_snapshot` | L2 | ✔ | `is.snapshot.read` | custom | none | control |
 | `get_subnet` | L2 | ✔ | `is.subnet.read` | custom | none | control |
 | `get_subnet_reserved_ip` | L2 | ✔ | `is.subnet.read` | custom | none | control |
@@ -15746,6 +15941,9 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `list_security_group_rules` | L2 | ✔ | `is.security-group.read` | custom | none | control |
 | `list_security_group_targets` | L2 | ✔ | `is.security-group.read` | custom | none | control |
 | `list_security_groups` | L2 | ✔ | `is.security-group.read` | custom | none | control |
+| `list_share_mount_targets` | L2 | ✔ | `is.share.read` | custom | none | control |
+| `list_share_snapshots` | L2 | ✔ | `is.share.read` | custom | none | control |
+| `list_shares` | L2 | ✔ | `is.share.read` | custom | none | control |
 | `list_snapshots` | L2 | ✔ | `is.snapshot.read` | custom | none | control |
 | `list_subnet_reserved_ips` | L2 | ✔ | `is.subnet.read` | custom | none | control |
 | `list_subnets` | L2 | ✔ | `is.subnet.read` | custom | none | control |
@@ -15794,6 +15992,9 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `update_public_gateway` | L2 | ✔ | `is.public-gateway.update` | custom | none | control |
 | `update_security_group` | L2 | ✔ | `is.security-group.update` | custom | none | control |
 | `update_security_group_rule` | L2 | ✔ | `is.security-group.update` | custom | none | control |
+| `update_share` | L2 | ✔ | `is.share.update` | custom | none | control |
+| `update_share_mount_target` | L2 | ✔ | `is.share.update` | custom | none | control |
+| `update_share_snapshot` | L2 | ✔ | `is.share.update` | custom | none | control |
 | `update_snapshot` | L2 | ✔ | `is.snapshot.update` | custom | none | control |
 | `update_subnet` | L2 | ✔ | `is.subnet.update` | custom | none | control |
 | `update_subnet_reserved_ip` | L2 | ✔ | `is.subnet.update` | custom | none | control |
@@ -16342,6 +16543,38 @@ Events — `mcle-svc-oci-events` — spec `specs/oci/api/events.json` (openapi, 
 | `ListRules` | L2 | ✔ | `CLOUD_EVENTS_RULE_INSPECT` | custom | none | control |
 | `UpdateRule` | L2 | ✔ | `CLOUD_EVENTS_RULE_UPDATE` | custom | none | control |
 
+### oci-filestorage
+
+File Storage — `mcle-svc-oci-filestorage` — spec `specs/oci/api/filestorage.json` (openapi, MCLE-authored excerpt (OCI File Storage API 20171215) @ 20171215), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeFileSystemCompartment` | L2 | ✔ | `FILE_SYSTEM_MOVE` | custom | none | control |
+| `ChangeMountTargetCompartment` | L2 | ✔ | `MOUNT_TARGET_MOVE` | custom | none | control |
+| `CreateExport` | L2 | ✔ | `FILE_SYSTEM_NFSv3_EXPORT` | custom | none | control |
+| `CreateFileSystem` | L2 | ✔ | `FILE_SYSTEM_CREATE` | custom | none | control |
+| `CreateMountTarget` | L2 | ✔ | `MOUNT_TARGET_CREATE` | custom | none | control |
+| `CreateSnapshot` | L2 | ✔ | `FILE_SYSTEM_CREATE_SNAPSHOT` | custom | none | control |
+| `DeleteExport` | L2 | ✔ | `FILE_SYSTEM_NFSv3_UNEXPORT` | custom | none | control |
+| `DeleteFileSystem` | L2 | ✔ | `FILE_SYSTEM_DELETE` | custom | none | control |
+| `DeleteMountTarget` | L2 | ✔ | `MOUNT_TARGET_DELETE` | custom | none | control |
+| `DeleteSnapshot` | L2 | ✔ | `FILE_SYSTEM_DELETE_SNAPSHOT` | custom | none | control |
+| `GetExport` | L2 | ✔ | `EXPORT_SET_READ` | custom | none | control |
+| `GetExportSet` | L2 | ✔ | `EXPORT_SET_READ` | custom | none | control |
+| `GetFileSystem` | L2 | ✔ | `FILE_SYSTEM_READ` | custom | none | control |
+| `GetMountTarget` | L2 | ✔ | `MOUNT_TARGET_READ` | custom | none | control |
+| `GetSnapshot` | L2 | ✔ | `FILE_SYSTEM_READ` | custom | none | control |
+| `ListExportSets` | L2 | ✔ | `EXPORT_SET_INSPECT` | custom | none | control |
+| `ListExports` | L2 | ✔ | `EXPORT_SET_READ` | custom | none | control |
+| `ListFileSystems` | L2 | ✔ | `FILE_SYSTEM_INSPECT` | custom | none | control |
+| `ListMountTargets` | L2 | ✔ | `MOUNT_TARGET_INSPECT` | custom | none | control |
+| `ListSnapshots` | L2 | ✔ | `FILE_SYSTEM_READ` | custom | none | control |
+| `UpdateExport` | L2 | ✔ | `EXPORT_SET_UPDATE` | custom | none | control |
+| `UpdateExportSet` | L2 | ✔ | `EXPORT_SET_UPDATE` | custom | none | control |
+| `UpdateFileSystem` | L2 | ✔ | `FILE_SYSTEM_UPDATE` | custom | none | control |
+| `UpdateMountTarget` | L2 | ✔ | `MOUNT_TARGET_UPDATE` | custom | none | control |
+| `UpdateSnapshot` | L2 | ✔ | `FILE_SYSTEM_UPDATE` | custom | none | control |
+
 ### oci-functions
 
 Functions — `mcle-svc-oci-functions` — spec `specs/oci/api/functions.json` (openapi, MCLE-authored excerpt (OCI Functions API 20260325) @ 20260325), protocol `ociRest`
@@ -16780,6 +17013,14 @@ Search with OpenSearch — `mcle-svc-oci-opensearch` — spec `specs/oci/api/ope
 | `ListOpensearchClusters` | L2 | ✔ | `OPENSEARCH_CLUSTER_INSPECT` | custom | none | control |
 | `ListOpensearchVersions` | L2 | ✔ | `OPENSEARCH_CLUSTER_INSPECT` | custom | none | control |
 | `UpdateOpensearchCluster` | L2 | ✔ | `OPENSEARCH_CLUSTER_UPDATE` | custom | none | control |
+
+### oci-query
+
+Search — `mcle-svc-oci-query` — spec `specs/oci/api/query.json` (openapi, MCLE-authored excerpt (OCI Search API 20180409) @ 20180409), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `SearchResources` | L2 | ✔ | `RESOURCE_SEARCH` | custom | none | control |
 
 ### oci-queue
 

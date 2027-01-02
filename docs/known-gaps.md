@@ -14,9 +14,9 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 94 | 6770 | 3429 | 61 |
 | Azure | 54 | 2868 | 1525 | 93 |
-| Google Cloud | 48 | 3531 | 2119 | 56 |
-| Oracle Cloud | 34 | 838 | 0 | 12 |
-| IBM Cloud | 31 | 791 | 0 | 15 |
+| Google Cloud | 53 | 3675 | 2169 | 56 |
+| Oracle Cloud | 36 | 864 | 0 | 12 |
+| IBM Cloud | 31 | 806 | 0 | 15 |
 
 ## AWS
 
@@ -1312,6 +1312,18 @@ This page cannot list everything that is missing:
 
 - Cleanup policies and rules are stored: nothing is cleaned up and downloads are not refused by a rule; files, attachments, language package listings and project settings are not implemented
 
+### Batch (`gcp/batch`)
+
+**L0** (3): `projects.locations.get`, `projects.locations.list`, `projects.locations.state.report`
+
+**Known differences**
+
+- Jobs need --sidecars; there are no VMs, so allocationPolicy is recorded and changes nothing, and the job's service account gives the containers no credentials
+- One task group with one container runnable: script and barrier runnables, background and alwaysRun, volumes, secrets, registry passwords, container options, GPUs, host files, SSH, notifications, priority and logs to a path are refused
+- At most 1000 tasks per job and 20 at once; bootDiskMib is not applied
+- Tasks running when MCLE stops are marked FAILED when it starts again
+- List filters are `field=value` and `field:value` terms joined by AND; orderBy is refused; state.report is the VM agent's own method and is not implemented
+
 ### BigQuery (`gcp/bigquery`)
 
 **L0** (18): `datasets.undelete`, `jobs.insert.media`, `models.delete`, `models.get`, `models.list`, `models.patch`, `projects.list`, `routines.getIamPolicy`, `routines.setIamPolicy`, `routines.testIamPermissions`, `rowAccessPolicies.batchDelete`, `rowAccessPolicies.delete`, `rowAccessPolicies.get`, `rowAccessPolicies.getIamPolicy`, `rowAccessPolicies.insert`, `rowAccessPolicies.list`, `rowAccessPolicies.testIamPermissions`, `rowAccessPolicies.update`
@@ -1350,6 +1362,18 @@ This page cannot list everything that is missing:
 - No certificate is issued: a Google-managed certificate with DNS authorizations is ACTIVE once their CNAME records are in a Cloud DNS zone of the sandbox, and one without them stays PROVISIONING
 - Nothing is served with these certificates or maps; a map lists no load balancer targets
 - A self-managed certificate's private key is not checked against it, and is not kept
+
+### Cloud Asset Inventory (`gcp/cloudasset`)
+
+**L0** (22): `analyzeIamPolicy`, `analyzeIamPolicyLongrunning`, `analyzeMove`, `analyzeOrgPolicies`, `analyzeOrgPolicyGovernedAssets`, `analyzeOrgPolicyGovernedContainers`, `batchGetAssetsHistory`, `effectiveIamPolicies.batchGet`, `exportAssets`, `feeds.create`, `feeds.delete`, `feeds.get`, `feeds.list`, `feeds.patch`, `operations.get`, `queryAssets`, `savedQueries.create`, `savedQueries.delete`, `savedQueries.get`, `savedQueries.list`, `savedQueries.patch`, `searchAllIamPolicies`
+
+**Known differences**
+
+- searchAllResources and assets.list cover only these asset types: Pub/Sub Topic and Subscription, Storage Bucket, Secret, IAM ServiceAccount, Compute Network, Subnetwork, Firewall, Address, Instance and Disk, DNS ManagedZone, BigQuery Dataset, Filestore Instance, Batch Job, CA Service CaPool and Service Directory Namespace; resources of other services are not listed
+- The scope is one project; folders and organizations are refused
+- Each service is listed as the caller, so under IAM enforcement the caller also needs each type's list permission
+- No history, feeds, exports, IAM policy content or analysis; readTime, snapshotTime, relationships, orderBy, readMask and assetTypes patterns other than a trailing `.*` are refused
+- Queries are words and `field:value` or `field=value` terms joined by AND; OR, NOT and parentheses are refused
 
 ### Cloud Functions (`gcp/cloudfunctions`)
 
@@ -1441,6 +1465,17 @@ This page cannot list everything that is missing:
 - Destinations are Cloud Functions, named directly or as their Cloud Run service; other destinations are rejected.
 - A delivery still being retried when MCLE stops is not repeated after a restart.
 
+### Filestore (`gcp/file`)
+
+**L0** (17): `projects.locations.get`, `projects.locations.instances.pauseReplica`, `projects.locations.instances.promoteReplica`, `projects.locations.instances.resumeReplica`, `projects.locations.list`, `projects.locations.volumePools.create`, `projects.locations.volumePools.delete`, `projects.locations.volumePools.get`, `projects.locations.volumePools.list`, `projects.locations.volumePools.patch`, `projects.locations.volumePools.volumes.create`, `projects.locations.volumePools.volumes.createFromSource`, `projects.locations.volumePools.volumes.delete`, `projects.locations.volumePools.volumes.get`, `projects.locations.volumePools.volumes.list`, `projects.locations.volumePools.volumes.patch`, `projects.locations.volumePools.volumes.unfreeze`
+
+**Known differences**
+
+- No NFS server: instances, snapshots and backups are records; nothing can be mounted and no data is kept, so restore and revert change none
+- Networks are recorded and not checked against Compute Engine
+- Replication, directory services, customer-managed keys, custom performance, Private Service Connect, Backup and DR sources, shares and volume pools are refused or not implemented
+- Backups and snapshots report no size; list filters are `field=value` and `field:value` terms joined by AND; orderBy is refused
+
 ### Firestore (Native mode) (`gcp/firestore`)
 
 **L0** (26): `projects.databases.bulkDeleteDocuments`, `projects.databases.changeStreams.create`, `projects.databases.changeStreams.delete`, `projects.databases.changeStreams.get`, `projects.databases.changeStreams.list`, `projects.databases.clone`, `projects.databases.documents.executePipeline`, `projects.databases.exportDocuments`, `projects.databases.importDocuments`, `projects.databases.operations.cancel`, `projects.databases.operations.delete`, `projects.databases.operations.get`, `projects.databases.operations.list`, `projects.databases.restore`, `projects.databases.userCreds.create`, `projects.databases.userCreds.delete`, `projects.databases.userCreds.disable`, `projects.databases.userCreds.enable`, `projects.databases.userCreds.get`, `projects.databases.userCreds.list`, `projects.databases.userCreds.resetPassword`, `projects.locations.backups.delete`, `projects.locations.backups.get`, `projects.locations.backups.list`, `projects.locations.get`, `projects.locations.list`
@@ -1514,6 +1549,19 @@ This page cannot list everything that is missing:
 
 **L0** (13): `projects.locations.get`, `projects.locations.list`, `projects.locations.templates.create`, `projects.locations.templates.delete`, `projects.locations.templates.get`, `projects.locations.templates.list`, `projects.locations.templates.patch`, `projects.locations.templates.versions.create`, `projects.locations.templates.versions.delete`, `projects.locations.templates.versions.get`, `projects.locations.templates.versions.list`, `projects.locations.templates.versions.patch`, `projects.locations.templates.versions.render`
 
+### Certificate Authority Service (`gcp/privateca`)
+
+**L0** (6): `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.getIamPolicy`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.patch`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.setIamPolicy`, `projects.locations.caPools.certificateAuthorities.certificateRevocationLists.testIamPermissions`, `projects.locations.get`, `projects.locations.list`
+
+**Known differences**
+
+- Keys are made locally: Cloud KMS keys, RSA-PSS and other algorithms are refused
+- Nothing is published to Cloud Storage: pools that ask to publish CA certificates or CRLs are refused, accessUrls is empty and certificates name no CRL or issuer URL; CRLs are read with certificateRevocationLists
+- Certificate policies, name constraints, OCSP servers, custom subject alternative names, RDN sequences, SPIFFE subjects and CEL identity constraints are refused
+- Certificate revocation lists have no patch or IAM policy
+- requestId is not used to make retries idempotent
+- Certificate authorities do not expire into a new state when their lifetime ends; they stop issuing
+
 ### Pub/Sub (`gcp/pubsub`)
 
 **Known differences**
@@ -1539,6 +1587,16 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - projects.secrets.create accepts a secret without `replication`, which the real service requires
+
+### Service Directory (`gcp/servicedirectory`)
+
+**L0** (2): `projects.locations.get`, `projects.locations.list`
+
+**Known differences**
+
+- Nothing is published to Cloud DNS: a managed zone cannot be backed by a namespace
+- List and resolve filters are `field=value` and `field:value` terms joined by AND; orderBy is refused
+- An endpoint's network is recorded and not checked
 
 ### Service Networking (`gcp/servicenetworking`)
 
@@ -1691,6 +1749,15 @@ This page cannot list everything that is missing:
 - Email domains are not DNS-verified, and DKIM, return paths, IP pools, locks and the email configuration are not implemented
 - Permission names, limits (2 MB, 50 recipients) and message id formats are unverified
 
+### File Storage (`oci/filestorage`)
+
+**Known differences**
+
+- No NFS server: file systems, mount targets, exports and snapshots are records; nothing can be mounted and no data is kept
+- Mount targets have no private IP, so `privateIpIds` is empty; network security groups are recorded and not applied
+- Cloning from a snapshot, KMS keys, snapshot policies, locks, quota rules, LDAP and Kerberos, requested throughput, chosen IP addresses and host names are refused
+- Replication, outbound connectors, quota rules and snapshot policies are not implemented
+
 ### Generative AI (inference) (`oci/generativeai`)
 
 **Known differences**
@@ -1739,6 +1806,14 @@ This page cannot list everything that is missing:
 - A cluster is one OpenSearch node with its security plugin off, reached without a password: node counts, shapes, storage, security settings and OpenSearch Dashboards are recorded and not applied
 - Software version 2.x runs OpenSearch 2.19.9 and 3.x runs 3.10.1
 - Resize, upgrade, backups, pipelines, cross-cluster connections and compartment moves are not implemented
+
+### Search (`oci/query`)
+
+**Known differences**
+
+- Only these resource types are found: Vcn, Subnet, Instance, Volume, FunctionsApplication, Stream, Vault, OnsTopic, LogGroup, ClustersCluster, LoadBalancer, AutonomousDatabase, FileSystem and MountTarget
+- Structured queries are `query <types|all> resources [where <condition> && ...]` on compartmentId, displayName, lifecycleState, identifier and freeformTags.key or .value with =, != or =~; ||, sorting, related resources and other fields are refused
+- Highlighted matching context, additional details and resource type descriptions are not implemented
 
 ### Queue (`oci/queue`)
 
@@ -1868,6 +1943,14 @@ This page cannot list everything that is missing:
 **Known differences**
 
 - Invited users are records: no mail is sent and they cannot sign in; `iam_policy` and `access_groups` on an invitation are refused
+
+### VPC Infrastructure (`ibm/vpc`)
+
+**Known differences**
+
+- File shares are control plane only: nothing is served over NFS and no mount path is reported
+- File shares take the dp2 profile and access_control_mode vpc only (no security group mount targets), and iops defaults to 100
+- Share replication, accessor bindings, share profiles and creating a share from a snapshot are not implemented
 
 ### watsonx.ai (inference) (`ibm/watsonx`)
 

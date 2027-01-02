@@ -17,9 +17,9 @@ There is no single score. It would need weights for operations and services, and
 |---|---|---|---|---|---|---|---|
 | AWS | 94 | 6770 | 3280 | 48% | 3280 | 0 | 261 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
-| Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
-| Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
-| IBM Cloud | 31 | 791 | 776 | 98% | 776 | 0 | 82 |
+| Google Cloud | 53 | 3675 | 1450 | 39% | 1450 | 0 | 75 |
+| Oracle Cloud | 36 | 864 | 852 | 98% | 852 | 0 | 88 |
+| IBM Cloud | 31 | 806 | 791 | 98% | 791 | 0 | 83 |
 
 ## Speed and size
 
@@ -199,9 +199,11 @@ CI builds a release binary for every change and fails if one of these is missed,
 | API Gateway | 44 | 38 | 86% | 38 | 0 |
 | API Keys | 9 | 7 | 77% | 7 | 0 |
 | Artifact Registry | 76 | 29 | 38% | 29 | 1 |
+| Batch | 14 | 11 | 78% | 11 | 0 |
 | BigQuery | 50 | 32 | 64% | 32 | 3 |
 | Bigtable | 90 | 51 | 56% | 51 | 2 |
 | Certificate Manager | 36 | 34 | 94% | 34 | 1 |
+| Cloud Asset Inventory | 24 | 2 | 8% | 2 | 0 |
 | Cloud Functions | 36 | 25 | 69% | 25 | 1 |
 | Cloud KMS | 87 | 35 | 40% | 35 | 3 |
 | Resource Manager | 78 | 44 | 56% | 44 | 6 |
@@ -216,6 +218,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Vertex AI Search | 278 | 0 | 0% | 0 | 1 |
 | Cloud DNS | 51 | 14 | 27% | 14 | 2 |
 | Eventarc | 66 | 57 | 86% | 57 | 1 |
+| Filestore | 38 | 21 | 55% | 21 | 1 |
 | Firestore (Native mode) | 60 | 34 | 56% | 34 | 1 |
 | IAM (service accounts and keys) | 147 | 46 | 31% | 46 | 6 |
 | IAM Service Account Credentials | 7 | 2 | 28% | 2 | 0 |
@@ -228,11 +231,13 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Cloud Monitoring dashboards (v1) | 18 | 5 | 27% | 5 | 1 |
 | OAuth 2.0 token endpoint | 7 | 6 | 85% | 6 | 0 |
 | Parameter Manager | 24 | 11 | 45% | 11 | 0 |
+| Certificate Authority Service | 44 | 38 | 86% | 38 | 1 |
 | Pub/Sub | 47 | 47 | 100% | 47 | 3 |
 | Memorystore for Redis | 47 | 6 | 12% | 6 | 1 |
 | Cloud Run | 74 | 35 | 47% | 35 | 2 |
 | Cloud Run Admin API v1 | 76 | 3 | 3% | 3 | 1 |
 | Secret Manager | 45 | 30 | 66% | 30 | 3 |
+| Service Directory | 24 | 22 | 91% | 22 | 1 |
 | Service Networking | 29 | 11 | 37% | 11 | 1 |
 | Service Usage | 10 | 6 | 60% | 6 | 1 |
 | Spanner | 101 | 44 | 43% | 44 | 2 |
@@ -260,6 +265,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | DNS | 48 | 48 | 100% | 48 | 6 |
 | Email Delivery | 21 | 21 | 100% | 21 | 3 |
 | Events | 6 | 6 | 100% | 6 | 1 |
+| File Storage | 25 | 25 | 100% | 25 | 1 |
 | Functions | 16 | 16 | 100% | 16 | 2 |
 | Generative AI (inference) | 2 | 2 | 100% | 2 | 0 |
 | Identity and Access Management | 73 | 73 | 100% | 73 | 16 |
@@ -275,6 +281,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Object Storage | 52 | 52 | 100% | 52 | 4 |
 | Notifications | 16 | 16 | 100% | 16 | 4 |
 | Search with OpenSearch | 7 | 7 | 100% | 7 | 0 |
+| Search | 1 | 1 | 100% | 1 | 0 |
 | Queue | 24 | 24 | 100% | 24 | 1 |
 | Cache | 11 | 11 | 100% | 11 | 1 |
 | Vault Secret Retrieval | 3 | 3 | 100% | 3 | 0 |
@@ -314,6 +321,6 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Secrets Manager | 32 | 32 | 100% | 32 | 5 |
 | Transit Gateway | 11 | 11 | 100% | 11 | 2 |
 | User Management | 5 | 5 | 100% | 5 | 1 |
-| VPC Infrastructure | 231 | 231 | 100% | 231 | 29 |
+| VPC Infrastructure | 246 | 246 | 100% | 246 | 30 |
 | VPC Instance Metadata (instance identity) | 4 | 4 | 100% | 4 | 0 |
 | watsonx.ai (inference) | 8 | 8 | 100% | 8 | 0 |

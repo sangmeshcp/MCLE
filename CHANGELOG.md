@@ -96,6 +96,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Front Door Standard and Premium, and Azure Firewall with policies and rule collection groups: the
   control plane. They serve and filter no traffic.
 
+### Google Cloud
+
+- Certificate Authority Service: pools, authorities, certificates and templates, with real signing and
+  revocation.
+- Filestore and Service Directory. Filestore serves no files.
+- Batch jobs whose tasks run as containers (`--sidecars`).
+- Cloud Asset Inventory: `searchAllResources` and `assets.list` over 17 asset types.
+
+### Oracle Cloud and IBM Cloud
+
+- OCI File Storage: file systems, mount targets, exports and snapshots. No files are served.
+- OCI Search: `SearchResources` over 14 resource types.
+- IBM Cloud VPC file shares, mount targets and share snapshots. No files are served.
+
 ## [0.3.0] - 2027-01-01
 
 ### New services on every cloud
