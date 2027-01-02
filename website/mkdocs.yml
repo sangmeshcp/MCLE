@@ -114,6 +114,7 @@ nav:
       - Amplify Hosting: services/amplify.md
       - Elastic Beanstalk: services/elasticbeanstalk.md
       - Database Migration Service: services/dms.md
+      - Aurora DSQL: services/dsql.md
       - Analytics: services/analytics.md
       - Email and SMS: services/mail.md
       - User sign-up and sign-in: services/user-identity.md
