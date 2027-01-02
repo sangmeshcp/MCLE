@@ -7,11 +7,11 @@
 pub mod gen;
 
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, Route,
-    RouteMatch, RouteTable, Scope, ServiceFacade, ServiceManifest, Store,
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    Scope, ServiceFacade, ServiceManifest, Store,
 };
 use serde_json::{json, Value};
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, Mutex};
 
 const PROVIDERS: [&str; 7] = [
     "Bitbucket",
@@ -22,24 +22,6 @@ const PROVIDERS: [&str; 7] = [
     "AzureDevOps",
     "GitHubEnterpriseCloudDataResidency",
 ];
-
-/// The generated routes, and the targets the AWS CLI and boto3 send, which name the namespace too.
-static ROUTES: LazyLock<RouteTable> = LazyLock::new(|| {
-    let mut routes = gen::ROUTES.routes.to_vec();
-    for r in gen::ROUTES.routes {
-        if let RouteMatch::Target(t) = r.matcher {
-            let full = format!("com.amazonaws.codeconnections.{t}");
-            routes.push(Route {
-                op: r.op,
-                matcher: RouteMatch::Target(Box::leak(full.into_boxed_str())),
-            });
-        }
-    }
-    RouteTable {
-        case_insensitive: gen::ROUTES.case_insensitive,
-        routes: Box::leak(routes.into_boxed_slice()),
-    }
-});
 
 pub struct CodeConnections {
     host: Host,
@@ -319,7 +301,7 @@ impl ServiceFacade for CodeConnections {
     }
 
     fn routes(&self) -> &'static RouteTable {
-        &ROUTES
+        &gen::ROUTES
     }
 
     fn ops(&self) -> &'static [OpMeta] {

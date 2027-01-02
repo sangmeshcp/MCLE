@@ -15,7 +15,7 @@ There is no single score. It would need weights for operations and services, and
 
 | Cloud | Services | Modelled | Functional | | SDK-tested | L3 | Terraform types |
 |---|---|---|---|---|---|---|---|
-| AWS | 79 | 5918 | 2936 | 49% | 2936 | 0 | 237 |
+| AWS | 94 | 6770 | 3280 | 48% | 3280 | 0 | 261 |
 | Azure | 54 | 2868 | 1250 | 43% | 1250 | 0 | 74 |
 | Google Cloud | 48 | 3531 | 1356 | 38% | 1356 | 0 | 72 |
 | Oracle Cloud | 34 | 838 | 826 | 98% | 826 | 0 | 87 |
@@ -36,6 +36,7 @@ CI builds a release binary for every change and fails if one of these is missed,
 
 | Service | Modelled | Functional | | SDK-tested | Terraform types |
 |---|---|---|---|---|---|
+| Account Management | 18 | 7 | 38% | 7 | 2 |
 | Certificate Manager | 55 | 16 | 29% | 16 | 1 |
 | Private CA | 23 | 18 | 78% | 18 | 4 |
 | API Gateway REST APIs | 124 | 112 | 90% | 112 | 12 |
@@ -59,9 +60,16 @@ CI builds a release binary for every change and fails if one of these is missed,
 | CloudFront KeyValueStore | 6 | 6 | 100% | 6 | 0 |
 | CloudTrail | 60 | 24 | 40% | 24 | 2 |
 | CloudWatch | 59 | 19 | 32% | 19 | 1 |
+| CodeArtifact | 48 | 22 | 45% | 22 | 2 |
+| CodeBuild | 59 | 12 | 20% | 12 | 2 |
+| CodeCommit | 80 | 49 | 61% | 49 | 2 |
+| CodeConnections | 27 | 12 | 44% | 12 | 2 |
+| CodeDeploy | 47 | 19 | 40% | 19 | 2 |
+| CodePipeline | 44 | 14 | 31% | 14 | 1 |
 | Cognito identity pools | 23 | 23 | 100% | 23 | 2 |
 | Cognito user pools | 169 | 96 | 56% | 96 | 4 |
 | Config | 102 | 33 | 32% | 33 | 3 |
+| Cost Explorer | 47 | 17 | 36% | 17 | 2 |
 | DynamoDB Accelerator | 21 | 21 | 100% | 21 | 1 |
 | DynamoDB | 62 | 44 | 70% | 44 | 2 |
 | DynamoDB Streams | 4 | 4 | 100% | 4 | 0 |
@@ -76,11 +84,14 @@ CI builds a release binary for every change and fails if one of these is missed,
 | EventBridge | 58 | 43 | 74% | 43 | 6 |
 | API Gateway invoke URLs | 14 | 14 | 100% | 14 | 0 |
 | Data Firehose | 12 | 12 | 100% | 12 | 1 |
+| S3 Glacier | 33 | 25 | 75% | 25 | 1 |
 | Glue | 318 | 98 | 30% | 98 | 2 |
 | Application Load Balancer and Lambda function URL endpoints | 12 | 12 | 100% | 12 | 0 |
 | IAM | 211 | 152 | 72% | 152 | 24 |
 | IAM Identity Center identity store | 22 | 21 | 95% | 21 | 2 |
 | EC2 Instance Metadata Service (IMDSv2) | 8 | 8 | 100% | 8 | 0 |
+| IoT Core | 272 | 82 | 30% | 82 | 5 |
+| IoT Data Plane | 11 | 7 | 63% | 7 | 0 |
 | Amazon MSK | 73 | 32 | 43% | 32 | 2 |
 | Kinesis Data Streams | 57 | 39 | 68% | 39 | 0 |
 | Key Management Service | 56 | 44 | 78% | 44 | 2 |
@@ -106,12 +117,16 @@ CI builds a release binary for every change and fails if one of these is missed,
 | Simple Email Service | 71 | 59 | 83% | 59 | 4 |
 | Simple Email Service v2 | 124 | 51 | 41% | 51 | 4 |
 | Step Functions | 37 | 37 | 100% | 37 | 2 |
+| Shield | 36 | 14 | 38% | 14 | 1 |
 | Simple Notification Service | 42 | 34 | 80% | 34 | 3 |
 | Simple Queue Service | 23 | 23 | 100% | 23 | 5 |
 | Systems Manager (Parameter Store) | 154 | 48 | 31% | 48 | 1 |
 | IAM Identity Center | 79 | 36 | 45% | 36 | 2 |
 | Security Token Service | 15 | 6 | 40% | 6 | 0 |
+| AWS Support | 20 | 8 | 40% | 8 | 0 |
+| Simple Workflow | 39 | 39 | 100% | 39 | 1 |
 | Resource Groups Tagging API | 9 | 5 | 55% | 5 | 1 |
+| Transfer Family | 71 | 17 | 23% | 17 | 1 |
 | Verified Permissions | 34 | 23 | 67% | 23 | 4 |
 | WAF | 64 | 33 | 51% | 33 | 5 |
 | X-Ray | 38 | 21 | 55% | 21 | 3 |

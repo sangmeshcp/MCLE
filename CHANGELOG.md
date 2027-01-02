@@ -28,6 +28,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   subset of Cedar.
 - Private CA: certificate authorities that issue and revoke real X.509 certificates.
 - ACM certificates can be issued by a private CA and exported with an encrypted private key.
+- Simple Workflow: domains, types, executions, decision and activity tasks, timers, signals and child
+  workflows.
+- IoT Core: registry, certificates, policies, topic rules and jobs, and shadows, publish and retained
+  messages over HTTPS. There is no MQTT broker.
+- CodeCommit repositories, commits, merges, pull requests, comments and triggers through the API.
+- CodeConnections, CodeBuild, CodeDeploy, CodePipeline and CodeArtifact: the control plane. Builds,
+  deployments, pipeline runs and package endpoints are refused.
+- S3 Glacier vaults, archives, multipart uploads and retrieval jobs.
+- Transfer Family, Account, Shield, Support and Cost Explorer: the control plane, kept as records. Cost
+  reports are refused.
 - Cloud Control API for 13 CloudFormation resource types, among them S3 buckets, SQS queues, DynamoDB
   tables, Lambda functions and IAM roles.
 - S3 Tables: the control plane for table buckets, namespaces and tables.

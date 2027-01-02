@@ -12,13 +12,22 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 79 | 5918 | 2933 | 49 |
+| AWS | 94 | 6770 | 3429 | 61 |
 | Azure | 54 | 2868 | 1525 | 93 |
 | Google Cloud | 48 | 3531 | 2119 | 56 |
 | Oracle Cloud | 34 | 838 | 0 | 12 |
 | IBM Cloud | 31 | 791 | 0 | 15 |
 
 ## AWS
+
+### Account Management (`aws/account`)
+
+**L0** (11): `AcceptPrimaryEmailUpdate`, `DisableRegion`, `EnableRegion`, `GetAccountInformation`, `GetGovCloudAccountInformation`, `GetPrimaryEmail`, `GetPrimaryEmailUpdateStatus`, `PutAccountName`, `SendPhoneNumberVerification`, `StartPrimaryEmailUpdate`, `VerifyPhoneNumber`
+
+**Known differences**
+
+- Enabling and disabling opt-in regions, primary email changes and account names are not served.
+- Another account's contacts (AWS Organizations) are refused.
 
 ### Certificate Manager (`aws/acm`)
 
@@ -218,6 +227,72 @@ This page cannot list everything that is missing:
 
 **L0** (40): `AssociateDatasetKmsKey`, `CreateResourceMetricsConfiguration`, `DeleteAlarmMuteRule`, `DeleteAnomalyDetector`, `DeleteInsightRules`, `DeleteMetricDataQueryDefinition`, `DeleteMetricStream`, `DeleteResourceMetricsConfiguration`, `DescribeAlarmContributors`, `DescribeAnomalyDetectors`, `DescribeInsightRules`, `DisableInsightRules`, `DisassociateDatasetKmsKey`, `EnableInsightRules`, `GetAlarmMuteRule`, `GetDataset`, `GetInsightRuleReport`, `GetMetricDataQueryDefinition`, `GetMetricStream`, `GetMetricWidgetImage`, `GetOTelEnrichment`, `GetResourceMetricsConfiguration`, `ListAlarmMuteRules`, `ListManagedInsightRules`, `ListMetricDataQueryDefinitions`, `ListMetricStreams`, `PutAlarmMuteRule`, `PutAnomalyDetector`, `PutCompositeAlarm`, `PutInsightRule`, `PutLogAlarm`, `PutManagedInsightRules`, `PutMetricDataQueryDefinition`, `PutMetricStream`, `StartMetricStreams`, `StartOTelEnrichment`, `StopMetricStreams`, `StopOTelEnrichment`, `UpdateOTelEnrichment`, `UpdateResourceMetricsConfiguration`
 
+### CodeArtifact (`aws/codeartifact`)
+
+**L1** (2): `GetAuthorizationToken`, `GetRepositoryEndpoint`
+
+**L0** (24): `CopyPackageVersions`, `CreatePackageGroup`, `DeletePackage`, `DeletePackageGroup`, `DeletePackageVersions`, `DescribePackage`, `DescribePackageGroup`, `DescribePackageVersion`, `DisposePackageVersions`, `GetAssociatedPackageGroup`, `GetPackageVersionAsset`, `GetPackageVersionReadme`, `ListAllowedRepositoriesForGroup`, `ListAssociatedPackages`, `ListPackageGroups`, `ListPackageVersionAssets`, `ListPackageVersionDependencies`, `ListPackageVersions`, `ListSubPackageGroups`, `PublishPackageVersion`, `PutPackageOriginConfiguration`, `UpdatePackageGroup`, `UpdatePackageGroupOriginConfiguration`, `UpdatePackageVersionsStatus`
+
+**Known differences**
+
+- There are no package endpoints: GetRepositoryEndpoint and GetAuthorizationToken are refused, no package can be published, and ListPackages is always empty.
+- Package and package version operations, package groups and origin controls are not served.
+- Permissions policies are stored and validated but not enforced.
+
+### CodeBuild (`aws/codebuild`)
+
+**L1** (2): `StartBuild`, `StartBuildBatch`
+
+**L0** (45): `BatchGetBuildBatches`, `BatchGetCommandExecutions`, `BatchGetFleets`, `BatchGetReportGroups`, `BatchGetReports`, `BatchGetSandboxes`, `CreateFleet`, `CreateReportGroup`, `CreateWebhook`, `DeleteBuildBatch`, `DeleteFleet`, `DeleteReport`, `DeleteReportGroup`, `DeleteResourcePolicy`, `DeleteWebhook`, `DescribeCodeCoverages`, `DescribeTestCases`, `GetReportGroupTrend`, `GetResourcePolicy`, `InvalidateProjectCache`, `ListBuildBatches`, `ListBuildBatchesForProject`, `ListCommandExecutionsForSandbox`, `ListCuratedEnvironmentImages`, `ListFleets`, `ListReportGroups`, `ListReports`, `ListReportsForReportGroup`, `ListSandboxes`, `ListSandboxesForProject`, `ListSharedProjects`, `ListSharedReportGroups`, `PutResourcePolicy`, `RetryBuild`, `RetryBuildBatch`, `StartCommandExecution`, `StartSandbox`, `StartSandboxConnection`, `StopBuild`, `StopBuildBatch`, `StopSandbox`, `UpdateFleet`, `UpdateProjectVisibility`, `UpdateReportGroup`, `UpdateWebhook`
+
+**Known differences**
+
+- MCLE runs no builds: StartBuild, StartBuildBatch and the retry operations are refused, and the build lists are always empty.
+- Fleets, webhooks, report groups, build badges and resource policies are not served.
+- Source credential tokens are checked for presence and not kept.
+
+### CodeCommit (`aws/codecommit`)
+
+**L0** (31): `AssociateApprovalRuleTemplateWithRepository`, `BatchAssociateApprovalRuleTemplateWithRepositories`, `BatchDescribeMergeConflicts`, `BatchDisassociateApprovalRuleTemplateFromRepositories`, `CreateApprovalRuleTemplate`, `CreatePullRequestApprovalRule`, `CreateUnreferencedMergeCommit`, `DeleteApprovalRuleTemplate`, `DeletePullRequestApprovalRule`, `DescribeMergeConflicts`, `DescribePullRequestEvents`, `DisassociateApprovalRuleTemplateFromRepository`, `EvaluatePullRequestApprovalRules`, `GetApprovalRuleTemplate`, `GetBlobDifferences`, `GetCommentReactions`, `GetMergeCommit`, `GetPullRequestApprovalStates`, `GetPullRequestOverrideState`, `ListApprovalRuleTemplates`, `ListAssociatedApprovalRuleTemplatesForRepository`, `ListFileCommitHistory`, `ListRepositoriesForApprovalRuleTemplate`, `OverridePullRequestApprovalRules`, `PutCommentReaction`, `UpdateApprovalRuleTemplateContent`, `UpdateApprovalRuleTemplateDescription`, `UpdateApprovalRuleTemplateName`, `UpdatePullRequestApprovalRuleContent`, `UpdatePullRequestApprovalState`, `UpdateRepositoryEncryptionKey`
+
+**Known differences**
+
+- There is no git protocol: repositories are read and written through the API only, and the clone URLs in the metadata do not resolve here.
+- Merges work on whole files: LINE_LEVEL detail, AUTOMERGE, conflictResolution, keepEmptyFolders and customer KMS keys are refused.
+- Approval rules and rule templates, pull request events, comment reactions and file history are not served.
+- Operations that name only a pull request or a comment are authorized on all resources, not on its repository.
+
+### CodeConnections (`aws/codeconnections`)
+
+**L0** (15): `CreateRepositoryLink`, `CreateSyncConfiguration`, `DeleteRepositoryLink`, `DeleteSyncConfiguration`, `GetRepositoryLink`, `GetRepositorySyncStatus`, `GetResourceSyncStatus`, `GetSyncBlockerSummary`, `GetSyncConfiguration`, `ListRepositoryLinks`, `ListRepositorySyncDefinitions`, `ListSyncConfigurations`, `UpdateRepositoryLink`, `UpdateSyncBlocker`, `UpdateSyncConfiguration`
+
+**Known differences**
+
+- Connections and hosts stay PENDING: nothing completes a provider's handshake, and no repository link or sync configuration is served.
+
+### CodeDeploy (`aws/codedeploy`)
+
+**L1** (1): `CreateDeployment`
+
+**L0** (27): `AddTagsToOnPremisesInstances`, `BatchGetApplicationRevisions`, `BatchGetDeploymentGroups`, `BatchGetDeploymentInstances`, `BatchGetDeploymentTargets`, `BatchGetDeployments`, `BatchGetOnPremisesInstances`, `ContinueDeployment`, `DeleteGitHubAccountToken`, `DeleteResourcesByExternalId`, `DeregisterOnPremisesInstance`, `GetApplicationRevision`, `GetDeployment`, `GetDeploymentInstance`, `GetDeploymentTarget`, `GetOnPremisesInstance`, `ListApplicationRevisions`, `ListDeploymentInstances`, `ListDeploymentTargets`, `ListGitHubAccountTokenNames`, `ListOnPremisesInstances`, `PutLifecycleEventHookExecutionStatus`, `RegisterApplicationRevision`, `RegisterOnPremisesInstance`, `RemoveTagsFromOnPremisesInstances`, `SkipWaitTimeForInstanceTermination`, `StopDeployment`
+
+**Known differences**
+
+- MCLE runs no deployments: CreateDeployment is refused and ListDeployments is always empty.
+- On-premises instances, revisions, lifecycle hooks and GitHub tokens are not served.
+
+### CodePipeline (`aws/codepipeline`)
+
+**L1** (1): `StartPipelineExecution`
+
+**L0** (29): `AcknowledgeJob`, `AcknowledgeThirdPartyJob`, `CreateCustomActionType`, `DeleteCustomActionType`, `DeleteWebhook`, `DeregisterWebhookWithThirdParty`, `GetActionType`, `GetJobDetails`, `GetThirdPartyJobDetails`, `ListActionTypes`, `ListDeployActionExecutionTargets`, `ListRuleExecutions`, `ListRuleTypes`, `ListWebhooks`, `OverrideStageCondition`, `PollForJobs`, `PollForThirdPartyJobs`, `PutActionRevision`, `PutApprovalResult`, `PutJobFailureResult`, `PutJobSuccessResult`, `PutThirdPartyJobFailureResult`, `PutThirdPartyJobSuccessResult`, `PutWebhook`, `RegisterWebhookWithThirdParty`, `RetryStageExecution`, `RollbackStage`, `StopPipelineExecution`, `UpdateActionType`
+
+**Known differences**
+
+- MCLE runs no pipelines: creating one starts no execution, StartPipelineExecution and retries are refused, and the execution lists are empty.
+- Custom action types, job workers, webhooks, approvals and rules are not served.
+- Action providers and their configuration are not checked against AWS's catalogue.
+
 ### Cognito identity pools (`aws/cognitoidentity`)
 
 **Known differences**
@@ -252,6 +327,18 @@ This page cannot list everything that is missing:
 - Only custom Lambda rules with a ScheduledNotification trigger are evaluated, and only when StartConfigRulesEvaluation is called; managed rules, Guard policies, change triggers and schedules are stored and never run.
 - Conformance packs, organization rules and aggregators, remediation, advanced queries and reading aggregated data are not implemented.
 - Custom resource types are not checked against a type registry.
+
+### Cost Explorer (`aws/costexplorer`)
+
+**L1** (6): `GetCostAndUsage`, `GetCostAndUsageWithResources`, `GetCostForecast`, `GetDimensionValues`, `GetTags`, `GetUsageForecast`
+
+**L0** (24): `GetApproximateUsageRecords`, `GetCommitmentPurchaseAnalysis`, `GetCostAndUsageComparisons`, `GetCostCategories`, `GetCostComparisonDrivers`, `GetReservationCoverage`, `GetReservationPurchaseRecommendation`, `GetReservationUtilization`, `GetRightsizingRecommendation`, `GetSavingsPlanPurchaseRecommendationDetails`, `GetSavingsPlansCoverage`, `GetSavingsPlansPurchaseRecommendation`, `GetSavingsPlansUtilization`, `GetSavingsPlansUtilizationDetails`, `ListCommitmentPurchaseAnalyses`, `ListCostAllocationTagBackfillHistory`, `ListCostAllocationTags`, `ListCostCategoryResourceAssociations`, `ListSavingsPlansPurchaseRecommendationGeneration`, `ProvideAnomalyFeedback`, `StartCommitmentPurchaseAnalysis`, `StartCostAllocationTagBackfill`, `StartSavingsPlansPurchaseRecommendationGeneration`, `UpdateCostAllocationTagsStatus`
+
+**Known differences**
+
+- No usage is metered and nothing has a price: cost, usage, forecast and dimension reports are refused, and GetAnomalies finds none.
+- Cost categories and anomaly monitors are definitions only; no anomaly alert is ever sent.
+- Cost allocation tag status, reservations, savings plans and rightsizing are not served.
 
 ### DynamoDB (`aws/dynamodb`)
 
@@ -375,6 +462,17 @@ This page cannot list everything that is missing:
 - GZIP objects are written with stored blocks: any reader opens them, but they are not smaller.
 - Buffered records are flushed on the MCLE clock; a write in flight when state is exported may be repeated after import.
 
+### S3 Glacier (`aws/glacier`)
+
+**L0** (8): `AbortVaultLock`, `CompleteVaultLock`, `GetDataRetrievalPolicy`, `GetVaultLock`, `InitiateVaultLock`, `ListProvisionedCapacity`, `PurchaseProvisionedCapacity`, `SetDataRetrievalPolicy`
+
+**Known differences**
+
+- Retrieval jobs complete as soon as they are started, whatever their tier.
+- Vault access policies are stored and not enforced; vault lock, data retrieval policies and provisioned capacity are not served.
+- Select jobs, ranged inventory retrieval and job output to S3 are refused.
+- AddTagsToVault and RemoveTagsFromVault share a path, so IAM authorizes either as whichever is matched first.
+
 ### Glue (`aws/glue`)
 
 **L1** (12): `CreateCatalog`, `DeleteCatalog`, `DeleteResourcePolicy`, `GetCatalog`, `GetCatalogs`, `GetJobRun`, `GetJobRuns`, `GetResourcePolicy`, `ListCrawls`, `PutResourcePolicy`, `StopCrawler`, `StopTrigger`
@@ -415,6 +513,27 @@ This page cannot list everything that is missing:
 
 - External identity providers, SCIM, external ids, user extensions and passwords are not supported
 - Deleting a user or group does not remove its account assignments
+
+### IoT Core (`aws/iot`)
+
+**L0** (190): `AcceptCertificateTransfer`, `AssociateSbomWithPackageVersion`, `AssociateTargetsWithJob`, `AttachSecurityProfile`, `CancelAuditMitigationActionsTask`, `CancelAuditTask`, `CancelCertificateTransfer`, `CancelDetectMitigationActionsTask`, `ClearDefaultAuthorizer`, `ConfirmTopicRuleDestination`, `CreateAuditSuppression`, `CreateAuthorizer`, `CreateCertificateProvider`, `CreateCommand`, `CreateCustomMetric`, `CreateDimension`, `CreateDomainConfiguration`, `CreateDynamicThingGroup`, `CreateFleetMetric`, `CreateJobTemplate`, `CreateMitigationAction`, `CreateOTAUpdate`, `CreatePackage`, `CreatePackageVersion`, `CreateProvisioningClaim`, `CreateProvisioningTemplate`, `CreateProvisioningTemplateVersion`, `CreateRoleAlias`, `CreateScheduledAudit`, `CreateSecurityProfile`, `CreateStream`, `CreateTopicRuleDestination`, `DeleteAccountAuditConfiguration`, `DeleteAuditSuppression`, `DeleteAuthorizer`, `DeleteCACertificate`, `DeleteCertificateProvider`, `DeleteCommand`, `DeleteCommandExecution`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteDomainConfiguration`, `DeleteDynamicThingGroup`, `DeleteFleetMetric`, `DeleteJobTemplate`, `DeleteMitigationAction`, `DeleteOTAUpdate`, `DeletePackage`, `DeletePackageVersion`, `DeleteProvisioningTemplate`, `DeleteProvisioningTemplateVersion`, `DeleteRegistrationCode`, `DeleteRoleAlias`, `DeleteScheduledAudit`, `DeleteSecurityProfile`, `DeleteStream`, `DeleteTopicRuleDestination`, `DeleteV2LoggingLevel`, `DescribeAccountAuditConfiguration`, `DescribeAuditFinding`, `DescribeAuditMitigationActionsTask`, `DescribeAuditSuppression`, `DescribeAuditTask`, `DescribeAuthorizer`, `DescribeCACertificate`, `DescribeCertificateProvider`, `DescribeCustomMetric`, `DescribeDefaultAuthorizer`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeDomainConfiguration`, `DescribeEncryptionConfiguration`, `DescribeEventConfigurations`, `DescribeFleetMetric`, `DescribeIndex`, `DescribeJobTemplate`, `DescribeManagedJobTemplate`, `DescribeMitigationAction`, `DescribeProvisioningTemplate`, `DescribeProvisioningTemplateVersion`, `DescribeRoleAlias`, `DescribeScheduledAudit`, `DescribeSecurityProfile`, `DescribeStream`, `DescribeThingRegistrationTask`, `DetachSecurityProfile`, `DisassociateSbomFromPackageVersion`, `GetBehaviorModelTrainingSummaries`, `GetBucketsAggregation`, `GetCardinality`, `GetCommand`, `GetCommandExecution`, `GetEffectivePolicies`, `GetIndexingConfiguration`, `GetLoggingOptions`, `GetOTAUpdate`, `GetPackage`, `GetPackageConfiguration`, `GetPackageVersion`, `GetPercentiles`, `GetRegistrationCode`, `GetStatistics`, `GetThingConnectivityData`, `GetTopicRuleDestination`, `GetV2LoggingOptions`, `ListActiveViolations`, `ListAuditFindings`, `ListAuditMitigationActionsExecutions`, `ListAuditMitigationActionsTasks`, `ListAuditSuppressions`, `ListAuditTasks`, `ListAuthorizers`, `ListCACertificates`, `ListCertificateProviders`, `ListCertificatesByCA`, `ListCommandExecutions`, `ListCommands`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListDomainConfigurations`, `ListFleetMetrics`, `ListIndices`, `ListJobTemplates`, `ListManagedJobTemplates`, `ListMetricValues`, `ListMitigationActions`, `ListOTAUpdates`, `ListOutgoingCertificates`, `ListPackageVersions`, `ListPackages`, `ListPrincipalThingsV2`, `ListProvisioningTemplateVersions`, `ListProvisioningTemplates`, `ListRelatedResourcesForAuditFinding`, `ListRoleAliases`, `ListSbomValidationResults`, `ListScheduledAudits`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListStreams`, `ListTargetsForSecurityProfile`, `ListThingRegistrationTaskReports`, `ListThingRegistrationTasks`, `ListTopicRuleDestinations`, `ListV2LoggingLevels`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `RegisterCACertificate`, `RegisterThing`, `RejectCertificateTransfer`, `SearchIndex`, `SetDefaultAuthorizer`, `SetLoggingOptions`, `SetV2LoggingLevel`, `SetV2LoggingOptions`, `StartAuditMitigationActionsTask`, `StartDetectMitigationActionsTask`, `StartOnDemandAuditTask`, `StartThingRegistrationTask`, `StopThingRegistrationTask`, `TestAuthorization`, `TestInvokeAuthorizer`, `TransferCertificate`, `UpdateAccountAuditConfiguration`, `UpdateAuditSuppression`, `UpdateAuthorizer`, `UpdateCACertificate`, `UpdateCertificateProvider`, `UpdateCommand`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateDomainConfiguration`, `UpdateDynamicThingGroup`, `UpdateEncryptionConfiguration`, `UpdateEventConfigurations`, `UpdateFleetMetric`, `UpdateIndexingConfiguration`, `UpdateMitigationAction`, `UpdatePackage`, `UpdatePackageConfiguration`, `UpdatePackageVersion`, `UpdateProvisioningTemplate`, `UpdateRoleAlias`, `UpdateScheduledAudit`, `UpdateSecurityProfile`, `UpdateStream`, `UpdateTopicRuleDestination`, `ValidateSecurityProfileBehaviors`
+
+**Known differences**
+
+- There is no MQTT broker and no IoT Jobs data plane: devices cannot connect, and a job execution stays QUEUED until it is canceled.
+- Certificates are signed by the emulator and authenticate nothing; IoT policies are stored and not enforced; CA certificates cannot be registered.
+- Topic rules deliver to SQS, SNS, Lambda, Kinesis, Firehose, S3 and republish; other actions are refused. SQL covers SELECT, FROM, WHERE, arithmetic, comparisons and a short list of functions; anything else is a SqlParseException.
+- Job rollout, abort, retry, timeout and scheduling settings, documentSource and job templates are refused.
+- Thing type mqtt5Configuration and dynamic thing groups are not supported.
+
+### IoT Data Plane (`aws/iotdata`)
+
+**L0** (4): `DeleteConnection`, `GetConnection`, `ListSubscriptions`, `SendDirectMessage`
+
+**Known differences**
+
+- There is no MQTT broker: clients cannot subscribe. Published messages reach IoT Core topic rules and the shadow topics' own actions.
+- MQTT 5 message properties are refused; connection and subscription operations are not served.
 
 ### Amazon MSK (`aws/kafka`)
 
@@ -685,6 +804,16 @@ This page cannot list everything that is missing:
 - TestState refuses context, stateConfiguration, activities, .sync and .waitForTaskToken (without a mock) and Map or Parallel without a mock; a Wait is not slept through.
 - A task in flight when state is exported runs again after import (at-least-once).
 
+### Shield (`aws/shield`)
+
+**L0** (22): `AssociateDRTLogBucket`, `AssociateDRTRole`, `AssociateHealthCheck`, `AssociateProactiveEngagementDetails`, `CreateProtectionGroup`, `DeleteProtectionGroup`, `DeleteSubscription`, `DescribeAttack`, `DescribeAttackStatistics`, `DescribeDRTAccess`, `DescribeEmergencyContactSettings`, `DescribeProtectionGroup`, `DisableProactiveEngagement`, `DisassociateDRTLogBucket`, `DisassociateDRTRole`, `DisassociateHealthCheck`, `EnableProactiveEngagement`, `ListAttacks`, `ListProtectionGroups`, `ListResourcesInProtectionGroup`, `UpdateEmergencyContactSettings`, `UpdateProtectionGroup`
+
+**Known differences**
+
+- Nothing is protected and no attack is ever detected: the subscription and protections are records only.
+- Protected resources are checked by the shape of their ARN, not for existence.
+- Protection groups, attacks, DRT access, health checks and proactive engagement are not served.
+
 ### Simple Notification Service (`aws/sns`)
 
 **L1** (2): `GetDataProtectionPolicy`, `PutDataProtectionPolicy`
@@ -732,6 +861,25 @@ This page cannot list everything that is missing:
 - Trust policy conditions on keys MCLE does not know, such as aws:PrincipalOrgID or sts:SourceIdentity, are not met.
 - AssumeRole of a role MCLE does not hold is judged by the caller's own policies only.
 
+### AWS Support (`aws/support`)
+
+**L0** (12): `CompleteAttachmentUpload`, `DescribeAttachmentUploadStatus`, `DescribeCreateCaseOptions`, `DescribeServices`, `DescribeSupportedLanguages`, `DescribeTrustedAdvisorCheckRefreshStatuses`, `DescribeTrustedAdvisorCheckResult`, `DescribeTrustedAdvisorCheckSummaries`, `DescribeTrustedAdvisorChecks`, `GetAttachmentDownloadLink`, `GetAttachmentUploadLinks`, `RefreshTrustedAdvisorCheck`
+
+**Known differences**
+
+- Cases are records only: nobody answers them and no email is sent.
+- Services and categories, Trusted Advisor and attachment upload URLs are not served.
+- No support plan is required.
+
+### Simple Workflow (`aws/swf`)
+
+**Known differences**
+
+- Lambda tasks are refused: a ScheduleLambdaFunction decision fails the whole RespondDecisionTaskCompleted call with OperationNotPermittedFault.
+- A poll with no task is held 5 seconds, not 60.
+- Timers and timeouts are applied when the domain is next called, with their own times in the history.
+- Service quotas on request rates and on registered domains and types are not enforced.
+
 ### Resource Groups Tagging API (`aws/tagging`)
 
 **L0** (4): `DescribeReportCreation`, `GetComplianceSummary`, `ListRequiredTags`, `StartReportCreation`
@@ -740,6 +888,15 @@ This page cannot list everything that is missing:
 
 - Covers S3 buckets, SQS, SNS, Lambda, DynamoDB, Kinesis, Secrets Manager, KMS, Step Functions, EventBridge rules, CloudWatch log groups, Pipes, Data Firehose, MSK and schedule groups; tags on other resources are not listed.
 - Compliance reports and tag policies are not modelled.
+
+### Transfer Family (`aws/transfer`)
+
+**L0** (54): `CreateAccess`, `CreateAgreement`, `CreateConnector`, `CreateProfile`, `CreateWebApp`, `CreateWorkflow`, `DeleteAccess`, `DeleteAgreement`, `DeleteCertificate`, `DeleteConnector`, `DeleteHostKey`, `DeleteProfile`, `DeleteWebApp`, `DeleteWebAppCustomization`, `DeleteWorkflow`, `DescribeAccess`, `DescribeAgreement`, `DescribeCertificate`, `DescribeConnector`, `DescribeExecution`, `DescribeHostKey`, `DescribeProfile`, `DescribeSecurityPolicy`, `DescribeWebApp`, `DescribeWebAppCustomization`, `DescribeWorkflow`, `ImportCertificate`, `ImportHostKey`, `ListAccesses`, `ListAgreements`, `ListCertificates`, `ListConnectors`, `ListExecutions`, `ListFileTransferResults`, `ListHostKeys`, `ListProfiles`, `ListSecurityPolicies`, `ListWebApps`, `ListWorkflows`, `SendWorkflowStepState`, `StartDirectoryListing`, `StartFileTransfer`, `StartRemoteDelete`, `StartRemoteMove`, `TestConnection`, `TestIdentityProvider`, `UpdateAccess`, `UpdateAgreement`, `UpdateCertificate`, `UpdateConnector`, `UpdateHostKey`, `UpdateProfile`, `UpdateWebApp`, `UpdateWebAppCustomization`
+
+**Known differences**
+
+- No protocol endpoint listens: a server is ONLINE as a record only, and no file can be transferred.
+- Host keys, managed workflows, connectors, AS2 agreements, profiles, certificates, accesses and web apps are not served.
 
 ### Verified Permissions (`aws/verifiedpermissions`)
 

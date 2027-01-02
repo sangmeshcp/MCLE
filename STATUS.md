@@ -10,6 +10,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
+| aws | [Account Management](#aws-account) | T2 | custom | 18 | 11 | 0 | 7 | 0 | 18/18 |
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 39 | 0 | 16 | 0 | 55/55 |
 | aws | [Private CA](#aws-acm-pca) | T2 | custom | 23 | 5 | 0 | 18 | 0 | 23/23 |
 | aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 12 | 0 | 112 | 0 | 124/124 |
@@ -33,9 +34,16 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudFront KeyValueStore](#aws-cloudfrontkeyvaluestore) | T2 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | aws | [CloudTrail](#aws-cloudtrail) | T1 | custom | 60 | 36 | 0 | 24 | 0 | 60/60 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 40 | 0 | 19 | 0 | 59/59 |
+| aws | [CodeArtifact](#aws-codeartifact) | T2 | custom | 48 | 24 | 2 | 22 | 0 | 48/48 |
+| aws | [CodeBuild](#aws-codebuild) | T2 | custom | 59 | 45 | 2 | 12 | 0 | 59/59 |
+| aws | [CodeCommit](#aws-codecommit) | T2 | custom | 80 | 31 | 0 | 49 | 0 | 80/80 |
+| aws | [CodeConnections](#aws-codeconnections) | T2 | custom | 27 | 15 | 0 | 12 | 0 | 27/27 |
+| aws | [CodeDeploy](#aws-codedeploy) | T2 | custom | 47 | 27 | 1 | 19 | 0 | 47/47 |
+| aws | [CodePipeline](#aws-codepipeline) | T2 | custom | 44 | 29 | 1 | 14 | 0 | 44/44 |
 | aws | [Cognito identity pools](#aws-cognitoidentity) | T1 | custom | 23 | 0 | 0 | 23 | 0 | 23/23 |
 | aws | [Cognito user pools](#aws-cognitoidp) | T1 | custom | 169 | 73 | 0 | 96 | 0 | 169/169 |
 | aws | [Config](#aws-config) | T1 | custom | 102 | 69 | 0 | 33 | 0 | 102/102 |
+| aws | [Cost Explorer](#aws-costexplorer) | T2 | custom | 47 | 24 | 6 | 17 | 0 | 47/47 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 15 | 3 | 44 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -50,11 +58,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 58 | 15 | 0 | 43 | 0 | 58/58 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Data Firehose](#aws-firehose) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
+| aws | [S3 Glacier](#aws-glacier) | T2 | custom | 33 | 8 | 0 | 25 | 0 | 33/33 |
 | aws | [Glue](#aws-glue) | T2 | custom | 318 | 208 | 12 | 98 | 0 | 318/318 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 211 | 59 | 0 | 152 | 0 | 211/211 |
 | aws | [IAM Identity Center identity store](#aws-identitystore) | T0 | custom | 22 | 1 | 0 | 21 | 0 | 22/22 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
+| aws | [IoT Core](#aws-iot) | T2 | custom | 272 | 190 | 0 | 82 | 0 | 272/272 |
+| aws | [IoT Data Plane](#aws-iotdata) | T2 | custom | 11 | 4 | 0 | 7 | 0 | 11/11 |
 | aws | [Amazon MSK](#aws-kafka) | T1 | custom | 73 | 41 | 0 | 32 | 0 | 73/73 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 17 | 1 | 39 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 12 | 0 | 44 | 0 | 56/56 |
@@ -80,12 +91,16 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 12 | 0 | 59 | 0 | 71/71 |
 | aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 124 | 73 | 0 | 51 | 0 | 124/124 |
 | aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 0 | 0 | 37 | 0 | 37/37 |
+| aws | [Shield](#aws-shield) | T2 | custom | 36 | 22 | 0 | 14 | 0 | 36/36 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 6 | 2 | 34 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 0 | 0 | 23 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 105 | 1 | 48 | 0 | 154/154 |
 | aws | [IAM Identity Center](#aws-ssoadmin) | T0 | custom | 79 | 43 | 0 | 36 | 0 | 79/79 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 9 | 0 | 6 | 0 | 15/15 |
+| aws | [AWS Support](#aws-support) | T2 | custom | 20 | 12 | 0 | 8 | 0 | 20/20 |
+| aws | [Simple Workflow](#aws-swf) | T2 | custom | 39 | 0 | 0 | 39 | 0 | 39/39 |
 | aws | [Resource Groups Tagging API](#aws-tagging) | T1 | custom | 9 | 4 | 0 | 5 | 0 | 9/9 |
+| aws | [Transfer Family](#aws-transfer) | T2 | custom | 71 | 54 | 0 | 17 | 0 | 71/71 |
 | aws | [Verified Permissions](#aws-verifiedpermissions) | T2 | custom | 34 | 11 | 0 | 23 | 0 | 34/34 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 31 | 0 | 33 | 0 | 64/64 |
 | aws | [X-Ray](#aws-xray) | T0 | custom | 38 | 17 | 0 | 21 | 0 | 38/38 |
@@ -264,6 +279,31 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 - **P3:** CI/build integrations, `mcle tf`, seeding.
 
 ## Services
+
+### aws-account
+
+Account Management — `mcle-svc-aws-account` — spec `specs/aws/api/account.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2021-02-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptPrimaryEmailUpdate` | L0 | — | `account:AcceptPrimaryEmailUpdate` | — | none | control |
+| `DeleteAlternateContact` | L2 | ✔ | `account:DeleteAlternateContact` | custom | none | control |
+| `DisableRegion` | L0 | — | `account:DisableRegion` | — | none | control |
+| `EnableRegion` | L0 | — | `account:EnableRegion` | — | none | control |
+| `GetAccountInformation` | L0 | — | `account:GetAccountInformation` | — | none | control |
+| `GetAlternateContact` | L2 | ✔ | `account:GetAlternateContact` | custom | none | control |
+| `GetContactInformation` | L2 | ✔ | `account:GetContactInformation` | custom | none | control |
+| `GetGovCloudAccountInformation` | L0 | — | `account:GetGovCloudAccountInformation` | — | none | control |
+| `GetPrimaryEmail` | L0 | — | `account:GetPrimaryEmail` | — | none | control |
+| `GetPrimaryEmailUpdateStatus` | L0 | — | `account:GetPrimaryEmailUpdateStatus` | — | none | control |
+| `GetRegionOptStatus` | L2 | ✔ | `account:GetRegionOptStatus` | custom | none | control |
+| `ListRegions` | L2 | ✔ | `account:ListRegions` | custom | none | control |
+| `PutAccountName` | L0 | — | `account:PutAccountName` | — | none | control |
+| `PutAlternateContact` | L2 | ✔ | `account:PutAlternateContact` | custom | none | control |
+| `PutContactInformation` | L2 | ✔ | `account:PutContactInformation` | custom | none | control |
+| `SendPhoneNumberVerification` | L0 | — | `account:SendPhoneNumberVerification` | — | none | control |
+| `StartPrimaryEmailUpdate` | L0 | — | `account:StartPrimaryEmailUpdate` | — | none | control |
+| `VerifyPhoneNumber` | L0 | — | `account:VerifyPhoneNumber` | — | none | control |
 
 ### aws-acm
 
@@ -1781,6 +1821,353 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `UpdateOTelEnrichment` | L0 | — | `monitoring:UpdateOTelEnrichment` | — | none | control |
 | `UpdateResourceMetricsConfiguration` | L0 | — | `monitoring:UpdateResourceMetricsConfiguration` | — | none | control |
 
+### aws-codeartifact
+
+CodeArtifact — `mcle-svc-aws-codeartifact` — spec `specs/aws/api/codeartifact.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-09-22), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateExternalConnection` | L2 | ✔ | `codeartifact:AssociateExternalConnection` | custom | none | control |
+| `CopyPackageVersions` | L0 | — | `codeartifact:CopyPackageVersions` | — | none | control |
+| `CreateDomain` | L2 | ✔ | `codeartifact:CreateDomain` | custom | none | control |
+| `CreatePackageGroup` | L0 | — | `codeartifact:CreatePackageGroup` | — | none | control |
+| `CreateRepository` | L2 | ✔ | `codeartifact:CreateRepository` | custom | none | control |
+| `DeleteDomain` | L2 | ✔ | `codeartifact:DeleteDomain` | custom | none | control |
+| `DeleteDomainPermissionsPolicy` | L2 | ✔ | `codeartifact:DeleteDomainPermissionsPolicy` | custom | none | control |
+| `DeletePackage` | L0 | — | `codeartifact:DeletePackage` | — | none | control |
+| `DeletePackageGroup` | L0 | — | `codeartifact:DeletePackageGroup` | — | none | control |
+| `DeletePackageVersions` | L0 | — | `codeartifact:DeletePackageVersions` | — | none | control |
+| `DeleteRepository` | L2 | ✔ | `codeartifact:DeleteRepository` | custom | none | control |
+| `DeleteRepositoryPermissionsPolicy` | L2 | ✔ | `codeartifact:DeleteRepositoryPermissionsPolicy` | custom | none | control |
+| `DescribeDomain` | L2 | ✔ | `codeartifact:DescribeDomain` | custom | none | control |
+| `DescribePackage` | L0 | — | `codeartifact:DescribePackage` | — | none | control |
+| `DescribePackageGroup` | L0 | — | `codeartifact:DescribePackageGroup` | — | none | control |
+| `DescribePackageVersion` | L0 | — | `codeartifact:DescribePackageVersion` | — | none | control |
+| `DescribeRepository` | L2 | ✔ | `codeartifact:DescribeRepository` | custom | none | control |
+| `DisassociateExternalConnection` | L2 | ✔ | `codeartifact:DisassociateExternalConnection` | custom | none | control |
+| `DisposePackageVersions` | L0 | — | `codeartifact:DisposePackageVersions` | — | none | control |
+| `GetAssociatedPackageGroup` | L0 | — | `codeartifact:GetAssociatedPackageGroup` | — | none | control |
+| `GetAuthorizationToken` | L1 | ✔ | `codeartifact:GetAuthorizationToken` | custom | none | control |
+| `GetDomainPermissionsPolicy` | L2 | ✔ | `codeartifact:GetDomainPermissionsPolicy` | custom | none | control |
+| `GetPackageVersionAsset` | L0 | — | `codeartifact:GetPackageVersionAsset` | — | none | control |
+| `GetPackageVersionReadme` | L0 | — | `codeartifact:GetPackageVersionReadme` | — | none | control |
+| `GetRepositoryEndpoint` | L1 | ✔ | `codeartifact:GetRepositoryEndpoint` | custom | none | control |
+| `GetRepositoryPermissionsPolicy` | L2 | ✔ | `codeartifact:GetRepositoryPermissionsPolicy` | custom | none | control |
+| `ListAllowedRepositoriesForGroup` | L0 | — | `codeartifact:ListAllowedRepositoriesForGroup` | — | none | control |
+| `ListAssociatedPackages` | L0 | — | `codeartifact:ListAssociatedPackages` | — | none | control |
+| `ListDomains` | L2 | ✔ | `codeartifact:ListDomains` | custom | none | control |
+| `ListPackageGroups` | L0 | — | `codeartifact:ListPackageGroups` | — | none | control |
+| `ListPackageVersionAssets` | L0 | — | `codeartifact:ListPackageVersionAssets` | — | none | control |
+| `ListPackageVersionDependencies` | L0 | — | `codeartifact:ListPackageVersionDependencies` | — | none | control |
+| `ListPackageVersions` | L0 | — | `codeartifact:ListPackageVersions` | — | none | control |
+| `ListPackages` | L2 | ✔ | `codeartifact:ListPackages` | custom | none | control |
+| `ListRepositories` | L2 | ✔ | `codeartifact:ListRepositories` | custom | none | control |
+| `ListRepositoriesInDomain` | L2 | ✔ | `codeartifact:ListRepositoriesInDomain` | custom | none | control |
+| `ListSubPackageGroups` | L0 | — | `codeartifact:ListSubPackageGroups` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `codeartifact:ListTagsForResource` | custom | none | control |
+| `PublishPackageVersion` | L0 | — | `codeartifact:PublishPackageVersion` | — | none | control |
+| `PutDomainPermissionsPolicy` | L2 | ✔ | `codeartifact:PutDomainPermissionsPolicy` | custom | none | control |
+| `PutPackageOriginConfiguration` | L0 | — | `codeartifact:PutPackageOriginConfiguration` | — | none | control |
+| `PutRepositoryPermissionsPolicy` | L2 | ✔ | `codeartifact:PutRepositoryPermissionsPolicy` | custom | none | control |
+| `TagResource` | L2 | ✔ | `codeartifact:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `codeartifact:UntagResource` | custom | none | control |
+| `UpdatePackageGroup` | L0 | — | `codeartifact:UpdatePackageGroup` | — | none | control |
+| `UpdatePackageGroupOriginConfiguration` | L0 | — | `codeartifact:UpdatePackageGroupOriginConfiguration` | — | none | control |
+| `UpdatePackageVersionsStatus` | L0 | — | `codeartifact:UpdatePackageVersionsStatus` | — | none | control |
+| `UpdateRepository` | L2 | ✔ | `codeartifact:UpdateRepository` | custom | none | control |
+
+### aws-codebuild
+
+CodeBuild — `mcle-svc-aws-codebuild` — spec `specs/aws/api/codebuild.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-10-06), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchDeleteBuilds` | L2 | ✔ | `codebuild:BatchDeleteBuilds` | custom | none | control |
+| `BatchGetBuildBatches` | L0 | — | `codebuild:BatchGetBuildBatches` | — | none | control |
+| `BatchGetBuilds` | L2 | ✔ | `codebuild:BatchGetBuilds` | custom | none | control |
+| `BatchGetCommandExecutions` | L0 | — | `codebuild:BatchGetCommandExecutions` | — | none | control |
+| `BatchGetFleets` | L0 | — | `codebuild:BatchGetFleets` | — | none | control |
+| `BatchGetProjects` | L2 | ✔ | `codebuild:BatchGetProjects` | custom | none | control |
+| `BatchGetReportGroups` | L0 | — | `codebuild:BatchGetReportGroups` | — | none | control |
+| `BatchGetReports` | L0 | — | `codebuild:BatchGetReports` | — | none | control |
+| `BatchGetSandboxes` | L0 | — | `codebuild:BatchGetSandboxes` | — | none | control |
+| `CreateFleet` | L0 | — | `codebuild:CreateFleet` | — | none | control |
+| `CreateProject` | L2 | ✔ | `codebuild:CreateProject` | custom | none | control |
+| `CreateReportGroup` | L0 | — | `codebuild:CreateReportGroup` | — | none | control |
+| `CreateWebhook` | L0 | — | `codebuild:CreateWebhook` | — | none | control |
+| `DeleteBuildBatch` | L0 | — | `codebuild:DeleteBuildBatch` | — | none | control |
+| `DeleteFleet` | L0 | — | `codebuild:DeleteFleet` | — | none | control |
+| `DeleteProject` | L2 | ✔ | `codebuild:DeleteProject` | custom | none | control |
+| `DeleteReport` | L0 | — | `codebuild:DeleteReport` | — | none | control |
+| `DeleteReportGroup` | L0 | — | `codebuild:DeleteReportGroup` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `codebuild:DeleteResourcePolicy` | — | none | control |
+| `DeleteSourceCredentials` | L2 | ✔ | `codebuild:DeleteSourceCredentials` | custom | none | control |
+| `DeleteWebhook` | L0 | — | `codebuild:DeleteWebhook` | — | none | control |
+| `DescribeCodeCoverages` | L0 | — | `codebuild:DescribeCodeCoverages` | — | none | control |
+| `DescribeTestCases` | L0 | — | `codebuild:DescribeTestCases` | — | none | control |
+| `GetReportGroupTrend` | L0 | — | `codebuild:GetReportGroupTrend` | — | none | control |
+| `GetResourcePolicy` | L0 | — | `codebuild:GetResourcePolicy` | — | none | control |
+| `ImportSourceCredentials` | L2 | ✔ | `codebuild:ImportSourceCredentials` | custom | none | control |
+| `InvalidateProjectCache` | L0 | — | `codebuild:InvalidateProjectCache` | — | none | control |
+| `ListBuildBatches` | L0 | — | `codebuild:ListBuildBatches` | — | none | control |
+| `ListBuildBatchesForProject` | L0 | — | `codebuild:ListBuildBatchesForProject` | — | none | control |
+| `ListBuilds` | L2 | ✔ | `codebuild:ListBuilds` | custom | none | control |
+| `ListBuildsForProject` | L2 | ✔ | `codebuild:ListBuildsForProject` | custom | none | control |
+| `ListCommandExecutionsForSandbox` | L0 | — | `codebuild:ListCommandExecutionsForSandbox` | — | none | control |
+| `ListCuratedEnvironmentImages` | L0 | — | `codebuild:ListCuratedEnvironmentImages` | — | none | control |
+| `ListFleets` | L0 | — | `codebuild:ListFleets` | — | none | control |
+| `ListProjects` | L2 | ✔ | `codebuild:ListProjects` | custom | none | control |
+| `ListReportGroups` | L0 | — | `codebuild:ListReportGroups` | — | none | control |
+| `ListReports` | L0 | — | `codebuild:ListReports` | — | none | control |
+| `ListReportsForReportGroup` | L0 | — | `codebuild:ListReportsForReportGroup` | — | none | control |
+| `ListSandboxes` | L0 | — | `codebuild:ListSandboxes` | — | none | control |
+| `ListSandboxesForProject` | L0 | — | `codebuild:ListSandboxesForProject` | — | none | control |
+| `ListSharedProjects` | L0 | — | `codebuild:ListSharedProjects` | — | none | control |
+| `ListSharedReportGroups` | L0 | — | `codebuild:ListSharedReportGroups` | — | none | control |
+| `ListSourceCredentials` | L2 | ✔ | `codebuild:ListSourceCredentials` | custom | none | control |
+| `PutResourcePolicy` | L0 | — | `codebuild:PutResourcePolicy` | — | none | control |
+| `RetryBuild` | L0 | — | `codebuild:RetryBuild` | — | none | control |
+| `RetryBuildBatch` | L0 | — | `codebuild:RetryBuildBatch` | — | none | control |
+| `StartBuild` | L1 | ✔ | `codebuild:StartBuild` | custom | none | control |
+| `StartBuildBatch` | L1 | ✔ | `codebuild:StartBuildBatch` | custom | none | control |
+| `StartCommandExecution` | L0 | — | `codebuild:StartCommandExecution` | — | none | control |
+| `StartSandbox` | L0 | — | `codebuild:StartSandbox` | — | none | control |
+| `StartSandboxConnection` | L0 | — | `codebuild:StartSandboxConnection` | — | none | control |
+| `StopBuild` | L0 | — | `codebuild:StopBuild` | — | none | control |
+| `StopBuildBatch` | L0 | — | `codebuild:StopBuildBatch` | — | none | control |
+| `StopSandbox` | L0 | — | `codebuild:StopSandbox` | — | none | control |
+| `UpdateFleet` | L0 | — | `codebuild:UpdateFleet` | — | none | control |
+| `UpdateProject` | L2 | ✔ | `codebuild:UpdateProject` | custom | none | control |
+| `UpdateProjectVisibility` | L0 | — | `codebuild:UpdateProjectVisibility` | — | none | control |
+| `UpdateReportGroup` | L0 | — | `codebuild:UpdateReportGroup` | — | none | control |
+| `UpdateWebhook` | L0 | — | `codebuild:UpdateWebhook` | — | none | control |
+
+### aws-codecommit
+
+CodeCommit — `mcle-svc-aws-codecommit` — spec `specs/aws/api/codecommit.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-04-13), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateApprovalRuleTemplateWithRepository` | L0 | — | `codecommit:AssociateApprovalRuleTemplateWithRepository` | — | none | control |
+| `BatchAssociateApprovalRuleTemplateWithRepositories` | L0 | — | `codecommit:BatchAssociateApprovalRuleTemplateWithRepositories` | — | none | control |
+| `BatchDescribeMergeConflicts` | L0 | — | `codecommit:BatchDescribeMergeConflicts` | — | none | control |
+| `BatchDisassociateApprovalRuleTemplateFromRepositories` | L0 | — | `codecommit:BatchDisassociateApprovalRuleTemplateFromRepositories` | — | none | control |
+| `BatchGetCommits` | L2 | ✔ | `codecommit:BatchGetCommits` | custom | none | control |
+| `BatchGetRepositories` | L2 | ✔ | `codecommit:BatchGetRepositories` | custom | none | control |
+| `CreateApprovalRuleTemplate` | L0 | — | `codecommit:CreateApprovalRuleTemplate` | — | none | control |
+| `CreateBranch` | L2 | ✔ | `codecommit:CreateBranch` | custom | none | control |
+| `CreateCommit` | L2 | ✔ | `codecommit:CreateCommit` | custom | none | control |
+| `CreatePullRequest` | L2 | ✔ | `codecommit:CreatePullRequest` | custom | none | control |
+| `CreatePullRequestApprovalRule` | L0 | — | `codecommit:CreatePullRequestApprovalRule` | — | none | control |
+| `CreateRepository` | L2 | ✔ | `codecommit:CreateRepository` | custom | none | control |
+| `CreateUnreferencedMergeCommit` | L0 | — | `codecommit:CreateUnreferencedMergeCommit` | — | none | control |
+| `DeleteApprovalRuleTemplate` | L0 | — | `codecommit:DeleteApprovalRuleTemplate` | — | none | control |
+| `DeleteBranch` | L2 | ✔ | `codecommit:DeleteBranch` | custom | none | control |
+| `DeleteCommentContent` | L2 | ✔ | `codecommit:DeleteCommentContent` | custom | none | control |
+| `DeleteFile` | L2 | ✔ | `codecommit:DeleteFile` | custom | none | control |
+| `DeletePullRequestApprovalRule` | L0 | — | `codecommit:DeletePullRequestApprovalRule` | — | none | control |
+| `DeleteRepository` | L2 | ✔ | `codecommit:DeleteRepository` | custom | none | control |
+| `DescribeMergeConflicts` | L0 | — | `codecommit:DescribeMergeConflicts` | — | none | control |
+| `DescribePullRequestEvents` | L0 | — | `codecommit:DescribePullRequestEvents` | — | none | control |
+| `DisassociateApprovalRuleTemplateFromRepository` | L0 | — | `codecommit:DisassociateApprovalRuleTemplateFromRepository` | — | none | control |
+| `EvaluatePullRequestApprovalRules` | L0 | — | `codecommit:EvaluatePullRequestApprovalRules` | — | none | control |
+| `GetApprovalRuleTemplate` | L0 | — | `codecommit:GetApprovalRuleTemplate` | — | none | control |
+| `GetBlob` | L2 | ✔ | `codecommit:GetBlob` | custom | none | control |
+| `GetBlobDifferences` | L0 | — | `codecommit:GetBlobDifferences` | — | none | control |
+| `GetBranch` | L2 | ✔ | `codecommit:GetBranch` | custom | none | control |
+| `GetComment` | L2 | ✔ | `codecommit:GetComment` | custom | none | control |
+| `GetCommentReactions` | L0 | — | `codecommit:GetCommentReactions` | — | none | control |
+| `GetCommentsForComparedCommit` | L2 | ✔ | `codecommit:GetCommentsForComparedCommit` | custom | none | control |
+| `GetCommentsForPullRequest` | L2 | ✔ | `codecommit:GetCommentsForPullRequest` | custom | none | control |
+| `GetCommit` | L2 | ✔ | `codecommit:GetCommit` | custom | none | control |
+| `GetDifferences` | L2 | ✔ | `codecommit:GetDifferences` | custom | none | control |
+| `GetFile` | L2 | ✔ | `codecommit:GetFile` | custom | none | control |
+| `GetFolder` | L2 | ✔ | `codecommit:GetFolder` | custom | none | control |
+| `GetMergeCommit` | L0 | — | `codecommit:GetMergeCommit` | — | none | control |
+| `GetMergeConflicts` | L2 | ✔ | `codecommit:GetMergeConflicts` | custom | none | control |
+| `GetMergeOptions` | L2 | ✔ | `codecommit:GetMergeOptions` | custom | none | control |
+| `GetPullRequest` | L2 | ✔ | `codecommit:GetPullRequest` | custom | none | control |
+| `GetPullRequestApprovalStates` | L0 | — | `codecommit:GetPullRequestApprovalStates` | — | none | control |
+| `GetPullRequestOverrideState` | L0 | — | `codecommit:GetPullRequestOverrideState` | — | none | control |
+| `GetRepository` | L2 | ✔ | `codecommit:GetRepository` | custom | none | control |
+| `GetRepositoryTriggers` | L2 | ✔ | `codecommit:GetRepositoryTriggers` | custom | none | control |
+| `ListApprovalRuleTemplates` | L0 | — | `codecommit:ListApprovalRuleTemplates` | — | none | control |
+| `ListAssociatedApprovalRuleTemplatesForRepository` | L0 | — | `codecommit:ListAssociatedApprovalRuleTemplatesForRepository` | — | none | control |
+| `ListBranches` | L2 | ✔ | `codecommit:ListBranches` | custom | none | control |
+| `ListFileCommitHistory` | L0 | — | `codecommit:ListFileCommitHistory` | — | none | control |
+| `ListPullRequests` | L2 | ✔ | `codecommit:ListPullRequests` | custom | none | control |
+| `ListRepositories` | L2 | ✔ | `codecommit:ListRepositories` | custom | none | control |
+| `ListRepositoriesForApprovalRuleTemplate` | L0 | — | `codecommit:ListRepositoriesForApprovalRuleTemplate` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `codecommit:ListTagsForResource` | custom | none | control |
+| `MergeBranchesByFastForward` | L2 | ✔ | `codecommit:MergeBranchesByFastForward` | custom | none | control |
+| `MergeBranchesBySquash` | L2 | ✔ | `codecommit:MergeBranchesBySquash` | custom | none | control |
+| `MergeBranchesByThreeWay` | L2 | ✔ | `codecommit:MergeBranchesByThreeWay` | custom | none | control |
+| `MergePullRequestByFastForward` | L2 | ✔ | `codecommit:MergePullRequestByFastForward` | custom | none | control |
+| `MergePullRequestBySquash` | L2 | ✔ | `codecommit:MergePullRequestBySquash` | custom | none | control |
+| `MergePullRequestByThreeWay` | L2 | ✔ | `codecommit:MergePullRequestByThreeWay` | custom | none | control |
+| `OverridePullRequestApprovalRules` | L0 | — | `codecommit:OverridePullRequestApprovalRules` | — | none | control |
+| `PostCommentForComparedCommit` | L2 | ✔ | `codecommit:PostCommentForComparedCommit` | custom | none | control |
+| `PostCommentForPullRequest` | L2 | ✔ | `codecommit:PostCommentForPullRequest` | custom | none | control |
+| `PostCommentReply` | L2 | ✔ | `codecommit:PostCommentReply` | custom | none | control |
+| `PutCommentReaction` | L0 | — | `codecommit:PutCommentReaction` | — | none | control |
+| `PutFile` | L2 | ✔ | `codecommit:PutFile` | custom | none | control |
+| `PutRepositoryTriggers` | L2 | ✔ | `codecommit:PutRepositoryTriggers` | custom | none | control |
+| `TagResource` | L2 | ✔ | `codecommit:TagResource` | custom | none | control |
+| `TestRepositoryTriggers` | L2 | ✔ | `codecommit:TestRepositoryTriggers` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `codecommit:UntagResource` | custom | none | control |
+| `UpdateApprovalRuleTemplateContent` | L0 | — | `codecommit:UpdateApprovalRuleTemplateContent` | — | none | control |
+| `UpdateApprovalRuleTemplateDescription` | L0 | — | `codecommit:UpdateApprovalRuleTemplateDescription` | — | none | control |
+| `UpdateApprovalRuleTemplateName` | L0 | — | `codecommit:UpdateApprovalRuleTemplateName` | — | none | control |
+| `UpdateComment` | L2 | ✔ | `codecommit:UpdateComment` | custom | none | control |
+| `UpdateDefaultBranch` | L2 | ✔ | `codecommit:UpdateDefaultBranch` | custom | none | control |
+| `UpdatePullRequestApprovalRuleContent` | L0 | — | `codecommit:UpdatePullRequestApprovalRuleContent` | — | none | control |
+| `UpdatePullRequestApprovalState` | L0 | — | `codecommit:UpdatePullRequestApprovalState` | — | none | control |
+| `UpdatePullRequestDescription` | L2 | ✔ | `codecommit:UpdatePullRequestDescription` | custom | none | control |
+| `UpdatePullRequestStatus` | L2 | ✔ | `codecommit:UpdatePullRequestStatus` | custom | none | control |
+| `UpdatePullRequestTitle` | L2 | ✔ | `codecommit:UpdatePullRequestTitle` | custom | none | control |
+| `UpdateRepositoryDescription` | L2 | ✔ | `codecommit:UpdateRepositoryDescription` | custom | none | control |
+| `UpdateRepositoryEncryptionKey` | L0 | — | `codecommit:UpdateRepositoryEncryptionKey` | — | none | control |
+| `UpdateRepositoryName` | L2 | ✔ | `codecommit:UpdateRepositoryName` | custom | none | control |
+
+### aws-codeconnections
+
+CodeConnections — `mcle-svc-aws-codeconnections` — spec `specs/aws/api/codeconnections.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2023-12-01), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateConnection` | L2 | ✔ | `codeconnections:CreateConnection` | custom | none | control |
+| `CreateHost` | L2 | ✔ | `codeconnections:CreateHost` | custom | none | control |
+| `CreateRepositoryLink` | L0 | — | `codeconnections:CreateRepositoryLink` | — | none | control |
+| `CreateSyncConfiguration` | L0 | — | `codeconnections:CreateSyncConfiguration` | — | none | control |
+| `DeleteConnection` | L2 | ✔ | `codeconnections:DeleteConnection` | custom | none | control |
+| `DeleteHost` | L2 | ✔ | `codeconnections:DeleteHost` | custom | none | control |
+| `DeleteRepositoryLink` | L0 | — | `codeconnections:DeleteRepositoryLink` | — | none | control |
+| `DeleteSyncConfiguration` | L0 | — | `codeconnections:DeleteSyncConfiguration` | — | none | control |
+| `GetConnection` | L2 | ✔ | `codeconnections:GetConnection` | custom | none | control |
+| `GetHost` | L2 | ✔ | `codeconnections:GetHost` | custom | none | control |
+| `GetRepositoryLink` | L0 | — | `codeconnections:GetRepositoryLink` | — | none | control |
+| `GetRepositorySyncStatus` | L0 | — | `codeconnections:GetRepositorySyncStatus` | — | none | control |
+| `GetResourceSyncStatus` | L0 | — | `codeconnections:GetResourceSyncStatus` | — | none | control |
+| `GetSyncBlockerSummary` | L0 | — | `codeconnections:GetSyncBlockerSummary` | — | none | control |
+| `GetSyncConfiguration` | L0 | — | `codeconnections:GetSyncConfiguration` | — | none | control |
+| `ListConnections` | L2 | ✔ | `codeconnections:ListConnections` | custom | none | control |
+| `ListHosts` | L2 | ✔ | `codeconnections:ListHosts` | custom | none | control |
+| `ListRepositoryLinks` | L0 | — | `codeconnections:ListRepositoryLinks` | — | none | control |
+| `ListRepositorySyncDefinitions` | L0 | — | `codeconnections:ListRepositorySyncDefinitions` | — | none | control |
+| `ListSyncConfigurations` | L0 | — | `codeconnections:ListSyncConfigurations` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `codeconnections:ListTagsForResource` | custom | none | control |
+| `TagResource` | L2 | ✔ | `codeconnections:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `codeconnections:UntagResource` | custom | none | control |
+| `UpdateHost` | L2 | ✔ | `codeconnections:UpdateHost` | custom | none | control |
+| `UpdateRepositoryLink` | L0 | — | `codeconnections:UpdateRepositoryLink` | — | none | control |
+| `UpdateSyncBlocker` | L0 | — | `codeconnections:UpdateSyncBlocker` | — | none | control |
+| `UpdateSyncConfiguration` | L0 | — | `codeconnections:UpdateSyncConfiguration` | — | none | control |
+
+### aws-codedeploy
+
+CodeDeploy — `mcle-svc-aws-codedeploy` — spec `specs/aws/api/codedeploy.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-10-06), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddTagsToOnPremisesInstances` | L0 | — | `codedeploy:AddTagsToOnPremisesInstances` | — | none | control |
+| `BatchGetApplicationRevisions` | L0 | — | `codedeploy:BatchGetApplicationRevisions` | — | none | control |
+| `BatchGetApplications` | L2 | ✔ | `codedeploy:BatchGetApplications` | custom | none | control |
+| `BatchGetDeploymentGroups` | L0 | — | `codedeploy:BatchGetDeploymentGroups` | — | none | control |
+| `BatchGetDeploymentInstances` | L0 | — | `codedeploy:BatchGetDeploymentInstances` | — | none | control |
+| `BatchGetDeploymentTargets` | L0 | — | `codedeploy:BatchGetDeploymentTargets` | — | none | control |
+| `BatchGetDeployments` | L0 | — | `codedeploy:BatchGetDeployments` | — | none | control |
+| `BatchGetOnPremisesInstances` | L0 | — | `codedeploy:BatchGetOnPremisesInstances` | — | none | control |
+| `ContinueDeployment` | L0 | — | `codedeploy:ContinueDeployment` | — | none | control |
+| `CreateApplication` | L2 | ✔ | `codedeploy:CreateApplication` | custom | none | control |
+| `CreateDeployment` | L1 | ✔ | `codedeploy:CreateDeployment` | custom | none | control |
+| `CreateDeploymentConfig` | L2 | ✔ | `codedeploy:CreateDeploymentConfig` | custom | none | control |
+| `CreateDeploymentGroup` | L2 | ✔ | `codedeploy:CreateDeploymentGroup` | custom | none | control |
+| `DeleteApplication` | L2 | ✔ | `codedeploy:DeleteApplication` | custom | none | control |
+| `DeleteDeploymentConfig` | L2 | ✔ | `codedeploy:DeleteDeploymentConfig` | custom | none | control |
+| `DeleteDeploymentGroup` | L2 | ✔ | `codedeploy:DeleteDeploymentGroup` | custom | none | control |
+| `DeleteGitHubAccountToken` | L0 | — | `codedeploy:DeleteGitHubAccountToken` | — | none | control |
+| `DeleteResourcesByExternalId` | L0 | — | `codedeploy:DeleteResourcesByExternalId` | — | none | control |
+| `DeregisterOnPremisesInstance` | L0 | — | `codedeploy:DeregisterOnPremisesInstance` | — | none | control |
+| `GetApplication` | L2 | ✔ | `codedeploy:GetApplication` | custom | none | control |
+| `GetApplicationRevision` | L0 | — | `codedeploy:GetApplicationRevision` | — | none | control |
+| `GetDeployment` | L0 | — | `codedeploy:GetDeployment` | — | none | control |
+| `GetDeploymentConfig` | L2 | ✔ | `codedeploy:GetDeploymentConfig` | custom | none | control |
+| `GetDeploymentGroup` | L2 | ✔ | `codedeploy:GetDeploymentGroup` | custom | none | control |
+| `GetDeploymentInstance` | L0 | — | `codedeploy:GetDeploymentInstance` | — | none | control |
+| `GetDeploymentTarget` | L0 | — | `codedeploy:GetDeploymentTarget` | — | none | control |
+| `GetOnPremisesInstance` | L0 | — | `codedeploy:GetOnPremisesInstance` | — | none | control |
+| `ListApplicationRevisions` | L0 | — | `codedeploy:ListApplicationRevisions` | — | none | control |
+| `ListApplications` | L2 | ✔ | `codedeploy:ListApplications` | custom | none | control |
+| `ListDeploymentConfigs` | L2 | ✔ | `codedeploy:ListDeploymentConfigs` | custom | none | control |
+| `ListDeploymentGroups` | L2 | ✔ | `codedeploy:ListDeploymentGroups` | custom | none | control |
+| `ListDeploymentInstances` | L0 | — | `codedeploy:ListDeploymentInstances` | — | none | control |
+| `ListDeploymentTargets` | L0 | — | `codedeploy:ListDeploymentTargets` | — | none | control |
+| `ListDeployments` | L2 | ✔ | `codedeploy:ListDeployments` | custom | none | control |
+| `ListGitHubAccountTokenNames` | L0 | — | `codedeploy:ListGitHubAccountTokenNames` | — | none | control |
+| `ListOnPremisesInstances` | L0 | — | `codedeploy:ListOnPremisesInstances` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `codedeploy:ListTagsForResource` | custom | none | control |
+| `PutLifecycleEventHookExecutionStatus` | L0 | — | `codedeploy:PutLifecycleEventHookExecutionStatus` | — | none | control |
+| `RegisterApplicationRevision` | L0 | — | `codedeploy:RegisterApplicationRevision` | — | none | control |
+| `RegisterOnPremisesInstance` | L0 | — | `codedeploy:RegisterOnPremisesInstance` | — | none | control |
+| `RemoveTagsFromOnPremisesInstances` | L0 | — | `codedeploy:RemoveTagsFromOnPremisesInstances` | — | none | control |
+| `SkipWaitTimeForInstanceTermination` | L0 | — | `codedeploy:SkipWaitTimeForInstanceTermination` | — | none | control |
+| `StopDeployment` | L0 | — | `codedeploy:StopDeployment` | — | none | control |
+| `TagResource` | L2 | ✔ | `codedeploy:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `codedeploy:UntagResource` | custom | none | control |
+| `UpdateApplication` | L2 | ✔ | `codedeploy:UpdateApplication` | custom | none | control |
+| `UpdateDeploymentGroup` | L2 | ✔ | `codedeploy:UpdateDeploymentGroup` | custom | none | control |
+
+### aws-codepipeline
+
+CodePipeline — `mcle-svc-aws-codepipeline` — spec `specs/aws/api/codepipeline.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-07-09), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcknowledgeJob` | L0 | — | `codepipeline:AcknowledgeJob` | — | none | control |
+| `AcknowledgeThirdPartyJob` | L0 | — | `codepipeline:AcknowledgeThirdPartyJob` | — | none | control |
+| `CreateCustomActionType` | L0 | — | `codepipeline:CreateCustomActionType` | — | none | control |
+| `CreatePipeline` | L2 | ✔ | `codepipeline:CreatePipeline` | custom | none | control |
+| `DeleteCustomActionType` | L0 | — | `codepipeline:DeleteCustomActionType` | — | none | control |
+| `DeletePipeline` | L2 | ✔ | `codepipeline:DeletePipeline` | custom | none | control |
+| `DeleteWebhook` | L0 | — | `codepipeline:DeleteWebhook` | — | none | control |
+| `DeregisterWebhookWithThirdParty` | L0 | — | `codepipeline:DeregisterWebhookWithThirdParty` | — | none | control |
+| `DisableStageTransition` | L2 | ✔ | `codepipeline:DisableStageTransition` | custom | none | control |
+| `EnableStageTransition` | L2 | ✔ | `codepipeline:EnableStageTransition` | custom | none | control |
+| `GetActionType` | L0 | — | `codepipeline:GetActionType` | — | none | control |
+| `GetJobDetails` | L0 | — | `codepipeline:GetJobDetails` | — | none | control |
+| `GetPipeline` | L2 | ✔ | `codepipeline:GetPipeline` | custom | none | control |
+| `GetPipelineExecution` | L2 | ✔ | `codepipeline:GetPipelineExecution` | custom | none | control |
+| `GetPipelineState` | L2 | ✔ | `codepipeline:GetPipelineState` | custom | none | control |
+| `GetThirdPartyJobDetails` | L0 | — | `codepipeline:GetThirdPartyJobDetails` | — | none | control |
+| `ListActionExecutions` | L2 | ✔ | `codepipeline:ListActionExecutions` | custom | none | control |
+| `ListActionTypes` | L0 | — | `codepipeline:ListActionTypes` | — | none | control |
+| `ListDeployActionExecutionTargets` | L0 | — | `codepipeline:ListDeployActionExecutionTargets` | — | none | control |
+| `ListPipelineExecutions` | L2 | ✔ | `codepipeline:ListPipelineExecutions` | custom | none | control |
+| `ListPipelines` | L2 | ✔ | `codepipeline:ListPipelines` | custom | none | control |
+| `ListRuleExecutions` | L0 | — | `codepipeline:ListRuleExecutions` | — | none | control |
+| `ListRuleTypes` | L0 | — | `codepipeline:ListRuleTypes` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `codepipeline:ListTagsForResource` | custom | none | control |
+| `ListWebhooks` | L0 | — | `codepipeline:ListWebhooks` | — | none | control |
+| `OverrideStageCondition` | L0 | — | `codepipeline:OverrideStageCondition` | — | none | control |
+| `PollForJobs` | L0 | — | `codepipeline:PollForJobs` | — | none | control |
+| `PollForThirdPartyJobs` | L0 | — | `codepipeline:PollForThirdPartyJobs` | — | none | control |
+| `PutActionRevision` | L0 | — | `codepipeline:PutActionRevision` | — | none | control |
+| `PutApprovalResult` | L0 | — | `codepipeline:PutApprovalResult` | — | none | control |
+| `PutJobFailureResult` | L0 | — | `codepipeline:PutJobFailureResult` | — | none | control |
+| `PutJobSuccessResult` | L0 | — | `codepipeline:PutJobSuccessResult` | — | none | control |
+| `PutThirdPartyJobFailureResult` | L0 | — | `codepipeline:PutThirdPartyJobFailureResult` | — | none | control |
+| `PutThirdPartyJobSuccessResult` | L0 | — | `codepipeline:PutThirdPartyJobSuccessResult` | — | none | control |
+| `PutWebhook` | L0 | — | `codepipeline:PutWebhook` | — | none | control |
+| `RegisterWebhookWithThirdParty` | L0 | — | `codepipeline:RegisterWebhookWithThirdParty` | — | none | control |
+| `RetryStageExecution` | L0 | — | `codepipeline:RetryStageExecution` | — | none | control |
+| `RollbackStage` | L0 | — | `codepipeline:RollbackStage` | — | none | control |
+| `StartPipelineExecution` | L1 | ✔ | `codepipeline:StartPipelineExecution` | custom | none | control |
+| `StopPipelineExecution` | L0 | — | `codepipeline:StopPipelineExecution` | — | none | control |
+| `TagResource` | L2 | ✔ | `codepipeline:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `codepipeline:UntagResource` | custom | none | control |
+| `UpdateActionType` | L0 | — | `codepipeline:UpdateActionType` | — | none | control |
+| `UpdatePipeline` | L2 | ✔ | `codepipeline:UpdatePipeline` | custom | none | control |
+
 ### aws-cognitoidentity
 
 Cognito identity pools — `mcle-svc-aws-cognitoidentity` — spec `specs/aws/api/cognitoidentity.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-06-30), protocol `awsJson1_1`
@@ -2095,6 +2482,60 @@ Config — `mcle-svc-aws-config` — spec `specs/aws/api/config.json` (smithy, a
 | `StopConfigurationRecorder` | L2 | ✔ | `config:StopConfigurationRecorder` | custom | none | control |
 | `TagResource` | L2 | ✔ | `config:TagResource` | custom | none | control |
 | `UntagResource` | L2 | ✔ | `config:UntagResource` | custom | none | control |
+
+### aws-costexplorer
+
+Cost Explorer — `mcle-svc-aws-costexplorer` — spec `specs/aws/api/costexplorer.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-10-25), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAnomalyMonitor` | L2 | ✔ | `ce:CreateAnomalyMonitor` | custom | none | control |
+| `CreateAnomalySubscription` | L2 | ✔ | `ce:CreateAnomalySubscription` | custom | none | control |
+| `CreateCostCategoryDefinition` | L2 | ✔ | `ce:CreateCostCategoryDefinition` | custom | none | control |
+| `DeleteAnomalyMonitor` | L2 | ✔ | `ce:DeleteAnomalyMonitor` | custom | none | control |
+| `DeleteAnomalySubscription` | L2 | ✔ | `ce:DeleteAnomalySubscription` | custom | none | control |
+| `DeleteCostCategoryDefinition` | L2 | ✔ | `ce:DeleteCostCategoryDefinition` | custom | none | control |
+| `DescribeCostCategoryDefinition` | L2 | ✔ | `ce:DescribeCostCategoryDefinition` | custom | none | control |
+| `GetAnomalies` | L2 | ✔ | `ce:GetAnomalies` | custom | none | control |
+| `GetAnomalyMonitors` | L2 | ✔ | `ce:GetAnomalyMonitors` | custom | none | control |
+| `GetAnomalySubscriptions` | L2 | ✔ | `ce:GetAnomalySubscriptions` | custom | none | control |
+| `GetApproximateUsageRecords` | L0 | — | `ce:GetApproximateUsageRecords` | — | none | control |
+| `GetCommitmentPurchaseAnalysis` | L0 | — | `ce:GetCommitmentPurchaseAnalysis` | — | none | control |
+| `GetCostAndUsage` | L1 | ✔ | `ce:GetCostAndUsage` | custom | none | control |
+| `GetCostAndUsageComparisons` | L0 | — | `ce:GetCostAndUsageComparisons` | — | none | control |
+| `GetCostAndUsageWithResources` | L1 | ✔ | `ce:GetCostAndUsageWithResources` | custom | none | control |
+| `GetCostCategories` | L0 | — | `ce:GetCostCategories` | — | none | control |
+| `GetCostComparisonDrivers` | L0 | — | `ce:GetCostComparisonDrivers` | — | none | control |
+| `GetCostForecast` | L1 | ✔ | `ce:GetCostForecast` | custom | none | control |
+| `GetDimensionValues` | L1 | ✔ | `ce:GetDimensionValues` | custom | none | control |
+| `GetReservationCoverage` | L0 | — | `ce:GetReservationCoverage` | — | none | control |
+| `GetReservationPurchaseRecommendation` | L0 | — | `ce:GetReservationPurchaseRecommendation` | — | none | control |
+| `GetReservationUtilization` | L0 | — | `ce:GetReservationUtilization` | — | none | control |
+| `GetRightsizingRecommendation` | L0 | — | `ce:GetRightsizingRecommendation` | — | none | control |
+| `GetSavingsPlanPurchaseRecommendationDetails` | L0 | — | `ce:GetSavingsPlanPurchaseRecommendationDetails` | — | none | control |
+| `GetSavingsPlansCoverage` | L0 | — | `ce:GetSavingsPlansCoverage` | — | none | control |
+| `GetSavingsPlansPurchaseRecommendation` | L0 | — | `ce:GetSavingsPlansPurchaseRecommendation` | — | none | control |
+| `GetSavingsPlansUtilization` | L0 | — | `ce:GetSavingsPlansUtilization` | — | none | control |
+| `GetSavingsPlansUtilizationDetails` | L0 | — | `ce:GetSavingsPlansUtilizationDetails` | — | none | control |
+| `GetTags` | L1 | ✔ | `ce:GetTags` | custom | none | control |
+| `GetUsageForecast` | L1 | ✔ | `ce:GetUsageForecast` | custom | none | control |
+| `ListCommitmentPurchaseAnalyses` | L0 | — | `ce:ListCommitmentPurchaseAnalyses` | — | none | control |
+| `ListCostAllocationTagBackfillHistory` | L0 | — | `ce:ListCostAllocationTagBackfillHistory` | — | none | control |
+| `ListCostAllocationTags` | L0 | — | `ce:ListCostAllocationTags` | — | none | control |
+| `ListCostCategoryDefinitions` | L2 | ✔ | `ce:ListCostCategoryDefinitions` | custom | none | control |
+| `ListCostCategoryResourceAssociations` | L0 | — | `ce:ListCostCategoryResourceAssociations` | — | none | control |
+| `ListSavingsPlansPurchaseRecommendationGeneration` | L0 | — | `ce:ListSavingsPlansPurchaseRecommendationGeneration` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `ce:ListTagsForResource` | custom | none | control |
+| `ProvideAnomalyFeedback` | L0 | — | `ce:ProvideAnomalyFeedback` | — | none | control |
+| `StartCommitmentPurchaseAnalysis` | L0 | — | `ce:StartCommitmentPurchaseAnalysis` | — | none | control |
+| `StartCostAllocationTagBackfill` | L0 | — | `ce:StartCostAllocationTagBackfill` | — | none | control |
+| `StartSavingsPlansPurchaseRecommendationGeneration` | L0 | — | `ce:StartSavingsPlansPurchaseRecommendationGeneration` | — | none | control |
+| `TagResource` | L2 | ✔ | `ce:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `ce:UntagResource` | custom | none | control |
+| `UpdateAnomalyMonitor` | L2 | ✔ | `ce:UpdateAnomalyMonitor` | custom | none | control |
+| `UpdateAnomalySubscription` | L2 | ✔ | `ce:UpdateAnomalySubscription` | custom | none | control |
+| `UpdateCostAllocationTagsStatus` | L0 | — | `ce:UpdateCostAllocationTagsStatus` | — | none | control |
+| `UpdateCostCategoryDefinition` | L2 | ✔ | `ce:UpdateCostCategoryDefinition` | custom | none | control |
 
 ### aws-dax
 
@@ -3643,6 +4084,46 @@ Data Firehose — `mcle-svc-aws-firehose` — spec `specs/aws/api/firehose.json`
 | `UntagDeliveryStream` | L2 | ✔ | `firehose:UntagDeliveryStream` | custom | none | control |
 | `UpdateDestination` | L2 | ✔ | `firehose:UpdateDestination` | custom | none | control |
 
+### aws-glacier
+
+S3 Glacier — `mcle-svc-aws-glacier` — spec `specs/aws/api/glacier.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-06-01), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AbortMultipartUpload` | L2 | ✔ | `glacier:AbortMultipartUpload` | custom | none | control |
+| `AbortVaultLock` | L0 | — | `glacier:AbortVaultLock` | — | none | data |
+| `AddTagsToVault` | L2 | ✔ | `glacier:AddTagsToVault` | custom | none | control |
+| `CompleteMultipartUpload` | L2 | ✔ | `glacier:CompleteMultipartUpload` | custom | none | control |
+| `CompleteVaultLock` | L0 | — | `glacier:CompleteVaultLock` | — | none | data |
+| `CreateVault` | L2 | ✔ | `glacier:CreateVault` | custom | none | control |
+| `DeleteArchive` | L2 | ✔ | `glacier:DeleteArchive` | custom | none | control |
+| `DeleteVault` | L2 | ✔ | `glacier:DeleteVault` | custom | none | control |
+| `DeleteVaultAccessPolicy` | L2 | ✔ | `glacier:DeleteVaultAccessPolicy` | custom | none | control |
+| `DeleteVaultNotifications` | L2 | ✔ | `glacier:DeleteVaultNotifications` | custom | none | control |
+| `DescribeJob` | L2 | ✔ | `glacier:DescribeJob` | custom | none | control |
+| `DescribeVault` | L2 | ✔ | `glacier:DescribeVault` | custom | none | control |
+| `GetDataRetrievalPolicy` | L0 | — | `glacier:GetDataRetrievalPolicy` | — | none | data |
+| `GetJobOutput` | L2 | ✔ | `glacier:GetJobOutput` | custom | none | control |
+| `GetVaultAccessPolicy` | L2 | ✔ | `glacier:GetVaultAccessPolicy` | custom | none | control |
+| `GetVaultLock` | L0 | — | `glacier:GetVaultLock` | — | none | data |
+| `GetVaultNotifications` | L2 | ✔ | `glacier:GetVaultNotifications` | custom | none | control |
+| `InitiateJob` | L2 | ✔ | `glacier:InitiateJob` | custom | none | control |
+| `InitiateMultipartUpload` | L2 | ✔ | `glacier:InitiateMultipartUpload` | custom | none | control |
+| `InitiateVaultLock` | L0 | — | `glacier:InitiateVaultLock` | — | none | data |
+| `ListJobs` | L2 | ✔ | `glacier:ListJobs` | custom | none | control |
+| `ListMultipartUploads` | L2 | ✔ | `glacier:ListMultipartUploads` | custom | none | control |
+| `ListParts` | L2 | ✔ | `glacier:ListParts` | custom | none | control |
+| `ListProvisionedCapacity` | L0 | — | `glacier:ListProvisionedCapacity` | — | none | data |
+| `ListTagsForVault` | L2 | ✔ | `glacier:ListTagsForVault` | custom | none | control |
+| `ListVaults` | L2 | ✔ | `glacier:ListVaults` | custom | none | control |
+| `PurchaseProvisionedCapacity` | L0 | — | `glacier:PurchaseProvisionedCapacity` | — | none | data |
+| `RemoveTagsFromVault` | L2 | ✔ | `glacier:RemoveTagsFromVault` | custom | none | control |
+| `SetDataRetrievalPolicy` | L0 | — | `glacier:SetDataRetrievalPolicy` | — | none | data |
+| `SetVaultAccessPolicy` | L2 | ✔ | `glacier:SetVaultAccessPolicy` | custom | none | control |
+| `SetVaultNotifications` | L2 | ✔ | `glacier:SetVaultNotifications` | custom | none | control |
+| `UploadArchive` | L2 | ✔ | `glacier:UploadArchive` | custom | none | control |
+| `UploadMultipartPart` | L2 | ✔ | `glacier:UploadMultipartPart` | custom | none | control |
+
 ### aws-glue
 
 Glue — `mcle-svc-aws-glue` — spec `specs/aws/api/glue.json` (smithy, aws/api-models-aws@88ab1a994561feb7bb5b19a15c159646b392e552 @ 2017-03-31), protocol `awsJson1_1`
@@ -4248,6 +4729,303 @@ EC2 Instance Metadata Service (IMDSv2) — `mcle-svc-aws-imds` — spec `specs/a
 | `GetRoleCredentials` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `ListRoles` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `PutToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### aws-iot
+
+IoT Core — `mcle-svc-aws-iot` — spec `specs/aws/api/iot.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-05-28), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptCertificateTransfer` | L0 | — | `iot:AcceptCertificateTransfer` | — | none | control |
+| `AddThingToBillingGroup` | L2 | ✔ | `iot:AddThingToBillingGroup` | custom | none | control |
+| `AddThingToThingGroup` | L2 | ✔ | `iot:AddThingToThingGroup` | custom | none | control |
+| `AssociateSbomWithPackageVersion` | L0 | — | `iot:AssociateSbomWithPackageVersion` | — | none | control |
+| `AssociateTargetsWithJob` | L0 | — | `iot:AssociateTargetsWithJob` | — | none | control |
+| `AttachPolicy` | L2 | ✔ | `iot:AttachPolicy` | custom | none | control |
+| `AttachPrincipalPolicy` | L2 | ✔ | `iot:AttachPrincipalPolicy` | custom | none | control |
+| `AttachSecurityProfile` | L0 | — | `iot:AttachSecurityProfile` | — | none | control |
+| `AttachThingPrincipal` | L2 | ✔ | `iot:AttachThingPrincipal` | custom | none | control |
+| `CancelAuditMitigationActionsTask` | L0 | — | `iot:CancelAuditMitigationActionsTask` | — | none | control |
+| `CancelAuditTask` | L0 | — | `iot:CancelAuditTask` | — | none | control |
+| `CancelCertificateTransfer` | L0 | — | `iot:CancelCertificateTransfer` | — | none | control |
+| `CancelDetectMitigationActionsTask` | L0 | — | `iot:CancelDetectMitigationActionsTask` | — | none | control |
+| `CancelJob` | L2 | ✔ | `iot:CancelJob` | custom | none | control |
+| `CancelJobExecution` | L2 | ✔ | `iot:CancelJobExecution` | custom | none | control |
+| `ClearDefaultAuthorizer` | L0 | — | `iot:ClearDefaultAuthorizer` | — | none | control |
+| `ConfirmTopicRuleDestination` | L0 | — | `iot:ConfirmTopicRuleDestination` | — | none | control |
+| `CreateAuditSuppression` | L0 | — | `iot:CreateAuditSuppression` | — | none | control |
+| `CreateAuthorizer` | L0 | — | `iot:CreateAuthorizer` | — | none | control |
+| `CreateBillingGroup` | L2 | ✔ | `iot:CreateBillingGroup` | custom | none | control |
+| `CreateCertificateFromCsr` | L2 | ✔ | `iot:CreateCertificateFromCsr` | custom | none | control |
+| `CreateCertificateProvider` | L0 | — | `iot:CreateCertificateProvider` | — | none | control |
+| `CreateCommand` | L0 | — | `iot:CreateCommand` | — | none | control |
+| `CreateCustomMetric` | L0 | — | `iot:CreateCustomMetric` | — | none | control |
+| `CreateDimension` | L0 | — | `iot:CreateDimension` | — | none | control |
+| `CreateDomainConfiguration` | L0 | — | `iot:CreateDomainConfiguration` | — | none | control |
+| `CreateDynamicThingGroup` | L0 | — | `iot:CreateDynamicThingGroup` | — | none | control |
+| `CreateFleetMetric` | L0 | — | `iot:CreateFleetMetric` | — | none | control |
+| `CreateJob` | L2 | ✔ | `iot:CreateJob` | custom | none | control |
+| `CreateJobTemplate` | L0 | — | `iot:CreateJobTemplate` | — | none | control |
+| `CreateKeysAndCertificate` | L2 | ✔ | `iot:CreateKeysAndCertificate` | custom | none | control |
+| `CreateMitigationAction` | L0 | — | `iot:CreateMitigationAction` | — | none | control |
+| `CreateOTAUpdate` | L0 | — | `iot:CreateOTAUpdate` | — | none | control |
+| `CreatePackage` | L0 | — | `iot:CreatePackage` | — | none | control |
+| `CreatePackageVersion` | L0 | — | `iot:CreatePackageVersion` | — | none | control |
+| `CreatePolicy` | L2 | ✔ | `iot:CreatePolicy` | custom | none | control |
+| `CreatePolicyVersion` | L2 | ✔ | `iot:CreatePolicyVersion` | custom | none | control |
+| `CreateProvisioningClaim` | L0 | — | `iot:CreateProvisioningClaim` | — | none | control |
+| `CreateProvisioningTemplate` | L0 | — | `iot:CreateProvisioningTemplate` | — | none | control |
+| `CreateProvisioningTemplateVersion` | L0 | — | `iot:CreateProvisioningTemplateVersion` | — | none | control |
+| `CreateRoleAlias` | L0 | — | `iot:CreateRoleAlias` | — | none | control |
+| `CreateScheduledAudit` | L0 | — | `iot:CreateScheduledAudit` | — | none | control |
+| `CreateSecurityProfile` | L0 | — | `iot:CreateSecurityProfile` | — | none | control |
+| `CreateStream` | L0 | — | `iot:CreateStream` | — | none | control |
+| `CreateThing` | L2 | ✔ | `iot:CreateThing` | custom | none | control |
+| `CreateThingGroup` | L2 | ✔ | `iot:CreateThingGroup` | custom | none | control |
+| `CreateThingType` | L2 | ✔ | `iot:CreateThingType` | custom | none | control |
+| `CreateTopicRule` | L2 | ✔ | `iot:CreateTopicRule` | custom | none | control |
+| `CreateTopicRuleDestination` | L0 | — | `iot:CreateTopicRuleDestination` | — | none | control |
+| `DeleteAccountAuditConfiguration` | L0 | — | `iot:DeleteAccountAuditConfiguration` | — | none | control |
+| `DeleteAuditSuppression` | L0 | — | `iot:DeleteAuditSuppression` | — | none | control |
+| `DeleteAuthorizer` | L0 | — | `iot:DeleteAuthorizer` | — | none | control |
+| `DeleteBillingGroup` | L2 | ✔ | `iot:DeleteBillingGroup` | custom | none | control |
+| `DeleteCACertificate` | L0 | — | `iot:DeleteCACertificate` | — | none | control |
+| `DeleteCertificate` | L2 | ✔ | `iot:DeleteCertificate` | custom | none | control |
+| `DeleteCertificateProvider` | L0 | — | `iot:DeleteCertificateProvider` | — | none | control |
+| `DeleteCommand` | L0 | — | `iot:DeleteCommand` | — | none | control |
+| `DeleteCommandExecution` | L0 | — | `iot:DeleteCommandExecution` | — | none | control |
+| `DeleteCustomMetric` | L0 | — | `iot:DeleteCustomMetric` | — | none | control |
+| `DeleteDimension` | L0 | — | `iot:DeleteDimension` | — | none | control |
+| `DeleteDomainConfiguration` | L0 | — | `iot:DeleteDomainConfiguration` | — | none | control |
+| `DeleteDynamicThingGroup` | L0 | — | `iot:DeleteDynamicThingGroup` | — | none | control |
+| `DeleteFleetMetric` | L0 | — | `iot:DeleteFleetMetric` | — | none | control |
+| `DeleteJob` | L2 | ✔ | `iot:DeleteJob` | custom | none | control |
+| `DeleteJobExecution` | L2 | ✔ | `iot:DeleteJobExecution` | custom | none | control |
+| `DeleteJobTemplate` | L0 | — | `iot:DeleteJobTemplate` | — | none | control |
+| `DeleteMitigationAction` | L0 | — | `iot:DeleteMitigationAction` | — | none | control |
+| `DeleteOTAUpdate` | L0 | — | `iot:DeleteOTAUpdate` | — | none | control |
+| `DeletePackage` | L0 | — | `iot:DeletePackage` | — | none | control |
+| `DeletePackageVersion` | L0 | — | `iot:DeletePackageVersion` | — | none | control |
+| `DeletePolicy` | L2 | ✔ | `iot:DeletePolicy` | custom | none | control |
+| `DeletePolicyVersion` | L2 | ✔ | `iot:DeletePolicyVersion` | custom | none | control |
+| `DeleteProvisioningTemplate` | L0 | — | `iot:DeleteProvisioningTemplate` | — | none | control |
+| `DeleteProvisioningTemplateVersion` | L0 | — | `iot:DeleteProvisioningTemplateVersion` | — | none | control |
+| `DeleteRegistrationCode` | L0 | — | `iot:DeleteRegistrationCode` | — | none | control |
+| `DeleteRoleAlias` | L0 | — | `iot:DeleteRoleAlias` | — | none | control |
+| `DeleteScheduledAudit` | L0 | — | `iot:DeleteScheduledAudit` | — | none | control |
+| `DeleteSecurityProfile` | L0 | — | `iot:DeleteSecurityProfile` | — | none | control |
+| `DeleteStream` | L0 | — | `iot:DeleteStream` | — | none | control |
+| `DeleteThing` | L2 | ✔ | `iot:DeleteThing` | custom | none | control |
+| `DeleteThingGroup` | L2 | ✔ | `iot:DeleteThingGroup` | custom | none | control |
+| `DeleteThingType` | L2 | ✔ | `iot:DeleteThingType` | custom | none | control |
+| `DeleteTopicRule` | L2 | ✔ | `iot:DeleteTopicRule` | custom | none | control |
+| `DeleteTopicRuleDestination` | L0 | — | `iot:DeleteTopicRuleDestination` | — | none | control |
+| `DeleteV2LoggingLevel` | L0 | — | `iot:DeleteV2LoggingLevel` | — | none | control |
+| `DeprecateThingType` | L2 | ✔ | `iot:DeprecateThingType` | custom | none | control |
+| `DescribeAccountAuditConfiguration` | L0 | — | `iot:DescribeAccountAuditConfiguration` | — | none | control |
+| `DescribeAuditFinding` | L0 | — | `iot:DescribeAuditFinding` | — | none | control |
+| `DescribeAuditMitigationActionsTask` | L0 | — | `iot:DescribeAuditMitigationActionsTask` | — | none | control |
+| `DescribeAuditSuppression` | L0 | — | `iot:DescribeAuditSuppression` | — | none | control |
+| `DescribeAuditTask` | L0 | — | `iot:DescribeAuditTask` | — | none | control |
+| `DescribeAuthorizer` | L0 | — | `iot:DescribeAuthorizer` | — | none | control |
+| `DescribeBillingGroup` | L2 | ✔ | `iot:DescribeBillingGroup` | custom | none | control |
+| `DescribeCACertificate` | L0 | — | `iot:DescribeCACertificate` | — | none | control |
+| `DescribeCertificate` | L2 | ✔ | `iot:DescribeCertificate` | custom | none | control |
+| `DescribeCertificateProvider` | L0 | — | `iot:DescribeCertificateProvider` | — | none | control |
+| `DescribeCustomMetric` | L0 | — | `iot:DescribeCustomMetric` | — | none | control |
+| `DescribeDefaultAuthorizer` | L0 | — | `iot:DescribeDefaultAuthorizer` | — | none | control |
+| `DescribeDetectMitigationActionsTask` | L0 | — | `iot:DescribeDetectMitigationActionsTask` | — | none | control |
+| `DescribeDimension` | L0 | — | `iot:DescribeDimension` | — | none | control |
+| `DescribeDomainConfiguration` | L0 | — | `iot:DescribeDomainConfiguration` | — | none | control |
+| `DescribeEncryptionConfiguration` | L0 | — | `iot:DescribeEncryptionConfiguration` | — | none | control |
+| `DescribeEndpoint` | L2 | ✔ | `iot:DescribeEndpoint` | custom | none | control |
+| `DescribeEventConfigurations` | L0 | — | `iot:DescribeEventConfigurations` | — | none | control |
+| `DescribeFleetMetric` | L0 | — | `iot:DescribeFleetMetric` | — | none | control |
+| `DescribeIndex` | L0 | — | `iot:DescribeIndex` | — | none | control |
+| `DescribeJob` | L2 | ✔ | `iot:DescribeJob` | custom | none | control |
+| `DescribeJobExecution` | L2 | ✔ | `iot:DescribeJobExecution` | custom | none | control |
+| `DescribeJobTemplate` | L0 | — | `iot:DescribeJobTemplate` | — | none | control |
+| `DescribeManagedJobTemplate` | L0 | — | `iot:DescribeManagedJobTemplate` | — | none | control |
+| `DescribeMitigationAction` | L0 | — | `iot:DescribeMitigationAction` | — | none | control |
+| `DescribeProvisioningTemplate` | L0 | — | `iot:DescribeProvisioningTemplate` | — | none | control |
+| `DescribeProvisioningTemplateVersion` | L0 | — | `iot:DescribeProvisioningTemplateVersion` | — | none | control |
+| `DescribeRoleAlias` | L0 | — | `iot:DescribeRoleAlias` | — | none | control |
+| `DescribeScheduledAudit` | L0 | — | `iot:DescribeScheduledAudit` | — | none | control |
+| `DescribeSecurityProfile` | L0 | — | `iot:DescribeSecurityProfile` | — | none | control |
+| `DescribeStream` | L0 | — | `iot:DescribeStream` | — | none | control |
+| `DescribeThing` | L2 | ✔ | `iot:DescribeThing` | custom | none | control |
+| `DescribeThingGroup` | L2 | ✔ | `iot:DescribeThingGroup` | custom | none | control |
+| `DescribeThingRegistrationTask` | L0 | — | `iot:DescribeThingRegistrationTask` | — | none | control |
+| `DescribeThingType` | L2 | ✔ | `iot:DescribeThingType` | custom | none | control |
+| `DetachPolicy` | L2 | ✔ | `iot:DetachPolicy` | custom | none | control |
+| `DetachPrincipalPolicy` | L2 | ✔ | `iot:DetachPrincipalPolicy` | custom | none | control |
+| `DetachSecurityProfile` | L0 | — | `iot:DetachSecurityProfile` | — | none | control |
+| `DetachThingPrincipal` | L2 | ✔ | `iot:DetachThingPrincipal` | custom | none | control |
+| `DisableTopicRule` | L2 | ✔ | `iot:DisableTopicRule` | custom | none | control |
+| `DisassociateSbomFromPackageVersion` | L0 | — | `iot:DisassociateSbomFromPackageVersion` | — | none | control |
+| `EnableTopicRule` | L2 | ✔ | `iot:EnableTopicRule` | custom | none | control |
+| `GetBehaviorModelTrainingSummaries` | L0 | — | `iot:GetBehaviorModelTrainingSummaries` | — | none | control |
+| `GetBucketsAggregation` | L0 | — | `iot:GetBucketsAggregation` | — | none | control |
+| `GetCardinality` | L0 | — | `iot:GetCardinality` | — | none | control |
+| `GetCommand` | L0 | — | `iot:GetCommand` | — | none | control |
+| `GetCommandExecution` | L0 | — | `iot:GetCommandExecution` | — | none | control |
+| `GetEffectivePolicies` | L0 | — | `iot:GetEffectivePolicies` | — | none | control |
+| `GetIndexingConfiguration` | L0 | — | `iot:GetIndexingConfiguration` | — | none | control |
+| `GetJobDocument` | L2 | ✔ | `iot:GetJobDocument` | custom | none | control |
+| `GetLoggingOptions` | L0 | — | `iot:GetLoggingOptions` | — | none | control |
+| `GetOTAUpdate` | L0 | — | `iot:GetOTAUpdate` | — | none | control |
+| `GetPackage` | L0 | — | `iot:GetPackage` | — | none | control |
+| `GetPackageConfiguration` | L0 | — | `iot:GetPackageConfiguration` | — | none | control |
+| `GetPackageVersion` | L0 | — | `iot:GetPackageVersion` | — | none | control |
+| `GetPercentiles` | L0 | — | `iot:GetPercentiles` | — | none | control |
+| `GetPolicy` | L2 | ✔ | `iot:GetPolicy` | custom | none | control |
+| `GetPolicyVersion` | L2 | ✔ | `iot:GetPolicyVersion` | custom | none | control |
+| `GetRegistrationCode` | L0 | — | `iot:GetRegistrationCode` | — | none | control |
+| `GetStatistics` | L0 | — | `iot:GetStatistics` | — | none | control |
+| `GetThingConnectivityData` | L0 | — | `iot:GetThingConnectivityData` | — | none | control |
+| `GetTopicRule` | L2 | ✔ | `iot:GetTopicRule` | custom | none | control |
+| `GetTopicRuleDestination` | L0 | — | `iot:GetTopicRuleDestination` | — | none | control |
+| `GetV2LoggingOptions` | L0 | — | `iot:GetV2LoggingOptions` | — | none | control |
+| `ListActiveViolations` | L0 | — | `iot:ListActiveViolations` | — | none | control |
+| `ListAttachedPolicies` | L2 | ✔ | `iot:ListAttachedPolicies` | custom | none | control |
+| `ListAuditFindings` | L0 | — | `iot:ListAuditFindings` | — | none | control |
+| `ListAuditMitigationActionsExecutions` | L0 | — | `iot:ListAuditMitigationActionsExecutions` | — | none | control |
+| `ListAuditMitigationActionsTasks` | L0 | — | `iot:ListAuditMitigationActionsTasks` | — | none | control |
+| `ListAuditSuppressions` | L0 | — | `iot:ListAuditSuppressions` | — | none | control |
+| `ListAuditTasks` | L0 | — | `iot:ListAuditTasks` | — | none | control |
+| `ListAuthorizers` | L0 | — | `iot:ListAuthorizers` | — | none | control |
+| `ListBillingGroups` | L2 | ✔ | `iot:ListBillingGroups` | custom | none | control |
+| `ListCACertificates` | L0 | — | `iot:ListCACertificates` | — | none | control |
+| `ListCertificateProviders` | L0 | — | `iot:ListCertificateProviders` | — | none | control |
+| `ListCertificates` | L2 | ✔ | `iot:ListCertificates` | custom | none | control |
+| `ListCertificatesByCA` | L0 | — | `iot:ListCertificatesByCA` | — | none | control |
+| `ListCommandExecutions` | L0 | — | `iot:ListCommandExecutions` | — | none | control |
+| `ListCommands` | L0 | — | `iot:ListCommands` | — | none | control |
+| `ListCustomMetrics` | L0 | — | `iot:ListCustomMetrics` | — | none | control |
+| `ListDetectMitigationActionsExecutions` | L0 | — | `iot:ListDetectMitigationActionsExecutions` | — | none | control |
+| `ListDetectMitigationActionsTasks` | L0 | — | `iot:ListDetectMitigationActionsTasks` | — | none | control |
+| `ListDimensions` | L0 | — | `iot:ListDimensions` | — | none | control |
+| `ListDomainConfigurations` | L0 | — | `iot:ListDomainConfigurations` | — | none | control |
+| `ListFleetMetrics` | L0 | — | `iot:ListFleetMetrics` | — | none | control |
+| `ListIndices` | L0 | — | `iot:ListIndices` | — | none | control |
+| `ListJobExecutionsForJob` | L2 | ✔ | `iot:ListJobExecutionsForJob` | custom | none | control |
+| `ListJobExecutionsForThing` | L2 | ✔ | `iot:ListJobExecutionsForThing` | custom | none | control |
+| `ListJobTemplates` | L0 | — | `iot:ListJobTemplates` | — | none | control |
+| `ListJobs` | L2 | ✔ | `iot:ListJobs` | custom | none | control |
+| `ListManagedJobTemplates` | L0 | — | `iot:ListManagedJobTemplates` | — | none | control |
+| `ListMetricValues` | L0 | — | `iot:ListMetricValues` | — | none | control |
+| `ListMitigationActions` | L0 | — | `iot:ListMitigationActions` | — | none | control |
+| `ListOTAUpdates` | L0 | — | `iot:ListOTAUpdates` | — | none | control |
+| `ListOutgoingCertificates` | L0 | — | `iot:ListOutgoingCertificates` | — | none | control |
+| `ListPackageVersions` | L0 | — | `iot:ListPackageVersions` | — | none | control |
+| `ListPackages` | L0 | — | `iot:ListPackages` | — | none | control |
+| `ListPolicies` | L2 | ✔ | `iot:ListPolicies` | custom | none | control |
+| `ListPolicyPrincipals` | L2 | ✔ | `iot:ListPolicyPrincipals` | custom | none | control |
+| `ListPolicyVersions` | L2 | ✔ | `iot:ListPolicyVersions` | custom | none | control |
+| `ListPrincipalPolicies` | L2 | ✔ | `iot:ListPrincipalPolicies` | custom | none | control |
+| `ListPrincipalThings` | L2 | ✔ | `iot:ListPrincipalThings` | custom | none | control |
+| `ListPrincipalThingsV2` | L0 | — | `iot:ListPrincipalThingsV2` | — | none | control |
+| `ListProvisioningTemplateVersions` | L0 | — | `iot:ListProvisioningTemplateVersions` | — | none | control |
+| `ListProvisioningTemplates` | L0 | — | `iot:ListProvisioningTemplates` | — | none | control |
+| `ListRelatedResourcesForAuditFinding` | L0 | — | `iot:ListRelatedResourcesForAuditFinding` | — | none | control |
+| `ListRoleAliases` | L0 | — | `iot:ListRoleAliases` | — | none | control |
+| `ListSbomValidationResults` | L0 | — | `iot:ListSbomValidationResults` | — | none | control |
+| `ListScheduledAudits` | L0 | — | `iot:ListScheduledAudits` | — | none | control |
+| `ListSecurityProfiles` | L0 | — | `iot:ListSecurityProfiles` | — | none | control |
+| `ListSecurityProfilesForTarget` | L0 | — | `iot:ListSecurityProfilesForTarget` | — | none | control |
+| `ListStreams` | L0 | — | `iot:ListStreams` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `iot:ListTagsForResource` | custom | none | control |
+| `ListTargetsForPolicy` | L2 | ✔ | `iot:ListTargetsForPolicy` | custom | none | control |
+| `ListTargetsForSecurityProfile` | L0 | — | `iot:ListTargetsForSecurityProfile` | — | none | control |
+| `ListThingGroups` | L2 | ✔ | `iot:ListThingGroups` | custom | none | control |
+| `ListThingGroupsForThing` | L2 | ✔ | `iot:ListThingGroupsForThing` | custom | none | control |
+| `ListThingPrincipals` | L2 | ✔ | `iot:ListThingPrincipals` | custom | none | control |
+| `ListThingPrincipalsV2` | L2 | ✔ | `iot:ListThingPrincipalsV2` | custom | none | control |
+| `ListThingRegistrationTaskReports` | L0 | — | `iot:ListThingRegistrationTaskReports` | — | none | control |
+| `ListThingRegistrationTasks` | L0 | — | `iot:ListThingRegistrationTasks` | — | none | control |
+| `ListThingTypes` | L2 | ✔ | `iot:ListThingTypes` | custom | none | control |
+| `ListThings` | L2 | ✔ | `iot:ListThings` | custom | none | control |
+| `ListThingsInBillingGroup` | L2 | ✔ | `iot:ListThingsInBillingGroup` | custom | none | control |
+| `ListThingsInThingGroup` | L2 | ✔ | `iot:ListThingsInThingGroup` | custom | none | control |
+| `ListTopicRuleDestinations` | L0 | — | `iot:ListTopicRuleDestinations` | — | none | control |
+| `ListTopicRules` | L2 | ✔ | `iot:ListTopicRules` | custom | none | control |
+| `ListV2LoggingLevels` | L0 | — | `iot:ListV2LoggingLevels` | — | none | control |
+| `ListViolationEvents` | L0 | — | `iot:ListViolationEvents` | — | none | control |
+| `PutVerificationStateOnViolation` | L0 | — | `iot:PutVerificationStateOnViolation` | — | none | control |
+| `RegisterCACertificate` | L0 | — | `iot:RegisterCACertificate` | — | none | control |
+| `RegisterCertificate` | L2 | ✔ | `iot:RegisterCertificate` | custom | none | control |
+| `RegisterCertificateWithoutCA` | L2 | ✔ | `iot:RegisterCertificateWithoutCA` | custom | none | control |
+| `RegisterThing` | L0 | — | `iot:RegisterThing` | — | none | control |
+| `RejectCertificateTransfer` | L0 | — | `iot:RejectCertificateTransfer` | — | none | control |
+| `RemoveThingFromBillingGroup` | L2 | ✔ | `iot:RemoveThingFromBillingGroup` | custom | none | control |
+| `RemoveThingFromThingGroup` | L2 | ✔ | `iot:RemoveThingFromThingGroup` | custom | none | control |
+| `ReplaceTopicRule` | L2 | ✔ | `iot:ReplaceTopicRule` | custom | none | control |
+| `SearchIndex` | L0 | — | `iot:SearchIndex` | — | none | control |
+| `SetDefaultAuthorizer` | L0 | — | `iot:SetDefaultAuthorizer` | — | none | control |
+| `SetDefaultPolicyVersion` | L2 | ✔ | `iot:SetDefaultPolicyVersion` | custom | none | control |
+| `SetLoggingOptions` | L0 | — | `iot:SetLoggingOptions` | — | none | control |
+| `SetV2LoggingLevel` | L0 | — | `iot:SetV2LoggingLevel` | — | none | control |
+| `SetV2LoggingOptions` | L0 | — | `iot:SetV2LoggingOptions` | — | none | control |
+| `StartAuditMitigationActionsTask` | L0 | — | `iot:StartAuditMitigationActionsTask` | — | none | control |
+| `StartDetectMitigationActionsTask` | L0 | — | `iot:StartDetectMitigationActionsTask` | — | none | control |
+| `StartOnDemandAuditTask` | L0 | — | `iot:StartOnDemandAuditTask` | — | none | control |
+| `StartThingRegistrationTask` | L0 | — | `iot:StartThingRegistrationTask` | — | none | control |
+| `StopThingRegistrationTask` | L0 | — | `iot:StopThingRegistrationTask` | — | none | control |
+| `TagResource` | L2 | ✔ | `iot:TagResource` | custom | none | control |
+| `TestAuthorization` | L0 | — | `iot:TestAuthorization` | — | none | control |
+| `TestInvokeAuthorizer` | L0 | — | `iot:TestInvokeAuthorizer` | — | none | control |
+| `TransferCertificate` | L0 | — | `iot:TransferCertificate` | — | none | control |
+| `UntagResource` | L2 | ✔ | `iot:UntagResource` | custom | none | control |
+| `UpdateAccountAuditConfiguration` | L0 | — | `iot:UpdateAccountAuditConfiguration` | — | none | control |
+| `UpdateAuditSuppression` | L0 | — | `iot:UpdateAuditSuppression` | — | none | control |
+| `UpdateAuthorizer` | L0 | — | `iot:UpdateAuthorizer` | — | none | control |
+| `UpdateBillingGroup` | L2 | ✔ | `iot:UpdateBillingGroup` | custom | none | control |
+| `UpdateCACertificate` | L0 | — | `iot:UpdateCACertificate` | — | none | control |
+| `UpdateCertificate` | L2 | ✔ | `iot:UpdateCertificate` | custom | none | control |
+| `UpdateCertificateProvider` | L0 | — | `iot:UpdateCertificateProvider` | — | none | control |
+| `UpdateCommand` | L0 | — | `iot:UpdateCommand` | — | none | control |
+| `UpdateCustomMetric` | L0 | — | `iot:UpdateCustomMetric` | — | none | control |
+| `UpdateDimension` | L0 | — | `iot:UpdateDimension` | — | none | control |
+| `UpdateDomainConfiguration` | L0 | — | `iot:UpdateDomainConfiguration` | — | none | control |
+| `UpdateDynamicThingGroup` | L0 | — | `iot:UpdateDynamicThingGroup` | — | none | control |
+| `UpdateEncryptionConfiguration` | L0 | — | `iot:UpdateEncryptionConfiguration` | — | none | control |
+| `UpdateEventConfigurations` | L0 | — | `iot:UpdateEventConfigurations` | — | none | control |
+| `UpdateFleetMetric` | L0 | — | `iot:UpdateFleetMetric` | — | none | control |
+| `UpdateIndexingConfiguration` | L0 | — | `iot:UpdateIndexingConfiguration` | — | none | control |
+| `UpdateJob` | L2 | ✔ | `iot:UpdateJob` | custom | none | control |
+| `UpdateMitigationAction` | L0 | — | `iot:UpdateMitigationAction` | — | none | control |
+| `UpdatePackage` | L0 | — | `iot:UpdatePackage` | — | none | control |
+| `UpdatePackageConfiguration` | L0 | — | `iot:UpdatePackageConfiguration` | — | none | control |
+| `UpdatePackageVersion` | L0 | — | `iot:UpdatePackageVersion` | — | none | control |
+| `UpdateProvisioningTemplate` | L0 | — | `iot:UpdateProvisioningTemplate` | — | none | control |
+| `UpdateRoleAlias` | L0 | — | `iot:UpdateRoleAlias` | — | none | control |
+| `UpdateScheduledAudit` | L0 | — | `iot:UpdateScheduledAudit` | — | none | control |
+| `UpdateSecurityProfile` | L0 | — | `iot:UpdateSecurityProfile` | — | none | control |
+| `UpdateStream` | L0 | — | `iot:UpdateStream` | — | none | control |
+| `UpdateThing` | L2 | ✔ | `iot:UpdateThing` | custom | none | control |
+| `UpdateThingGroup` | L2 | ✔ | `iot:UpdateThingGroup` | custom | none | control |
+| `UpdateThingGroupsForThing` | L2 | ✔ | `iot:UpdateThingGroupsForThing` | custom | none | control |
+| `UpdateThingType` | L2 | ✔ | `iot:UpdateThingType` | custom | none | control |
+| `UpdateTopicRuleDestination` | L0 | — | `iot:UpdateTopicRuleDestination` | — | none | control |
+| `ValidateSecurityProfileBehaviors` | L0 | — | `iot:ValidateSecurityProfileBehaviors` | — | none | control |
+
+### aws-iotdata
+
+IoT Data Plane — `mcle-svc-aws-iotdata` — spec `specs/aws/api/iotdata.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-05-28), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DeleteConnection` | L0 | — | `iotdata:DeleteConnection` | — | none | data |
+| `DeleteThingShadow` | L2 | ✔ | `iotdata:DeleteThingShadow` | custom | none | data |
+| `GetConnection` | L0 | — | `iotdata:GetConnection` | — | none | data |
+| `GetRetainedMessage` | L2 | ✔ | `iotdata:GetRetainedMessage` | custom | none | data |
+| `GetThingShadow` | L2 | ✔ | `iotdata:GetThingShadow` | custom | none | data |
+| `ListNamedShadowsForThing` | L2 | ✔ | `iotdata:ListNamedShadowsForThing` | custom | none | data |
+| `ListRetainedMessages` | L2 | ✔ | `iotdata:ListRetainedMessages` | custom | none | data |
+| `ListSubscriptions` | L0 | — | `iotdata:ListSubscriptions` | — | none | data |
+| `Publish` | L2 | ✔ | `iotdata:Publish` | custom | none | data |
+| `SendDirectMessage` | L0 | — | `iotdata:SendDirectMessage` | — | none | data |
+| `UpdateThingShadow` | L2 | ✔ | `iotdata:UpdateThingShadow` | custom | none | data |
 
 ### aws-kafka
 
@@ -6215,6 +6993,49 @@ Step Functions — `mcle-svc-aws-sfn` — spec `specs/aws/api/sfn.json` (smithy,
 | `UpdateStateMachineAlias` | L2 | ✔ | `states:UpdateStateMachineAlias` | custom | none | control |
 | `ValidateStateMachineDefinition` | L2 | ✔ | `states:ValidateStateMachineDefinition` | custom | none | control |
 
+### aws-shield
+
+Shield — `mcle-svc-aws-shield` — spec `specs/aws/api/shield.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-06-02), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateDRTLogBucket` | L0 | — | `shield:AssociateDRTLogBucket` | — | none | control |
+| `AssociateDRTRole` | L0 | — | `shield:AssociateDRTRole` | — | none | control |
+| `AssociateHealthCheck` | L0 | — | `shield:AssociateHealthCheck` | — | none | control |
+| `AssociateProactiveEngagementDetails` | L0 | — | `shield:AssociateProactiveEngagementDetails` | — | none | control |
+| `CreateProtection` | L2 | ✔ | `shield:CreateProtection` | custom | none | control |
+| `CreateProtectionGroup` | L0 | — | `shield:CreateProtectionGroup` | — | none | control |
+| `CreateSubscription` | L2 | ✔ | `shield:CreateSubscription` | custom | none | control |
+| `DeleteProtection` | L2 | ✔ | `shield:DeleteProtection` | custom | none | control |
+| `DeleteProtectionGroup` | L0 | — | `shield:DeleteProtectionGroup` | — | none | control |
+| `DeleteSubscription` | L0 | — | `shield:DeleteSubscription` | — | none | control |
+| `DescribeAttack` | L0 | — | `shield:DescribeAttack` | — | none | control |
+| `DescribeAttackStatistics` | L0 | — | `shield:DescribeAttackStatistics` | — | none | control |
+| `DescribeDRTAccess` | L0 | — | `shield:DescribeDRTAccess` | — | none | control |
+| `DescribeEmergencyContactSettings` | L0 | — | `shield:DescribeEmergencyContactSettings` | — | none | control |
+| `DescribeProtection` | L2 | ✔ | `shield:DescribeProtection` | custom | none | control |
+| `DescribeProtectionGroup` | L0 | — | `shield:DescribeProtectionGroup` | — | none | control |
+| `DescribeSubscription` | L2 | ✔ | `shield:DescribeSubscription` | custom | none | control |
+| `DisableApplicationLayerAutomaticResponse` | L2 | ✔ | `shield:DisableApplicationLayerAutomaticResponse` | custom | none | control |
+| `DisableProactiveEngagement` | L0 | — | `shield:DisableProactiveEngagement` | — | none | control |
+| `DisassociateDRTLogBucket` | L0 | — | `shield:DisassociateDRTLogBucket` | — | none | control |
+| `DisassociateDRTRole` | L0 | — | `shield:DisassociateDRTRole` | — | none | control |
+| `DisassociateHealthCheck` | L0 | — | `shield:DisassociateHealthCheck` | — | none | control |
+| `EnableApplicationLayerAutomaticResponse` | L2 | ✔ | `shield:EnableApplicationLayerAutomaticResponse` | custom | none | control |
+| `EnableProactiveEngagement` | L0 | — | `shield:EnableProactiveEngagement` | — | none | control |
+| `GetSubscriptionState` | L2 | ✔ | `shield:GetSubscriptionState` | custom | none | control |
+| `ListAttacks` | L0 | — | `shield:ListAttacks` | — | none | control |
+| `ListProtectionGroups` | L0 | — | `shield:ListProtectionGroups` | — | none | control |
+| `ListProtections` | L2 | ✔ | `shield:ListProtections` | custom | none | control |
+| `ListResourcesInProtectionGroup` | L0 | — | `shield:ListResourcesInProtectionGroup` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `shield:ListTagsForResource` | custom | none | control |
+| `TagResource` | L2 | ✔ | `shield:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `shield:UntagResource` | custom | none | control |
+| `UpdateApplicationLayerAutomaticResponse` | L2 | ✔ | `shield:UpdateApplicationLayerAutomaticResponse` | custom | none | control |
+| `UpdateEmergencyContactSettings` | L0 | — | `shield:UpdateEmergencyContactSettings` | — | none | control |
+| `UpdateProtectionGroup` | L0 | — | `shield:UpdateProtectionGroup` | — | none | control |
+| `UpdateSubscription` | L2 | ✔ | `shield:UpdateSubscription` | custom | none | control |
+
 ### aws-sns
 
 Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-03-31), protocol `awsQuery`
@@ -6563,6 +7384,79 @@ Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` 
 | `GetWebIdentityToken` | L0 | — | `sts:GetWebIdentityToken` | — | none | control |
 | `IssueWorkloadIdentityContext` | L0 | — | `sts:IssueWorkloadIdentityContext` | — | none | control |
 
+### aws-support
+
+AWS Support — `mcle-svc-aws-support` — spec `specs/aws/api/support.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2013-04-15), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddAttachmentsToSet` | L2 | ✔ | `support:AddAttachmentsToSet` | custom | none | control |
+| `AddCommunicationToCase` | L2 | ✔ | `support:AddCommunicationToCase` | custom | none | control |
+| `CompleteAttachmentUpload` | L0 | — | `support:CompleteAttachmentUpload` | — | none | control |
+| `CreateCase` | L2 | ✔ | `support:CreateCase` | custom | none | control |
+| `DescribeAttachment` | L2 | ✔ | `support:DescribeAttachment` | custom | none | control |
+| `DescribeAttachmentUploadStatus` | L0 | — | `support:DescribeAttachmentUploadStatus` | — | none | control |
+| `DescribeCases` | L2 | ✔ | `support:DescribeCases` | custom | none | control |
+| `DescribeCommunications` | L2 | ✔ | `support:DescribeCommunications` | custom | none | control |
+| `DescribeCreateCaseOptions` | L0 | — | `support:DescribeCreateCaseOptions` | — | none | control |
+| `DescribeServices` | L0 | — | `support:DescribeServices` | — | none | control |
+| `DescribeSeverityLevels` | L2 | ✔ | `support:DescribeSeverityLevels` | custom | none | control |
+| `DescribeSupportedLanguages` | L0 | — | `support:DescribeSupportedLanguages` | — | none | control |
+| `DescribeTrustedAdvisorCheckRefreshStatuses` | L0 | — | `support:DescribeTrustedAdvisorCheckRefreshStatuses` | — | none | control |
+| `DescribeTrustedAdvisorCheckResult` | L0 | — | `support:DescribeTrustedAdvisorCheckResult` | — | none | control |
+| `DescribeTrustedAdvisorCheckSummaries` | L0 | — | `support:DescribeTrustedAdvisorCheckSummaries` | — | none | control |
+| `DescribeTrustedAdvisorChecks` | L0 | — | `support:DescribeTrustedAdvisorChecks` | — | none | control |
+| `GetAttachmentDownloadLink` | L0 | — | `support:GetAttachmentDownloadLink` | — | none | control |
+| `GetAttachmentUploadLinks` | L0 | — | `support:GetAttachmentUploadLinks` | — | none | control |
+| `RefreshTrustedAdvisorCheck` | L0 | — | `support:RefreshTrustedAdvisorCheck` | — | none | control |
+| `ResolveCase` | L2 | ✔ | `support:ResolveCase` | custom | none | control |
+
+### aws-swf
+
+Simple Workflow — `mcle-svc-aws-swf` — spec `specs/aws/api/swf.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-01-25), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CountClosedWorkflowExecutions` | L2 | ✔ | `swf:CountClosedWorkflowExecutions` | custom | none | control |
+| `CountOpenWorkflowExecutions` | L2 | ✔ | `swf:CountOpenWorkflowExecutions` | custom | none | control |
+| `CountPendingActivityTasks` | L2 | ✔ | `swf:CountPendingActivityTasks` | custom | none | control |
+| `CountPendingDecisionTasks` | L2 | ✔ | `swf:CountPendingDecisionTasks` | custom | none | control |
+| `DeleteActivityType` | L2 | ✔ | `swf:DeleteActivityType` | custom | none | control |
+| `DeleteWorkflowType` | L2 | ✔ | `swf:DeleteWorkflowType` | custom | none | control |
+| `DeprecateActivityType` | L2 | ✔ | `swf:DeprecateActivityType` | custom | none | control |
+| `DeprecateDomain` | L2 | ✔ | `swf:DeprecateDomain` | custom | none | control |
+| `DeprecateWorkflowType` | L2 | ✔ | `swf:DeprecateWorkflowType` | custom | none | control |
+| `DescribeActivityType` | L2 | ✔ | `swf:DescribeActivityType` | custom | none | control |
+| `DescribeDomain` | L2 | ✔ | `swf:DescribeDomain` | custom | none | control |
+| `DescribeWorkflowExecution` | L2 | ✔ | `swf:DescribeWorkflowExecution` | custom | none | control |
+| `DescribeWorkflowType` | L2 | ✔ | `swf:DescribeWorkflowType` | custom | none | control |
+| `GetWorkflowExecutionHistory` | L2 | ✔ | `swf:GetWorkflowExecutionHistory` | custom | none | control |
+| `ListActivityTypes` | L2 | ✔ | `swf:ListActivityTypes` | custom | none | control |
+| `ListClosedWorkflowExecutions` | L2 | ✔ | `swf:ListClosedWorkflowExecutions` | custom | none | control |
+| `ListDomains` | L2 | ✔ | `swf:ListDomains` | custom | none | control |
+| `ListOpenWorkflowExecutions` | L2 | ✔ | `swf:ListOpenWorkflowExecutions` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `swf:ListTagsForResource` | custom | none | control |
+| `ListWorkflowTypes` | L2 | ✔ | `swf:ListWorkflowTypes` | custom | none | control |
+| `PollForActivityTask` | L2 | ✔ | `swf:PollForActivityTask` | custom | none | control |
+| `PollForDecisionTask` | L2 | ✔ | `swf:PollForDecisionTask` | custom | none | control |
+| `RecordActivityTaskHeartbeat` | L2 | ✔ | `swf:RecordActivityTaskHeartbeat` | custom | none | control |
+| `RegisterActivityType` | L2 | ✔ | `swf:RegisterActivityType` | custom | none | control |
+| `RegisterDomain` | L2 | ✔ | `swf:RegisterDomain` | custom | none | control |
+| `RegisterWorkflowType` | L2 | ✔ | `swf:RegisterWorkflowType` | custom | none | control |
+| `RequestCancelWorkflowExecution` | L2 | ✔ | `swf:RequestCancelWorkflowExecution` | custom | none | control |
+| `RespondActivityTaskCanceled` | L2 | ✔ | `swf:RespondActivityTaskCanceled` | custom | none | control |
+| `RespondActivityTaskCompleted` | L2 | ✔ | `swf:RespondActivityTaskCompleted` | custom | none | control |
+| `RespondActivityTaskFailed` | L2 | ✔ | `swf:RespondActivityTaskFailed` | custom | none | control |
+| `RespondDecisionTaskCompleted` | L2 | ✔ | `swf:RespondDecisionTaskCompleted` | custom | none | control |
+| `SignalWorkflowExecution` | L2 | ✔ | `swf:SignalWorkflowExecution` | custom | none | control |
+| `StartWorkflowExecution` | L2 | ✔ | `swf:StartWorkflowExecution` | custom | none | control |
+| `TagResource` | L2 | ✔ | `swf:TagResource` | custom | none | control |
+| `TerminateWorkflowExecution` | L2 | ✔ | `swf:TerminateWorkflowExecution` | custom | none | control |
+| `UndeprecateActivityType` | L2 | ✔ | `swf:UndeprecateActivityType` | custom | none | control |
+| `UndeprecateDomain` | L2 | ✔ | `swf:UndeprecateDomain` | custom | none | control |
+| `UndeprecateWorkflowType` | L2 | ✔ | `swf:UndeprecateWorkflowType` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `swf:UntagResource` | custom | none | control |
+
 ### aws-tagging
 
 Resource Groups Tagging API — `mcle-svc-aws-tagging` — spec `specs/aws/api/tagging.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2017-01-26), protocol `rpcv2Cbor`
@@ -6578,6 +7472,84 @@ Resource Groups Tagging API — `mcle-svc-aws-tagging` — spec `specs/aws/api/t
 | `StartReportCreation` | L0 | — | `tagging:StartReportCreation` | — | none | control |
 | `TagResources` | L2 | ✔ | `tag:TagResources` | custom | none | control |
 | `UntagResources` | L2 | ✔ | `tag:UntagResources` | custom | none | control |
+
+### aws-transfer
+
+Transfer Family — `mcle-svc-aws-transfer` — spec `specs/aws/api/transfer.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2018-11-05), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAccess` | L0 | — | `transfer:CreateAccess` | — | none | control |
+| `CreateAgreement` | L0 | — | `transfer:CreateAgreement` | — | none | control |
+| `CreateConnector` | L0 | — | `transfer:CreateConnector` | — | none | control |
+| `CreateProfile` | L0 | — | `transfer:CreateProfile` | — | none | control |
+| `CreateServer` | L2 | ✔ | `transfer:CreateServer` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `transfer:CreateUser` | custom | none | control |
+| `CreateWebApp` | L0 | — | `transfer:CreateWebApp` | — | none | control |
+| `CreateWorkflow` | L0 | — | `transfer:CreateWorkflow` | — | none | control |
+| `DeleteAccess` | L0 | — | `transfer:DeleteAccess` | — | none | control |
+| `DeleteAgreement` | L0 | — | `transfer:DeleteAgreement` | — | none | control |
+| `DeleteCertificate` | L0 | — | `transfer:DeleteCertificate` | — | none | control |
+| `DeleteConnector` | L0 | — | `transfer:DeleteConnector` | — | none | control |
+| `DeleteHostKey` | L0 | — | `transfer:DeleteHostKey` | — | none | control |
+| `DeleteProfile` | L0 | — | `transfer:DeleteProfile` | — | none | control |
+| `DeleteServer` | L2 | ✔ | `transfer:DeleteServer` | custom | none | control |
+| `DeleteSshPublicKey` | L2 | ✔ | `transfer:DeleteSshPublicKey` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `transfer:DeleteUser` | custom | none | control |
+| `DeleteWebApp` | L0 | — | `transfer:DeleteWebApp` | — | none | control |
+| `DeleteWebAppCustomization` | L0 | — | `transfer:DeleteWebAppCustomization` | — | none | control |
+| `DeleteWorkflow` | L0 | — | `transfer:DeleteWorkflow` | — | none | control |
+| `DescribeAccess` | L0 | — | `transfer:DescribeAccess` | — | none | control |
+| `DescribeAgreement` | L0 | — | `transfer:DescribeAgreement` | — | none | control |
+| `DescribeCertificate` | L0 | — | `transfer:DescribeCertificate` | — | none | control |
+| `DescribeConnector` | L0 | — | `transfer:DescribeConnector` | — | none | control |
+| `DescribeExecution` | L0 | — | `transfer:DescribeExecution` | — | none | control |
+| `DescribeHostKey` | L0 | — | `transfer:DescribeHostKey` | — | none | control |
+| `DescribeProfile` | L0 | — | `transfer:DescribeProfile` | — | none | control |
+| `DescribeSecurityPolicy` | L0 | — | `transfer:DescribeSecurityPolicy` | — | none | control |
+| `DescribeServer` | L2 | ✔ | `transfer:DescribeServer` | custom | none | control |
+| `DescribeUser` | L2 | ✔ | `transfer:DescribeUser` | custom | none | control |
+| `DescribeWebApp` | L0 | — | `transfer:DescribeWebApp` | — | none | control |
+| `DescribeWebAppCustomization` | L0 | — | `transfer:DescribeWebAppCustomization` | — | none | control |
+| `DescribeWorkflow` | L0 | — | `transfer:DescribeWorkflow` | — | none | control |
+| `ImportCertificate` | L0 | — | `transfer:ImportCertificate` | — | none | control |
+| `ImportHostKey` | L0 | — | `transfer:ImportHostKey` | — | none | control |
+| `ImportSshPublicKey` | L2 | ✔ | `transfer:ImportSshPublicKey` | custom | none | control |
+| `ListAccesses` | L0 | — | `transfer:ListAccesses` | — | none | control |
+| `ListAgreements` | L0 | — | `transfer:ListAgreements` | — | none | control |
+| `ListCertificates` | L0 | — | `transfer:ListCertificates` | — | none | control |
+| `ListConnectors` | L0 | — | `transfer:ListConnectors` | — | none | control |
+| `ListExecutions` | L0 | — | `transfer:ListExecutions` | — | none | control |
+| `ListFileTransferResults` | L0 | — | `transfer:ListFileTransferResults` | — | none | control |
+| `ListHostKeys` | L0 | — | `transfer:ListHostKeys` | — | none | control |
+| `ListProfiles` | L0 | — | `transfer:ListProfiles` | — | none | control |
+| `ListSecurityPolicies` | L0 | — | `transfer:ListSecurityPolicies` | — | none | control |
+| `ListServers` | L2 | ✔ | `transfer:ListServers` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `transfer:ListTagsForResource` | custom | none | control |
+| `ListUsers` | L2 | ✔ | `transfer:ListUsers` | custom | none | control |
+| `ListWebApps` | L0 | — | `transfer:ListWebApps` | — | none | control |
+| `ListWorkflows` | L0 | — | `transfer:ListWorkflows` | — | none | control |
+| `SendWorkflowStepState` | L0 | — | `transfer:SendWorkflowStepState` | — | none | control |
+| `StartDirectoryListing` | L0 | — | `transfer:StartDirectoryListing` | — | none | control |
+| `StartFileTransfer` | L0 | — | `transfer:StartFileTransfer` | — | none | control |
+| `StartRemoteDelete` | L0 | — | `transfer:StartRemoteDelete` | — | none | control |
+| `StartRemoteMove` | L0 | — | `transfer:StartRemoteMove` | — | none | control |
+| `StartServer` | L2 | ✔ | `transfer:StartServer` | custom | none | control |
+| `StopServer` | L2 | ✔ | `transfer:StopServer` | custom | none | control |
+| `TagResource` | L2 | ✔ | `transfer:TagResource` | custom | none | control |
+| `TestConnection` | L0 | — | `transfer:TestConnection` | — | none | control |
+| `TestIdentityProvider` | L0 | — | `transfer:TestIdentityProvider` | — | none | control |
+| `UntagResource` | L2 | ✔ | `transfer:UntagResource` | custom | none | control |
+| `UpdateAccess` | L0 | — | `transfer:UpdateAccess` | — | none | control |
+| `UpdateAgreement` | L0 | — | `transfer:UpdateAgreement` | — | none | control |
+| `UpdateCertificate` | L0 | — | `transfer:UpdateCertificate` | — | none | control |
+| `UpdateConnector` | L0 | — | `transfer:UpdateConnector` | — | none | control |
+| `UpdateHostKey` | L0 | — | `transfer:UpdateHostKey` | — | none | control |
+| `UpdateProfile` | L0 | — | `transfer:UpdateProfile` | — | none | control |
+| `UpdateServer` | L2 | ✔ | `transfer:UpdateServer` | custom | none | control |
+| `UpdateUser` | L2 | ✔ | `transfer:UpdateUser` | custom | none | control |
+| `UpdateWebApp` | L0 | — | `transfer:UpdateWebApp` | — | none | control |
+| `UpdateWebAppCustomization` | L0 | — | `transfer:UpdateWebAppCustomization` | — | none | control |
 
 ### aws-verifiedpermissions
 

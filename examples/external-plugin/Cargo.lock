@@ -769,9 +769,16 @@ dependencies = [
  "mcle-svc-aws-cloudfrontkeyvaluestore",
  "mcle-svc-aws-cloudtrail",
  "mcle-svc-aws-cloudwatch",
+ "mcle-svc-aws-codeartifact",
+ "mcle-svc-aws-codebuild",
+ "mcle-svc-aws-codecommit",
+ "mcle-svc-aws-codeconnections",
+ "mcle-svc-aws-codedeploy",
+ "mcle-svc-aws-codepipeline",
  "mcle-svc-aws-cognitoidentity",
  "mcle-svc-aws-cognitoidp",
  "mcle-svc-aws-config",
+ "mcle-svc-aws-costexplorer",
  "mcle-svc-aws-dax",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-dynamodbstreams",
@@ -792,6 +799,8 @@ dependencies = [
  "mcle-svc-aws-iam",
  "mcle-svc-aws-identitystore",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-iot",
+ "mcle-svc-aws-iotdata",
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
@@ -823,7 +832,10 @@ dependencies = [
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-ssoadmin",
  "mcle-svc-aws-sts",
+ "mcle-svc-aws-support",
+ "mcle-svc-aws-swf",
  "mcle-svc-aws-tagging",
+ "mcle-svc-aws-transfer",
  "mcle-svc-aws-verifiedpermissions",
  "mcle-svc-aws-wafv2",
  "mcle-svc-aws-xray",
@@ -1562,6 +1574,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-codeartifact"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-codebuild"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-codecommit"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "ring",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-codeconnections"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-codedeploy"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-codepipeline"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-aws-cognitoidentity"
 version = "0.3.0"
 dependencies = [
@@ -1598,6 +1674,17 @@ version = "0.3.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-svc-aws-costexplorer"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
  "mcle-sdk",
  "serde",
  "serde_json",
@@ -1891,6 +1978,34 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+]
+
+[[package]]
+name = "mcle-svc-aws-iot"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-kms",
+ "mcle-sdk",
+ "rcgen",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+]
+
+[[package]]
+name = "mcle-svc-aws-iotdata"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -2341,11 +2456,45 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-support"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-svc-aws-swf"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-tagging"
 version = "0.3.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-transfer"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
  "mcle-sdk",
  "serde",
  "serde_json",

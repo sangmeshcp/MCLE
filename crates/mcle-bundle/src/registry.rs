@@ -49,6 +49,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "cognitoidentity", "aws-cognitoidentity"),
     ("aws", "cognitoidp", "aws-cognitoidp"),
     ("aws", "config", "aws-config"),
+    ("aws", "costexplorer", "aws-costexplorer"),
     ("aws", "dax", "aws-dax"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "dynamodbstreams", "aws-dynamodbstreams"),
@@ -105,6 +106,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "support", "aws-support"),
     ("aws", "swf", "aws-swf"),
     ("aws", "tagging", "aws-tagging"),
+    ("aws", "transfer", "aws-transfer"),
     ("aws", "verifiedpermissions", "aws-verifiedpermissions"),
     ("aws", "wafv2", "aws-wafv2"),
     ("aws", "xray", "aws-xray"),
@@ -385,6 +387,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-config")]
         p.services
             .push(mcle_svc_aws_config::facade(host, &*adapter));
+        #[cfg(feature = "aws-costexplorer")]
+        p.services
+            .push(mcle_svc_aws_costexplorer::facade(host, &*adapter));
         #[cfg(feature = "aws-dax")]
         p.services.push(mcle_svc_aws_dax::facade(host, &*adapter));
         #[cfg(feature = "aws-dynamodb")]
@@ -526,6 +531,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-tagging")]
         p.services
             .push(mcle_svc_aws_tagging::facade(host, &*adapter));
+        #[cfg(feature = "aws-transfer")]
+        p.services
+            .push(mcle_svc_aws_transfer::facade(host, &*adapter));
         #[cfg(feature = "aws-verifiedpermissions")]
         p.services
             .push(mcle_svc_aws_verifiedpermissions::facade(host, &*adapter));
