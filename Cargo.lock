@@ -1265,6 +1265,7 @@ dependencies = [
  "mcle-svc-aws-costexplorer",
  "mcle-svc-aws-dax",
  "mcle-svc-aws-dms",
+ "mcle-svc-aws-dsql",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-dynamodbstreams",
  "mcle-svc-aws-ec2",
@@ -1288,12 +1289,15 @@ dependencies = [
  "mcle-svc-aws-imds",
  "mcle-svc-aws-iot",
  "mcle-svc-aws-iotdata",
+ "mcle-svc-aws-iotwireless",
  "mcle-svc-aws-kafka",
  "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
  "mcle-svc-aws-lakeformation",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
+ "mcle-svc-aws-managedblockchain",
+ "mcle-svc-aws-mediaconvert",
  "mcle-svc-aws-memorydb",
  "mcle-svc-aws-opensearch",
  "mcle-svc-aws-opensearchdata",
@@ -1307,6 +1311,7 @@ dependencies = [
  "mcle-svc-aws-route53resolver",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
+ "mcle-svc-aws-s3files",
  "mcle-svc-aws-s3tables",
  "mcle-svc-aws-scheduler",
  "mcle-svc-aws-secretsmanager",
@@ -2668,6 +2673,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-dsql"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-dynamodb"
 version = "0.3.0"
 dependencies = [
@@ -3038,6 +3056,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-iotwireless"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-kafka"
 version = "0.3.0"
 dependencies = [
@@ -3131,6 +3162,32 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-managedblockchain"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-mediaconvert"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3332,6 +3389,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-s3files"
+version = "0.3.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

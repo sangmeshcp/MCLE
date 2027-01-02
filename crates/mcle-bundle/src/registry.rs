@@ -53,6 +53,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "costexplorer", "aws-costexplorer"),
     ("aws", "dax", "aws-dax"),
     ("aws", "dms", "aws-dms"),
+    ("aws", "dsql", "aws-dsql"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "dynamodbstreams", "aws-dynamodbstreams"),
     ("aws", "ec2", "aws-ec2"),
@@ -76,12 +77,15 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "imds", "aws-imds"),
     ("aws", "iot", "aws-iot"),
     ("aws", "iotdata", "aws-iotdata"),
+    ("aws", "iotwireless", "aws-iotwireless"),
     ("aws", "kafka", "aws-kafka"),
     ("aws", "kinesis", "aws-kinesis"),
     ("aws", "kms", "aws-kms"),
     ("aws", "lakeformation", "aws-lakeformation"),
     ("aws", "lambda", "aws-lambda"),
     ("aws", "logs", "aws-logs"),
+    ("aws", "managedblockchain", "aws-managedblockchain"),
+    ("aws", "mediaconvert", "aws-mediaconvert"),
     ("aws", "memorydb", "aws-memorydb"),
     ("aws", "opensearch", "aws-opensearch"),
     ("aws", "opensearchdata", "aws-opensearchdata"),
@@ -95,6 +99,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "route53resolver", "aws-route53resolver"),
     ("aws", "s3", "aws-s3"),
     ("aws", "s3control", "aws-s3control"),
+    ("aws", "s3files", "aws-s3files"),
     ("aws", "s3tables", "aws-s3tables"),
     ("aws", "scheduler", "aws-scheduler"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
@@ -413,6 +418,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_dax::facade(host, &*adapter));
         #[cfg(feature = "aws-dms")]
         p.services.push(mcle_svc_aws_dms::facade(host, &*adapter));
+        #[cfg(feature = "aws-dsql")]
+        p.services.push(mcle_svc_aws_dsql::facade(host, &*adapter));
         #[cfg(feature = "aws-dynamodb")]
         p.services
             .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));
@@ -470,6 +477,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-iotdata")]
         p.services
             .push(mcle_svc_aws_iotdata::facade(host, &*adapter));
+        #[cfg(feature = "aws-iotwireless")]
+        p.services
+            .push(mcle_svc_aws_iotwireless::facade(host, &*adapter));
         #[cfg(feature = "aws-kafka")]
         p.services.push(mcle_svc_aws_kafka::facade(host, &*adapter));
         #[cfg(feature = "aws-kinesis")]
@@ -485,6 +495,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
         #[cfg(feature = "aws-logs")]
         p.services.push(mcle_svc_aws_logs::facade(host, &*adapter));
+        #[cfg(feature = "aws-managedblockchain")]
+        p.services
+            .push(mcle_svc_aws_managedblockchain::facade(host, &*adapter));
+        #[cfg(feature = "aws-mediaconvert")]
+        p.services
+            .push(mcle_svc_aws_mediaconvert::facade(host, &*adapter));
         #[cfg(feature = "aws-memorydb")]
         p.services
             .push(mcle_svc_aws_memorydb::facade(host, &*adapter));
@@ -520,6 +536,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-s3control")]
         p.services
             .push(mcle_svc_aws_s3control::facade(host, &*adapter));
+        #[cfg(feature = "aws-s3files")]
+        p.services
+            .push(mcle_svc_aws_s3files::facade(host, &*adapter));
         #[cfg(feature = "aws-s3tables")]
         p.services
             .push(mcle_svc_aws_s3tables::facade(host, &*adapter));

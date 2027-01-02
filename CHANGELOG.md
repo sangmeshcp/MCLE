@@ -20,6 +20,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   with alarm stop conditions.
 - IoT Core fleet indexing, dynamic thing groups, role aliases and job templates; CloudWatch composite
   alarms; Batch consumable resources; Verified Permissions with Cognito tokens and store aliases.
+- IoT Core CA certificates and registration codes. `RegisterCertificate` now needs a certificate signed
+  by a registered CA; use `RegisterCertificateWithoutCA` for others.
+- KMS multi-Region keys (`ReplicateKey`, `UpdatePrimaryRegion`) and `DeriveSharedSecret` (P-256).
+- AppConfig runs a profile's validators, and has `ValidateConfiguration`. A JSON Schema validator with a
+  keyword MCLE cannot check is refused.
+- Aurora DSQL, Elemental MediaConvert, S3 Files, IoT Wireless and Managed Blockchain as records: there is
+  no database endpoint, transcoding, mountable file system, radio network or ledger.
 
 ### Google Cloud
 
