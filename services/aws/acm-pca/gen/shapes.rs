@@ -94,6 +94,11 @@ pub struct CertificateAuthority {
     pub key_storage_security_standard: Option<String>,
     #[serde(rename = "LastStateChangeAt", skip_serializing_if = "Option::is_none")]
     pub last_state_change_at: Option<serde_json::Value>,
+    #[serde(
+        rename = "MultiRegionConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_region_configuration: Option<Box<MultiRegionConfiguration>>,
     #[serde(rename = "NotAfter", skip_serializing_if = "Option::is_none")]
     pub not_after: Option<serde_json::Value>,
     #[serde(rename = "NotBefore", skip_serializing_if = "Option::is_none")]
@@ -109,6 +114,8 @@ pub struct CertificateAuthority {
     pub revocation_configuration: Option<Box<RevocationConfiguration>>,
     #[serde(rename = "Serial", skip_serializing_if = "Option::is_none")]
     pub serial: Option<String>,
+    #[serde(rename = "ServiceAffiliation", skip_serializing_if = "Option::is_none")]
+    pub service_affiliation: Option<Box<ServiceAffiliation>>,
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
@@ -155,6 +162,8 @@ pub struct CreateCertificateAuthorityRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub revocation_configuration: Option<Box<RevocationConfiguration>>,
+    #[serde(rename = "ServiceAffiliation", skip_serializing_if = "Option::is_none")]
+    pub service_affiliation: Option<Box<ServiceAffiliation>>,
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "UsageMode", skip_serializing_if = "Option::is_none")]
@@ -454,6 +463,8 @@ pub struct IssueCertificateRequest {
     pub csr: Option<String>,
     #[serde(rename = "IdempotencyToken", skip_serializing_if = "Option::is_none")]
     pub idempotency_token: Option<String>,
+    #[serde(rename = "ReturnValues", skip_serializing_if = "Option::is_none")]
+    pub return_values: Option<String>,
     #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
     pub signing_algorithm: Option<String>,
     #[serde(rename = "TemplateArn", skip_serializing_if = "Option::is_none")]
@@ -467,8 +478,12 @@ pub struct IssueCertificateRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct IssueCertificateResponse {
+    #[serde(rename = "Certificate", skip_serializing_if = "Option::is_none")]
+    pub certificate: Option<String>,
     #[serde(rename = "CertificateArn", skip_serializing_if = "Option::is_none")]
     pub certificate_arn: Option<String>,
+    #[serde(rename = "CertificateChain", skip_serializing_if = "Option::is_none")]
+    pub certificate_chain: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -565,6 +580,13 @@ pub struct ListTagsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MultiRegionConfiguration {
+    #[serde(rename = "MultiRegionType", skip_serializing_if = "Option::is_none")]
+    pub multi_region_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct OcspConfiguration {
     #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
@@ -657,6 +679,16 @@ pub struct RevokeCertificateRequest {
     pub certificate_serial: Option<String>,
     #[serde(rename = "RevocationReason", skip_serializing_if = "Option::is_none")]
     pub revocation_reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServiceAffiliation {
+    #[serde(
+        rename = "ServiceAffiliationCode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub service_affiliation_code: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

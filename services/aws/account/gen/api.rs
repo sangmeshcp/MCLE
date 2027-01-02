@@ -26,6 +26,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_mpa_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn disable_region(
         &self,
         ctx: &RequestContext,
@@ -62,6 +69,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_gov_cloud_account_information(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_mpa_configuration(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -114,6 +128,13 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<PutContactInformationRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_mpa_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -176,6 +197,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_MPA_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_mpa_configuration(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DISABLE_REGION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -212,6 +240,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_gov_cloud_account_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_MPA_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_mpa_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -258,6 +293,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: PutContactInformationRequest = decode(&input.body)?;
             encode(
                 api.put_contact_information(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_MPA_CONFIGURATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_mpa_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }

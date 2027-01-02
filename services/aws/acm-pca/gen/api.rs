@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn batch_create_certificate_authority_replica(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_certificate_authority(
         &self,
         ctx: &RequestContext,
@@ -19,7 +26,21 @@ pub trait Api: Send + Sync {
     ) -> Result<CreateCertificateAuthorityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_certificate_authority_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_certificate_authority_audit_report(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_certificate_authority_replica(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -37,6 +58,13 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<DeleteCertificateAuthorityRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_certificate_authority_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -115,6 +143,20 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<ListCertificateAuthoritiesRequest>,
     ) -> Result<ListCertificateAuthoritiesResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_certificate_authority_associations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_certificate_authority_replicas(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_permissions(
@@ -197,6 +239,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::BATCH_CREATE_CERTIFICATE_AUTHORITY_REPLICA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.batch_create_certificate_authority_replica(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_CERTIFICATE_AUTHORITY => {
             let body: CreateCertificateAuthorityRequest = decode(&input.body)?;
             encode(
@@ -204,10 +253,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_CERTIFICATE_AUTHORITY_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_certificate_authority_association(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_CERTIFICATE_AUTHORITY_AUDIT_REPORT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_certificate_authority_audit_report(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_CERTIFICATE_AUTHORITY_REPLICA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_certificate_authority_replica(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -222,6 +285,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: DeleteCertificateAuthorityRequest = decode(&input.body)?;
             encode(
                 api.delete_certificate_authority(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_CERTIFICATE_AUTHORITY_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_certificate_authority_association(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -293,6 +363,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: ListCertificateAuthoritiesRequest = decode(&input.body)?;
             encode(
                 api.list_certificate_authorities(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CERTIFICATE_AUTHORITY_ASSOCIATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_certificate_authority_associations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_CERTIFICATE_AUTHORITY_REPLICAS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_certificate_authority_replicas(ctx, Request { body, raw: input })
                     .await?,
             )
         }

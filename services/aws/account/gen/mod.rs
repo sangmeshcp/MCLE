@@ -19,25 +19,28 @@ pub mod op {
     use mcle_sdk::OpId;
     pub const ACCEPT_PRIMARY_EMAIL_UPDATE: OpId = OpId(0);
     pub const DELETE_ALTERNATE_CONTACT: OpId = OpId(1);
-    pub const DISABLE_REGION: OpId = OpId(2);
-    pub const ENABLE_REGION: OpId = OpId(3);
-    pub const GET_ACCOUNT_INFORMATION: OpId = OpId(4);
-    pub const GET_ALTERNATE_CONTACT: OpId = OpId(5);
-    pub const GET_CONTACT_INFORMATION: OpId = OpId(6);
-    pub const GET_GOV_CLOUD_ACCOUNT_INFORMATION: OpId = OpId(7);
-    pub const GET_PRIMARY_EMAIL: OpId = OpId(8);
-    pub const GET_PRIMARY_EMAIL_UPDATE_STATUS: OpId = OpId(9);
-    pub const GET_REGION_OPT_STATUS: OpId = OpId(10);
-    pub const LIST_REGIONS: OpId = OpId(11);
-    pub const PUT_ACCOUNT_NAME: OpId = OpId(12);
-    pub const PUT_ALTERNATE_CONTACT: OpId = OpId(13);
-    pub const PUT_CONTACT_INFORMATION: OpId = OpId(14);
-    pub const SEND_PHONE_NUMBER_VERIFICATION: OpId = OpId(15);
-    pub const START_PRIMARY_EMAIL_UPDATE: OpId = OpId(16);
-    pub const VERIFY_PHONE_NUMBER: OpId = OpId(17);
+    pub const DELETE_MPA_CONFIGURATION: OpId = OpId(2);
+    pub const DISABLE_REGION: OpId = OpId(3);
+    pub const ENABLE_REGION: OpId = OpId(4);
+    pub const GET_ACCOUNT_INFORMATION: OpId = OpId(5);
+    pub const GET_ALTERNATE_CONTACT: OpId = OpId(6);
+    pub const GET_CONTACT_INFORMATION: OpId = OpId(7);
+    pub const GET_GOV_CLOUD_ACCOUNT_INFORMATION: OpId = OpId(8);
+    pub const GET_MPA_CONFIGURATION: OpId = OpId(9);
+    pub const GET_PRIMARY_EMAIL: OpId = OpId(10);
+    pub const GET_PRIMARY_EMAIL_UPDATE_STATUS: OpId = OpId(11);
+    pub const GET_REGION_OPT_STATUS: OpId = OpId(12);
+    pub const LIST_REGIONS: OpId = OpId(13);
+    pub const PUT_ACCOUNT_NAME: OpId = OpId(14);
+    pub const PUT_ALTERNATE_CONTACT: OpId = OpId(15);
+    pub const PUT_CONTACT_INFORMATION: OpId = OpId(16);
+    pub const PUT_MPA_CONFIGURATION: OpId = OpId(17);
+    pub const SEND_PHONE_NUMBER_VERIFICATION: OpId = OpId(18);
+    pub const START_PRIMARY_EMAIL_UPDATE: OpId = OpId(19);
+    pub const VERIFY_PHONE_NUMBER: OpId = OpId(20);
 }
 
-pub static OPS: [OpMeta; 18] = [
+pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "AcceptPrimaryEmailUpdate",
         iam_action: IamAction("account:AcceptPrimaryEmailUpdate"),
@@ -58,6 +61,18 @@ pub static OPS: [OpMeta; 18] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "DeleteMpaConfiguration",
+        iam_action: IamAction("account:DeleteMpaConfiguration"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Token("ClientToken"),
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -125,6 +140,18 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "GetGovCloudAccountInformation",
         iam_action: IamAction("account:GetGovCloudAccountInformation"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "GetMpaConfiguration",
+        iam_action: IamAction("account:GetMpaConfiguration"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -219,6 +246,18 @@ pub static OPS: [OpMeta; 18] = [
         permissions: &[],
     },
     OpMeta {
+        name: "PutMpaConfiguration",
+        iam_action: IamAction("account:PutMpaConfiguration"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Token("ClientToken"),
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
         name: "SendPhoneNumberVerification",
         iam_action: IamAction("account:SendPhoneNumberVerification"),
         resource: ResourceExtractor::Scope,
@@ -279,7 +318,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/disableRegion",
+                path: "/deleteMpaConfiguration",
                 query: &[],
             },
         },
@@ -287,7 +326,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/enableRegion",
+                path: "/disableRegion",
                 query: &[],
             },
         },
@@ -295,7 +334,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getAccountInformation",
+                path: "/enableRegion",
                 query: &[],
             },
         },
@@ -303,7 +342,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getAlternateContact",
+                path: "/getAccountInformation",
                 query: &[],
             },
         },
@@ -311,7 +350,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getContactInformation",
+                path: "/getAlternateContact",
                 query: &[],
             },
         },
@@ -319,7 +358,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getGovCloudAccountInformation",
+                path: "/getContactInformation",
                 query: &[],
             },
         },
@@ -327,7 +366,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getPrimaryEmail",
+                path: "/getGovCloudAccountInformation",
                 query: &[],
             },
         },
@@ -335,7 +374,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getPrimaryEmailUpdateStatus",
+                path: "/getMpaConfiguration",
                 query: &[],
             },
         },
@@ -343,7 +382,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/getRegionOptStatus",
+                path: "/getPrimaryEmail",
                 query: &[],
             },
         },
@@ -351,7 +390,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/listRegions",
+                path: "/getPrimaryEmailUpdateStatus",
                 query: &[],
             },
         },
@@ -359,7 +398,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/putAccountName",
+                path: "/getRegionOptStatus",
                 query: &[],
             },
         },
@@ -367,7 +406,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/putAlternateContact",
+                path: "/listRegions",
                 query: &[],
             },
         },
@@ -375,7 +414,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/putContactInformation",
+                path: "/putAccountName",
                 query: &[],
             },
         },
@@ -383,7 +422,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/sendPhoneNumberVerification",
+                path: "/putAlternateContact",
                 query: &[],
             },
         },
@@ -391,12 +430,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/startPrimaryEmailUpdate",
+                path: "/putContactInformation",
                 query: &[],
             },
         },
         Route {
             op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/putMpaConfiguration",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/sendPhoneNumberVerification",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/startPrimaryEmailUpdate",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/verifyPhoneNumber",

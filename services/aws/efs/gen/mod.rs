@@ -19,38 +19,39 @@ pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_ACCESS_POINT: OpId = OpId(0);
     pub const CREATE_FILE_SYSTEM: OpId = OpId(1);
-    pub const CREATE_MOUNT_TARGET: OpId = OpId(2);
-    pub const CREATE_REPLICATION_CONFIGURATION: OpId = OpId(3);
-    pub const CREATE_TAGS: OpId = OpId(4);
-    pub const DELETE_ACCESS_POINT: OpId = OpId(5);
-    pub const DELETE_FILE_SYSTEM: OpId = OpId(6);
-    pub const DELETE_FILE_SYSTEM_POLICY: OpId = OpId(7);
-    pub const DELETE_MOUNT_TARGET: OpId = OpId(8);
-    pub const DELETE_REPLICATION_CONFIGURATION: OpId = OpId(9);
-    pub const DELETE_TAGS: OpId = OpId(10);
-    pub const DESCRIBE_ACCESS_POINTS: OpId = OpId(11);
-    pub const DESCRIBE_ACCOUNT_PREFERENCES: OpId = OpId(12);
-    pub const DESCRIBE_BACKUP_POLICY: OpId = OpId(13);
-    pub const DESCRIBE_FILE_SYSTEM_POLICY: OpId = OpId(14);
-    pub const DESCRIBE_FILE_SYSTEMS: OpId = OpId(15);
-    pub const DESCRIBE_LIFECYCLE_CONFIGURATION: OpId = OpId(16);
-    pub const DESCRIBE_MOUNT_TARGET_SECURITY_GROUPS: OpId = OpId(17);
-    pub const DESCRIBE_MOUNT_TARGETS: OpId = OpId(18);
-    pub const DESCRIBE_REPLICATION_CONFIGURATIONS: OpId = OpId(19);
-    pub const DESCRIBE_TAGS: OpId = OpId(20);
-    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(21);
-    pub const MODIFY_MOUNT_TARGET_SECURITY_GROUPS: OpId = OpId(22);
-    pub const PUT_ACCOUNT_PREFERENCES: OpId = OpId(23);
-    pub const PUT_BACKUP_POLICY: OpId = OpId(24);
-    pub const PUT_FILE_SYSTEM_POLICY: OpId = OpId(25);
-    pub const PUT_LIFECYCLE_CONFIGURATION: OpId = OpId(26);
-    pub const TAG_RESOURCE: OpId = OpId(27);
-    pub const UNTAG_RESOURCE: OpId = OpId(28);
-    pub const UPDATE_FILE_SYSTEM: OpId = OpId(29);
-    pub const UPDATE_FILE_SYSTEM_PROTECTION: OpId = OpId(30);
+    pub const CREATE_MOUNT_SESSION: OpId = OpId(2);
+    pub const CREATE_MOUNT_TARGET: OpId = OpId(3);
+    pub const CREATE_REPLICATION_CONFIGURATION: OpId = OpId(4);
+    pub const CREATE_TAGS: OpId = OpId(5);
+    pub const DELETE_ACCESS_POINT: OpId = OpId(6);
+    pub const DELETE_FILE_SYSTEM: OpId = OpId(7);
+    pub const DELETE_FILE_SYSTEM_POLICY: OpId = OpId(8);
+    pub const DELETE_MOUNT_TARGET: OpId = OpId(9);
+    pub const DELETE_REPLICATION_CONFIGURATION: OpId = OpId(10);
+    pub const DELETE_TAGS: OpId = OpId(11);
+    pub const DESCRIBE_ACCESS_POINTS: OpId = OpId(12);
+    pub const DESCRIBE_ACCOUNT_PREFERENCES: OpId = OpId(13);
+    pub const DESCRIBE_BACKUP_POLICY: OpId = OpId(14);
+    pub const DESCRIBE_FILE_SYSTEM_POLICY: OpId = OpId(15);
+    pub const DESCRIBE_FILE_SYSTEMS: OpId = OpId(16);
+    pub const DESCRIBE_LIFECYCLE_CONFIGURATION: OpId = OpId(17);
+    pub const DESCRIBE_MOUNT_TARGET_SECURITY_GROUPS: OpId = OpId(18);
+    pub const DESCRIBE_MOUNT_TARGETS: OpId = OpId(19);
+    pub const DESCRIBE_REPLICATION_CONFIGURATIONS: OpId = OpId(20);
+    pub const DESCRIBE_TAGS: OpId = OpId(21);
+    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(22);
+    pub const MODIFY_MOUNT_TARGET_SECURITY_GROUPS: OpId = OpId(23);
+    pub const PUT_ACCOUNT_PREFERENCES: OpId = OpId(24);
+    pub const PUT_BACKUP_POLICY: OpId = OpId(25);
+    pub const PUT_FILE_SYSTEM_POLICY: OpId = OpId(26);
+    pub const PUT_LIFECYCLE_CONFIGURATION: OpId = OpId(27);
+    pub const TAG_RESOURCE: OpId = OpId(28);
+    pub const UNTAG_RESOURCE: OpId = OpId(29);
+    pub const UPDATE_FILE_SYSTEM: OpId = OpId(30);
+    pub const UPDATE_FILE_SYSTEM_PROTECTION: OpId = OpId(31);
 }
 
-pub static OPS: [OpMeta; 31] = [
+pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "CreateAccessPoint",
         iam_action: IamAction("elasticfilesystem:CreateAccessPoint"),
@@ -71,6 +72,18 @@ pub static OPS: [OpMeta; 31] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Token("CreationToken"),
+        plane: Plane::Control,
+        crud: None,
+        permissions: &[],
+    },
+    OpMeta {
+        name: "CreateMountSession",
+        iam_action: IamAction("elasticfilesystem:CreateMountSession"),
+        resource: ResourceExtractor::PathParam("FileSystemId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
         permissions: &[],
@@ -448,7 +461,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/2015-02-01/mount-targets",
+                path: "/2015-02-01/file-systems/{FileSystemId}/mount-sessions",
                 query: &[],
             },
         },
@@ -456,7 +469,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration",
+                path: "/2015-02-01/mount-targets",
                 query: &[],
             },
         },
@@ -464,15 +477,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/2015-02-01/create-tags/{FileSystemId}",
+                path: "/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/2015-02-01/access-points/{AccessPointId}",
+                method: "POST",
+                path: "/2015-02-01/create-tags/{FileSystemId}",
                 query: &[],
             },
         },
@@ -480,7 +493,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-02-01/file-systems/{FileSystemId}",
+                path: "/2015-02-01/access-points/{AccessPointId}",
                 query: &[],
             },
         },
@@ -488,7 +501,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
+                path: "/2015-02-01/file-systems/{FileSystemId}",
                 query: &[],
             },
         },
@@ -496,7 +509,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-02-01/mount-targets/{MountTargetId}",
+                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
                 query: &[],
             },
         },
@@ -504,12 +517,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration",
+                path: "/2015-02-01/mount-targets/{MountTargetId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2015-02-01/delete-tags/{FileSystemId}",
@@ -517,7 +538,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-02-01/access-points",
@@ -525,18 +546,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2015-02-01/account-preferences",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/file-systems/{FileSystemId}/backup-policy",
+                path: "/2015-02-01/account-preferences",
                 query: &[],
             },
         },
@@ -544,7 +557,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
+                path: "/2015-02-01/file-systems/{FileSystemId}/backup-policy",
                 query: &[],
             },
         },
@@ -552,7 +565,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/file-systems",
+                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
                 query: &[],
             },
         },
@@ -560,7 +573,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration",
+                path: "/2015-02-01/file-systems",
                 query: &[],
             },
         },
@@ -568,7 +581,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/mount-targets/{MountTargetId}/security-groups",
+                path: "/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration",
                 query: &[],
             },
         },
@@ -576,7 +589,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/mount-targets",
+                path: "/2015-02-01/mount-targets/{MountTargetId}/security-groups",
                 query: &[],
             },
         },
@@ -584,7 +597,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/file-systems/replication-configurations",
+                path: "/2015-02-01/mount-targets",
                 query: &[],
             },
         },
@@ -592,7 +605,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/tags/{FileSystemId}",
+                path: "/2015-02-01/file-systems/replication-configurations",
                 query: &[],
             },
         },
@@ -600,15 +613,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-02-01/resource-tags/{ResourceId}",
+                path: "/2015-02-01/tags/{FileSystemId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(22),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/2015-02-01/mount-targets/{MountTargetId}/security-groups",
+                method: "GET",
+                path: "/2015-02-01/resource-tags/{ResourceId}",
                 query: &[],
             },
         },
@@ -616,7 +629,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2015-02-01/account-preferences",
+                path: "/2015-02-01/mount-targets/{MountTargetId}/security-groups",
                 query: &[],
             },
         },
@@ -624,7 +637,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2015-02-01/file-systems/{FileSystemId}/backup-policy",
+                path: "/2015-02-01/account-preferences",
                 query: &[],
             },
         },
@@ -632,7 +645,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
+                path: "/2015-02-01/file-systems/{FileSystemId}/backup-policy",
                 query: &[],
             },
         },
@@ -640,12 +653,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration",
+                path: "/2015-02-01/file-systems/{FileSystemId}/policy",
                 query: &[],
             },
         },
         Route {
             op: OpId(27),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2015-02-01/resource-tags/{ResourceId}",
@@ -653,7 +674,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(28),
+            op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2015-02-01/resource-tags/{ResourceId}",
@@ -661,7 +682,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(29),
+            op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-02-01/file-systems/{FileSystemId}",
@@ -669,7 +690,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(30),
+            op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-02-01/file-systems/{FileSystemId}/protection",
