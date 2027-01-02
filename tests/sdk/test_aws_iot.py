@@ -347,3 +347,67 @@ def test_shadows_and_retained_messages(sandbox):
     assert data.list_retained_messages()["retainedTopics"][0]["payloadSize"] == 2
     data.publish(topic="home/hall/light", retain=True, payload=b"")
     assert data.list_retained_messages()["retainedTopics"] == []
+
+
+# verifies(L2): aws/iot: GetIndexingConfiguration, UpdateIndexingConfiguration, SearchIndex
+# verifies(L2): aws/iot: CreateDynamicThingGroup, UpdateDynamicThingGroup, DeleteDynamicThingGroup
+def test_fleet_indexing_and_dynamic_groups(sandbox):
+    iot = client(sandbox, "iot")
+    iot.create_thing(thingName="s-1", attributePayload={"attributes": {"floor": "1"}})
+    iot.create_thing(thingName="s-2", attributePayload={"attributes": {"floor": "5"}})
+    assert code(iot.search_index, queryString="thingName:*") == "IndexNotReadyException"
+    assert code(iot.create_dynamic_thing_group, thingGroupName="d",
+                queryString="thingName:*") == "InvalidRequestException"
+    assert code(iot.update_indexing_configuration, thingIndexingConfiguration={
+        "thingIndexingMode": "REGISTRY_AND_SHADOW"}) == "InvalidRequestException"
+    iot.update_indexing_configuration(thingIndexingConfiguration={"thingIndexingMode": "REGISTRY"})
+    assert iot.get_indexing_configuration()["thingIndexingConfiguration"]["thingIndexingMode"] == "REGISTRY"
+
+    def names(query):
+        return [t["thingName"] for t in iot.search_index(queryString=query)["things"]]
+
+    assert names("thingName:s-*") == ["s-1", "s-2"]
+    assert names("attributes.floor>1") == ["s-2"]
+    assert names("attributes.floor:[1 TO 5] AND NOT thingName:s-2") == ["s-1"]
+    assert names("(thingName:s-1 OR thingName:s-2) attributes.floor<2") == ["s-1"]
+    assert code(iot.search_index, queryString="colour:red") == "InvalidQueryException"
+
+    iot.create_dynamic_thing_group(thingGroupName="high", queryString="attributes.floor>=5")
+    assert iot.list_things_in_thing_group(thingGroupName="high")["things"] == ["s-2"]
+    assert iot.describe_thing_group(thingGroupName="high")["queryString"] == "attributes.floor>=5"
+    assert code(iot.add_thing_to_thing_group, thingGroupName="high",
+                thingName="s-1") == "InvalidRequestException"
+    iot.update_thing(thingName="s-1", attributePayload={"attributes": {"floor": "9"}, "merge": True})
+    assert iot.list_things_in_thing_group(thingGroupName="high")["things"] == ["s-1", "s-2"]
+    assert [g["groupName"] for g in iot.list_thing_groups_for_thing(thingName="s-1")["thingGroups"]] == ["high"]
+    assert iot.update_dynamic_thing_group(thingGroupName="high", thingGroupProperties={},
+                                          queryString="thingName:s-2")["version"] == 2
+    assert iot.list_things_in_thing_group(thingGroupName="high")["things"] == ["s-2"]
+    assert code(iot.delete_thing_group, thingGroupName="high") == "InvalidRequestException"
+    iot.delete_dynamic_thing_group(thingGroupName="high")
+
+
+# verifies(L2): aws/iot: CreateRoleAlias, DescribeRoleAlias, UpdateRoleAlias, DeleteRoleAlias, ListRoleAliases
+# verifies(L2): aws/iot: CreateJobTemplate, DescribeJobTemplate, ListJobTemplates, DeleteJobTemplate
+def test_role_aliases_and_job_templates(sandbox):
+    iot = client(sandbox, "iot")
+    arn = iot.create_role_alias(roleAlias="camera", roleArn=ROLE)["roleAliasArn"]
+    assert code(iot.create_role_alias, roleAlias="camera", roleArn=ROLE) == "ResourceAlreadyExistsException"
+    iot.update_role_alias(roleAlias="camera", credentialDurationSeconds=900)
+    got = iot.describe_role_alias(roleAlias="camera")["roleAliasDescription"]
+    assert got["roleAliasArn"] == arn and got["credentialDurationSeconds"] == 900
+    assert iot.list_role_aliases()["roleAliases"] == ["camera"]
+    iot.delete_role_alias(roleAlias="camera")
+    assert code(iot.describe_role_alias, roleAlias="camera") == "ResourceNotFoundException"
+
+    thing = iot.create_thing(thingName="t")["thingArn"]
+    template = iot.create_job_template(jobTemplateId="reboot", description="d",
+                                       document='{"op": "reboot"}')["jobTemplateArn"]
+    iot.create_job(jobId="j1", targets=[thing], jobTemplateArn=template)
+    assert iot.get_job_document(jobId="j1")["document"] == '{"op": "reboot"}'
+    assert iot.describe_job_template(jobTemplateId="reboot")["description"] == "d"
+    assert [t["jobTemplateId"] for t in iot.list_job_templates()["jobTemplates"]] == ["reboot"]
+    assert code(iot.create_job_template, jobTemplateId="reboot", description="d",
+                document="{}") == "ConflictException"
+    iot.delete_job_template(jobTemplateId="reboot")
+    assert code(iot.describe_job_template, jobTemplateId="reboot") == "ResourceNotFoundException"

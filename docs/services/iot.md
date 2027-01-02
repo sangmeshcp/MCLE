@@ -4,12 +4,23 @@ MCLE serves the IoT Core registry (things, types, groups, billing groups), certi
 policies, topic rules, jobs, the data endpoint, and the HTTPS data plane (device shadows,
 Publish and retained messages).
 
+It also serves role aliases, job templates, fleet indexing (`SearchIndex`) and dynamic thing
+groups.
+
 ## No MQTT broker
 
 Devices cannot connect over MQTT: there is no broker, and no IoT Jobs data plane. Publish and
 shadow updates go over HTTPS (the `iot-data` SDK clients). Certificates are issued by the emulator
 and authenticate nothing, IoT policies are stored but not enforced, and a job execution stays
 `QUEUED` until it is canceled.
+
+## Fleet indexing and dynamic groups
+
+`SearchIndex` works once `UpdateIndexingConfiguration` turns indexing on. Queries name their
+fields (`thingName:sensor-*`, `attributes.floor>2`, `attributes.floor:[1 TO 3]`,
+`thingTypeName:x AND NOT thingGroupNames:retired`). Only the registry is indexed, so
+`REGISTRY_AND_SHADOW` and connectivity indexing are refused. A dynamic thing group's members are
+the things its query matches now.
 
 ## Topic rules
 

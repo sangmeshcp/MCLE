@@ -8,13 +8,12 @@ use crate::Iot;
 use serde_json::{json, Map, Value};
 
 /// Settings that only matter once devices run jobs.
-const REFUSED: [&str; 10] = [
+const REFUSED: [&str; 9] = [
     "abortConfig",
     "documentParameters",
     "documentSource",
     "jobExecutionsRetryConfig",
     "jobExecutionsRolloutConfig",
-    "jobTemplateArn",
     "presignedUrlConfig",
     "schedulingConfig",
     "timeoutConfig",
@@ -115,10 +114,12 @@ impl Iot {
         check_name("jobId", &id, 64, "")?;
         let body = req.body();
         refuse_settings(body)?;
-        let document = body["document"]
-            .as_str()
-            .ok_or_else(|| invalid("document is required"))?;
-        if serde_json::from_str::<Value>(document).is_err() || document.len() > 32_768 {
+        let document = match (body["document"].as_str(), body["jobTemplateArn"].as_str()) {
+            (Some(d), None) => d.to_string(),
+            (None, Some(arn)) => self.template_document(req, arn)?,
+            _ => return Err(invalid("give exactly one of document and jobTemplateArn")),
+        };
+        if serde_json::from_str::<Value>(&document).is_err() || document.len() > 32_768 {
             return Err(invalid("document must be JSON of at most 32 KB"));
         }
         let targets = strings(&body["targets"]);

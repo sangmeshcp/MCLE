@@ -6,8 +6,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod aliases;
 mod certs;
 mod common;
+mod fleet;
 mod groups;
 mod jobs;
 mod policies;
@@ -36,6 +38,8 @@ pub struct Iot {
     rules: Store<Value>,
     jobs: Store<Value>,
     aliases: Store<Value>,
+    templates: Store<Value>,
+    indexing: Store<Value>,
     tags: Store<Value>,
     authority: Store<String>,
     /// Taken around every operation, which reads, changes and writes records.
@@ -55,6 +59,8 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
         rules: store("iot-topic-rules"),
         jobs: store("iot-jobs"),
         aliases: store("iot-role-aliases"),
+        templates: store("iot-job-templates"),
+        indexing: store("iot-indexing"),
         tags: store("iot-tags"),
         authority: Store::new(host.state.clone(), "iot-authority"),
         lock: Mutex::new(()),
@@ -121,6 +127,7 @@ impl Iot {
             "rule" => &self.rules,
             "job" => &self.jobs,
             "rolealias" => &self.aliases,
+            "jobtemplate" => &self.templates,
             _ => return false,
         };
         // A group's ARN names it alone, whatever its parents.
@@ -189,6 +196,8 @@ impl Iot {
                 .or_else(|| self.policies_op(req, op))
                 .or_else(|| self.rules_op(req, op))
                 .or_else(|| self.jobs_op(req, op))
+                .or_else(|| self.fleet_op(req, op))
+                .or_else(|| self.aliases_op(req, op))
                 .unwrap_or_else(|| Err(CloudError::not_implemented(&req.ctx.service, &req.ctx.op))),
         }
     }
@@ -222,6 +231,11 @@ impl ServiceFacade for Iot {
         if matches!(meta.name, "CreateTopicRule" | "ReplaceTopicRule") {
             for role in rules::roles(&input.body) {
                 targets::pass_role(&self.host, ctx, &role, "iot.amazonaws.com").await?;
+            }
+        }
+        if matches!(meta.name, "CreateRoleAlias" | "UpdateRoleAlias") {
+            if let Some(role) = req.arg("roleArn") {
+                targets::pass_role(&self.host, ctx, &role, "credentials.iot.amazonaws.com").await?;
             }
         }
         Ok(OpOutput::json(self.call(&req, meta.name)?))

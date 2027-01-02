@@ -8,7 +8,7 @@ use serde_json::{json, Value};
 const MAX_DEPTH: usize = 7;
 
 /// The members a group's properties can have.
-fn properties(current: &Value, sent: &Value, description: &str) -> R<Value> {
+pub fn properties(current: &Value, sent: &Value, description: &str) -> R<Value> {
     let mut out = current.clone();
     if !out.is_object() {
         out = json!({});
@@ -57,7 +57,7 @@ impl Iot {
     }
 
     /// The groups from the root down to `name`'s parent.
-    fn ancestors(&self, req: &Req, name: &str) -> Vec<String> {
+    pub(crate) fn ancestors(&self, req: &Req, name: &str) -> Vec<String> {
         let mut out = Vec::new();
         let mut at = name.to_string();
         while let Some(parent) = self
@@ -85,7 +85,8 @@ impl Iot {
         let body = req.body();
         let parent = body["parentGroupName"].as_str();
         if let Some(p) = parent {
-            load(&self.groups, req, p, "Thing group")?;
+            let up = load(&self.groups, req, p, "Thing group")?;
+            Self::refuse_dynamic(&up, p)?;
             if self.ancestors(req, p).len() + 1 >= MAX_DEPTH {
                 return Err(invalid("thing groups nest at most 7 deep"));
             }
@@ -97,7 +98,10 @@ impl Iot {
         )?;
         let arn = req.arn(&format!("thinggroup/{name}"));
         if let Some(old) = self.groups.get(&req.ctx.sandbox, &req.key(&name)) {
-            if old["parent"] == json!(parent) && old["properties"] == props {
+            if old["query"].is_null()
+                && old["parent"] == json!(parent)
+                && old["properties"] == props
+            {
                 return Ok(json!({ "thingGroupName": name, "thingGroupArn": arn,
                                   "thingGroupId": old["id"] }));
             }
@@ -125,19 +129,27 @@ impl Iot {
             metadata["parentGroupName"] = json!(p);
             metadata["rootToParentThingGroups"] = json!(chain);
         }
-        Ok(json!({
+        let mut out = json!({
             "thingGroupName": name,
             "thingGroupId": g["id"],
             "thingGroupArn": req.arn(&format!("thinggroup/{name}")),
             "version": g["version"],
             "thingGroupProperties": g["properties"],
             "thingGroupMetadata": metadata,
-        }))
+        });
+        if !g["query"].is_null() {
+            out["queryString"] = g["query"].clone();
+            out["indexName"] = json!("AWS_Things");
+            out["queryVersion"] = json!("2017-09-30");
+            out["status"] = json!("ACTIVE");
+        }
+        Ok(out)
     }
 
     fn update_group(&self, req: &Req) -> R<Value> {
         let name = req.required("thingGroupName")?;
         let mut g = load(&self.groups, req, &name, "Thing group")?;
+        Self::refuse_dynamic(&g, &name)?;
         expect_version(req, &g)?;
         g["properties"] = properties(
             &g["properties"],
@@ -155,6 +167,7 @@ impl Iot {
         let Some(g) = self.groups.get(&req.ctx.sandbox, &req.key(&name)) else {
             return Ok(json!({}));
         };
+        Self::refuse_dynamic(&g, &name)?;
         expect_version(req, &g)?;
         if all(&self.groups, req)
             .iter()
@@ -214,7 +227,8 @@ impl Iot {
         let mut groups = Self::groups_of(&record);
         groups.retain(|g| !remove.contains(g));
         for g in add {
-            load(&self.groups, req, g, "Thing group")?;
+            let group = load(&self.groups, req, g, "Thing group")?;
+            Self::refuse_dynamic(&group, g)?;
             if !groups.contains(g) {
                 groups.push(g.clone());
             }
@@ -246,19 +260,25 @@ impl Iot {
     }
 
     fn groups_for_thing(&self, req: &Req) -> R<Value> {
-        let (_, t) = self.named_thing(req)?;
-        let items = Self::groups_of(&t)
-            .iter()
-            .map(|g| Self::group_ref(req, g))
-            .collect();
+        let (name, t) = self.named_thing(req)?;
+        let mut groups = Self::groups_of(&t);
+        groups.extend(self.dynamic_groups_of(req, &name, &t));
+        let items = groups.iter().map(|g| Self::group_ref(req, g)).collect();
         page(req, "thingGroups", items, false)
     }
 
     /// The things of `group`, and of the groups below it when `recursive`.
     pub(crate) fn members(&self, req: &Req, group: &str, recursive: bool) -> Vec<String> {
+        let dynamic = self
+            .groups
+            .get(&req.ctx.sandbox, &req.key(group))
+            .and_then(|g| Self::group_query(&g));
         all(&self.things, req)
             .into_iter()
-            .filter(|(_, t)| {
+            .filter(|(name, t)| {
+                if let Some(query) = &dynamic {
+                    return crate::fleet::thing_matches(query, name, t);
+                }
                 Self::groups_of(t).iter().any(|g| {
                     g == group || (recursive && self.ancestors(req, g).iter().any(|a| a == group))
                 })
